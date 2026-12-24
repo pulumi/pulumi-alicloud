@@ -176,8 +176,8 @@ def get_cluster_credential(cluster_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         temporary_duration_minutes=pulumi.get(__ret__, 'temporary_duration_minutes'))
 def get_cluster_credential_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  temporary_duration_minutes: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                  temporary_duration_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterCredentialResult]:
     """
     This data source provides Container Service cluster credential on Alibaba Cloud.

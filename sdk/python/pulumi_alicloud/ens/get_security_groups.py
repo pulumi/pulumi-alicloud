@@ -190,12 +190,12 @@ def get_security_groups(enable_details: Optional[_builtins.bool] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         security_group_id=pulumi.get(__ret__, 'security_group_id'),
         security_group_name=pulumi.get(__ret__, 'security_group_name'))
-def get_security_groups_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               security_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               security_group_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_groups_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                               ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                               output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                               security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               security_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityGroupsResult]:
     """
     This data source provides the ENS Security Groups of the current Alibaba Cloud user.

@@ -187,13 +187,13 @@ def get_event_rules(ids: Optional[Sequence[_builtins.str]] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         rules=pulumi.get(__ret__, 'rules'),
         status=pulumi.get(__ret__, 'status'))
-def get_event_rules_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                           name_prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                           page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                           status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_event_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                           name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                           name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                           output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                           page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                           page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                           status: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEventRulesResult]:
     """
     This data source provides the Cms Event Rules of the current Alibaba Cloud user.

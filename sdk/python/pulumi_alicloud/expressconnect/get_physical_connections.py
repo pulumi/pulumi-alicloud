@@ -163,11 +163,11 @@ def get_physical_connections(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'))
-def get_physical_connections_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                    include_reservation_data: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_physical_connections_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                    include_reservation_data: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                    status: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPhysicalConnectionsResult]:
     """
     This data source provides the Express Connect Physical Connections of the current Alibaba Cloud user.

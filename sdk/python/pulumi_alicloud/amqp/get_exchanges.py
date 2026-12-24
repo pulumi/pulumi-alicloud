@@ -170,10 +170,10 @@ def get_exchanges(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         virtual_host_name=pulumi.get(__ret__, 'virtual_host_name'))
-def get_exchanges_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_exchanges_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                          instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                          virtual_host_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExchangesResult]:
     """

@@ -35,10 +35,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```
@@ -70,10 +67,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```
@@ -105,10 +99,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```

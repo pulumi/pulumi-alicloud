@@ -226,14 +226,14 @@ def get_waf_rulesets(ids: Optional[Sequence[_builtins.str]] = None,
         site_id=pulumi.get(__ret__, 'site_id'),
         site_version=pulumi.get(__ret__, 'site_version'),
         status=pulumi.get(__ret__, 'status'))
-def get_waf_rulesets_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_waf_rulesets_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
                             phase: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_args: pulumi.Input[Optional[Optional[Union['GetWafRulesetsQueryArgsArgs', 'GetWafRulesetsQueryArgsArgsDict', 'outputs.GetWafRulesetsQueryArgsResult']]]] = None,
+                            query_args: pulumi.Input[Optional[Union['GetWafRulesetsQueryArgsArgs', 'GetWafRulesetsQueryArgsArgsDict', 'outputs.GetWafRulesetsQueryArgsResult']]] = None,
                             site_id: pulumi.Input[Optional[_builtins.str]] = None,
                             site_version: pulumi.Input[Optional[_builtins.int]] = None,
-                            status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            status: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWafRulesetsResult]:
     """
     This data source provides the ESA Waf Rulesets of the current Alibaba Cloud user.

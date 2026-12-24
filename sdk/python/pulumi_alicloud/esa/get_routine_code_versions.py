@@ -143,10 +143,10 @@ def get_routine_code_versions(ids: Optional[Sequence[_builtins.str]] = None,
         routine_name=pulumi.get(__ret__, 'routine_name'),
         search_key_word=pulumi.get(__ret__, 'search_key_word'),
         versions=pulumi.get(__ret__, 'versions'))
-def get_routine_code_versions_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_routine_code_versions_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                      routine_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                     search_key_word: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     search_key_word: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoutineCodeVersionsResult]:
     """
     This data source provides the ESA Routine Code Versions of the current Alibaba Cloud user.

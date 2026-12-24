@@ -141,7 +141,7 @@ def get_modify_parameter_logs(db_instance_id: Optional[_builtins.str] = None,
         start_time=pulumi.get(__ret__, 'start_time'))
 def get_modify_parameter_logs_output(db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      end_time: pulumi.Input[Optional[_builtins.str]] = None,
-                                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                      start_time: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModifyParameterLogsResult]:
     """

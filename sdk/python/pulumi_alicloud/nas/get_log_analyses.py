@@ -130,9 +130,9 @@ def get_log_analyses(file_system_type: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         ids=pulumi.get(__ret__, 'ids'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_log_analyses_output(file_system_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_log_analyses_output(file_system_type: pulumi.Input[Optional[_builtins.str]] = None,
+                            ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalysesResult]:
     """
     This data source provides File Storage (NAS) Log Analysis available to the user.

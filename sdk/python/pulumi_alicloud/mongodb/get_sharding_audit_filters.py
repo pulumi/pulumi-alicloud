@@ -154,7 +154,7 @@ def get_sharding_audit_filters(db_instance_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         output_file=pulumi.get(__ret__, 'output_file'))
 def get_sharding_audit_filters_output(db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShardingAuditFiltersResult]:
     """
     This data source provides the Mongodb Sharding Audit Filter of the current Alibaba Cloud user.

@@ -154,11 +154,11 @@ def get_instances(domain_type: Optional[_builtins.str] = None,
         lang=pulumi.get(__ret__, 'lang'),
         output_file=pulumi.get(__ret__, 'output_file'),
         user_client_ip=pulumi.get(__ret__, 'user_client_ip'))
-def get_instances_output(domain_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         lang: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         user_client_ip: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instances_output(domain_type: pulumi.Input[Optional[_builtins.str]] = None,
+                         ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         lang: pulumi.Input[Optional[_builtins.str]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                         user_client_ip: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     > **DEPRECATED:**  This resource has been renamed to dns_get_alidns_instances from version 1.95.0.

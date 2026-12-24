@@ -173,11 +173,11 @@ def get_registry_enterprise_instances(enable_details: Optional[_builtins.bool] =
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_registry_enterprise_instances_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_registry_enterprise_instances_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryEnterpriseInstancesResult]:
     """
     This data source provides a list Container Registry Enterprise Edition instances on Alibaba Cloud.

@@ -181,8 +181,8 @@ def get_role_policy_attachments(ids: Optional[Sequence[_builtins.str]] = None,
         ids=pulumi.get(__ret__, 'ids'),
         output_file=pulumi.get(__ret__, 'output_file'),
         role_name=pulumi.get(__ret__, 'role_name'))
-def get_role_policy_attachments_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_role_policy_attachments_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                        role_name: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRolePolicyAttachmentsResult]:
     """

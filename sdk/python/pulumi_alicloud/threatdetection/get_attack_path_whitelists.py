@@ -207,13 +207,13 @@ def get_attack_path_whitelists(enable_details: Optional[_builtins.bool] = None,
         path_type=pulumi.get(__ret__, 'path_type'),
         whitelist_name=pulumi.get(__ret__, 'whitelist_name'),
         whitelists=pulumi.get(__ret__, 'whitelists'))
-def get_attack_path_whitelists_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      lang: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      path_name_desc: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      path_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      whitelist_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_attack_path_whitelists_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      lang: pulumi.Input[Optional[_builtins.str]] = None,
+                                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                      path_name_desc: pulumi.Input[Optional[_builtins.str]] = None,
+                                      path_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                      whitelist_name: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAttackPathWhitelistsResult]:
     """
     This data source provides Threat Detection Attack Path Whitelist available to the user.[What is Attack Path Whitelist](https://next.api.alibabacloud.com/document/Sas/2018-12-03/CreateAttackPathWhitelist)

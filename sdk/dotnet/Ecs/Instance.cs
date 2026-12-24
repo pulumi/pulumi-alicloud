@@ -70,10 +70,7 @@ namespace Pulumi.AliCloud.Ecs
     ///     var instance = new AliCloud.Ecs.Instance("instance", new()
     ///     {
     ///         AvailabilityZone = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
-    ///         SecurityGroups = new[]
-    ///         {
-    ///             @group,
-    ///         }.Select(__item =&gt; __item.Id).ToList(),
+    ///         SecurityGroups = @group.Select(__item =&gt; __item.Id).ToList(),
     ///         InstanceType = instanceType,
     ///         SystemDiskCategory = "cloud_efficiency",
     ///         SystemDiskName = name,

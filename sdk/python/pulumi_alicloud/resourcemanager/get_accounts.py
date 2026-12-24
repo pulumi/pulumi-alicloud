@@ -158,11 +158,11 @@ def get_accounts(enable_details: Optional[_builtins.bool] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_accounts_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_accounts_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                        status: pulumi.Input[Optional[_builtins.str]] = None,
+                        tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountsResult]:
     """
     This data source provides the Resource Manager Accounts of the current Alibaba Cloud user.

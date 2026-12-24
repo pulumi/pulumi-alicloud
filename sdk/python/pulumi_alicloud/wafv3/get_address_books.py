@@ -187,11 +187,11 @@ def get_address_books(enable_details: Optional[_builtins.bool] = None,
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_address_books_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_address_books_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                              instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddressBooksResult]:
     """
     This data source provides Wafv3 Address Book available to the user.[What is Address Book](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/CreateDefenseRule)

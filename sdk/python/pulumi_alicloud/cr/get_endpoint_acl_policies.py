@@ -166,10 +166,10 @@ def get_endpoint_acl_policies(endpoint_type: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         policies=pulumi.get(__ret__, 'policies'))
 def get_endpoint_acl_policies_output(endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                     ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     module_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     module_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointAclPoliciesResult]:
     """
     This data source provides the Cr Endpoint Acl Policies of the current Alibaba Cloud user.

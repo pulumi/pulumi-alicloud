@@ -245,14 +245,14 @@ def get_instance_types(charge_type: Optional[_builtins.str] = None,
         types=pulumi.get(__ret__, 'types'),
         version=pulumi.get(__ret__, 'version'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_instance_types_output(charge_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              disk_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              engine: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              instance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              region_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instance_types_output(charge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              disk_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              engine: pulumi.Input[Optional[_builtins.str]] = None,
+                              instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                              region_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              version: pulumi.Input[Optional[_builtins.str]] = None,
+                              zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceTypesResult]:
     """
     This data source provides availability instance_types for HBase that can be accessed by an Alibaba Cloud account within the region configured in the provider.

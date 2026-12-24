@@ -158,10 +158,10 @@ def get_global_security_ip_groups(engine: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         ids=pulumi.get(__ret__, 'ids'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_global_security_ip_groups_output(engine: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         global_security_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_global_security_ip_groups_output(engine: pulumi.Input[Optional[_builtins.str]] = None,
+                                         global_security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGlobalSecurityIpGroupsResult]:
     """
     This data source provides Tair (Redis OSS-Compatible) And Memcache (KVStore) Global Security Ip Group available to the user.[What is Global Security Ip Group](https://next.api.alibabacloud.com/document/R-kvstore/2015-01-01/CreateGlobalSecurityIPGroup)

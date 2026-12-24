@@ -234,14 +234,14 @@ def get_custom_routing_endpoint_groups(accelerator_id: Optional[_builtins.str] =
         page_size=pulumi.get(__ret__, 'page_size'),
         status=pulumi.get(__ret__, 'status'))
 def get_custom_routing_endpoint_groups_output(accelerator_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              endpoint_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              listener_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                              page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                              status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              endpoint_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              listener_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                              page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                                              page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                              status: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomRoutingEndpointGroupsResult]:
     """
     This data source provides the Global Accelerator (GA) Custom Routing Endpoint Groups of the current Alibaba Cloud user.

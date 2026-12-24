@@ -36,90 +36,93 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// cfg := config.New(ctx, "")
-// name := "terraform-example";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// zoneId := "cn-hangzhou-i";
-// _default, err := databasefilesystem.GetInstances(ctx, &databasefilesystem.GetInstancesArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-// AvailabilityZone: pulumi.StringRef(zoneId),
-// InstanceTypeFamily: pulumi.StringRef("ecs.g7se"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-// InstanceType: pulumi.StringRef(defaultGetInstanceTypes.InstanceTypes[0].Id),
-// NameRegex: pulumi.StringRef("^aliyun_2_19"),
-// Owners: pulumi.StringRef("system"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetNetworks, err := vpc.GetNetworks(ctx, &vpc.GetNetworksArgs{
-// NameRegex: pulumi.StringRef("^default-NODELETING$"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetSwitches, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
-// VpcId: pulumi.StringRef(defaultGetNetworks.Ids[0]),
-// ZoneId: pulumi.StringRef(zoneId),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-// Name: pulumi.String(name),
-// VpcId: pulumi.String(defaultGetNetworks.Ids[0]),
-// })
-// if err != nil {
-// return err
-// }
-// var splat0 pulumi.IDArray
-// for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-// splat0 = append(splat0, val0.ID())
-// }
-// defaultInstance, err := ecs.NewInstance(ctx, "default", &ecs.InstanceArgs{
-// ImageId: pulumi.String(defaultGetImages.Images[0].Id),
-// InstanceType: pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-// SecurityGroups: toPulumiIDArray(splat0),
-// InternetChargeType: pulumi.String("PayByTraffic"),
-// InternetMaxBandwidthOut: pulumi.Int(10),
-// AvailabilityZone: pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].AvailabilityZones[0]),
-// InstanceChargeType: pulumi.String("PostPaid"),
-// SystemDiskCategory: pulumi.String("cloud_essd"),
-// VswitchId: pulumi.String(defaultGetSwitches.Ids[0]),
-// InstanceName: pulumi.String(name),
-// })
-// if err != nil {
-// return err
-// }
-// _, err = databasefilesystem.NewInstanceAttachment(ctx, "default", &databasefilesystem.InstanceAttachmentArgs{
-// InstanceId: pulumi.String(_default.Instances[0].Id),
-// EcsId: defaultInstance.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-// var pulumiArr pulumi.IDArray
-// for _, v := range arr {
-// pulumiArr = append(pulumiArr, pulumi.ID(v))
-// }
-// return pulumiArr
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			zoneId := "cn-hangzhou-i"
+//			_default, err := databasefilesystem.GetInstances(ctx, &databasefilesystem.GetInstancesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
+//				AvailabilityZone:   pulumi.StringRef(zoneId),
+//				InstanceTypeFamily: pulumi.StringRef("ecs.g7se"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
+//				InstanceType: pulumi.StringRef(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				NameRegex:    pulumi.StringRef("^aliyun_2_19"),
+//				Owners:       pulumi.StringRef("system"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetNetworks, err := vpc.GetNetworks(ctx, &vpc.GetNetworksArgs{
+//				NameRegex: pulumi.StringRef("^default-NODELETING$"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetSwitches, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
+//				VpcId:  pulumi.StringRef(defaultGetNetworks.Ids[0]),
+//				ZoneId: pulumi.StringRef(zoneId),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				Name:  pulumi.String(name),
+//				VpcId: pulumi.String(defaultGetNetworks.Ids[0]),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			splat0 := pulumi.IDArray{}
+//			{
+//				val0 := defaultSecurityGroup
+//				splat0 = append(splat0, val0.ID())
+//			}
+//			defaultInstance, err := ecs.NewInstance(ctx, "default", &ecs.InstanceArgs{
+//				ImageId:                 pulumi.String(defaultGetImages.Images[0].Id),
+//				InstanceType:            pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				SecurityGroups:          toPulumiIDArray(splat0),
+//				InternetChargeType:      pulumi.String("PayByTraffic"),
+//				InternetMaxBandwidthOut: pulumi.Int(10),
+//				AvailabilityZone:        pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].AvailabilityZones[0]),
+//				InstanceChargeType:      pulumi.String("PostPaid"),
+//				SystemDiskCategory:      pulumi.String("cloud_essd"),
+//				VswitchId:               pulumi.String(defaultGetSwitches.Ids[0]),
+//				InstanceName:            pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = databasefilesystem.NewInstanceAttachment(ctx, "default", &databasefilesystem.InstanceAttachmentArgs{
+//				InstanceId: pulumi.String(_default.Instances[0].Id),
+//				EcsId:      defaultInstance.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+//	func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
+//		var pulumiArr pulumi.IDArray
+//		for _, v := range arr {
+//			pulumiArr = append(pulumiArr, pulumi.ID(v))
+//		}
+//		return pulumiArr
+//	}
+//
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES

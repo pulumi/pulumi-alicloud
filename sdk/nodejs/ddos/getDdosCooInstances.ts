@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.ddos.getDdosCooInstances({
  *     nameRegex: "tf",
  * });
- * export const instance = _default.then(_default => _default.instances.map(__item => __item.id));
+ * export const instance = _default.then(_default => _default.instances!.map(__item => __item.id));
  * ```
  */
 export function getDdosCooInstances(args?: GetDdosCooInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetDdosCooInstancesResult> {
@@ -89,7 +89,7 @@ export interface GetDdosCooInstancesResult {
  * const _default = alicloud.ddos.getDdosCooInstances({
  *     nameRegex: "tf",
  * });
- * export const instance = _default.then(_default => _default.instances.map(__item => __item.id));
+ * export const instance = _default.then(_default => _default.instances!.map(__item => __item.id));
  * ```
  */
 export function getDdosCooInstancesOutput(args?: GetDdosCooInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDdosCooInstancesResult> {

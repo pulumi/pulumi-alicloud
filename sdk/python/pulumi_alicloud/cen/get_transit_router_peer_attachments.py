@@ -201,12 +201,12 @@ def get_transit_router_peer_attachments(cen_id: Optional[_builtins.str] = None,
         transit_router_attachment_id=pulumi.get(__ret__, 'transit_router_attachment_id'),
         transit_router_id=pulumi.get(__ret__, 'transit_router_id'))
 def get_transit_router_peer_attachments_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               transit_router_attachment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               transit_router_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                               output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                               status: pulumi.Input[Optional[_builtins.str]] = None,
+                                               transit_router_attachment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterPeerAttachmentsResult]:
     """
     This data source provides CEN Transit Router peer attachments available to the user.

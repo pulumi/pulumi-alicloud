@@ -304,13 +304,13 @@ def get_defense_rules(defense_type: Optional[_builtins.str] = None,
         query=pulumi.get(__ret__, 'query'),
         rule_type=pulumi.get(__ret__, 'rule_type'),
         rules=pulumi.get(__ret__, 'rules'))
-def get_defense_rules_output(defense_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_defense_rules_output(defense_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                              instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             rule_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                             query: pulumi.Input[Optional[_builtins.str]] = None,
+                             rule_type: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDefenseRulesResult]:
     """
     This data source provides Wafv3 Defense Rule available to the user.[What is Defense Rule](https://next.api.alibabacloud.com/document/waf-openapi/2021-10-01/CreateDefenseRule)

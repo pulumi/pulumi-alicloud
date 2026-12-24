@@ -137,7 +137,7 @@ def get_access_key_policy(user_access_key_id: Optional[_builtins.str] = None,
         user_access_key_id=pulumi.get(__ret__, 'user_access_key_id'),
         user_principal_name=pulumi.get(__ret__, 'user_principal_name'))
 def get_access_key_policy_output(user_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 user_principal_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 user_principal_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessKeyPolicyResult]:
     """
     Provides a RAM Access Key Policy data source.

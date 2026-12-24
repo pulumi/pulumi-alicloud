@@ -78,10 +78,7 @@ namespace Pulumi.AliCloud.Ecs
         ///     {
         ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
         ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-        ///         SecurityGroups = new[]
-        ///         {
-        ///             defaultSecurityGroup,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         SecurityGroups = defaultSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
         ///         InternetChargeType = "PayByTraffic",
         ///         InternetMaxBandwidthOut = 10,
         ///         AvailabilityZone = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.AvailabilityZones[0]),
@@ -212,10 +209,7 @@ namespace Pulumi.AliCloud.Ecs
         ///     {
         ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
         ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-        ///         SecurityGroups = new[]
-        ///         {
-        ///             defaultSecurityGroup,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         SecurityGroups = defaultSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
         ///         InternetChargeType = "PayByTraffic",
         ///         InternetMaxBandwidthOut = 10,
         ///         AvailabilityZone = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.AvailabilityZones[0]),
@@ -346,10 +340,7 @@ namespace Pulumi.AliCloud.Ecs
         ///     {
         ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
         ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-        ///         SecurityGroups = new[]
-        ///         {
-        ///             defaultSecurityGroup,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         SecurityGroups = defaultSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
         ///         InternetChargeType = "PayByTraffic",
         ///         InternetMaxBandwidthOut = 10,
         ///         AvailabilityZone = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.AvailabilityZones[0]),

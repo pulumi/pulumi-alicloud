@@ -220,11 +220,11 @@ def get_instance_types(cluster_type: Optional[_builtins.str] = None,
 def get_instance_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]] = None,
                               destination_resource: pulumi.Input[Optional[_builtins.str]] = None,
                               instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
-                              instance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              support_local_storage: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              support_node_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                              zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                              support_local_storage: pulumi.Input[Optional[_builtins.bool]] = None,
+                              support_node_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                              zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceTypesResult]:
     """
     The `emr_get_instance_types` data source provides a collection of ecs

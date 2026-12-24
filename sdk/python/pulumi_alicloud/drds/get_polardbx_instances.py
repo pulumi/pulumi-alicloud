@@ -212,13 +212,13 @@ def get_polardbx_instances(description_regex: Optional[_builtins.str] = None,
         resource_group_id=pulumi.get(__ret__, 'resource_group_id'),
         status=pulumi.get(__ret__, 'status'),
         total_count=pulumi.get(__ret__, 'total_count'))
-def get_polardbx_instances_output(description_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                  page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                  resource_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_polardbx_instances_output(description_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                  ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                  page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                                  page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  status: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPolardbxInstancesResult]:
     """
     This data source provides the Distributed Relational Database Service (DRDS) PolarDB-X Instances of the current Alibaba Cloud user.

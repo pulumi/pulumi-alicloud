@@ -151,7 +151,7 @@ def get_endpoint_acl_service(enable: Optional[_builtins.bool] = None,
 def get_endpoint_acl_service_output(enable: pulumi.Input[Optional[_builtins.bool]] = None,
                                     endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
                                     instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    module_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    module_name: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointAclServiceResult]:
     """
     This data source provides the CR Endpoint Acl Service of the current Alibaba Cloud user.

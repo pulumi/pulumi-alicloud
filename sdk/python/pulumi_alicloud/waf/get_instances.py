@@ -163,11 +163,11 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         resource_group_id=pulumi.get(__ret__, 'resource_group_id'),
         status=pulumi.get(__ret__, 'status'))
-def get_instances_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         instance_source: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         resource_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         status: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         instance_source: pulumi.Input[Optional[_builtins.str]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                         resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         status: pulumi.Input[Optional[_builtins.int]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     Provides a WAF datasource to retrieve instances.

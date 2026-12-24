@@ -167,10 +167,10 @@ def get_lists(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         query_args=pulumi.get(__ret__, 'query_args'))
-def get_lists_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     query_args: pulumi.Input[Optional[Optional[Union['GetListsQueryArgsArgs', 'GetListsQueryArgsArgsDict', 'outputs.GetListsQueryArgsResult']]]] = None,
+def get_lists_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                     query_args: pulumi.Input[Optional[Union['GetListsQueryArgsArgs', 'GetListsQueryArgsArgsDict', 'outputs.GetListsQueryArgsResult']]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListsResult]:
     """
     This data source provides the ESA Lists of the current Alibaba Cloud user.

@@ -85,10 +85,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         SystemDiskCategory = "cloud_efficiency",
     ///         SystemDiskSize = 200,
     ///         VswitchId = defaultSwitch.Id,
-    ///         SecurityGroupIds = new[]
-    ///         {
-    ///             defaultSecurityGroup,
-    ///         }.Select(__item =&gt; __item.Id).ToList(),
+    ///         SecurityGroupIds = defaultSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
     ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
     ///     });
     /// 

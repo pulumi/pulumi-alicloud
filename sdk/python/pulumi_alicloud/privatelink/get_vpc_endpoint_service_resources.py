@@ -128,7 +128,7 @@ def get_vpc_endpoint_service_resources(output_file: Optional[_builtins.str] = No
         output_file=pulumi.get(__ret__, 'output_file'),
         resources=pulumi.get(__ret__, 'resources'),
         service_id=pulumi.get(__ret__, 'service_id'))
-def get_vpc_endpoint_service_resources_output(output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vpc_endpoint_service_resources_output(output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                               service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcEndpointServiceResourcesResult]:
     """

@@ -154,9 +154,9 @@ def get_sql_files(ids: Optional[Sequence[_builtins.str]] = None,
         namespace=pulumi.get(__ret__, 'namespace'),
         output_file=pulumi.get(__ret__, 'output_file'),
         workspace=pulumi.get(__ret__, 'workspace'))
-def get_sql_files_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_sql_files_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                          namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                          workspace: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSqlFilesResult]:
     """

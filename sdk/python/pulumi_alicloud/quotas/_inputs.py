@@ -634,14 +634,14 @@ class TemplateQuotaDimensionArgs:
 
 
 class GetApplicationInfosDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    value: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetApplicationInfosDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -649,32 +649,32 @@ class GetApplicationInfosDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetQuotaAlarmsQuotaDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    value: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetQuotaAlarmsQuotaDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -682,32 +682,32 @@ class GetQuotaAlarmsQuotaDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetQuotaApplicationsDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    value: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetQuotaApplicationsDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -715,29 +715,29 @@ class GetQuotaApplicationsDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetQuotasDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The key of dimensions.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The value of dimensions.
     """
@@ -745,11 +745,11 @@ class GetQuotasDimensionArgsDict(TypedDict):
 @pulumi.input_type
 class GetQuotasDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: The key of dimensions.
-        :param _builtins.str value: The value of dimensions.
+        :param pulumi.Input[_builtins.str] key: The key of dimensions.
+        :param pulumi.Input[_builtins.str] value: The value of dimensions.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -758,26 +758,26 @@ class GetQuotasDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The key of dimensions.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The value of dimensions.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 

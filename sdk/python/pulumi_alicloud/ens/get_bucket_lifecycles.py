@@ -148,8 +148,8 @@ def get_bucket_lifecycles(bucket_name: Optional[_builtins.str] = None,
         rule_id=pulumi.get(__ret__, 'rule_id'),
         rules=pulumi.get(__ret__, 'rules'))
 def get_bucket_lifecycles_output(bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 rule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketLifecyclesResult]:
     """
     This data source provides the ENS Bucket Lifecycle rules of the current Alibaba Cloud user.

@@ -32,102 +32,106 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// cfg := config.New(ctx, "")
-// name := "terraform-example";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// instanceType := "ecs.n4.large";
-// if param := cfg.Get("instanceType"); param != ""{
-// instanceType = param
-// }
-// imageId := "ubuntu_18_04_64_20G_alibase_20190624.vhd";
-// if param := cfg.Get("imageId"); param != ""{
-// imageId = param
-// }
-// // Create a new ECS instance for VPC
-// vpc2, err := vpc.NewNetwork(ctx, "vpc", &vpc.NetworkArgs{
-// VpcName: pulumi.String(name),
-// CidrBlock: pulumi.String("172.16.0.0/16"),
-// })
-// if err != nil {
-// return err
-// }
-// // Create a new ECS instance for a VPC
-// group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
-// SecurityGroupName: pulumi.String(name),
-// Description: pulumi.String("foo"),
-// VpcId: vpc2.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// key, err := kms.NewKey(ctx, "key", &kms.KeyArgs{
-// Description: pulumi.String("Hello KMS"),
-// PendingWindowInDays: pulumi.Int(7),
-// Status: pulumi.String("Enabled"),
-// })
-// if err != nil {
-// return err
-// }
-// _default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-// AvailableDiskCategory: pulumi.StringRef("cloud_efficiency"),
-// AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-// AvailableInstanceType: pulumi.StringRef(instanceType),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// vswitch, err := vpc.NewSwitch(ctx, "vswitch", &vpc.SwitchArgs{
-// VpcId: vpc2.ID(),
-// CidrBlock: pulumi.String("172.16.0.0/24"),
-// ZoneId: pulumi.String(_default.Zones[0].Id),
-// VswitchName: pulumi.String(name),
-// })
-// if err != nil {
-// return err
-// }
-// var splat0 pulumi.IDArray
-// for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-// splat0 = append(splat0, val0.ID())
-// }
-// _, err = ecs.NewInstance(ctx, "instance", &ecs.InstanceArgs{
-// AvailabilityZone: pulumi.String(_default.Zones[0].Id),
-// SecurityGroups: toPulumiIDArray(splat0),
-// InstanceType: pulumi.String(instanceType),
-// SystemDiskCategory: pulumi.String("cloud_efficiency"),
-// SystemDiskName: pulumi.String(name),
-// SystemDiskDescription: pulumi.String("test_foo_system_disk_description"),
-// ImageId: pulumi.String(imageId),
-// InstanceName: pulumi.String(name),
-// VswitchId: vswitch.ID(),
-// InternetMaxBandwidthOut: pulumi.Int(10),
-// DataDisks: ecs.InstanceDataDiskArray{
-// &ecs.InstanceDataDiskArgs{
-// Name: pulumi.String("disk2"),
-// Size: pulumi.Int(20),
-// Category: pulumi.String("cloud_efficiency"),
-// Description: pulumi.String("disk2"),
-// Encrypted: pulumi.Bool(true),
-// KmsKeyId: key.ID(),
-// },
-// },
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-// var pulumiArr pulumi.IDArray
-// for _, v := range arr {
-// pulumiArr = append(pulumiArr, pulumi.ID(v))
-// }
-// return pulumiArr
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			instanceType := "ecs.n4.large"
+//			if param := cfg.Get("instanceType"); param != "" {
+//				instanceType = param
+//			}
+//			imageId := "ubuntu_18_04_64_20G_alibase_20190624.vhd"
+//			if param := cfg.Get("imageId"); param != "" {
+//				imageId = param
+//			}
+//			// Create a new ECS instance for VPC
+//			vpc2, err := vpc.NewNetwork(ctx, "vpc", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("172.16.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Create a new ECS instance for a VPC
+//			group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String(name),
+//				Description:       pulumi.String("foo"),
+//				VpcId:             vpc2.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			key, err := kms.NewKey(ctx, "key", &kms.KeyArgs{
+//				Description:         pulumi.String("Hello KMS"),
+//				PendingWindowInDays: pulumi.Int(7),
+//				Status:              pulumi.String("Enabled"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+//				AvailableDiskCategory:     pulumi.StringRef("cloud_efficiency"),
+//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+//				AvailableInstanceType:     pulumi.StringRef(instanceType),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vswitch, err := vpc.NewSwitch(ctx, "vswitch", &vpc.SwitchArgs{
+//				VpcId:       vpc2.ID(),
+//				CidrBlock:   pulumi.String("172.16.0.0/24"),
+//				ZoneId:      pulumi.String(_default.Zones[0].Id),
+//				VswitchName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			splat0 := pulumi.IDArray{}
+//			{
+//				val0 := group
+//				splat0 = append(splat0, val0.ID())
+//			}
+//			_, err = ecs.NewInstance(ctx, "instance", &ecs.InstanceArgs{
+//				AvailabilityZone:        pulumi.String(_default.Zones[0].Id),
+//				SecurityGroups:          toPulumiIDArray(splat0),
+//				InstanceType:            pulumi.String(instanceType),
+//				SystemDiskCategory:      pulumi.String("cloud_efficiency"),
+//				SystemDiskName:          pulumi.String(name),
+//				SystemDiskDescription:   pulumi.String("test_foo_system_disk_description"),
+//				ImageId:                 pulumi.String(imageId),
+//				InstanceName:            pulumi.String(name),
+//				VswitchId:               vswitch.ID(),
+//				InternetMaxBandwidthOut: pulumi.Int(10),
+//				DataDisks: ecs.InstanceDataDiskArray{
+//					&ecs.InstanceDataDiskArgs{
+//						Name:        pulumi.String("disk2"),
+//						Size:        pulumi.Int(20),
+//						Category:    pulumi.String("cloud_efficiency"),
+//						Description: pulumi.String("disk2"),
+//						Encrypted:   pulumi.Bool(true),
+//						KmsKeyId:    key.ID(),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+//	func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
+//		var pulumiArr pulumi.IDArray
+//		for _, v := range arr {
+//			pulumiArr = append(pulumiArr, pulumi.ID(v))
+//		}
+//		return pulumiArr
+//	}
+//
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES

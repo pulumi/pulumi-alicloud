@@ -200,10 +200,10 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
         status=pulumi.get(__ret__, 'status'),
         transit_router_attachment_id=pulumi.get(__ret__, 'transit_router_attachment_id'),
         transit_router_route_table_id=pulumi.get(__ret__, 'transit_router_route_table_id'))
-def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       transit_router_attachment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_transit_router_route_table_propagations_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       transit_router_attachment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        transit_router_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterRouteTablePropagationsResult]:
     """

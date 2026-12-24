@@ -141,9 +141,9 @@ def get_sharding_network_public_addresses(db_instance_id: Optional[_builtins.str
         output_file=pulumi.get(__ret__, 'output_file'),
         role=pulumi.get(__ret__, 'role'))
 def get_sharding_network_public_addresses_output(db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 node_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 role: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 node_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 role: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShardingNetworkPublicAddressesResult]:
     """
     This data source provides the Mongodb Sharding Network Public Addresses of the current Alibaba Cloud user.

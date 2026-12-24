@@ -152,10 +152,10 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'))
-def get_instances_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                         status: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     > **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).

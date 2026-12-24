@@ -40,7 +40,7 @@ import (
 // if err != nil {
 // return err
 // }
-// ctx.Export("abandonAbleChecksIds", pulumi.StringArray(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:5,11-44)))
+// ctx.Export("abandonAbleChecksIds", pulumi.Array(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:5,11-44)))
 // return nil
 // })
 // }

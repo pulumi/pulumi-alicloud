@@ -34,111 +34,114 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// cfg := config.New(ctx, "")
-// name := "terraform-example";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// _default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-// VpcName: pulumi.String(name),
-// EnableIpv6: pulumi.Bool(true),
-// CidrBlock: pulumi.String("172.16.0.0/12"),
-// })
-// if err != nil {
-// return err
-// }
-// vsw, err := vpc.NewSwitch(ctx, "vsw", &vpc.SwitchArgs{
-// VpcId: defaultNetwork.ID(),
-// CidrBlock: pulumi.String("172.16.0.0/21"),
-// ZoneId: pulumi.String(_default.Zones[0].Id),
-// VswitchName: pulumi.String(name),
-// Ipv6CidrBlockMask: pulumi.Int(22),
-// })
-// if err != nil {
-// return err
-// }
-// group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
-// Name: pulumi.String(name),
-// Description: pulumi.String("foo"),
-// VpcId: defaultNetwork.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-// AvailabilityZone: pulumi.StringRef(_default.Zones[0].Id),
-// SystemDiskCategory: pulumi.StringRef("cloud_efficiency"),
-// CpuCoreCount: pulumi.IntRef(4),
-// MinimumEniIpv6AddressQuantity: pulumi.IntRef(1),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-// NameRegex: pulumi.StringRef("^ubuntu_18.*64"),
-// MostRecent: pulumi.BoolRef(true),
-// Owners: pulumi.StringRef("system"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// var splat0 pulumi.IDArray
-// for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-// splat0 = append(splat0, val0.ID())
-// }
-// vpcInstance, err := ecs.NewInstance(ctx, "vpc_instance", &ecs.InstanceArgs{
-// AvailabilityZone: pulumi.String(_default.Zones[0].Id),
-// Ipv6AddressCount: pulumi.Int(1),
-// InstanceType: pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-// SystemDiskCategory: pulumi.String("cloud_efficiency"),
-// ImageId: pulumi.String(defaultGetImages.Images[0].Id),
-// InstanceName: pulumi.String(name),
-// VswitchId: vsw.ID(),
-// InternetMaxBandwidthOut: pulumi.Int(10),
-// SecurityGroups: toPulumiIDArray(splat0),
-// })
-// if err != nil {
-// return err
-// }
-// example, err := vpc.NewIpv6Gateway(ctx, "example", &vpc.Ipv6GatewayArgs{
-// Ipv6GatewayName: pulumi.String("example_value"),
-// VpcId: defaultNetwork.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// defaultGetIpv6Addresses := vpc.GetIpv6AddressesOutput(ctx, vpc.GetIpv6AddressesOutputArgs{
-// AssociatedInstanceId: vpcInstance.ID(),
-// Status: pulumi.String("Available"),
-// }, nil);
-// _, err = vpc.NewIpv6InternetBandwidth(ctx, "example", &vpc.Ipv6InternetBandwidthArgs{
-// Ipv6AddressId: defaultGetIpv6Addresses.ApplyT(func(defaultGetIpv6Addresses vpc.GetIpv6AddressesResult) (*string, error) {
-// return defaultGetIpv6Addresses.Addresses[0].Id, nil
-// }).(pulumi.StringPtrOutput),
-// Ipv6GatewayId: example.Ipv6GatewayId,
-// InternetChargeType: pulumi.String("PayByBandwidth"),
-// Bandwidth: pulumi.Int(20),
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-// var pulumiArr pulumi.IDArray
-// for _, v := range arr {
-// pulumiArr = append(pulumiArr, pulumi.ID(v))
-// }
-// return pulumiArr
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:    pulumi.String(name),
+//				EnableIpv6: pulumi.Bool(true),
+//				CidrBlock:  pulumi.String("172.16.0.0/12"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			vsw, err := vpc.NewSwitch(ctx, "vsw", &vpc.SwitchArgs{
+//				VpcId:             defaultNetwork.ID(),
+//				CidrBlock:         pulumi.String("172.16.0.0/21"),
+//				ZoneId:            pulumi.String(_default.Zones[0].Id),
+//				VswitchName:       pulumi.String(name),
+//				Ipv6CidrBlockMask: pulumi.Int(22),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
+//				Name:        pulumi.String(name),
+//				Description: pulumi.String("foo"),
+//				VpcId:       defaultNetwork.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
+//				AvailabilityZone:              pulumi.StringRef(_default.Zones[0].Id),
+//				SystemDiskCategory:            pulumi.StringRef("cloud_efficiency"),
+//				CpuCoreCount:                  pulumi.IntRef(4),
+//				MinimumEniIpv6AddressQuantity: pulumi.IntRef(1),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
+//				NameRegex:  pulumi.StringRef("^ubuntu_18.*64"),
+//				MostRecent: pulumi.BoolRef(true),
+//				Owners:     pulumi.StringRef("system"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			splat0 := pulumi.IDArray{}
+//			{
+//				val0 := group
+//				splat0 = append(splat0, val0.ID())
+//			}
+//			vpcInstance, err := ecs.NewInstance(ctx, "vpc_instance", &ecs.InstanceArgs{
+//				AvailabilityZone:        pulumi.String(_default.Zones[0].Id),
+//				Ipv6AddressCount:        pulumi.Int(1),
+//				InstanceType:            pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				SystemDiskCategory:      pulumi.String("cloud_efficiency"),
+//				ImageId:                 pulumi.String(defaultGetImages.Images[0].Id),
+//				InstanceName:            pulumi.String(name),
+//				VswitchId:               vsw.ID(),
+//				InternetMaxBandwidthOut: pulumi.Int(10),
+//				SecurityGroups:          toPulumiIDArray(splat0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := vpc.NewIpv6Gateway(ctx, "example", &vpc.Ipv6GatewayArgs{
+//				Ipv6GatewayName: pulumi.String("example_value"),
+//				VpcId:           defaultNetwork.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetIpv6Addresses := vpc.GetIpv6AddressesOutput(ctx, vpc.GetIpv6AddressesOutputArgs{
+//				AssociatedInstanceId: vpcInstance.ID(),
+//				Status:               pulumi.String("Available"),
+//			}, nil)
+//			_, err = vpc.NewIpv6InternetBandwidth(ctx, "example", &vpc.Ipv6InternetBandwidthArgs{
+//				Ipv6AddressId: defaultGetIpv6Addresses.ApplyT(func(defaultGetIpv6Addresses vpc.GetIpv6AddressesResult) (*string, error) {
+//					return defaultGetIpv6Addresses.Addresses[0].Id, nil
+//				}).(pulumi.StringPtrOutput),
+//				Ipv6GatewayId:      example.Ipv6GatewayId,
+//				InternetChargeType: pulumi.String("PayByBandwidth"),
+//				Bandwidth:          pulumi.Int(20),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+//	func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
+//		var pulumiArr pulumi.IDArray
+//		for _, v := range arr {
+//			pulumiArr = append(pulumiArr, pulumi.ID(v))
+//		}
+//		return pulumiArr
+//	}
+//
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES

@@ -163,8 +163,8 @@ def get_kubernetes_version(cluster_type: Optional[_builtins.str] = None,
         metadatas=pulumi.get(__ret__, 'metadatas'),
         profile=pulumi.get(__ret__, 'profile'))
 def get_kubernetes_version_output(cluster_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                  kubernetes_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  profile: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                  profile: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesVersionResult]:
     """
     This data source provides the details of the Kubernetes version supported by ACK.

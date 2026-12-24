@@ -116,7 +116,7 @@ def get_service(enable: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         password=pulumi.get(__ret__, 'password'),
         status=pulumi.get(__ret__, 'status'))
-def get_service_output(enable: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_service_output(enable: pulumi.Input[Optional[_builtins.str]] = None,
                        password: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceResult]:
     """

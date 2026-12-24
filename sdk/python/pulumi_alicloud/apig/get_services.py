@@ -242,12 +242,12 @@ def get_services(gateway_id: Optional[_builtins.str] = None,
         resource_group_id=pulumi.get(__ret__, 'resource_group_id'),
         services=pulumi.get(__ret__, 'services'),
         source_type=pulumi.get(__ret__, 'source_type'))
-def get_services_output(gateway_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        resource_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        source_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_services_output(gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                        resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        source_type: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicesResult]:
     """
     This data source provides APIG Service available to the user. [What is Service](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateService)

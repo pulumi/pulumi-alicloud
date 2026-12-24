@@ -1158,7 +1158,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1203,7 +1203,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1248,7 +1248,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1293,7 +1293,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1338,7 +1338,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1383,7 +1383,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }
@@ -1428,7 +1428,7 @@ public final class BastionhostFunctions {
      *             .descriptionRegex("^bastionhost")
      *             .build());
      * 
-     *         ctx.export("instance", Arrays.asList(instance).stream().map(element -> element.id()).collect(toList()));
+     *         ctx.export("instance", instance.stream().map(element -> element.id()).collect(toList()));
      *     }
      * }
      * }

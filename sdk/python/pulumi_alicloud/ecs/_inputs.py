@@ -3012,7 +3012,7 @@ class SnapshotPolicyTargetTagArgs:
 
 
 class GetDedicatedHostsOperationLockArgsDict(TypedDict):
-    lock_reason: NotRequired[_builtins.str]
+    lock_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The reason why the dedicated host resource is locked.
     """
@@ -3020,48 +3020,48 @@ class GetDedicatedHostsOperationLockArgsDict(TypedDict):
 @pulumi.input_type
 class GetDedicatedHostsOperationLockArgs:
     def __init__(__self__, *,
-                 lock_reason: Optional[_builtins.str] = None):
+                 lock_reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str lock_reason: The reason why the dedicated host resource is locked.
+        :param pulumi.Input[_builtins.str] lock_reason: The reason why the dedicated host resource is locked.
         """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
-    def lock_reason(self) -> Optional[_builtins.str]:
+    def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The reason why the dedicated host resource is locked.
         """
         return pulumi.get(self, "lock_reason")
 
     @lock_reason.setter
-    def lock_reason(self, value: Optional[_builtins.str]):
+    def lock_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lock_reason", value)
 
 
 class GetDisksOperationLockArgsDict(TypedDict):
-    lock_reason: NotRequired[_builtins.str]
+    lock_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetDisksOperationLockArgs:
     def __init__(__self__, *,
-                 lock_reason: Optional[_builtins.str] = None):
+                 lock_reason: pulumi.Input[Optional[_builtins.str]] = None):
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
-    def lock_reason(self) -> Optional[_builtins.str]:
+    def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "lock_reason")
 
     @lock_reason.setter
-    def lock_reason(self, value: Optional[_builtins.str]):
+    def lock_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lock_reason", value)
 
 
 class GetEcsDisksOperationLockArgsDict(TypedDict):
-    lock_reason: NotRequired[_builtins.str]
+    lock_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The reason why the disk was locked.
     """
@@ -3069,23 +3069,23 @@ class GetEcsDisksOperationLockArgsDict(TypedDict):
 @pulumi.input_type
 class GetEcsDisksOperationLockArgs:
     def __init__(__self__, *,
-                 lock_reason: Optional[_builtins.str] = None):
+                 lock_reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str lock_reason: The reason why the disk was locked.
+        :param pulumi.Input[_builtins.str] lock_reason: The reason why the disk was locked.
         """
         if lock_reason is not None:
             pulumi.set(__self__, "lock_reason", lock_reason)
 
     @_builtins.property
     @pulumi.getter(name="lockReason")
-    def lock_reason(self) -> Optional[_builtins.str]:
+    def lock_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The reason why the disk was locked.
         """
         return pulumi.get(self, "lock_reason")
 
     @lock_reason.setter
-    def lock_reason(self, value: Optional[_builtins.str]):
+    def lock_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lock_reason", value)
 
 

@@ -46,10 +46,7 @@ namespace Pulumi.AliCloud.Ddos
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```
@@ -92,10 +89,7 @@ namespace Pulumi.AliCloud.Ddos
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```
@@ -138,10 +132,7 @@ namespace Pulumi.AliCloud.Ddos
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["instance"] = new[]
-        ///         {
-        ///             instance,
-        ///         }.Select(__item =&gt; __item.Id).ToList(),
+        ///         ["instance"] = instance.Select(__item =&gt; __item.Id).ToList(),
         ///     };
         /// });
         /// ```

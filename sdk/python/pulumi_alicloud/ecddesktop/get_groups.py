@@ -254,14 +254,14 @@ def get_groups(desktop_group_id: Optional[_builtins.str] = None,
         office_site_id=pulumi.get(__ret__, 'office_site_id'),
         output_file=pulumi.get(__ret__, 'output_file'),
         period_unit=pulumi.get(__ret__, 'period_unit'))
-def get_groups_output(desktop_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      desktop_group_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      office_site_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      period_unit: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_groups_output(desktop_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      desktop_group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                      enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                      office_site_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                      period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGroupsResult]:
     """
     This data source provides Elastic Desktop Service (ECD) Desktop Groups available to the user. For information about Elastic Desktop Service (ECD) Desktop Group, see [What is Desktop Group](https://next.api.alibabacloud.com/document/ecd/2020-09-30/CreateDesktopGroup).

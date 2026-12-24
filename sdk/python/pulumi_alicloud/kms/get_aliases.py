@@ -144,9 +144,9 @@ def get_aliases(ids: Optional[Sequence[_builtins.str]] = None,
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_aliases_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_aliases_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAliasesResult]:
     """
     This data source provides a list of KMS aliases in an Alibaba Cloud account according to the specified filters.

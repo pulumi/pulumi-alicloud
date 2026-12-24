@@ -170,12 +170,12 @@ def get_check_structures(current_page: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         structures=pulumi.get(__ret__, 'structures'),
         task_sources=pulumi.get(__ret__, 'task_sources'))
-def get_check_structures_output(current_page: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                lang: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                task_sources: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_check_structures_output(current_page: pulumi.Input[Optional[_builtins.int]] = None,
+                                ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                lang: pulumi.Input[Optional[_builtins.str]] = None,
+                                output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                task_sources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCheckStructuresResult]:
     """
     This data source provides Threat Detection Check Structure available to the user.[What is Check Structure](https://next.api.alibabacloud.com/document/Sas/2018-12-03/GetCheckStructure)

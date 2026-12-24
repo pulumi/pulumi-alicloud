@@ -88,10 +88,7 @@ namespace Pulumi.AliCloud.Slb
     ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
     ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         InstanceName = name,
-    ///         SecurityGroups = new[]
-    ///         {
-    ///             defaultSecurityGroup,
-    ///         }.Select(__item =&gt; __item.Id).ToList(),
+    ///         SecurityGroups = defaultSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
     ///         InternetChargeType = "PayByTraffic",
     ///         InternetMaxBandwidthOut = 10,
     ///         AvailabilityZone = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),

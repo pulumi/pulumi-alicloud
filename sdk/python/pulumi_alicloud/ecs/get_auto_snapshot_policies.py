@@ -174,11 +174,11 @@ def get_auto_snapshot_policies(ids: Optional[Sequence[_builtins.str]] = None,
         policies=pulumi.get(__ret__, 'policies'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_auto_snapshot_policies_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_auto_snapshot_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                      status: pulumi.Input[Optional[_builtins.str]] = None,
+                                      tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutoSnapshotPoliciesResult]:
     """
     This data source provides the Ecs Auto Snapshot Policies of the current Alibaba Cloud user.

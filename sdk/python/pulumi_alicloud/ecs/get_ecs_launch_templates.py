@@ -277,13 +277,13 @@ def get_ecs_launch_templates(enable_details: Optional[_builtins.bool] = None,
         template_resource_group_id=pulumi.get(__ret__, 'template_resource_group_id'),
         template_tags=pulumi.get(__ret__, 'template_tags'),
         templates=pulumi.get(__ret__, 'templates'))
-def get_ecs_launch_templates_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                    launch_template_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    template_resource_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    template_tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_ecs_launch_templates_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                    launch_template_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                    template_resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    template_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEcsLaunchTemplatesResult]:
     """
     This data source provides the Ecs Launch Templates of the current Alibaba Cloud user.

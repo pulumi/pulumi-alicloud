@@ -170,6 +170,7 @@ def get_registry_enterprise_sync_rules(ids: Optional[Sequence[_builtins.str]] = 
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     # Declare the function
     my_sync_rules = alicloud.cs.get_registry_enterprise_sync_rules(instance_id="cri-xxx",
@@ -177,7 +178,7 @@ def get_registry_enterprise_sync_rules(ids: Optional[Sequence[_builtins.str]] = 
         repo_name="test-repo",
         target_instance_id="cri-yyy",
         name_regex="test-rule")
-    pulumi.export("output", [__item.id for __item in my_sync_rules.rules])
+    pulumi.export("output", [__item.id for __item in typing.cast(typing.Iterable, my_sync_rules.rules)])
     ```
 
 
@@ -211,13 +212,13 @@ def get_registry_enterprise_sync_rules(ids: Optional[Sequence[_builtins.str]] = 
         repo_name=pulumi.get(__ret__, 'repo_name'),
         rules=pulumi.get(__ret__, 'rules'),
         target_instance_id=pulumi.get(__ret__, 'target_instance_id'))
-def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                               instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              namespace_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              repo_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              target_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                              namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                              repo_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              target_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryEnterpriseSyncRulesResult]:
     """
     This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
@@ -229,6 +230,7 @@ def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Optiona
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     # Declare the function
     my_sync_rules = alicloud.cs.get_registry_enterprise_sync_rules(instance_id="cri-xxx",
@@ -236,7 +238,7 @@ def get_registry_enterprise_sync_rules_output(ids: pulumi.Input[Optional[Optiona
         repo_name="test-repo",
         target_instance_id="cri-yyy",
         name_regex="test-rule")
-    pulumi.export("output", [__item.id for __item in my_sync_rules.rules])
+    pulumi.export("output", [__item.id for __item in typing.cast(typing.Iterable, my_sync_rules.rules)])
     ```
 
 

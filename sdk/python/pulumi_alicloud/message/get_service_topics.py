@@ -181,12 +181,12 @@ def get_service_topics(ids: Optional[Sequence[_builtins.str]] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         topic_name=pulumi.get(__ret__, 'topic_name'),
         topics=pulumi.get(__ret__, 'topics'))
-def get_service_topics_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                              name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                              page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                              topic_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_service_topics_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                              name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                              page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                              page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                              topic_name: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceTopicsResult]:
     """
     This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.

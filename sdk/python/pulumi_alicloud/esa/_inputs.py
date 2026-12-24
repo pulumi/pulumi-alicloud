@@ -5360,37 +5360,37 @@ class WaitingRoomHostNameAndPathArgs:
 
 
 class GetListsQueryArgsArgsDict(TypedDict):
-    desc: NotRequired[_builtins.bool]
+    desc: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to sort in descending order. Valid values: `true`, `false`.
 
     QueryArgs values are passed unchanged for server-side interpretation; filtering behavior depends on the ESA API.
     """
-    description_like: NotRequired[_builtins.str]
+    description_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search for list description.
     """
-    id_like: NotRequired[_builtins.str]
+    id_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search for list ID.
     """
-    item_like: NotRequired[_builtins.str]
+    item_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The value passed to the ListLists API to filter list contents.
     """
-    kind: NotRequired[_builtins.str]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The type of the custom list, e.g. `ip`.
     """
-    name_item_like: NotRequired[_builtins.str]
+    name_item_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search matching a list name or its items.
     """
-    name_like: NotRequired[_builtins.str]
+    name_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search for list name.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the column to sort by.
     """
@@ -5398,25 +5398,25 @@ class GetListsQueryArgsArgsDict(TypedDict):
 @pulumi.input_type
 class GetListsQueryArgsArgs:
     def __init__(__self__, *,
-                 desc: Optional[_builtins.bool] = None,
-                 description_like: Optional[_builtins.str] = None,
-                 id_like: Optional[_builtins.str] = None,
-                 item_like: Optional[_builtins.str] = None,
-                 kind: Optional[_builtins.str] = None,
-                 name_item_like: Optional[_builtins.str] = None,
-                 name_like: Optional[_builtins.str] = None,
-                 order_by: Optional[_builtins.str] = None):
+                 desc: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 item_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_item_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool desc: Whether to sort in descending order. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] desc: Whether to sort in descending order. Valid values: `true`, `false`.
                
                QueryArgs values are passed unchanged for server-side interpretation; filtering behavior depends on the ESA API.
-        :param _builtins.str description_like: The fuzzy search for list description.
-        :param _builtins.str id_like: The fuzzy search for list ID.
-        :param _builtins.str item_like: The value passed to the ListLists API to filter list contents.
-        :param _builtins.str kind: The type of the custom list, e.g. `ip`.
-        :param _builtins.str name_item_like: The fuzzy search matching a list name or its items.
-        :param _builtins.str name_like: The fuzzy search for list name.
-        :param _builtins.str order_by: Specify the column to sort by.
+        :param pulumi.Input[_builtins.str] description_like: The fuzzy search for list description.
+        :param pulumi.Input[_builtins.str] id_like: The fuzzy search for list ID.
+        :param pulumi.Input[_builtins.str] item_like: The value passed to the ListLists API to filter list contents.
+        :param pulumi.Input[_builtins.str] kind: The type of the custom list, e.g. `ip`.
+        :param pulumi.Input[_builtins.str] name_item_like: The fuzzy search matching a list name or its items.
+        :param pulumi.Input[_builtins.str] name_like: The fuzzy search for list name.
+        :param pulumi.Input[_builtins.str] order_by: Specify the column to sort by.
         """
         if desc is not None:
             pulumi.set(__self__, "desc", desc)
@@ -5437,7 +5437,7 @@ class GetListsQueryArgsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def desc(self) -> Optional[_builtins.bool]:
+    def desc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to sort in descending order. Valid values: `true`, `false`.
 
@@ -5446,108 +5446,108 @@ class GetListsQueryArgsArgs:
         return pulumi.get(self, "desc")
 
     @desc.setter
-    def desc(self, value: Optional[_builtins.bool]):
+    def desc(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "desc", value)
 
     @_builtins.property
     @pulumi.getter(name="descriptionLike")
-    def description_like(self) -> Optional[_builtins.str]:
+    def description_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search for list description.
         """
         return pulumi.get(self, "description_like")
 
     @description_like.setter
-    def description_like(self, value: Optional[_builtins.str]):
+    def description_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description_like", value)
 
     @_builtins.property
     @pulumi.getter(name="idLike")
-    def id_like(self) -> Optional[_builtins.str]:
+    def id_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search for list ID.
         """
         return pulumi.get(self, "id_like")
 
     @id_like.setter
-    def id_like(self, value: Optional[_builtins.str]):
+    def id_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id_like", value)
 
     @_builtins.property
     @pulumi.getter(name="itemLike")
-    def item_like(self) -> Optional[_builtins.str]:
+    def item_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The value passed to the ListLists API to filter list contents.
         """
         return pulumi.get(self, "item_like")
 
     @item_like.setter
-    def item_like(self, value: Optional[_builtins.str]):
+    def item_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "item_like", value)
 
     @_builtins.property
     @pulumi.getter
-    def kind(self) -> Optional[_builtins.str]:
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the custom list, e.g. `ip`.
         """
         return pulumi.get(self, "kind")
 
     @kind.setter
-    def kind(self, value: Optional[_builtins.str]):
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "kind", value)
 
     @_builtins.property
     @pulumi.getter(name="nameItemLike")
-    def name_item_like(self) -> Optional[_builtins.str]:
+    def name_item_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search matching a list name or its items.
         """
         return pulumi.get(self, "name_item_like")
 
     @name_item_like.setter
-    def name_item_like(self, value: Optional[_builtins.str]):
+    def name_item_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_item_like", value)
 
     @_builtins.property
     @pulumi.getter(name="nameLike")
-    def name_like(self) -> Optional[_builtins.str]:
+    def name_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search for list name.
         """
         return pulumi.get(self, "name_like")
 
     @name_like.setter
-    def name_like(self, value: Optional[_builtins.str]):
+    def name_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_like", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the column to sort by.
         """
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
 
 class GetWafRulesetsQueryArgsArgsDict(TypedDict):
-    any_like: NotRequired[_builtins.str]
+    any_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search for rule set ID, rule set name, rule ID, and rule name.
     """
-    desc: NotRequired[_builtins.bool]
+    desc: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to sort in descending order. Valid values: `true`, `false`.
     """
-    name_like: NotRequired[_builtins.str]
+    name_like: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fuzzy search for rule set name.
     """
-    order_by: NotRequired[_builtins.str]
+    order_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify the column to sort by.
     """
@@ -5555,15 +5555,15 @@ class GetWafRulesetsQueryArgsArgsDict(TypedDict):
 @pulumi.input_type
 class GetWafRulesetsQueryArgsArgs:
     def __init__(__self__, *,
-                 any_like: Optional[_builtins.str] = None,
-                 desc: Optional[_builtins.bool] = None,
-                 name_like: Optional[_builtins.str] = None,
-                 order_by: Optional[_builtins.str] = None):
+                 any_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 desc: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name_like: pulumi.Input[Optional[_builtins.str]] = None,
+                 order_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str any_like: The fuzzy search for rule set ID, rule set name, rule ID, and rule name.
-        :param _builtins.bool desc: Whether to sort in descending order. Valid values: `true`, `false`.
-        :param _builtins.str name_like: The fuzzy search for rule set name.
-        :param _builtins.str order_by: Specify the column to sort by.
+        :param pulumi.Input[_builtins.str] any_like: The fuzzy search for rule set ID, rule set name, rule ID, and rule name.
+        :param pulumi.Input[_builtins.bool] desc: Whether to sort in descending order. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.str] name_like: The fuzzy search for rule set name.
+        :param pulumi.Input[_builtins.str] order_by: Specify the column to sort by.
         """
         if any_like is not None:
             pulumi.set(__self__, "any_like", any_like)
@@ -5576,50 +5576,50 @@ class GetWafRulesetsQueryArgsArgs:
 
     @_builtins.property
     @pulumi.getter(name="anyLike")
-    def any_like(self) -> Optional[_builtins.str]:
+    def any_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search for rule set ID, rule set name, rule ID, and rule name.
         """
         return pulumi.get(self, "any_like")
 
     @any_like.setter
-    def any_like(self, value: Optional[_builtins.str]):
+    def any_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "any_like", value)
 
     @_builtins.property
     @pulumi.getter
-    def desc(self) -> Optional[_builtins.bool]:
+    def desc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to sort in descending order. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "desc")
 
     @desc.setter
-    def desc(self, value: Optional[_builtins.bool]):
+    def desc(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "desc", value)
 
     @_builtins.property
     @pulumi.getter(name="nameLike")
-    def name_like(self) -> Optional[_builtins.str]:
+    def name_like(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fuzzy search for rule set name.
         """
         return pulumi.get(self, "name_like")
 
     @name_like.setter
-    def name_like(self, value: Optional[_builtins.str]):
+    def name_like(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_like", value)
 
     @_builtins.property
     @pulumi.getter(name="orderBy")
-    def order_by(self) -> Optional[_builtins.str]:
+    def order_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify the column to sort by.
         """
         return pulumi.get(self, "order_by")
 
     @order_by.setter
-    def order_by(self, value: Optional[_builtins.str]):
+    def order_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "order_by", value)
 
 

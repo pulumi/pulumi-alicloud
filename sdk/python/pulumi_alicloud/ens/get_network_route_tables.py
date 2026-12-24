@@ -224,12 +224,12 @@ def get_network_route_tables(associate_type: Optional[_builtins.str] = None,
         route_table_name=pulumi.get(__ret__, 'route_table_name'),
         route_table_type=pulumi.get(__ret__, 'route_table_type'),
         tables=pulumi.get(__ret__, 'tables'))
-def get_network_route_tables_output(associate_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    network_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    route_table_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    route_table_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    route_table_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_network_route_tables_output(associate_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                    network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                    route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    route_table_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    route_table_type: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkRouteTablesResult]:
     """
     This data source provides the ENS Network Route Tables of the current Alibaba Cloud user.

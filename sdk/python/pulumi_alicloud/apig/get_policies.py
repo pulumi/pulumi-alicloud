@@ -219,14 +219,14 @@ def get_policies(attach_resource_ids: Optional[_builtins.str] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         policies=pulumi.get(__ret__, 'policies'))
-def get_policies_output(attach_resource_ids: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        attach_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        environment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        gateway_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_policies_output(attach_resource_ids: pulumi.Input[Optional[_builtins.str]] = None,
+                        attach_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                        enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                        environment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPoliciesResult]:
     """
     This data source provides Apig Policy available to the user.[What is Policy](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateAndAttachPolicy)

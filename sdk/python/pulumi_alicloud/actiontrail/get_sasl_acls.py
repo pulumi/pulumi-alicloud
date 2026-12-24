@@ -168,7 +168,7 @@ def get_sasl_acls(acl_resource_name: Optional[_builtins.str] = None,
 def get_sasl_acls_output(acl_resource_name: pulumi.Input[Optional[_builtins.str]] = None,
                          acl_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                          instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                          username: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSaslAclsResult]:
     """

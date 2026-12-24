@@ -168,11 +168,11 @@ def get_auto_snap_shot_policies(ids: Optional[Sequence[_builtins.str]] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         page_number=pulumi.get(__ret__, 'page_number'),
         page_size=pulumi.get(__ret__, 'page_size'))
-def get_auto_snap_shot_policies_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                       page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_auto_snap_shot_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                       page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                                       page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutoSnapShotPoliciesResult]:
     """
     > **NOTE:** This data source has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
