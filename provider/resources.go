@@ -2717,6 +2717,17 @@ func Provider() tfbridge.ProviderInfo {
 	}
 	prov.MustComputeTokens(strategy)
 
+	// C# properties cannot have the same name as their enclosing class.
+	prov.Resources["alicloud_agentloop_agent_space"].Fields = map[string]*tfbridge.SchemaInfo{
+		"agent_space": {CSharpName: "AgentSpaceName"},
+	}
+	prov.Resources["alicloud_agentloop_pipeline"].Fields = map[string]*tfbridge.SchemaInfo{
+		"pipeline": {CSharpName: "PipelineDefinition"},
+	}
+	prov.Resources["alicloud_agentloop_context_store_api_key"].Fields = map[string]*tfbridge.SchemaInfo{
+		"api_key": {CSharpName: "ApiKeyValue"},
+	}
+
 	prov.SetAutonaming(255, "-")
 
 	// Keep the existing unversioned alias history; the mux entry points require Version.
