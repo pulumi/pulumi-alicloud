@@ -99,7 +99,7 @@ import javax.annotation.Nullable;
  *             .version(default_.versions()[0].version())
  *             .network(ServiceMeshNetworkArgs.builder()
  *                 .vpcId(defaultGetNetworks.ids()[0])
- *                 .vswitcheLists(defaultGetSwitches.ids()[0])
+ *                 .vswitcheLists(Arrays.asList(defaultGetSwitches.ids()[0]))
  *                 .build())
  *             .loadBalancer(ServiceMeshLoadBalancerArgs.builder()
  *                 .pilotPublicEip(false)

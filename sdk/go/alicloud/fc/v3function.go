@@ -226,7 +226,7 @@ type V3Function struct {
 	// The maximum running time of the function, in seconds.
 	Timeout pulumi.IntOutput `pulumi:"timeout"`
 	// Tracing configuration
-	TracingConfigs V3FunctionTracingConfigArrayOutput `pulumi:"tracingConfigs"`
+	TracingConfig V3FunctionTracingConfigOutput `pulumi:"tracingConfig"`
 	// VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
 	VpcConfig V3FunctionVpcConfigOutput `pulumi:"vpcConfig"`
 }
@@ -353,7 +353,7 @@ type v3functionState struct {
 	// The maximum running time of the function, in seconds.
 	Timeout *int `pulumi:"timeout"`
 	// Tracing configuration
-	TracingConfigs []V3FunctionTracingConfig `pulumi:"tracingConfigs"`
+	TracingConfig *V3FunctionTracingConfig `pulumi:"tracingConfig"`
 	// VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
 	VpcConfig *V3FunctionVpcConfig `pulumi:"vpcConfig"`
 }
@@ -445,7 +445,7 @@ type V3FunctionState struct {
 	// The maximum running time of the function, in seconds.
 	Timeout pulumi.IntPtrInput
 	// Tracing configuration
-	TracingConfigs V3FunctionTracingConfigArrayInput
+	TracingConfig V3FunctionTracingConfigPtrInput
 	// VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
 	VpcConfig V3FunctionVpcConfigPtrInput
 }
@@ -890,8 +890,8 @@ func (o V3FunctionOutput) Timeout() pulumi.IntOutput {
 }
 
 // Tracing configuration
-func (o V3FunctionOutput) TracingConfigs() V3FunctionTracingConfigArrayOutput {
-	return o.ApplyT(func(v *V3Function) V3FunctionTracingConfigArrayOutput { return v.TracingConfigs }).(V3FunctionTracingConfigArrayOutput)
+func (o V3FunctionOutput) TracingConfig() V3FunctionTracingConfigOutput {
+	return o.ApplyT(func(v *V3Function) V3FunctionTracingConfigOutput { return v.TracingConfig }).(V3FunctionTracingConfigOutput)
 }
 
 // VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.

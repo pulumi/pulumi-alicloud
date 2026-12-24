@@ -4,12 +4,11 @@
 package com.pulumi.alicloud.maxcompute.outputs;
 
 import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectIpWhiteList;
-import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectProperty;
-import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectSecurityProperty;
+import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectProperties;
+import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectSecurityProperties;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -38,7 +37,7 @@ public final class GetProjectsProject {
      * @return IP whitelist
      * 
      */
-    private List<GetProjectsProjectIpWhiteList> ipWhiteLists;
+    private GetProjectsProjectIpWhiteList ipWhiteList;
     /**
      * @return (String) Project owner
      * 
@@ -53,12 +52,12 @@ public final class GetProjectsProject {
      * @return Project base attributes
      * 
      */
-    private List<GetProjectsProjectProperty> properties;
+    private GetProjectsProjectProperties properties;
     /**
      * @return Security-related attributes
      * 
      */
-    private List<GetProjectsProjectSecurityProperty> securityProperties;
+    private GetProjectsProjectSecurityProperties securityProperties;
     /**
      * @return (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
      * 
@@ -103,8 +102,8 @@ public final class GetProjectsProject {
      * @return IP whitelist
      * 
      */
-    public List<GetProjectsProjectIpWhiteList> ipWhiteLists() {
-        return this.ipWhiteLists;
+    public GetProjectsProjectIpWhiteList ipWhiteList() {
+        return this.ipWhiteList;
     }
     /**
      * @return (String) Project owner
@@ -124,14 +123,14 @@ public final class GetProjectsProject {
      * @return Project base attributes
      * 
      */
-    public List<GetProjectsProjectProperty> properties() {
+    public GetProjectsProjectProperties properties() {
         return this.properties;
     }
     /**
      * @return Security-related attributes
      * 
      */
-    public List<GetProjectsProjectSecurityProperty> securityProperties() {
+    public GetProjectsProjectSecurityProperties securityProperties() {
         return this.securityProperties;
     }
     /**
@@ -162,11 +161,11 @@ public final class GetProjectsProject {
         private String costStorage;
         private String createTime;
         private String defaultQuota;
-        private List<GetProjectsProjectIpWhiteList> ipWhiteLists;
+        private GetProjectsProjectIpWhiteList ipWhiteList;
         private String owner;
         private String projectName;
-        private List<GetProjectsProjectProperty> properties;
-        private List<GetProjectsProjectSecurityProperty> securityProperties;
+        private GetProjectsProjectProperties properties;
+        private GetProjectsProjectSecurityProperties securityProperties;
         private String status;
         private String type;
         public Builder() {}
@@ -176,7 +175,7 @@ public final class GetProjectsProject {
     	      this.costStorage = defaults.costStorage;
     	      this.createTime = defaults.createTime;
     	      this.defaultQuota = defaults.defaultQuota;
-    	      this.ipWhiteLists = defaults.ipWhiteLists;
+    	      this.ipWhiteList = defaults.ipWhiteList;
     	      this.owner = defaults.owner;
     	      this.projectName = defaults.projectName;
     	      this.properties = defaults.properties;
@@ -218,15 +217,12 @@ public final class GetProjectsProject {
             return this;
         }
         @CustomType.Setter
-        public Builder ipWhiteLists(List<GetProjectsProjectIpWhiteList> ipWhiteLists) {
-            if (ipWhiteLists == null) {
-              throw new MissingRequiredPropertyException("GetProjectsProject", "ipWhiteLists");
+        public Builder ipWhiteList(GetProjectsProjectIpWhiteList ipWhiteList) {
+            if (ipWhiteList == null) {
+              throw new MissingRequiredPropertyException("GetProjectsProject", "ipWhiteList");
             }
-            this.ipWhiteLists = ipWhiteLists;
+            this.ipWhiteList = ipWhiteList;
             return this;
-        }
-        public Builder ipWhiteLists(GetProjectsProjectIpWhiteList... ipWhiteLists) {
-            return ipWhiteLists(List.of(ipWhiteLists));
         }
         @CustomType.Setter
         public Builder owner(String owner) {
@@ -245,26 +241,20 @@ public final class GetProjectsProject {
             return this;
         }
         @CustomType.Setter
-        public Builder properties(List<GetProjectsProjectProperty> properties) {
+        public Builder properties(GetProjectsProjectProperties properties) {
             if (properties == null) {
               throw new MissingRequiredPropertyException("GetProjectsProject", "properties");
             }
             this.properties = properties;
             return this;
         }
-        public Builder properties(GetProjectsProjectProperty... properties) {
-            return properties(List.of(properties));
-        }
         @CustomType.Setter
-        public Builder securityProperties(List<GetProjectsProjectSecurityProperty> securityProperties) {
+        public Builder securityProperties(GetProjectsProjectSecurityProperties securityProperties) {
             if (securityProperties == null) {
               throw new MissingRequiredPropertyException("GetProjectsProject", "securityProperties");
             }
             this.securityProperties = securityProperties;
             return this;
-        }
-        public Builder securityProperties(GetProjectsProjectSecurityProperty... securityProperties) {
-            return securityProperties(List.of(securityProperties));
         }
         @CustomType.Setter
         public Builder status(String status) {
@@ -288,7 +278,7 @@ public final class GetProjectsProject {
             _resultValue.costStorage = costStorage;
             _resultValue.createTime = createTime;
             _resultValue.defaultQuota = defaultQuota;
-            _resultValue.ipWhiteLists = ipWhiteLists;
+            _resultValue.ipWhiteList = ipWhiteList;
             _resultValue.owner = owner;
             _resultValue.projectName = projectName;
             _resultValue.properties = properties;

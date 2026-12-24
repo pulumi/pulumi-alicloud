@@ -18,17 +18,11 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         [Input("currentJobStatus")]
         public Input<string>? CurrentJobStatus { get; set; }
 
-        [Input("failures")]
-        private InputList<Inputs.JobStatusFailureArgs>? _failures;
-
         /// <summary>
         /// Job failure information
         /// </summary>
-        public InputList<Inputs.JobStatusFailureArgs> Failures
-        {
-            get => _failures ?? (_failures = new InputList<Inputs.JobStatusFailureArgs>());
-            set => _failures = value;
-        }
+        [Input("failure")]
+        public Input<Inputs.JobStatusFailureArgs>? Failure { get; set; }
 
         /// <summary>
         /// (Int) Job Run Health Score
@@ -42,17 +36,11 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
         [Input("riskLevel")]
         public Input<string>? RiskLevel { get; set; }
 
-        [Input("runnings")]
-        private InputList<Inputs.JobStatusRunningArgs>? _runnings;
-
         /// <summary>
         /// job running status, which has value when the job is Running.
         /// </summary>
-        public InputList<Inputs.JobStatusRunningArgs> Runnings
-        {
-            get => _runnings ?? (_runnings = new InputList<Inputs.JobStatusRunningArgs>());
-            set => _runnings = value;
-        }
+        [Input("running")]
+        public Input<Inputs.JobStatusRunningArgs>? Running { get; set; }
 
         public JobStatusArgs()
         {

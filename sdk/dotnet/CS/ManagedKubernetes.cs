@@ -763,8 +763,8 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         /// </summary>
-        [Output("rrsaMetadatas")]
-        public Output<ImmutableArray<Outputs.ManagedKubernetesRrsaMetadata>> RrsaMetadatas { get; private set; } = null!;
+        [Output("rrsaMetadata")]
+        public Output<Outputs.ManagedKubernetesRrsaMetadata> RrsaMetadata { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
@@ -1637,17 +1637,11 @@ namespace Pulumi.AliCloud.CS
             set => _retainResources = value;
         }
 
-        [Input("rrsaMetadatas")]
-        private InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs>? _rrsaMetadatas;
-
         /// <summary>
         /// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         /// </summary>
-        public InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs> RrsaMetadatas
-        {
-            get => _rrsaMetadatas ?? (_rrsaMetadatas = new InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs>());
-            set => _rrsaMetadatas = value;
-        }
+        [Input("rrsaMetadata")]
+        public Input<Inputs.ManagedKubernetesRrsaMetadataGetArgs>? RrsaMetadata { get; set; }
 
         /// <summary>
         /// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.

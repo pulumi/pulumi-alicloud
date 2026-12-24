@@ -7,7 +7,6 @@ import com.pulumi.alicloud.cloudfirewall.outputs.GetVpcCenTrFirewallsFirewallIps
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -46,7 +45,7 @@ public final class GetVpcCenTrFirewallsFirewall {
      * @return IPS configuration information.
      * 
      */
-    private List<GetVpcCenTrFirewallsFirewallIpsConfig> ipsConfigs;
+    private GetVpcCenTrFirewallsFirewallIpsConfig ipsConfig;
     /**
      * @return (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
      * 
@@ -125,8 +124,8 @@ public final class GetVpcCenTrFirewallsFirewall {
      * @return IPS configuration information.
      * 
      */
-    public List<GetVpcCenTrFirewallsFirewallIpsConfig> ipsConfigs() {
-        return this.ipsConfigs;
+    public GetVpcCenTrFirewallsFirewallIpsConfig ipsConfig() {
+        return this.ipsConfig;
     }
     /**
      * @return (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
@@ -186,7 +185,7 @@ public final class GetVpcCenTrFirewallsFirewall {
         private String firewallName;
         private String firewallSwitchStatus;
         private String id;
-        private List<GetVpcCenTrFirewallsFirewallIpsConfig> ipsConfigs;
+        private GetVpcCenTrFirewallsFirewallIpsConfig ipsConfig;
         private String precheckStatus;
         private String regionNo;
         private String regionStatus;
@@ -202,7 +201,7 @@ public final class GetVpcCenTrFirewallsFirewall {
     	      this.firewallName = defaults.firewallName;
     	      this.firewallSwitchStatus = defaults.firewallSwitchStatus;
     	      this.id = defaults.id;
-    	      this.ipsConfigs = defaults.ipsConfigs;
+    	      this.ipsConfig = defaults.ipsConfig;
     	      this.precheckStatus = defaults.precheckStatus;
     	      this.regionNo = defaults.regionNo;
     	      this.regionStatus = defaults.regionStatus;
@@ -260,15 +259,12 @@ public final class GetVpcCenTrFirewallsFirewall {
             return this;
         }
         @CustomType.Setter
-        public Builder ipsConfigs(List<GetVpcCenTrFirewallsFirewallIpsConfig> ipsConfigs) {
-            if (ipsConfigs == null) {
-              throw new MissingRequiredPropertyException("GetVpcCenTrFirewallsFirewall", "ipsConfigs");
+        public Builder ipsConfig(GetVpcCenTrFirewallsFirewallIpsConfig ipsConfig) {
+            if (ipsConfig == null) {
+              throw new MissingRequiredPropertyException("GetVpcCenTrFirewallsFirewall", "ipsConfig");
             }
-            this.ipsConfigs = ipsConfigs;
+            this.ipsConfig = ipsConfig;
             return this;
-        }
-        public Builder ipsConfigs(GetVpcCenTrFirewallsFirewallIpsConfig... ipsConfigs) {
-            return ipsConfigs(List.of(ipsConfigs));
         }
         @CustomType.Setter
         public Builder precheckStatus(String precheckStatus) {
@@ -326,7 +322,7 @@ public final class GetVpcCenTrFirewallsFirewall {
             _resultValue.firewallName = firewallName;
             _resultValue.firewallSwitchStatus = firewallSwitchStatus;
             _resultValue.id = id;
-            _resultValue.ipsConfigs = ipsConfigs;
+            _resultValue.ipsConfig = ipsConfig;
             _resultValue.precheckStatus = precheckStatus;
             _resultValue.regionNo = regionNo;
             _resultValue.regionStatus = regionStatus;

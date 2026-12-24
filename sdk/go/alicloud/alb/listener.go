@@ -228,7 +228,7 @@ type Listener struct {
 	// Whether to turn on two-way authentication. Value:
 	CaEnabled pulumi.BoolPtrOutput `pulumi:"caEnabled"`
 	// The list of certificates. See `certificates` below.
-	Certificates ListenerCertificateArrayOutput `pulumi:"certificates"`
+	Certificates ListenerCertificatesPtrOutput `pulumi:"certificates"`
 	// The Default Rule Action List See `defaultActions` below.
 	DefaultActions ListenerDefaultActionArrayOutput `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
@@ -326,7 +326,7 @@ type listenerState struct {
 	// Whether to turn on two-way authentication. Value:
 	CaEnabled *bool `pulumi:"caEnabled"`
 	// The list of certificates. See `certificates` below.
-	Certificates []ListenerCertificate `pulumi:"certificates"`
+	Certificates *ListenerCertificates `pulumi:"certificates"`
 	// The Default Rule Action List See `defaultActions` below.
 	DefaultActions []ListenerDefaultAction `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
@@ -383,7 +383,7 @@ type ListenerState struct {
 	// Whether to turn on two-way authentication. Value:
 	CaEnabled pulumi.BoolPtrInput
 	// The list of certificates. See `certificates` below.
-	Certificates ListenerCertificateArrayInput
+	Certificates ListenerCertificatesPtrInput
 	// The Default Rule Action List See `defaultActions` below.
 	DefaultActions ListenerDefaultActionArrayInput
 	// Whether to PreCheck only this request. Value:
@@ -450,7 +450,7 @@ type listenerArgs struct {
 	// Whether to turn on two-way authentication. Value:
 	CaEnabled *bool `pulumi:"caEnabled"`
 	// The list of certificates. See `certificates` below.
-	Certificates []ListenerCertificate `pulumi:"certificates"`
+	Certificates *ListenerCertificates `pulumi:"certificates"`
 	// The Default Rule Action List See `defaultActions` below.
 	DefaultActions []ListenerDefaultAction `pulumi:"defaultActions"`
 	// Whether to PreCheck only this request. Value:
@@ -508,7 +508,7 @@ type ListenerArgs struct {
 	// Whether to turn on two-way authentication. Value:
 	CaEnabled pulumi.BoolPtrInput
 	// The list of certificates. See `certificates` below.
-	Certificates ListenerCertificateArrayInput
+	Certificates ListenerCertificatesPtrInput
 	// The Default Rule Action List See `defaultActions` below.
 	DefaultActions ListenerDefaultActionArrayInput
 	// Whether to PreCheck only this request. Value:
@@ -666,8 +666,8 @@ func (o ListenerOutput) CaEnabled() pulumi.BoolPtrOutput {
 }
 
 // The list of certificates. See `certificates` below.
-func (o ListenerOutput) Certificates() ListenerCertificateArrayOutput {
-	return o.ApplyT(func(v *Listener) ListenerCertificateArrayOutput { return v.Certificates }).(ListenerCertificateArrayOutput)
+func (o ListenerOutput) Certificates() ListenerCertificatesPtrOutput {
+	return o.ApplyT(func(v *Listener) ListenerCertificatesPtrOutput { return v.Certificates }).(ListenerCertificatesPtrOutput)
 }
 
 // The Default Rule Action List See `defaultActions` below.

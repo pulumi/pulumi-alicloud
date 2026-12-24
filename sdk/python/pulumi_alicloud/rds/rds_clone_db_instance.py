@@ -68,7 +68,7 @@ class RdsCloneDbInstanceArgs:
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]] = None,
                  source_biz: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  switch_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -182,7 +182,7 @@ class RdsCloneDbInstanceArgs:
                > **NOTE:** each instance can add up to 1000 IP addresses or IP segments, that is, the total number of IP addresses or IP segments in all IP whitelist groups cannot exceed 1000. When there are more IP addresses, it is recommended to merge them into IP segments, for example, 10.23.12.0/24.
         :param pulumi.Input[_builtins.str] server_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the content of the server certificate. If the CAType value is custom, this parameter must be configured.
         :param pulumi.Input[_builtins.str] server_key: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
-        :param pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs'] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         :param pulumi.Input[_builtins.str] source_biz: The source biz.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] switch_time: The time at which you want to apply the specification changes. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
@@ -311,8 +311,8 @@ class RdsCloneDbInstanceArgs:
             pulumi.set(__self__, "server_cert", server_cert)
         if server_key is not None:
             pulumi.set(__self__, "server_key", server_key)
-        if serverless_config is not None:
-            pulumi.set(__self__, "serverless_config", serverless_config)
+        if serverless_configs is not None:
+            pulumi.set(__self__, "serverless_configs", serverless_configs)
         if source_biz is not None:
             pulumi.set(__self__, "source_biz", source_biz)
         if ssl_enabled is not None:
@@ -956,16 +956,16 @@ class RdsCloneDbInstanceArgs:
         pulumi.set(self, "server_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
-    @serverless_config.setter
-    def serverless_config(self, value: pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']]):
-        pulumi.set(self, "serverless_config", value)
+    @serverless_configs.setter
+    def serverless_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]]):
+        pulumi.set(self, "serverless_configs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceBiz")
@@ -1208,7 +1208,7 @@ class _RdsCloneDbInstanceState:
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]] = None,
                  source_biz: pulumi.Input[Optional[_builtins.str]] = None,
                  source_db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1323,7 +1323,7 @@ class _RdsCloneDbInstanceState:
                > **NOTE:** each instance can add up to 1000 IP addresses or IP segments, that is, the total number of IP addresses or IP segments in all IP whitelist groups cannot exceed 1000. When there are more IP addresses, it is recommended to merge them into IP segments, for example, 10.23.12.0/24.
         :param pulumi.Input[_builtins.str] server_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the content of the server certificate. If the CAType value is custom, this parameter must be configured.
         :param pulumi.Input[_builtins.str] server_key: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
-        :param pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs'] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         :param pulumi.Input[_builtins.str] source_biz: The source biz.
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
@@ -1456,8 +1456,8 @@ class _RdsCloneDbInstanceState:
             pulumi.set(__self__, "server_cert", server_cert)
         if server_key is not None:
             pulumi.set(__self__, "server_key", server_key)
-        if serverless_config is not None:
-            pulumi.set(__self__, "serverless_config", serverless_config)
+        if serverless_configs is not None:
+            pulumi.set(__self__, "serverless_configs", serverless_configs)
         if source_biz is not None:
             pulumi.set(__self__, "source_biz", source_biz)
         if source_db_instance_id is not None:
@@ -2103,16 +2103,16 @@ class _RdsCloneDbInstanceState:
         pulumi.set(self, "server_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
-    @serverless_config.setter
-    def serverless_config(self, value: pulumi.Input[Optional['RdsCloneDbInstanceServerlessConfigArgs']]):
-        pulumi.set(self, "serverless_config", value)
+    @serverless_configs.setter
+    def serverless_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RdsCloneDbInstanceServerlessConfigArgs']]]]):
+        pulumi.set(self, "serverless_configs", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceBiz")
@@ -2369,7 +2369,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]]] = None,
                  source_biz: pulumi.Input[Optional[_builtins.str]] = None,
                  source_db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2547,7 +2547,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                > **NOTE:** each instance can add up to 1000 IP addresses or IP segments, that is, the total number of IP addresses or IP segments in all IP whitelist groups cannot exceed 1000. When there are more IP addresses, it is recommended to merge them into IP segments, for example, 10.23.12.0/24.
         :param pulumi.Input[_builtins.str] server_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the content of the server certificate. If the CAType value is custom, this parameter must be configured.
         :param pulumi.Input[_builtins.str] server_key: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
-        :param pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         :param pulumi.Input[_builtins.str] source_biz: The source biz.
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
@@ -2717,7 +2717,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]]] = None,
                  source_biz: pulumi.Input[Optional[_builtins.str]] = None,
                  source_db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2792,7 +2792,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
             __props__.__dict__["security_ips"] = security_ips
             __props__.__dict__["server_cert"] = server_cert
             __props__.__dict__["server_key"] = server_key
-            __props__.__dict__["serverless_config"] = serverless_config
+            __props__.__dict__["serverless_configs"] = serverless_configs
             __props__.__dict__["source_biz"] = source_biz
             if source_db_instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'source_db_instance_id'")
@@ -2868,7 +2868,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
             security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_cert: pulumi.Input[Optional[_builtins.str]] = None,
             server_key: pulumi.Input[Optional[_builtins.str]] = None,
-            serverless_config: pulumi.Input[Optional[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]] = None,
+            serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]]] = None,
             source_biz: pulumi.Input[Optional[_builtins.str]] = None,
             source_db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2987,7 +2987,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
                > **NOTE:** each instance can add up to 1000 IP addresses or IP segments, that is, the total number of IP addresses or IP segments in all IP whitelist groups cannot exceed 1000. When there are more IP addresses, it is recommended to merge them into IP segments, for example, 10.23.12.0/24.
         :param pulumi.Input[_builtins.str] server_cert: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the content of the server certificate. If the CAType value is custom, this parameter must be configured.
         :param pulumi.Input[_builtins.str] server_key: This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
-        :param pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         :param pulumi.Input[_builtins.str] source_biz: The source biz.
         :param pulumi.Input[_builtins.str] source_db_instance_id: The source db instance id.
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
@@ -3077,7 +3077,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         __props__.__dict__["security_ips"] = security_ips
         __props__.__dict__["server_cert"] = server_cert
         __props__.__dict__["server_key"] = server_key
-        __props__.__dict__["serverless_config"] = serverless_config
+        __props__.__dict__["serverless_configs"] = serverless_configs
         __props__.__dict__["source_biz"] = source_biz
         __props__.__dict__["source_db_instance_id"] = source_db_instance_id
         __props__.__dict__["ssl_enabled"] = ssl_enabled
@@ -3145,7 +3145,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
             security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_cert: pulumi.Input[Optional[_builtins.str]] = None,
             server_key: pulumi.Input[Optional[_builtins.str]] = None,
-            serverless_config: pulumi.Input[Optional[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]] = None,
+            serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RdsCloneDbInstanceServerlessConfigArgs', 'RdsCloneDbInstanceServerlessConfigArgsDict', 'outputs.RdsCloneDbInstanceServerlessConfig']]]]] = None,
             source_biz: pulumi.Input[Optional[_builtins.str]] = None,
             source_db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
@@ -3209,7 +3209,7 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         __props__["securityIps"] = security_ips
         __props__["serverCert"] = server_cert
         __props__["serverKey"] = server_key
-        __props__["serverlessConfig"] = serverless_config
+        __props__["serverlessConfigs"] = serverless_configs
         __props__["sourceBiz"] = source_biz
         __props__["sourceDbInstanceId"] = source_db_instance_id
         __props__["sslEnabled"] = ssl_enabled
@@ -3653,12 +3653,12 @@ class RdsCloneDbInstance(pulumi.CustomResource):
         return pulumi.get(self, "server_key")
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Output[Optional['outputs.RdsCloneDbInstanceServerlessConfig']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Output[Optional[Sequence['outputs.RdsCloneDbInstanceServerlessConfig']]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
     @_builtins.property
     @pulumi.getter(name="sourceBiz")

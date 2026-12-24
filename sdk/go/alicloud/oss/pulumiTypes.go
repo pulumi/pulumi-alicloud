@@ -11864,7 +11864,7 @@ type GetBucketsBucket struct {
 	// (String) Region of the data center where the bucket is located.
 	Location string `pulumi:"location"`
 	// A list of one element containing configuration parameters used for storing access log information.
-	Loggings []GetBucketsBucketLogging `pulumi:"loggings"`
+	Logging GetBucketsBucketLogging `pulumi:"logging"`
 	// (String) Bucket name.
 	Name string `pulumi:"name"`
 	// (String) Bucket owner.
@@ -11874,17 +11874,17 @@ type GetBucketsBucket struct {
 	// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
 	RedundancyType string `pulumi:"redundancyType"`
 	// A list of one element containing referer configuration.
-	RefererConfigs []GetBucketsBucketRefererConfig `pulumi:"refererConfigs"`
+	RefererConfig GetBucketsBucketRefererConfig `pulumi:"refererConfig"`
 	// A configuration of default encryption for a bucket.
-	ServerSideEncryptionRules []GetBucketsBucketServerSideEncryptionRule `pulumi:"serverSideEncryptionRules"`
+	ServerSideEncryptionRule GetBucketsBucketServerSideEncryptionRule `pulumi:"serverSideEncryptionRule"`
 	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass string `pulumi:"storageClass"`
 	// (Map) A mapping of tags.
 	Tags map[string]string `pulumi:"tags"`
 	// If present , the versioning state has been set on the bucket. It contains the following attribute.
-	Versionings []GetBucketsBucketVersioning `pulumi:"versionings"`
+	Versioning GetBucketsBucketVersioning `pulumi:"versioning"`
 	// A list of one element containing configuration parameters used when the bucket is used as a website.
-	Websites []GetBucketsBucketWebsite `pulumi:"websites"`
+	Website GetBucketsBucketWebsite `pulumi:"website"`
 }
 
 // GetBucketsBucketInput is an input type that accepts GetBucketsBucketArgs and GetBucketsBucketOutput values.
@@ -11914,7 +11914,7 @@ type GetBucketsBucketArgs struct {
 	// (String) Region of the data center where the bucket is located.
 	Location pulumi.StringInput `pulumi:"location"`
 	// A list of one element containing configuration parameters used for storing access log information.
-	Loggings GetBucketsBucketLoggingArrayInput `pulumi:"loggings"`
+	Logging GetBucketsBucketLoggingInput `pulumi:"logging"`
 	// (String) Bucket name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// (String) Bucket owner.
@@ -11924,17 +11924,17 @@ type GetBucketsBucketArgs struct {
 	// (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
 	RedundancyType pulumi.StringInput `pulumi:"redundancyType"`
 	// A list of one element containing referer configuration.
-	RefererConfigs GetBucketsBucketRefererConfigArrayInput `pulumi:"refererConfigs"`
+	RefererConfig GetBucketsBucketRefererConfigInput `pulumi:"refererConfig"`
 	// A configuration of default encryption for a bucket.
-	ServerSideEncryptionRules GetBucketsBucketServerSideEncryptionRuleArrayInput `pulumi:"serverSideEncryptionRules"`
+	ServerSideEncryptionRule GetBucketsBucketServerSideEncryptionRuleInput `pulumi:"serverSideEncryptionRule"`
 	// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
 	StorageClass pulumi.StringInput `pulumi:"storageClass"`
 	// (Map) A mapping of tags.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// If present , the versioning state has been set on the bucket. It contains the following attribute.
-	Versionings GetBucketsBucketVersioningArrayInput `pulumi:"versionings"`
+	Versioning GetBucketsBucketVersioningInput `pulumi:"versioning"`
 	// A list of one element containing configuration parameters used when the bucket is used as a website.
-	Websites GetBucketsBucketWebsiteArrayInput `pulumi:"websites"`
+	Website GetBucketsBucketWebsiteInput `pulumi:"website"`
 }
 
 func (GetBucketsBucketArgs) ElementType() reflect.Type {
@@ -12024,8 +12024,8 @@ func (o GetBucketsBucketOutput) Location() pulumi.StringOutput {
 }
 
 // A list of one element containing configuration parameters used for storing access log information.
-func (o GetBucketsBucketOutput) Loggings() GetBucketsBucketLoggingArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketLogging { return v.Loggings }).(GetBucketsBucketLoggingArrayOutput)
+func (o GetBucketsBucketOutput) Logging() GetBucketsBucketLoggingOutput {
+	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketLogging { return v.Logging }).(GetBucketsBucketLoggingOutput)
 }
 
 // (String) Bucket name.
@@ -12049,15 +12049,13 @@ func (o GetBucketsBucketOutput) RedundancyType() pulumi.StringOutput {
 }
 
 // A list of one element containing referer configuration.
-func (o GetBucketsBucketOutput) RefererConfigs() GetBucketsBucketRefererConfigArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketRefererConfig { return v.RefererConfigs }).(GetBucketsBucketRefererConfigArrayOutput)
+func (o GetBucketsBucketOutput) RefererConfig() GetBucketsBucketRefererConfigOutput {
+	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketRefererConfig { return v.RefererConfig }).(GetBucketsBucketRefererConfigOutput)
 }
 
 // A configuration of default encryption for a bucket.
-func (o GetBucketsBucketOutput) ServerSideEncryptionRules() GetBucketsBucketServerSideEncryptionRuleArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketServerSideEncryptionRule {
-		return v.ServerSideEncryptionRules
-	}).(GetBucketsBucketServerSideEncryptionRuleArrayOutput)
+func (o GetBucketsBucketOutput) ServerSideEncryptionRule() GetBucketsBucketServerSideEncryptionRuleOutput {
+	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketServerSideEncryptionRule { return v.ServerSideEncryptionRule }).(GetBucketsBucketServerSideEncryptionRuleOutput)
 }
 
 // (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
@@ -12071,13 +12069,13 @@ func (o GetBucketsBucketOutput) Tags() pulumi.StringMapOutput {
 }
 
 // If present , the versioning state has been set on the bucket. It contains the following attribute.
-func (o GetBucketsBucketOutput) Versionings() GetBucketsBucketVersioningArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketVersioning { return v.Versionings }).(GetBucketsBucketVersioningArrayOutput)
+func (o GetBucketsBucketOutput) Versioning() GetBucketsBucketVersioningOutput {
+	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketVersioning { return v.Versioning }).(GetBucketsBucketVersioningOutput)
 }
 
 // A list of one element containing configuration parameters used when the bucket is used as a website.
-func (o GetBucketsBucketOutput) Websites() GetBucketsBucketWebsiteArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucket) []GetBucketsBucketWebsite { return v.Websites }).(GetBucketsBucketWebsiteArrayOutput)
+func (o GetBucketsBucketOutput) Website() GetBucketsBucketWebsiteOutput {
+	return o.ApplyT(func(v GetBucketsBucket) GetBucketsBucketWebsite { return v.Website }).(GetBucketsBucketWebsiteOutput)
 }
 
 type GetBucketsBucketArrayOutput struct{ *pulumi.OutputState }
@@ -12237,7 +12235,7 @@ type GetBucketsBucketLifecycleRule struct {
 	// (Bool) Indicate whether the rule is enabled or not.
 	Enabled bool `pulumi:"enabled"`
 	// A list of one element containing expiration attributes of an object.
-	Expirations []GetBucketsBucketLifecycleRuleExpiration `pulumi:"expirations"`
+	Expiration GetBucketsBucketLifecycleRuleExpiration `pulumi:"expiration"`
 	// (String) Unique ID of the rule.
 	Id string `pulumi:"id"`
 	// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
@@ -12259,7 +12257,7 @@ type GetBucketsBucketLifecycleRuleArgs struct {
 	// (Bool) Indicate whether the rule is enabled or not.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// A list of one element containing expiration attributes of an object.
-	Expirations GetBucketsBucketLifecycleRuleExpirationArrayInput `pulumi:"expirations"`
+	Expiration GetBucketsBucketLifecycleRuleExpirationInput `pulumi:"expiration"`
 	// (String) Unique ID of the rule.
 	Id pulumi.StringInput `pulumi:"id"`
 	// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
@@ -12323,8 +12321,8 @@ func (o GetBucketsBucketLifecycleRuleOutput) Enabled() pulumi.BoolOutput {
 }
 
 // A list of one element containing expiration attributes of an object.
-func (o GetBucketsBucketLifecycleRuleOutput) Expirations() GetBucketsBucketLifecycleRuleExpirationArrayOutput {
-	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) []GetBucketsBucketLifecycleRuleExpiration { return v.Expirations }).(GetBucketsBucketLifecycleRuleExpirationArrayOutput)
+func (o GetBucketsBucketLifecycleRuleOutput) Expiration() GetBucketsBucketLifecycleRuleExpirationOutput {
+	return o.ApplyT(func(v GetBucketsBucketLifecycleRule) GetBucketsBucketLifecycleRuleExpiration { return v.Expiration }).(GetBucketsBucketLifecycleRuleExpirationOutput)
 }
 
 // (String) Unique ID of the rule.
@@ -12394,31 +12392,6 @@ func (i GetBucketsBucketLifecycleRuleExpirationArgs) ToGetBucketsBucketLifecycle
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketLifecycleRuleExpirationOutput)
 }
 
-// GetBucketsBucketLifecycleRuleExpirationArrayInput is an input type that accepts GetBucketsBucketLifecycleRuleExpirationArray and GetBucketsBucketLifecycleRuleExpirationArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketLifecycleRuleExpirationArrayInput` via:
-//
-//	GetBucketsBucketLifecycleRuleExpirationArray{ GetBucketsBucketLifecycleRuleExpirationArgs{...} }
-type GetBucketsBucketLifecycleRuleExpirationArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketLifecycleRuleExpirationArrayOutput() GetBucketsBucketLifecycleRuleExpirationArrayOutput
-	ToGetBucketsBucketLifecycleRuleExpirationArrayOutputWithContext(context.Context) GetBucketsBucketLifecycleRuleExpirationArrayOutput
-}
-
-type GetBucketsBucketLifecycleRuleExpirationArray []GetBucketsBucketLifecycleRuleExpirationInput
-
-func (GetBucketsBucketLifecycleRuleExpirationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketLifecycleRuleExpiration)(nil)).Elem()
-}
-
-func (i GetBucketsBucketLifecycleRuleExpirationArray) ToGetBucketsBucketLifecycleRuleExpirationArrayOutput() GetBucketsBucketLifecycleRuleExpirationArrayOutput {
-	return i.ToGetBucketsBucketLifecycleRuleExpirationArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketLifecycleRuleExpirationArray) ToGetBucketsBucketLifecycleRuleExpirationArrayOutputWithContext(ctx context.Context) GetBucketsBucketLifecycleRuleExpirationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketLifecycleRuleExpirationArrayOutput)
-}
-
 type GetBucketsBucketLifecycleRuleExpirationOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketLifecycleRuleExpirationOutput) ElementType() reflect.Type {
@@ -12441,26 +12414,6 @@ func (o GetBucketsBucketLifecycleRuleExpirationOutput) Date() pulumi.StringOutpu
 // (Int) Indicate the number of days after the last object update until the rules take effect.
 func (o GetBucketsBucketLifecycleRuleExpirationOutput) Days() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketsBucketLifecycleRuleExpiration) int { return v.Days }).(pulumi.IntOutput)
-}
-
-type GetBucketsBucketLifecycleRuleExpirationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketLifecycleRuleExpirationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketLifecycleRuleExpiration)(nil)).Elem()
-}
-
-func (o GetBucketsBucketLifecycleRuleExpirationArrayOutput) ToGetBucketsBucketLifecycleRuleExpirationArrayOutput() GetBucketsBucketLifecycleRuleExpirationArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketLifecycleRuleExpirationArrayOutput) ToGetBucketsBucketLifecycleRuleExpirationArrayOutputWithContext(ctx context.Context) GetBucketsBucketLifecycleRuleExpirationArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketLifecycleRuleExpirationArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketLifecycleRuleExpirationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketLifecycleRuleExpiration {
-		return vs[0].([]GetBucketsBucketLifecycleRuleExpiration)[vs[1].(int)]
-	}).(GetBucketsBucketLifecycleRuleExpirationOutput)
 }
 
 type GetBucketsBucketLogging struct {
@@ -12500,31 +12453,6 @@ func (i GetBucketsBucketLoggingArgs) ToGetBucketsBucketLoggingOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketLoggingOutput)
 }
 
-// GetBucketsBucketLoggingArrayInput is an input type that accepts GetBucketsBucketLoggingArray and GetBucketsBucketLoggingArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketLoggingArrayInput` via:
-//
-//	GetBucketsBucketLoggingArray{ GetBucketsBucketLoggingArgs{...} }
-type GetBucketsBucketLoggingArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketLoggingArrayOutput() GetBucketsBucketLoggingArrayOutput
-	ToGetBucketsBucketLoggingArrayOutputWithContext(context.Context) GetBucketsBucketLoggingArrayOutput
-}
-
-type GetBucketsBucketLoggingArray []GetBucketsBucketLoggingInput
-
-func (GetBucketsBucketLoggingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketLogging)(nil)).Elem()
-}
-
-func (i GetBucketsBucketLoggingArray) ToGetBucketsBucketLoggingArrayOutput() GetBucketsBucketLoggingArrayOutput {
-	return i.ToGetBucketsBucketLoggingArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketLoggingArray) ToGetBucketsBucketLoggingArrayOutputWithContext(ctx context.Context) GetBucketsBucketLoggingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketLoggingArrayOutput)
-}
-
 type GetBucketsBucketLoggingOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketLoggingOutput) ElementType() reflect.Type {
@@ -12547,26 +12475,6 @@ func (o GetBucketsBucketLoggingOutput) TargetBucket() pulumi.StringOutput {
 // (String) Prefix of the saved access log file paths.
 func (o GetBucketsBucketLoggingOutput) TargetPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketLogging) string { return v.TargetPrefix }).(pulumi.StringOutput)
-}
-
-type GetBucketsBucketLoggingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketLoggingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketLogging)(nil)).Elem()
-}
-
-func (o GetBucketsBucketLoggingArrayOutput) ToGetBucketsBucketLoggingArrayOutput() GetBucketsBucketLoggingArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketLoggingArrayOutput) ToGetBucketsBucketLoggingArrayOutputWithContext(ctx context.Context) GetBucketsBucketLoggingArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketLoggingArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketLoggingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketLogging {
-		return vs[0].([]GetBucketsBucketLogging)[vs[1].(int)]
-	}).(GetBucketsBucketLoggingOutput)
 }
 
 type GetBucketsBucketRefererConfig struct {
@@ -12606,31 +12514,6 @@ func (i GetBucketsBucketRefererConfigArgs) ToGetBucketsBucketRefererConfigOutput
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketRefererConfigOutput)
 }
 
-// GetBucketsBucketRefererConfigArrayInput is an input type that accepts GetBucketsBucketRefererConfigArray and GetBucketsBucketRefererConfigArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketRefererConfigArrayInput` via:
-//
-//	GetBucketsBucketRefererConfigArray{ GetBucketsBucketRefererConfigArgs{...} }
-type GetBucketsBucketRefererConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketRefererConfigArrayOutput() GetBucketsBucketRefererConfigArrayOutput
-	ToGetBucketsBucketRefererConfigArrayOutputWithContext(context.Context) GetBucketsBucketRefererConfigArrayOutput
-}
-
-type GetBucketsBucketRefererConfigArray []GetBucketsBucketRefererConfigInput
-
-func (GetBucketsBucketRefererConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketRefererConfig)(nil)).Elem()
-}
-
-func (i GetBucketsBucketRefererConfigArray) ToGetBucketsBucketRefererConfigArrayOutput() GetBucketsBucketRefererConfigArrayOutput {
-	return i.ToGetBucketsBucketRefererConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketRefererConfigArray) ToGetBucketsBucketRefererConfigArrayOutputWithContext(ctx context.Context) GetBucketsBucketRefererConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketRefererConfigArrayOutput)
-}
-
 type GetBucketsBucketRefererConfigOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketRefererConfigOutput) ElementType() reflect.Type {
@@ -12653,26 +12536,6 @@ func (o GetBucketsBucketRefererConfigOutput) AllowEmpty() pulumi.BoolOutput {
 // (List) Referer access whitelist.
 func (o GetBucketsBucketRefererConfigOutput) Referers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBucketsBucketRefererConfig) []string { return v.Referers }).(pulumi.StringArrayOutput)
-}
-
-type GetBucketsBucketRefererConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketRefererConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketRefererConfig)(nil)).Elem()
-}
-
-func (o GetBucketsBucketRefererConfigArrayOutput) ToGetBucketsBucketRefererConfigArrayOutput() GetBucketsBucketRefererConfigArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketRefererConfigArrayOutput) ToGetBucketsBucketRefererConfigArrayOutputWithContext(ctx context.Context) GetBucketsBucketRefererConfigArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketRefererConfigArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketRefererConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketRefererConfig {
-		return vs[0].([]GetBucketsBucketRefererConfig)[vs[1].(int)]
-	}).(GetBucketsBucketRefererConfigOutput)
 }
 
 type GetBucketsBucketServerSideEncryptionRule struct {
@@ -12712,31 +12575,6 @@ func (i GetBucketsBucketServerSideEncryptionRuleArgs) ToGetBucketsBucketServerSi
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketServerSideEncryptionRuleOutput)
 }
 
-// GetBucketsBucketServerSideEncryptionRuleArrayInput is an input type that accepts GetBucketsBucketServerSideEncryptionRuleArray and GetBucketsBucketServerSideEncryptionRuleArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketServerSideEncryptionRuleArrayInput` via:
-//
-//	GetBucketsBucketServerSideEncryptionRuleArray{ GetBucketsBucketServerSideEncryptionRuleArgs{...} }
-type GetBucketsBucketServerSideEncryptionRuleArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketServerSideEncryptionRuleArrayOutput() GetBucketsBucketServerSideEncryptionRuleArrayOutput
-	ToGetBucketsBucketServerSideEncryptionRuleArrayOutputWithContext(context.Context) GetBucketsBucketServerSideEncryptionRuleArrayOutput
-}
-
-type GetBucketsBucketServerSideEncryptionRuleArray []GetBucketsBucketServerSideEncryptionRuleInput
-
-func (GetBucketsBucketServerSideEncryptionRuleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketServerSideEncryptionRule)(nil)).Elem()
-}
-
-func (i GetBucketsBucketServerSideEncryptionRuleArray) ToGetBucketsBucketServerSideEncryptionRuleArrayOutput() GetBucketsBucketServerSideEncryptionRuleArrayOutput {
-	return i.ToGetBucketsBucketServerSideEncryptionRuleArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketServerSideEncryptionRuleArray) ToGetBucketsBucketServerSideEncryptionRuleArrayOutputWithContext(ctx context.Context) GetBucketsBucketServerSideEncryptionRuleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketServerSideEncryptionRuleArrayOutput)
-}
-
 type GetBucketsBucketServerSideEncryptionRuleOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketServerSideEncryptionRuleOutput) ElementType() reflect.Type {
@@ -12759,26 +12597,6 @@ func (o GetBucketsBucketServerSideEncryptionRuleOutput) KmsMasterKeyId() pulumi.
 // (String) The server-side encryption algorithm to use.
 func (o GetBucketsBucketServerSideEncryptionRuleOutput) SseAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketServerSideEncryptionRule) string { return v.SseAlgorithm }).(pulumi.StringOutput)
-}
-
-type GetBucketsBucketServerSideEncryptionRuleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketServerSideEncryptionRuleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketServerSideEncryptionRule)(nil)).Elem()
-}
-
-func (o GetBucketsBucketServerSideEncryptionRuleArrayOutput) ToGetBucketsBucketServerSideEncryptionRuleArrayOutput() GetBucketsBucketServerSideEncryptionRuleArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketServerSideEncryptionRuleArrayOutput) ToGetBucketsBucketServerSideEncryptionRuleArrayOutputWithContext(ctx context.Context) GetBucketsBucketServerSideEncryptionRuleArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketServerSideEncryptionRuleArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketServerSideEncryptionRuleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketServerSideEncryptionRule {
-		return vs[0].([]GetBucketsBucketServerSideEncryptionRule)[vs[1].(int)]
-	}).(GetBucketsBucketServerSideEncryptionRuleOutput)
 }
 
 type GetBucketsBucketVersioning struct {
@@ -12814,31 +12632,6 @@ func (i GetBucketsBucketVersioningArgs) ToGetBucketsBucketVersioningOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketVersioningOutput)
 }
 
-// GetBucketsBucketVersioningArrayInput is an input type that accepts GetBucketsBucketVersioningArray and GetBucketsBucketVersioningArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketVersioningArrayInput` via:
-//
-//	GetBucketsBucketVersioningArray{ GetBucketsBucketVersioningArgs{...} }
-type GetBucketsBucketVersioningArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketVersioningArrayOutput() GetBucketsBucketVersioningArrayOutput
-	ToGetBucketsBucketVersioningArrayOutputWithContext(context.Context) GetBucketsBucketVersioningArrayOutput
-}
-
-type GetBucketsBucketVersioningArray []GetBucketsBucketVersioningInput
-
-func (GetBucketsBucketVersioningArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketVersioning)(nil)).Elem()
-}
-
-func (i GetBucketsBucketVersioningArray) ToGetBucketsBucketVersioningArrayOutput() GetBucketsBucketVersioningArrayOutput {
-	return i.ToGetBucketsBucketVersioningArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketVersioningArray) ToGetBucketsBucketVersioningArrayOutputWithContext(ctx context.Context) GetBucketsBucketVersioningArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketVersioningArrayOutput)
-}
-
 type GetBucketsBucketVersioningOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketVersioningOutput) ElementType() reflect.Type {
@@ -12856,26 +12649,6 @@ func (o GetBucketsBucketVersioningOutput) ToGetBucketsBucketVersioningOutputWith
 // (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
 func (o GetBucketsBucketVersioningOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketVersioning) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type GetBucketsBucketVersioningArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketVersioningArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketVersioning)(nil)).Elem()
-}
-
-func (o GetBucketsBucketVersioningArrayOutput) ToGetBucketsBucketVersioningArrayOutput() GetBucketsBucketVersioningArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketVersioningArrayOutput) ToGetBucketsBucketVersioningArrayOutputWithContext(ctx context.Context) GetBucketsBucketVersioningArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketVersioningArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketVersioningOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketVersioning {
-		return vs[0].([]GetBucketsBucketVersioning)[vs[1].(int)]
-	}).(GetBucketsBucketVersioningOutput)
 }
 
 type GetBucketsBucketWebsite struct {
@@ -12915,31 +12688,6 @@ func (i GetBucketsBucketWebsiteArgs) ToGetBucketsBucketWebsiteOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketWebsiteOutput)
 }
 
-// GetBucketsBucketWebsiteArrayInput is an input type that accepts GetBucketsBucketWebsiteArray and GetBucketsBucketWebsiteArrayOutput values.
-// You can construct a concrete instance of `GetBucketsBucketWebsiteArrayInput` via:
-//
-//	GetBucketsBucketWebsiteArray{ GetBucketsBucketWebsiteArgs{...} }
-type GetBucketsBucketWebsiteArrayInput interface {
-	pulumi.Input
-
-	ToGetBucketsBucketWebsiteArrayOutput() GetBucketsBucketWebsiteArrayOutput
-	ToGetBucketsBucketWebsiteArrayOutputWithContext(context.Context) GetBucketsBucketWebsiteArrayOutput
-}
-
-type GetBucketsBucketWebsiteArray []GetBucketsBucketWebsiteInput
-
-func (GetBucketsBucketWebsiteArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketWebsite)(nil)).Elem()
-}
-
-func (i GetBucketsBucketWebsiteArray) ToGetBucketsBucketWebsiteArrayOutput() GetBucketsBucketWebsiteArrayOutput {
-	return i.ToGetBucketsBucketWebsiteArrayOutputWithContext(context.Background())
-}
-
-func (i GetBucketsBucketWebsiteArray) ToGetBucketsBucketWebsiteArrayOutputWithContext(ctx context.Context) GetBucketsBucketWebsiteArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetBucketsBucketWebsiteArrayOutput)
-}
-
 type GetBucketsBucketWebsiteOutput struct{ *pulumi.OutputState }
 
 func (GetBucketsBucketWebsiteOutput) ElementType() reflect.Type {
@@ -12962,26 +12710,6 @@ func (o GetBucketsBucketWebsiteOutput) ErrorDocument() pulumi.StringOutput {
 // (String) Key of the HTML document containing the home page.
 func (o GetBucketsBucketWebsiteOutput) IndexDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketsBucketWebsite) string { return v.IndexDocument }).(pulumi.StringOutput)
-}
-
-type GetBucketsBucketWebsiteArrayOutput struct{ *pulumi.OutputState }
-
-func (GetBucketsBucketWebsiteArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetBucketsBucketWebsite)(nil)).Elem()
-}
-
-func (o GetBucketsBucketWebsiteArrayOutput) ToGetBucketsBucketWebsiteArrayOutput() GetBucketsBucketWebsiteArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketWebsiteArrayOutput) ToGetBucketsBucketWebsiteArrayOutputWithContext(ctx context.Context) GetBucketsBucketWebsiteArrayOutput {
-	return o
-}
-
-func (o GetBucketsBucketWebsiteArrayOutput) Index(i pulumi.IntInput) GetBucketsBucketWebsiteOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketsBucketWebsite {
-		return vs[0].([]GetBucketsBucketWebsite)[vs[1].(int)]
-	}).(GetBucketsBucketWebsiteOutput)
 }
 
 type GetInstanceAttachmentsAttachment struct {
@@ -13947,17 +13675,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLifecycleRuleInput)(nil)).Elem(), GetBucketsBucketLifecycleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLifecycleRuleArrayInput)(nil)).Elem(), GetBucketsBucketLifecycleRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLifecycleRuleExpirationInput)(nil)).Elem(), GetBucketsBucketLifecycleRuleExpirationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLifecycleRuleExpirationArrayInput)(nil)).Elem(), GetBucketsBucketLifecycleRuleExpirationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLoggingInput)(nil)).Elem(), GetBucketsBucketLoggingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketLoggingArrayInput)(nil)).Elem(), GetBucketsBucketLoggingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketRefererConfigInput)(nil)).Elem(), GetBucketsBucketRefererConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketRefererConfigArrayInput)(nil)).Elem(), GetBucketsBucketRefererConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketServerSideEncryptionRuleInput)(nil)).Elem(), GetBucketsBucketServerSideEncryptionRuleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketServerSideEncryptionRuleArrayInput)(nil)).Elem(), GetBucketsBucketServerSideEncryptionRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketVersioningInput)(nil)).Elem(), GetBucketsBucketVersioningArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketVersioningArrayInput)(nil)).Elem(), GetBucketsBucketVersioningArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketWebsiteInput)(nil)).Elem(), GetBucketsBucketWebsiteArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketWebsiteArrayInput)(nil)).Elem(), GetBucketsBucketWebsiteArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceAttachmentsAttachmentInput)(nil)).Elem(), GetInstanceAttachmentsAttachmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceAttachmentsAttachmentArrayInput)(nil)).Elem(), GetInstanceAttachmentsAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
@@ -14127,17 +13849,11 @@ func init() {
 	pulumi.RegisterOutputType(GetBucketsBucketLifecycleRuleOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketLifecycleRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketLifecycleRuleExpirationOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketLifecycleRuleExpirationArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketLoggingOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketLoggingArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketRefererConfigOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketRefererConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketServerSideEncryptionRuleOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketServerSideEncryptionRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketVersioningOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketVersioningArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketWebsiteOutput{})
-	pulumi.RegisterOutputType(GetBucketsBucketWebsiteArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceAttachmentsAttachmentOutput{})
 	pulumi.RegisterOutputType(GetInstanceAttachmentsAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})

@@ -44,7 +44,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.alb.Listener;
  * import com.pulumi.alicloud.alb.ListenerArgs;
- * import com.pulumi.alicloud.alb.inputs.ListenerCertificateArgs;
+ * import com.pulumi.alicloud.alb.inputs.ListenerCertificatesArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var default_ = new Listener("default", ListenerArgs.builder()
- *             .certificates(ListenerCertificateArgs.builder()
+ *             .certificates(ListenerCertificatesArgs.builder()
  *                 .certificateId(defaultAlicloudSslCertificatesServiceCertificateValidation.get("certIdentifier"))
  *                 .build())
  *             .build());

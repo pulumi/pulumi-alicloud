@@ -4371,17 +4371,17 @@ class GetBucketsBucketResult(dict):
                  intranet_endpoint: _builtins.str,
                  lifecycle_rules: Sequence['outputs.GetBucketsBucketLifecycleRuleResult'],
                  location: _builtins.str,
-                 loggings: Sequence['outputs.GetBucketsBucketLoggingResult'],
+                 logging: 'outputs.GetBucketsBucketLoggingResult',
                  name: _builtins.str,
                  owner: _builtins.str,
                  policy: _builtins.str,
                  redundancy_type: _builtins.str,
-                 referer_configs: Sequence['outputs.GetBucketsBucketRefererConfigResult'],
-                 server_side_encryption_rules: Sequence['outputs.GetBucketsBucketServerSideEncryptionRuleResult'],
+                 referer_config: 'outputs.GetBucketsBucketRefererConfigResult',
+                 server_side_encryption_rule: 'outputs.GetBucketsBucketServerSideEncryptionRuleResult',
                  storage_class: _builtins.str,
                  tags: Mapping[str, _builtins.str],
-                 versionings: Sequence['outputs.GetBucketsBucketVersioningResult'],
-                 websites: Sequence['outputs.GetBucketsBucketWebsiteResult']):
+                 versioning: 'outputs.GetBucketsBucketVersioningResult',
+                 website: 'outputs.GetBucketsBucketWebsiteResult'):
         """
         :param _builtins.str acl: (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
         :param Sequence['GetBucketsBucketCorsRuleArgs'] cors_rules: A list of CORS rule configurations.
@@ -4390,17 +4390,17 @@ class GetBucketsBucketResult(dict):
         :param _builtins.str intranet_endpoint: (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
         :param Sequence['GetBucketsBucketLifecycleRuleArgs'] lifecycle_rules: A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
         :param _builtins.str location: (String) Region of the data center where the bucket is located.
-        :param Sequence['GetBucketsBucketLoggingArgs'] loggings: A list of one element containing configuration parameters used for storing access log information.
+        :param 'GetBucketsBucketLoggingArgs' logging: A list of one element containing configuration parameters used for storing access log information.
         :param _builtins.str name: (String) Bucket name.
         :param _builtins.str owner: (String) Bucket owner.
         :param _builtins.str policy: (String) The policies configured for a specified bucket.
         :param _builtins.str redundancy_type: (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
-        :param Sequence['GetBucketsBucketRefererConfigArgs'] referer_configs: A list of one element containing referer configuration.
-        :param Sequence['GetBucketsBucketServerSideEncryptionRuleArgs'] server_side_encryption_rules: A configuration of default encryption for a bucket.
+        :param 'GetBucketsBucketRefererConfigArgs' referer_config: A list of one element containing referer configuration.
+        :param 'GetBucketsBucketServerSideEncryptionRuleArgs' server_side_encryption_rule: A configuration of default encryption for a bucket.
         :param _builtins.str storage_class: (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags.
-        :param Sequence['GetBucketsBucketVersioningArgs'] versionings: If present , the versioning state has been set on the bucket. It contains the following attribute.
-        :param Sequence['GetBucketsBucketWebsiteArgs'] websites: A list of one element containing configuration parameters used when the bucket is used as a website.
+        :param 'GetBucketsBucketVersioningArgs' versioning: If present , the versioning state has been set on the bucket. It contains the following attribute.
+        :param 'GetBucketsBucketWebsiteArgs' website: A list of one element containing configuration parameters used when the bucket is used as a website.
         """
         pulumi.set(__self__, "acl", acl)
         pulumi.set(__self__, "cors_rules", cors_rules)
@@ -4409,17 +4409,17 @@ class GetBucketsBucketResult(dict):
         pulumi.set(__self__, "intranet_endpoint", intranet_endpoint)
         pulumi.set(__self__, "lifecycle_rules", lifecycle_rules)
         pulumi.set(__self__, "location", location)
-        pulumi.set(__self__, "loggings", loggings)
+        pulumi.set(__self__, "logging", logging)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "owner", owner)
         pulumi.set(__self__, "policy", policy)
         pulumi.set(__self__, "redundancy_type", redundancy_type)
-        pulumi.set(__self__, "referer_configs", referer_configs)
-        pulumi.set(__self__, "server_side_encryption_rules", server_side_encryption_rules)
+        pulumi.set(__self__, "referer_config", referer_config)
+        pulumi.set(__self__, "server_side_encryption_rule", server_side_encryption_rule)
         pulumi.set(__self__, "storage_class", storage_class)
         pulumi.set(__self__, "tags", tags)
-        pulumi.set(__self__, "versionings", versionings)
-        pulumi.set(__self__, "websites", websites)
+        pulumi.set(__self__, "versioning", versioning)
+        pulumi.set(__self__, "website", website)
 
     @_builtins.property
     @pulumi.getter
@@ -4479,11 +4479,11 @@ class GetBucketsBucketResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def loggings(self) -> Sequence['outputs.GetBucketsBucketLoggingResult']:
+    def logging(self) -> 'outputs.GetBucketsBucketLoggingResult':
         """
         A list of one element containing configuration parameters used for storing access log information.
         """
-        return pulumi.get(self, "loggings")
+        return pulumi.get(self, "logging")
 
     @_builtins.property
     @pulumi.getter
@@ -4518,20 +4518,20 @@ class GetBucketsBucketResult(dict):
         return pulumi.get(self, "redundancy_type")
 
     @_builtins.property
-    @pulumi.getter(name="refererConfigs")
-    def referer_configs(self) -> Sequence['outputs.GetBucketsBucketRefererConfigResult']:
+    @pulumi.getter(name="refererConfig")
+    def referer_config(self) -> 'outputs.GetBucketsBucketRefererConfigResult':
         """
         A list of one element containing referer configuration.
         """
-        return pulumi.get(self, "referer_configs")
+        return pulumi.get(self, "referer_config")
 
     @_builtins.property
-    @pulumi.getter(name="serverSideEncryptionRules")
-    def server_side_encryption_rules(self) -> Sequence['outputs.GetBucketsBucketServerSideEncryptionRuleResult']:
+    @pulumi.getter(name="serverSideEncryptionRule")
+    def server_side_encryption_rule(self) -> 'outputs.GetBucketsBucketServerSideEncryptionRuleResult':
         """
         A configuration of default encryption for a bucket.
         """
-        return pulumi.get(self, "server_side_encryption_rules")
+        return pulumi.get(self, "server_side_encryption_rule")
 
     @_builtins.property
     @pulumi.getter(name="storageClass")
@@ -4551,19 +4551,19 @@ class GetBucketsBucketResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def versionings(self) -> Sequence['outputs.GetBucketsBucketVersioningResult']:
+    def versioning(self) -> 'outputs.GetBucketsBucketVersioningResult':
         """
         If present , the versioning state has been set on the bucket. It contains the following attribute.
         """
-        return pulumi.get(self, "versionings")
+        return pulumi.get(self, "versioning")
 
     @_builtins.property
     @pulumi.getter
-    def websites(self) -> Sequence['outputs.GetBucketsBucketWebsiteResult']:
+    def website(self) -> 'outputs.GetBucketsBucketWebsiteResult':
         """
         A list of one element containing configuration parameters used when the bucket is used as a website.
         """
-        return pulumi.get(self, "websites")
+        return pulumi.get(self, "website")
 
 
 @pulumi.output_type
@@ -4632,17 +4632,17 @@ class GetBucketsBucketCorsRuleResult(dict):
 class GetBucketsBucketLifecycleRuleResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 expirations: Sequence['outputs.GetBucketsBucketLifecycleRuleExpirationResult'],
+                 expiration: 'outputs.GetBucketsBucketLifecycleRuleExpirationResult',
                  id: _builtins.str,
                  prefix: _builtins.str):
         """
         :param _builtins.bool enabled: (Bool) Indicate whether the rule is enabled or not.
-        :param Sequence['GetBucketsBucketLifecycleRuleExpirationArgs'] expirations: A list of one element containing expiration attributes of an object.
+        :param 'GetBucketsBucketLifecycleRuleExpirationArgs' expiration: A list of one element containing expiration attributes of an object.
         :param _builtins.str id: (String) Unique ID of the rule.
         :param _builtins.str prefix: (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "expirations", expirations)
+        pulumi.set(__self__, "expiration", expiration)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "prefix", prefix)
 
@@ -4656,11 +4656,11 @@ class GetBucketsBucketLifecycleRuleResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def expirations(self) -> Sequence['outputs.GetBucketsBucketLifecycleRuleExpirationResult']:
+    def expiration(self) -> 'outputs.GetBucketsBucketLifecycleRuleExpirationResult':
         """
         A list of one element containing expiration attributes of an object.
         """
-        return pulumi.get(self, "expirations")
+        return pulumi.get(self, "expiration")
 
     @_builtins.property
     @pulumi.getter

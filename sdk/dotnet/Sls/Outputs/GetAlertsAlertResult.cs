@@ -20,7 +20,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Detailed configuration of alarm monitoring rules
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationResult> Configurations;
+        public readonly Outputs.GetAlertsAlertConfigurationResult Configuration;
         /// <summary>
         /// (String) Compatible fields, set to empty strings.
         /// </summary>
@@ -36,13 +36,13 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Check the frequency-dependent configuration
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertScheduleResult> Schedules;
+        public readonly Outputs.GetAlertsAlertScheduleResult Schedule;
 
         [OutputConstructor]
         private GetAlertsAlertResult(
             string alertName,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationResult> configurations,
+            Outputs.GetAlertsAlertConfigurationResult configuration,
 
             string description,
 
@@ -50,14 +50,14 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string id,
 
-            ImmutableArray<Outputs.GetAlertsAlertScheduleResult> schedules)
+            Outputs.GetAlertsAlertScheduleResult schedule)
         {
             AlertName = alertName;
-            Configurations = configurations;
+            Configuration = configuration;
             Description = description;
             DisplayName = displayName;
             Id = id;
-            Schedules = schedules;
+            Schedule = schedule;
         }
     }
 }

@@ -69,7 +69,7 @@ class InstanceArgs:
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]] = None,
+                 network_interfaces: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -213,7 +213,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input['InstanceNetworkInterfacesArgs'] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
                
                > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
@@ -1134,14 +1134,14 @@ class InstanceArgs:
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]:
+    def network_interfaces(self) -> pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """
         return pulumi.get(self, "network_interfaces")
 
     @network_interfaces.setter
-    def network_interfaces(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]):
+    def network_interfaces(self, value: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]):
         pulumi.set(self, "network_interfaces", value)
 
     @_builtins.property
@@ -1741,7 +1741,7 @@ class _InstanceState:
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]] = None,
+                 network_interfaces: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  os_name: pulumi.Input[Optional[_builtins.str]] = None,
                  os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1896,7 +1896,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input['InstanceNetworkInterfacesArgs'] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
                
                > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
@@ -2905,14 +2905,14 @@ class _InstanceState:
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]:
+    def network_interfaces(self) -> pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """
         return pulumi.get(self, "network_interfaces")
 
     @network_interfaces.setter
-    def network_interfaces(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]):
+    def network_interfaces(self, value: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]):
         pulumi.set(self, "network_interfaces", value)
 
     @_builtins.property
@@ -3582,7 +3582,7 @@ class Instance(pulumi.CustomResource):
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
+                 network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3806,7 +3806,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
                
                > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
@@ -4056,7 +4056,7 @@ class Instance(pulumi.CustomResource):
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
+                 network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -4271,7 +4271,7 @@ class Instance(pulumi.CustomResource):
             network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
             network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
             network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
+            network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
             operator_type: pulumi.Input[Optional[_builtins.str]] = None,
             os_name: pulumi.Input[Optional[_builtins.str]] = None,
             os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4430,7 +4430,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
                
                > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
@@ -4699,7 +4699,7 @@ class Instance(pulumi.CustomResource):
             network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
             network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
             network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
+            network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
             operator_type: pulumi.Input[Optional[_builtins.str]] = None,
             os_name: pulumi.Input[Optional[_builtins.str]] = None,
             os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5329,7 +5329,7 @@ class Instance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Output[Sequence['outputs.InstanceNetworkInterface']]:
+    def network_interfaces(self) -> pulumi.Output['outputs.InstanceNetworkInterfaces']:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """

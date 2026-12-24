@@ -97,6 +97,11 @@ utilities.lazyLoad(exports, ["PolarDbExtension"], () => require("./polarDbExtens
 export * from "./provider";
 import { Provider } from "./provider";
 
+export { StarRocksInstanceArgs, StarRocksInstanceState } from "./starRocksInstance";
+export type StarRocksInstance = import("./starRocksInstance").StarRocksInstance;
+export const StarRocksInstance: typeof import("./starRocksInstance").StarRocksInstance = null as any;
+utilities.lazyLoad(exports, ["StarRocksInstance"], () => require("./starRocksInstance"));
+
 
 // Export sub-modules:
 import * as ackone from "./ackone";
@@ -141,6 +146,7 @@ import * as cloudstoragegateway from "./cloudstoragegateway";
 import * as cms from "./cms";
 import * as compute from "./compute";
 import * as config from "./config";
+import * as configaggregate from "./configaggregate";
 import * as cr from "./cr";
 import * as cs from "./cs";
 import * as das from "./das";
@@ -246,6 +252,7 @@ import * as sms from "./sms";
 import * as sslcertificatesservice from "./sslcertificatesservice";
 import * as sslcertificatesservicecertificate from "./sslcertificatesservicecertificate";
 import * as sslcertificatesserviceinstance from "./sslcertificatesserviceinstance";
+import * as sslcertificatesservicepca from "./sslcertificatesservicepca";
 import * as sslcertificatesservicepcacert from "./sslcertificatesservicepcacert";
 import * as sslcertificatesservicepcacertificate from "./sslcertificatesservicepcacertificate";
 import * as starrocks from "./starrocks";
@@ -304,6 +311,7 @@ export {
     cms,
     compute,
     config,
+    configaggregate,
     cr,
     cs,
     das,
@@ -409,6 +417,7 @@ export {
     sslcertificatesservice,
     sslcertificatesservicecertificate,
     sslcertificatesserviceinstance,
+    sslcertificatesservicepca,
     sslcertificatesservicepcacert,
     sslcertificatesservicepcacertificate,
     starrocks,
@@ -441,6 +450,8 @@ const _module = {
                 return new OpenApiExplorerApiMcpServer(name, <any>undefined, { urn })
             case "alicloud:index/polarDbExtension:PolarDbExtension":
                 return new PolarDbExtension(name, <any>undefined, { urn })
+            case "alicloud:index/starRocksInstance:StarRocksInstance":
+                return new StarRocksInstance(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -452,6 +463,7 @@ pulumi.runtime.registerResourceModule("alicloud", "index/mscSubSubscription", _m
 pulumi.runtime.registerResourceModule("alicloud", "index/mscSubWebhook", _module)
 pulumi.runtime.registerResourceModule("alicloud", "index/openApiExplorerApiMcpServer", _module)
 pulumi.runtime.registerResourceModule("alicloud", "index/polarDbExtension", _module)
+pulumi.runtime.registerResourceModule("alicloud", "index/starRocksInstance", _module)
 pulumi.runtime.registerResourcePackage("alicloud", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

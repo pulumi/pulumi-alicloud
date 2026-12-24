@@ -190,7 +190,7 @@ type ServerlessKubernetes struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources pulumi.StringArrayOutput `pulumi:"retainResources"`
 	// Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas ServerlessKubernetesRrsaMetadataArrayOutput `pulumi:"rrsaMetadatas"`
+	RrsaMetadata ServerlessKubernetesRrsaMetadataOutput `pulumi:"rrsaMetadata"`
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
 	// CIDR block of the service network. The specified CIDR block cannot overlap with that of the VPC or those of the ACK clusters that are deployed in the VPC. The CIDR block cannot be modified after the cluster is created.
@@ -316,7 +316,7 @@ type serverlessKubernetesState struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources []string `pulumi:"retainResources"`
 	// Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas []ServerlessKubernetesRrsaMetadata `pulumi:"rrsaMetadatas"`
+	RrsaMetadata *ServerlessKubernetesRrsaMetadata `pulumi:"rrsaMetadata"`
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// CIDR block of the service network. The specified CIDR block cannot overlap with that of the VPC or those of the ACK clusters that are deployed in the VPC. The CIDR block cannot be modified after the cluster is created.
@@ -413,7 +413,7 @@ type ServerlessKubernetesState struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources pulumi.StringArrayInput
 	// Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas ServerlessKubernetesRrsaMetadataArrayInput
+	RrsaMetadata ServerlessKubernetesRrsaMetadataPtrInput
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	SecurityGroupId pulumi.StringPtrInput
 	// CIDR block of the service network. The specified CIDR block cannot overlap with that of the VPC or those of the ACK clusters that are deployed in the VPC. The CIDR block cannot be modified after the cluster is created.
@@ -866,8 +866,8 @@ func (o ServerlessKubernetesOutput) RetainResources() pulumi.StringArrayOutput {
 }
 
 // Nested attribute containing RRSA related data for your cluster.
-func (o ServerlessKubernetesOutput) RrsaMetadatas() ServerlessKubernetesRrsaMetadataArrayOutput {
-	return o.ApplyT(func(v *ServerlessKubernetes) ServerlessKubernetesRrsaMetadataArrayOutput { return v.RrsaMetadatas }).(ServerlessKubernetesRrsaMetadataArrayOutput)
+func (o ServerlessKubernetesOutput) RrsaMetadata() ServerlessKubernetesRrsaMetadataOutput {
+	return o.ApplyT(func(v *ServerlessKubernetes) ServerlessKubernetesRrsaMetadataOutput { return v.RrsaMetadata }).(ServerlessKubernetesRrsaMetadataOutput)
 }
 
 // The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.

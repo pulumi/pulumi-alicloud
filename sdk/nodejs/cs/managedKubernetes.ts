@@ -606,7 +606,7 @@ export class ManagedKubernetes extends pulumi.CustomResource {
     /**
      * (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      */
-    declare public /*out*/ readonly rrsaMetadatas: pulumi.Output<outputs.cs.ManagedKubernetesRrsaMetadata[]>;
+    declare public /*out*/ readonly rrsaMetadata: pulumi.Output<outputs.cs.ManagedKubernetesRrsaMetadata>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      *
@@ -756,7 +756,7 @@ export class ManagedKubernetes extends pulumi.CustomResource {
             resourceInputs["proxyMode"] = state?.proxyMode;
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["retainResources"] = state?.retainResources;
-            resourceInputs["rrsaMetadatas"] = state?.rrsaMetadatas;
+            resourceInputs["rrsaMetadata"] = state?.rrsaMetadata;
             resourceInputs["securityGroupId"] = state?.securityGroupId;
             resourceInputs["serviceAccountIssuer"] = state?.serviceAccountIssuer;
             resourceInputs["serviceCidr"] = state?.serviceCidr;
@@ -829,7 +829,7 @@ export class ManagedKubernetes extends pulumi.CustomResource {
             resourceInputs["certificateAuthorities"] = undefined /*out*/;
             resourceInputs["connections"] = undefined /*out*/;
             resourceInputs["natGatewayId"] = undefined /*out*/;
-            resourceInputs["rrsaMetadatas"] = undefined /*out*/;
+            resourceInputs["rrsaMetadata"] = undefined /*out*/;
             resourceInputs["slbId"] = undefined /*out*/;
             resourceInputs["slbInternet"] = undefined /*out*/;
             resourceInputs["slbIntranet"] = undefined /*out*/;
@@ -1023,7 +1023,7 @@ export interface ManagedKubernetesState {
     /**
      * (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      */
-    rrsaMetadatas?: pulumi.Input<pulumi.Input<inputs.cs.ManagedKubernetesRrsaMetadata>[] | undefined>;
+    rrsaMetadata?: pulumi.Input<inputs.cs.ManagedKubernetesRrsaMetadata | undefined>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      *

@@ -27,7 +27,7 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
      * @return Function custom health check configuration.
      * 
      */
-    private List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs;
+    private GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig;
     /**
      * @return (Int) The listening port of the HTTP Server.
      * 
@@ -53,8 +53,8 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
      * @return Function custom health check configuration.
      * 
      */
-    public List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs() {
-        return this.healthCheckConfigs;
+    public GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig() {
+        return this.healthCheckConfig;
     }
     /**
      * @return (Int) The listening port of the HTTP Server.
@@ -75,14 +75,14 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
     public static final class Builder {
         private List<String> args;
         private List<String> commands;
-        private List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs;
+        private GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig;
         private Integer port;
         public Builder() {}
         public Builder(GetV3FunctionsFunctionCustomRuntimeConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.args = defaults.args;
     	      this.commands = defaults.commands;
-    	      this.healthCheckConfigs = defaults.healthCheckConfigs;
+    	      this.healthCheckConfig = defaults.healthCheckConfig;
     	      this.port = defaults.port;
         }
 
@@ -109,15 +109,12 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
             return commands(List.of(commands));
         }
         @CustomType.Setter
-        public Builder healthCheckConfigs(List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs) {
-            if (healthCheckConfigs == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomRuntimeConfig", "healthCheckConfigs");
+        public Builder healthCheckConfig(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig) {
+            if (healthCheckConfig == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomRuntimeConfig", "healthCheckConfig");
             }
-            this.healthCheckConfigs = healthCheckConfigs;
+            this.healthCheckConfig = healthCheckConfig;
             return this;
-        }
-        public Builder healthCheckConfigs(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig... healthCheckConfigs) {
-            return healthCheckConfigs(List.of(healthCheckConfigs));
         }
         @CustomType.Setter
         public Builder port(Integer port) {
@@ -131,7 +128,7 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
             final var _resultValue = new GetV3FunctionsFunctionCustomRuntimeConfig();
             _resultValue.args = args;
             _resultValue.commands = commands;
-            _resultValue.healthCheckConfigs = healthCheckConfigs;
+            _resultValue.healthCheckConfig = healthCheckConfig;
             _resultValue.port = port;
             return _resultValue;
         }

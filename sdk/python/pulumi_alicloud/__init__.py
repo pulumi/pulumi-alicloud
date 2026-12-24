@@ -25,6 +25,7 @@ from .msc_sub_webhook import *
 from .open_api_explorer_api_mcp_server import *
 from .polar_db_extension import *
 from .provider import *
+from .star_rocks_instance import *
 from ._inputs import *
 from . import outputs
 
@@ -114,6 +115,8 @@ if typing.TYPE_CHECKING:
     compute = __compute
     import pulumi_alicloud.config as __config
     config = __config
+    import pulumi_alicloud.configaggregate as __configaggregate
+    configaggregate = __configaggregate
     import pulumi_alicloud.cr as __cr
     cr = __cr
     import pulumi_alicloud.cs as __cs
@@ -324,6 +327,8 @@ if typing.TYPE_CHECKING:
     sslcertificatesservicecertificate = __sslcertificatesservicecertificate
     import pulumi_alicloud.sslcertificatesserviceinstance as __sslcertificatesserviceinstance
     sslcertificatesserviceinstance = __sslcertificatesserviceinstance
+    import pulumi_alicloud.sslcertificatesservicepca as __sslcertificatesservicepca
+    sslcertificatesservicepca = __sslcertificatesservicepca
     import pulumi_alicloud.sslcertificatesservicepcacert as __sslcertificatesservicepcacert
     sslcertificatesservicepcacert = __sslcertificatesservicepcacert
     import pulumi_alicloud.sslcertificatesservicepcacertificate as __sslcertificatesservicepcacertificate
@@ -393,6 +398,7 @@ else:
     cms = _utilities.lazy_import('pulumi_alicloud.cms')
     compute = _utilities.lazy_import('pulumi_alicloud.compute')
     config = _utilities.lazy_import('pulumi_alicloud.config')
+    configaggregate = _utilities.lazy_import('pulumi_alicloud.configaggregate')
     cr = _utilities.lazy_import('pulumi_alicloud.cr')
     cs = _utilities.lazy_import('pulumi_alicloud.cs')
     das = _utilities.lazy_import('pulumi_alicloud.das')
@@ -498,6 +504,7 @@ else:
     sslcertificatesservice = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservice')
     sslcertificatesservicecertificate = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicecertificate')
     sslcertificatesserviceinstance = _utilities.lazy_import('pulumi_alicloud.sslcertificatesserviceinstance')
+    sslcertificatesservicepca = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepca')
     sslcertificatesservicepcacert = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepcacert')
     sslcertificatesservicepcacertificate = _utilities.lazy_import('pulumi_alicloud.sslcertificatesservicepcacertificate')
     starrocks = _utilities.lazy_import('pulumi_alicloud.starrocks')
@@ -2961,6 +2968,22 @@ _utilities.register(
   "fqn": "pulumi_alicloud.compute",
   "classes": {
    "alicloud:compute/nestServiceInstance:NestServiceInstance": "NestServiceInstance"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "config/reportTemplate",
+  "fqn": "pulumi_alicloud.config",
+  "classes": {
+   "alicloud:config/reportTemplate:ReportTemplate": "ReportTemplate"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "configaggregate/remediation",
+  "fqn": "pulumi_alicloud.configaggregate",
+  "classes": {
+   "alicloud:configaggregate/remediation:Remediation": "Remediation"
   }
  },
  {
@@ -6637,6 +6660,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "index/starRocksInstance",
+  "fqn": "pulumi_alicloud",
+  "classes": {
+   "alicloud:index/starRocksInstance:StarRocksInstance": "StarRocksInstance"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "iot/deviceGroup",
   "fqn": "pulumi_alicloud.iot",
   "classes": {
@@ -9173,10 +9204,26 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "rocketmq/clientUser",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/clientUser:ClientUser": "ClientUser"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "rocketmq/consumerGroup",
   "fqn": "pulumi_alicloud.rocketmq",
   "classes": {
    "alicloud:rocketmq/consumerGroup:ConsumerGroup": "ConsumerGroup"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "rocketmq/dnatEntry",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/dnatEntry:DnatEntry": "DnatEntry"
   }
  },
  {
@@ -9197,6 +9244,30 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "rocketmq/qos",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/qos:Qos": "Qos"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "rocketmq/qosCar",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/qosCar:QosCar": "QosCar"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "rocketmq/qosPolicy",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/qosPolicy:QosPolicy": "QosPolicy"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "rocketmq/rocketMQInstance",
   "fqn": "pulumi_alicloud.rocketmq",
   "classes": {
@@ -9209,6 +9280,14 @@ _utilities.register(
   "fqn": "pulumi_alicloud.rocketmq",
   "classes": {
    "alicloud:rocketmq/rocketMQTopic:RocketMQTopic": "RocketMQTopic"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "rocketmq/snatEntry",
+  "fqn": "pulumi_alicloud.rocketmq",
+  "classes": {
+   "alicloud:rocketmq/snatEntry:SnatEntry": "SnatEntry"
   }
  },
  {
@@ -9909,6 +9988,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "sslcertificatesservice/pcaCertificate",
+  "fqn": "pulumi_alicloud.sslcertificatesservice",
+  "classes": {
+   "alicloud:sslcertificatesservice/pcaCertificate:PcaCertificate": "PcaCertificate"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "sslcertificatesservicecertificate/apply",
   "fqn": "pulumi_alicloud.sslcertificatesservicecertificate",
   "classes": {
@@ -9941,6 +10028,22 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "sslcertificatesservicepca/cert",
+  "fqn": "pulumi_alicloud.sslcertificatesservicepca",
+  "classes": {
+   "alicloud:sslcertificatesservicepca/cert:Cert": "Cert"
+  }
+ },
+ {
+  "pkg": "alicloud",
+  "mod": "sslcertificatesservicepca/certificate",
+  "fqn": "pulumi_alicloud.sslcertificatesservicepca",
+  "classes": {
+   "alicloud:sslcertificatesservicepca/certificate:Certificate": "Certificate"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "sslcertificatesservicepcacert/sslCertificatesServicePcaCert",
   "fqn": "pulumi_alicloud.sslcertificatesservicepcacert",
   "classes": {
@@ -9953,14 +10056,6 @@ _utilities.register(
   "fqn": "pulumi_alicloud.sslcertificatesservicepcacert",
   "classes": {
    "alicloud:sslcertificatesservicepcacert/sync:Sync": "Sync"
-  }
- },
- {
-  "pkg": "alicloud",
-  "mod": "sslcertificatesservicepcacertificate/sslCertificatesServicePcaCertificate",
-  "fqn": "pulumi_alicloud.sslcertificatesservicepcacertificate",
-  "classes": {
-   "alicloud:sslcertificatesservicepcacertificate/sslCertificatesServicePcaCertificate:SslCertificatesServicePcaCertificate": "SslCertificatesServicePcaCertificate"
   }
  },
  {

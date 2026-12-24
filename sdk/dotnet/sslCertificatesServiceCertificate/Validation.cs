@@ -105,12 +105,9 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     /// {
     ///     var @default = new AliCloud.Alb.Listener("default", new()
     ///     {
-    ///         Certificates = new[]
+    ///         Certificates = new AliCloud.Alb.Inputs.ListenerCertificatesArgs
     ///         {
-    ///             new AliCloud.Alb.Inputs.ListenerCertificateArgs
-    ///             {
-    ///                 CertificateId = defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier,
-    ///             },
+    ///             CertificateId = defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier,
     ///         },
     ///     });
     /// 

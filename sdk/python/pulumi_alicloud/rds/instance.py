@@ -85,7 +85,7 @@ class InstanceArgs:
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional['InstanceServerlessConfigArgs']] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]] = None,
                  sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
                  sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -333,7 +333,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] server_key: The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
                
                > **NOTE:** From version 1.231.0, `server_key` start support `MySQL` engine.
-        :param pulumi.Input['InstanceServerlessConfigArgs'] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         :param pulumi.Input[_builtins.int] sql_collector_config_value: The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
                
                > **NOTE:** This parameter takes effect when sql_collector_status is set to Enabled and does not take effect when sql_collector_status is set to Disabled.
@@ -552,8 +552,8 @@ class InstanceArgs:
             pulumi.set(__self__, "server_cert", server_cert)
         if server_key is not None:
             pulumi.set(__self__, "server_key", server_key)
-        if serverless_config is not None:
-            pulumi.set(__self__, "serverless_config", serverless_config)
+        if serverless_configs is not None:
+            pulumi.set(__self__, "serverless_configs", serverless_configs)
         if sql_collector_config_value is not None:
             pulumi.set(__self__, "sql_collector_config_value", sql_collector_config_value)
         if sql_collector_status is not None:
@@ -1537,16 +1537,16 @@ class InstanceArgs:
         pulumi.set(self, "server_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Input[Optional['InstanceServerlessConfigArgs']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
-    @serverless_config.setter
-    def serverless_config(self, value: pulumi.Input[Optional['InstanceServerlessConfigArgs']]):
-        pulumi.set(self, "serverless_config", value)
+    @serverless_configs.setter
+    def serverless_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]]):
+        pulumi.set(self, "serverless_configs", value)
 
     @_builtins.property
     @pulumi.getter(name="sqlCollectorConfigValue")
@@ -2030,7 +2030,7 @@ class _InstanceState:
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional['InstanceServerlessConfigArgs']] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]] = None,
                  sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
                  sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2285,7 +2285,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] server_key: The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
                
                > **NOTE:** From version 1.231.0, `server_key` start support `MySQL` engine.
-        :param pulumi.Input['InstanceServerlessConfigArgs'] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         :param pulumi.Input[_builtins.int] sql_collector_config_value: The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
                
                > **NOTE:** This parameter takes effect when sql_collector_status is set to Enabled and does not take effect when sql_collector_status is set to Disabled.
@@ -2519,8 +2519,8 @@ class _InstanceState:
             pulumi.set(__self__, "server_cert", server_cert)
         if server_key is not None:
             pulumi.set(__self__, "server_key", server_key)
-        if serverless_config is not None:
-            pulumi.set(__self__, "serverless_config", serverless_config)
+        if serverless_configs is not None:
+            pulumi.set(__self__, "serverless_configs", serverless_configs)
         if sql_collector_config_value is not None:
             pulumi.set(__self__, "sql_collector_config_value", sql_collector_config_value)
         if sql_collector_status is not None:
@@ -3558,16 +3558,16 @@ class _InstanceState:
         pulumi.set(self, "server_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Input[Optional['InstanceServerlessConfigArgs']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
-    @serverless_config.setter
-    def serverless_config(self, value: pulumi.Input[Optional['InstanceServerlessConfigArgs']]):
-        pulumi.set(self, "serverless_config", value)
+    @serverless_configs.setter
+    def serverless_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceServerlessConfigArgs']]]]):
+        pulumi.set(self, "serverless_configs", value)
 
     @_builtins.property
     @pulumi.getter(name="sqlCollectorConfigValue")
@@ -4086,7 +4086,7 @@ class Instance(pulumi.CustomResource):
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]]] = None,
                  sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
                  sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4425,12 +4425,12 @@ class Instance(pulumi.CustomResource):
             vswitch_id=example_switch.id,
             db_instance_storage_type="cloud_essd",
             category="serverless_basic",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(8),
                 "min_capacity": 0.5,
                 "auto_pause": False,
                 "switch_force": False,
-            })
+            }])
         ```
 
         ### Create a Serverless RDS PostgreSQL Instance
@@ -4469,10 +4469,10 @@ class Instance(pulumi.CustomResource):
             vswitch_id=default_get_switches.ids[0],
             db_instance_storage_type="cloud_essd",
             category="serverless_basic",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(12),
                 "min_capacity": 0.5,
-            })
+            }])
         ```
 
         ### Create a Serverless RDS SQLServer Instance
@@ -4522,10 +4522,10 @@ class Instance(pulumi.CustomResource):
                 ]).result,
             db_instance_storage_type="cloud_essd",
             category="serverless_ha",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(8),
                 "min_capacity": float(2),
-            })
+            }])
         ```
 
         ### Create a RDS MySQL instance with multiple whitelist groups
@@ -4829,7 +4829,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] server_key: The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
                
                > **NOTE:** From version 1.231.0, `server_key` start support `MySQL` engine.
-        :param pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         :param pulumi.Input[_builtins.int] sql_collector_config_value: The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
                
                > **NOTE:** This parameter takes effect when sql_collector_status is set to Enabled and does not take effect when sql_collector_status is set to Disabled.
@@ -5235,12 +5235,12 @@ class Instance(pulumi.CustomResource):
             vswitch_id=example_switch.id,
             db_instance_storage_type="cloud_essd",
             category="serverless_basic",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(8),
                 "min_capacity": 0.5,
                 "auto_pause": False,
                 "switch_force": False,
-            })
+            }])
         ```
 
         ### Create a Serverless RDS PostgreSQL Instance
@@ -5279,10 +5279,10 @@ class Instance(pulumi.CustomResource):
             vswitch_id=default_get_switches.ids[0],
             db_instance_storage_type="cloud_essd",
             category="serverless_basic",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(12),
                 "min_capacity": 0.5,
-            })
+            }])
         ```
 
         ### Create a Serverless RDS SQLServer Instance
@@ -5332,10 +5332,10 @@ class Instance(pulumi.CustomResource):
                 ]).result,
             db_instance_storage_type="cloud_essd",
             category="serverless_ha",
-            serverless_config={
+            serverless_configs=[{
                 "max_capacity": float(8),
                 "min_capacity": float(2),
-            })
+            }])
         ```
 
         ### Create a RDS MySQL instance with multiple whitelist groups
@@ -5501,7 +5501,7 @@ class Instance(pulumi.CustomResource):
                  security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  server_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 serverless_config: pulumi.Input[Optional[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]] = None,
+                 serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]]] = None,
                  sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
                  sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5612,7 +5612,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["security_ips"] = security_ips
             __props__.__dict__["server_cert"] = None if server_cert is None else pulumi.Output.secret(server_cert)
             __props__.__dict__["server_key"] = None if server_key is None else pulumi.Output.secret(server_key)
-            __props__.__dict__["serverless_config"] = serverless_config
+            __props__.__dict__["serverless_configs"] = serverless_configs
             __props__.__dict__["sql_collector_config_value"] = sql_collector_config_value
             __props__.__dict__["sql_collector_status"] = sql_collector_status
             __props__.__dict__["ssl_action"] = ssl_action
@@ -5729,7 +5729,7 @@ class Instance(pulumi.CustomResource):
             security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_cert: pulumi.Input[Optional[_builtins.str]] = None,
             server_key: pulumi.Input[Optional[_builtins.str]] = None,
-            serverless_config: pulumi.Input[Optional[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]] = None,
+            serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]]] = None,
             sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
             sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5988,7 +5988,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] server_key: The private key of the server certificate. This parameter is supported only when the instance runs PostgreSQL or MySQL with standard or enhanced SSDs. If you set the CAType parameter to custom, you must also specify this parameter.
                
                > **NOTE:** From version 1.231.0, `server_key` start support `MySQL` engine.
-        :param pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']] serverless_config: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]] serverless_configs: The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         :param pulumi.Input[_builtins.int] sql_collector_config_value: The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
                
                > **NOTE:** This parameter takes effect when sql_collector_status is set to Enabled and does not take effect when sql_collector_status is set to Disabled.
@@ -6155,7 +6155,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["security_ips"] = security_ips
         __props__.__dict__["server_cert"] = server_cert
         __props__.__dict__["server_key"] = server_key
-        __props__.__dict__["serverless_config"] = serverless_config
+        __props__.__dict__["serverless_configs"] = serverless_configs
         __props__.__dict__["sql_collector_config_value"] = sql_collector_config_value
         __props__.__dict__["sql_collector_status"] = sql_collector_status
         __props__.__dict__["ssl_action"] = ssl_action
@@ -6261,7 +6261,7 @@ class Instance(pulumi.CustomResource):
             security_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_cert: pulumi.Input[Optional[_builtins.str]] = None,
             server_key: pulumi.Input[Optional[_builtins.str]] = None,
-            serverless_config: pulumi.Input[Optional[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]] = None,
+            serverless_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceServerlessConfigArgs', 'InstanceServerlessConfigArgsDict', 'outputs.InstanceServerlessConfig']]]]] = None,
             sql_collector_config_value: pulumi.Input[Optional[_builtins.int]] = None,
             sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_action: pulumi.Input[Optional[_builtins.str]] = None,
@@ -6363,7 +6363,7 @@ class Instance(pulumi.CustomResource):
         __props__["securityIps"] = security_ips
         __props__["serverCert"] = server_cert
         __props__["serverKey"] = server_key
-        __props__["serverlessConfig"] = serverless_config
+        __props__["serverlessConfigs"] = serverless_configs
         __props__["sqlCollectorConfigValue"] = sql_collector_config_value
         __props__["sqlCollectorStatus"] = sql_collector_status
         __props__["sslAction"] = ssl_action
@@ -7095,12 +7095,12 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "server_key")
 
     @_builtins.property
-    @pulumi.getter(name="serverlessConfig")
-    def serverless_config(self) -> pulumi.Output[Optional['outputs.InstanceServerlessConfig']]:
+    @pulumi.getter(name="serverlessConfigs")
+    def serverless_configs(self) -> pulumi.Output[Optional[Sequence['outputs.InstanceServerlessConfig']]]:
         """
         The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverless_config` below.
         """
-        return pulumi.get(self, "serverless_config")
+        return pulumi.get(self, "serverless_configs")
 
     @_builtins.property
     @pulumi.getter(name="sqlCollectorConfigValue")

@@ -137,10 +137,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alb.NewListener(ctx, "default", &alb.ListenerArgs{
-//				Certificates: alb.ListenerCertificateArray{
-//					&alb.ListenerCertificateArgs{
-//						CertificateId: pulumi.Any(defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier),
-//					},
+//				Certificates: &alb.ListenerCertificatesArgs{
+//					CertificateId: pulumi.Any(defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier),
 //				},
 //			})
 //			if err != nil {

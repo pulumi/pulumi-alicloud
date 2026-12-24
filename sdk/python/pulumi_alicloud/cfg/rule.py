@@ -331,8 +331,8 @@ class RuleArgs:
 class _RuleState:
     def __init__(__self__, *,
                  account_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 compliance: pulumi.Input[Optional['RuleComplianceArgs']] = None,
                  compliance_pack_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 compliances: pulumi.Input[Optional[Sequence[pulumi.Input['RuleComplianceArgs']]]] = None,
                  config_rule_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  config_rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  config_rule_trigger_types: pulumi.Input[Optional[_builtins.str]] = None,
@@ -360,8 +360,8 @@ class _RuleState:
         Input properties used for looking up and filtering Rule resources.
 
         :param pulumi.Input[_builtins.int] account_id: (Int) The ID of Alicloud account.
+        :param pulumi.Input['RuleComplianceArgs'] compliance: compliance information.
         :param pulumi.Input[_builtins.str] compliance_pack_id: (String) Compliance Package ID.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleComplianceArgs']]] compliances: compliance information.
         :param pulumi.Input[_builtins.str] config_rule_arn: (String) config rule arn.
         :param pulumi.Input[_builtins.str] config_rule_id: (String) The ID of the rule.
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Specify exactly one of this argument and the deprecated `source_detail_message_type`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
@@ -390,10 +390,10 @@ class _RuleState:
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
+        if compliance is not None:
+            pulumi.set(__self__, "compliance", compliance)
         if compliance_pack_id is not None:
             pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
-        if compliances is not None:
-            pulumi.set(__self__, "compliances", compliances)
         if config_rule_arn is not None:
             pulumi.set(__self__, "config_rule_arn", config_rule_arn)
         if config_rule_id is not None:
@@ -463,6 +463,18 @@ class _RuleState:
         pulumi.set(self, "account_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def compliance(self) -> pulumi.Input[Optional['RuleComplianceArgs']]:
+        """
+        compliance information.
+        """
+        return pulumi.get(self, "compliance")
+
+    @compliance.setter
+    def compliance(self, value: pulumi.Input[Optional['RuleComplianceArgs']]):
+        pulumi.set(self, "compliance", value)
+
+    @_builtins.property
     @pulumi.getter(name="compliancePackId")
     def compliance_pack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -473,18 +485,6 @@ class _RuleState:
     @compliance_pack_id.setter
     def compliance_pack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "compliance_pack_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def compliances(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleComplianceArgs']]]]:
-        """
-        compliance information.
-        """
-        return pulumi.get(self, "compliances")
-
-    @compliances.setter
-    def compliances(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuleComplianceArgs']]]]):
-        pulumi.set(self, "compliances", value)
 
     @_builtins.property
     @pulumi.getter(name="configRuleArn")
@@ -975,8 +975,8 @@ class Rule(pulumi.CustomResource):
             __props__.__dict__["tag_key_scope"] = tag_key_scope
             __props__.__dict__["tag_value_scope"] = tag_value_scope
             __props__.__dict__["account_id"] = None
+            __props__.__dict__["compliance"] = None
             __props__.__dict__["compliance_pack_id"] = None
-            __props__.__dict__["compliances"] = None
             __props__.__dict__["config_rule_arn"] = None
             __props__.__dict__["config_rule_id"] = None
             __props__.__dict__["create_time"] = None
@@ -993,8 +993,8 @@ class Rule(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_id: pulumi.Input[Optional[_builtins.int]] = None,
+            compliance: pulumi.Input[Optional[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']]] = None,
             compliance_pack_id: pulumi.Input[Optional[_builtins.str]] = None,
-            compliances: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']]]]] = None,
             config_rule_arn: pulumi.Input[Optional[_builtins.str]] = None,
             config_rule_id: pulumi.Input[Optional[_builtins.str]] = None,
             config_rule_trigger_types: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1026,8 +1026,8 @@ class Rule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] account_id: (Int) The ID of Alicloud account.
+        :param pulumi.Input[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']] compliance: compliance information.
         :param pulumi.Input[_builtins.str] compliance_pack_id: (String) Compliance Package ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']]]] compliances: compliance information.
         :param pulumi.Input[_builtins.str] config_rule_arn: (String) config rule arn.
         :param pulumi.Input[_builtins.str] config_rule_id: (String) The ID of the rule.
         :param pulumi.Input[_builtins.str] config_rule_trigger_types: The trigger type of the rule. Specify exactly one of this argument and the deprecated `source_detail_message_type`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
@@ -1059,8 +1059,8 @@ class Rule(pulumi.CustomResource):
         __props__ = _RuleState.__new__(_RuleState)
 
         __props__.__dict__["account_id"] = account_id
+        __props__.__dict__["compliance"] = compliance
         __props__.__dict__["compliance_pack_id"] = compliance_pack_id
-        __props__.__dict__["compliances"] = compliances
         __props__.__dict__["config_rule_arn"] = config_rule_arn
         __props__.__dict__["config_rule_id"] = config_rule_id
         __props__.__dict__["config_rule_trigger_types"] = config_rule_trigger_types
@@ -1090,8 +1090,8 @@ class Rule(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_id: pulumi.Input[Optional[_builtins.int]] = None,
+            compliance: pulumi.Input[Optional[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']]] = None,
             compliance_pack_id: pulumi.Input[Optional[_builtins.str]] = None,
-            compliances: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuleComplianceArgs', 'RuleComplianceArgsDict', 'outputs.RuleCompliance']]]]] = None,
             config_rule_arn: pulumi.Input[Optional[_builtins.str]] = None,
             config_rule_id: pulumi.Input[Optional[_builtins.str]] = None,
             config_rule_trigger_types: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1117,8 +1117,8 @@ class Rule(pulumi.CustomResource):
             tag_value_scope: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountId"] = account_id
+        __props__["compliance"] = compliance
         __props__["compliancePackId"] = compliance_pack_id
-        __props__["compliances"] = compliances
         __props__["configRuleArn"] = config_rule_arn
         __props__["configRuleId"] = config_rule_id
         __props__["configRuleTriggerTypes"] = config_rule_trigger_types
@@ -1153,20 +1153,20 @@ class Rule(pulumi.CustomResource):
         return pulumi.get(self, "account_id")
 
     @_builtins.property
+    @pulumi.getter
+    def compliance(self) -> pulumi.Output['outputs.RuleCompliance']:
+        """
+        compliance information.
+        """
+        return pulumi.get(self, "compliance")
+
+    @_builtins.property
     @pulumi.getter(name="compliancePackId")
     def compliance_pack_id(self) -> pulumi.Output[_builtins.str]:
         """
         (String) Compliance Package ID.
         """
         return pulumi.get(self, "compliance_pack_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def compliances(self) -> pulumi.Output[Sequence['outputs.RuleCompliance']]:
-        """
-        compliance information.
-        """
-        return pulumi.get(self, "compliances")
 
     @_builtins.property
     @pulumi.getter(name="configRuleArn")

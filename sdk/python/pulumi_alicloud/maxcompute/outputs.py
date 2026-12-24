@@ -36,11 +36,11 @@ __all__ = [
     'GetJobSceneResultResult',
     'GetProjectsProjectResult',
     'GetProjectsProjectIpWhiteListResult',
-    'GetProjectsProjectPropertyResult',
-    'GetProjectsProjectPropertyEncryptionResult',
-    'GetProjectsProjectPropertyTableLifecycleResult',
-    'GetProjectsProjectSecurityPropertyResult',
-    'GetProjectsProjectSecurityPropertyProjectProtectionResult',
+    'GetProjectsProjectPropertiesResult',
+    'GetProjectsProjectPropertiesEncryptionResult',
+    'GetProjectsProjectPropertiesTableLifecycleResult',
+    'GetProjectsProjectSecurityPropertiesResult',
+    'GetProjectsProjectSecurityPropertiesProjectProtectionResult',
     'GetQuotasQuotaResult',
     'GetQuotasQuotaSubQuotaInfoListResult',
     'GetQuotasQuotaSubQuotaInfoListParameterResult',
@@ -1235,11 +1235,11 @@ class GetProjectsProjectResult(dict):
                  cost_storage: _builtins.str,
                  create_time: _builtins.str,
                  default_quota: _builtins.str,
-                 ip_white_lists: Sequence['outputs.GetProjectsProjectIpWhiteListResult'],
+                 ip_white_list: 'outputs.GetProjectsProjectIpWhiteListResult',
                  owner: _builtins.str,
                  project_name: _builtins.str,
-                 properties: Sequence['outputs.GetProjectsProjectPropertyResult'],
-                 security_properties: Sequence['outputs.GetProjectsProjectSecurityPropertyResult'],
+                 properties: 'outputs.GetProjectsProjectPropertiesResult',
+                 security_properties: 'outputs.GetProjectsProjectSecurityPropertiesResult',
                  status: _builtins.str,
                  type: _builtins.str):
         """
@@ -1247,11 +1247,11 @@ class GetProjectsProjectResult(dict):
         :param _builtins.str cost_storage: (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
         :param _builtins.str create_time: (String) Represents the creation time of the project
         :param _builtins.str default_quota: (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
-        :param Sequence['GetProjectsProjectIpWhiteListArgs'] ip_white_lists: IP whitelist
+        :param 'GetProjectsProjectIpWhiteListArgs' ip_white_list: IP whitelist
         :param _builtins.str owner: (String) Project owner
         :param _builtins.str project_name: (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
-        :param Sequence['GetProjectsProjectPropertyArgs'] properties: Project base attributes
-        :param Sequence['GetProjectsProjectSecurityPropertyArgs'] security_properties: Security-related attributes
+        :param 'GetProjectsProjectPropertiesArgs' properties: Project base attributes
+        :param 'GetProjectsProjectSecurityPropertiesArgs' security_properties: Security-related attributes
         :param _builtins.str status: (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
         :param _builtins.str type: (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
         """
@@ -1259,7 +1259,7 @@ class GetProjectsProjectResult(dict):
         pulumi.set(__self__, "cost_storage", cost_storage)
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "default_quota", default_quota)
-        pulumi.set(__self__, "ip_white_lists", ip_white_lists)
+        pulumi.set(__self__, "ip_white_list", ip_white_list)
         pulumi.set(__self__, "owner", owner)
         pulumi.set(__self__, "project_name", project_name)
         pulumi.set(__self__, "properties", properties)
@@ -1300,12 +1300,12 @@ class GetProjectsProjectResult(dict):
         return pulumi.get(self, "default_quota")
 
     @_builtins.property
-    @pulumi.getter(name="ipWhiteLists")
-    def ip_white_lists(self) -> Sequence['outputs.GetProjectsProjectIpWhiteListResult']:
+    @pulumi.getter(name="ipWhiteList")
+    def ip_white_list(self) -> 'outputs.GetProjectsProjectIpWhiteListResult':
         """
         IP whitelist
         """
-        return pulumi.get(self, "ip_white_lists")
+        return pulumi.get(self, "ip_white_list")
 
     @_builtins.property
     @pulumi.getter
@@ -1325,7 +1325,7 @@ class GetProjectsProjectResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def properties(self) -> Sequence['outputs.GetProjectsProjectPropertyResult']:
+    def properties(self) -> 'outputs.GetProjectsProjectPropertiesResult':
         """
         Project base attributes
         """
@@ -1333,7 +1333,7 @@ class GetProjectsProjectResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="securityProperties")
-    def security_properties(self) -> Sequence['outputs.GetProjectsProjectSecurityPropertyResult']:
+    def security_properties(self) -> 'outputs.GetProjectsProjectSecurityPropertiesResult':
         """
         Security-related attributes
         """
@@ -1386,32 +1386,32 @@ class GetProjectsProjectIpWhiteListResult(dict):
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertyResult(dict):
+class GetProjectsProjectPropertiesResult(dict):
     def __init__(__self__, *,
                  allow_full_scan: _builtins.bool,
                  enable_decimal2: _builtins.bool,
-                 encryptions: Sequence['outputs.GetProjectsProjectPropertyEncryptionResult'],
+                 encryption: 'outputs.GetProjectsProjectPropertiesEncryptionResult',
                  retention_days: _builtins.int,
                  sql_metering_max: _builtins.str,
-                 table_lifecycles: Sequence['outputs.GetProjectsProjectPropertyTableLifecycleResult'],
+                 table_lifecycle: 'outputs.GetProjectsProjectPropertiesTableLifecycleResult',
                  timezone: _builtins.str,
                  type_system: _builtins.str):
         """
         :param _builtins.bool allow_full_scan: (Bool) Whether to allow full table scan. Default: `false`.
         :param _builtins.bool enable_decimal2: (Bool) Whether to turn on Decimal2.0.
-        :param Sequence['GetProjectsProjectPropertyEncryptionArgs'] encryptions: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
+        :param 'GetProjectsProjectPropertiesEncryptionArgs' encryption: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
         :param _builtins.int retention_days: (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
         :param _builtins.str sql_metering_max: (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
-        :param Sequence['GetProjectsProjectPropertyTableLifecycleArgs'] table_lifecycles: Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
+        :param 'GetProjectsProjectPropertiesTableLifecycleArgs' table_lifecycle: Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
         :param _builtins.str timezone: (String) Project time zone, example value: Asia/Shanghai.
         :param _builtins.str type_system: (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
         """
         pulumi.set(__self__, "allow_full_scan", allow_full_scan)
         pulumi.set(__self__, "enable_decimal2", enable_decimal2)
-        pulumi.set(__self__, "encryptions", encryptions)
+        pulumi.set(__self__, "encryption", encryption)
         pulumi.set(__self__, "retention_days", retention_days)
         pulumi.set(__self__, "sql_metering_max", sql_metering_max)
-        pulumi.set(__self__, "table_lifecycles", table_lifecycles)
+        pulumi.set(__self__, "table_lifecycle", table_lifecycle)
         pulumi.set(__self__, "timezone", timezone)
         pulumi.set(__self__, "type_system", type_system)
 
@@ -1433,11 +1433,11 @@ class GetProjectsProjectPropertyResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def encryptions(self) -> Sequence['outputs.GetProjectsProjectPropertyEncryptionResult']:
+    def encryption(self) -> 'outputs.GetProjectsProjectPropertiesEncryptionResult':
         """
         Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
         """
-        return pulumi.get(self, "encryptions")
+        return pulumi.get(self, "encryption")
 
     @_builtins.property
     @pulumi.getter(name="retentionDays")
@@ -1456,12 +1456,12 @@ class GetProjectsProjectPropertyResult(dict):
         return pulumi.get(self, "sql_metering_max")
 
     @_builtins.property
-    @pulumi.getter(name="tableLifecycles")
-    def table_lifecycles(self) -> Sequence['outputs.GetProjectsProjectPropertyTableLifecycleResult']:
+    @pulumi.getter(name="tableLifecycle")
+    def table_lifecycle(self) -> 'outputs.GetProjectsProjectPropertiesTableLifecycleResult':
         """
         Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
         """
-        return pulumi.get(self, "table_lifecycles")
+        return pulumi.get(self, "table_lifecycle")
 
     @_builtins.property
     @pulumi.getter
@@ -1481,7 +1481,7 @@ class GetProjectsProjectPropertyResult(dict):
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertyEncryptionResult(dict):
+class GetProjectsProjectPropertiesEncryptionResult(dict):
     def __init__(__self__, *,
                  algorithm: _builtins.str,
                  enable: _builtins.bool,
@@ -1521,7 +1521,7 @@ class GetProjectsProjectPropertyEncryptionResult(dict):
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertyTableLifecycleResult(dict):
+class GetProjectsProjectPropertiesTableLifecycleResult(dict):
     def __init__(__self__, *,
                  type: _builtins.str,
                  value: _builtins.str):
@@ -1550,13 +1550,13 @@ class GetProjectsProjectPropertyTableLifecycleResult(dict):
 
 
 @pulumi.output_type
-class GetProjectsProjectSecurityPropertyResult(dict):
+class GetProjectsProjectSecurityPropertiesResult(dict):
     def __init__(__self__, *,
                  enable_download_privilege: _builtins.bool,
                  label_security: _builtins.bool,
                  object_creator_has_access_permission: _builtins.bool,
                  object_creator_has_grant_permission: _builtins.bool,
-                 project_protections: Sequence['outputs.GetProjectsProjectSecurityPropertyProjectProtectionResult'],
+                 project_protection: 'outputs.GetProjectsProjectSecurityPropertiesProjectProtectionResult',
                  using_acl: _builtins.bool,
                  using_policy: _builtins.bool):
         """
@@ -1564,7 +1564,7 @@ class GetProjectsProjectSecurityPropertyResult(dict):
         :param _builtins.bool label_security: (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
         :param _builtins.bool object_creator_has_access_permission: (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
         :param _builtins.bool object_creator_has_grant_permission: (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
-        :param Sequence['GetProjectsProjectSecurityPropertyProjectProtectionArgs'] project_protections: Project protection.
+        :param 'GetProjectsProjectSecurityPropertiesProjectProtectionArgs' project_protection: Project protection.
         :param _builtins.bool using_acl: (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         :param _builtins.bool using_policy: (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
@@ -1572,7 +1572,7 @@ class GetProjectsProjectSecurityPropertyResult(dict):
         pulumi.set(__self__, "label_security", label_security)
         pulumi.set(__self__, "object_creator_has_access_permission", object_creator_has_access_permission)
         pulumi.set(__self__, "object_creator_has_grant_permission", object_creator_has_grant_permission)
-        pulumi.set(__self__, "project_protections", project_protections)
+        pulumi.set(__self__, "project_protection", project_protection)
         pulumi.set(__self__, "using_acl", using_acl)
         pulumi.set(__self__, "using_policy", using_policy)
 
@@ -1609,12 +1609,12 @@ class GetProjectsProjectSecurityPropertyResult(dict):
         return pulumi.get(self, "object_creator_has_grant_permission")
 
     @_builtins.property
-    @pulumi.getter(name="projectProtections")
-    def project_protections(self) -> Sequence['outputs.GetProjectsProjectSecurityPropertyProjectProtectionResult']:
+    @pulumi.getter(name="projectProtection")
+    def project_protection(self) -> 'outputs.GetProjectsProjectSecurityPropertiesProjectProtectionResult':
         """
         Project protection.
         """
-        return pulumi.get(self, "project_protections")
+        return pulumi.get(self, "project_protection")
 
     @_builtins.property
     @pulumi.getter(name="usingAcl")
@@ -1634,7 +1634,7 @@ class GetProjectsProjectSecurityPropertyResult(dict):
 
 
 @pulumi.output_type
-class GetProjectsProjectSecurityPropertyProjectProtectionResult(dict):
+class GetProjectsProjectSecurityPropertiesProjectProtectionResult(dict):
     def __init__(__self__, *,
                  exception_policy: _builtins.str,
                  protected: _builtins.bool):

@@ -6,7 +6,7 @@ package com.pulumi.alicloud.alb;
 import com.pulumi.alicloud.alb.inputs.ListenerAccessLogTracingConfigArgs;
 import com.pulumi.alicloud.alb.inputs.ListenerAclConfigArgs;
 import com.pulumi.alicloud.alb.inputs.ListenerCaCertificateArgs;
-import com.pulumi.alicloud.alb.inputs.ListenerCertificateArgs;
+import com.pulumi.alicloud.alb.inputs.ListenerCertificatesArgs;
 import com.pulumi.alicloud.alb.inputs.ListenerDefaultActionArgs;
 import com.pulumi.alicloud.alb.inputs.ListenerQuicConfigArgs;
 import com.pulumi.alicloud.alb.inputs.ListenerXForwardedForConfigArgs;
@@ -121,13 +121,13 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="certificates")
-    private @Nullable Output<List<ListenerCertificateArgs>> certificates;
+    private @Nullable Output<ListenerCertificatesArgs> certificates;
 
     /**
      * @return The list of certificates. See `certificates` below.
      * 
      */
-    public Optional<Output<List<ListenerCertificateArgs>>> certificates() {
+    public Optional<Output<ListenerCertificatesArgs>> certificates() {
         return Optional.ofNullable(this.certificates);
     }
 
@@ -547,7 +547,7 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder certificates(@Nullable Output<List<ListenerCertificateArgs>> certificates) {
+        public Builder certificates(@Nullable Output<ListenerCertificatesArgs> certificates) {
             $.certificates = certificates;
             return this;
         }
@@ -558,18 +558,8 @@ public final class ListenerArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder certificates(List<ListenerCertificateArgs> certificates) {
+        public Builder certificates(ListenerCertificatesArgs certificates) {
             return certificates(Output.of(certificates));
-        }
-
-        /**
-         * @param certificates The list of certificates. See `certificates` below.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder certificates(ListenerCertificateArgs... certificates) {
-            return certificates(List.of(certificates));
         }
 
         /**

@@ -77,7 +77,7 @@ import javax.annotation.Nullable;
  *             .privatePoolOptionsName(name)
  *             .period(1)
  *             .privatePoolOptionsMatchCriteria("Open")
- *             .instanceTypes(defaultGetInstanceTypes.instanceTypes()[0].id())
+ *             .instanceType(defaultGetInstanceTypes.instanceTypes()[0].id())
  *             .periodUnit("Month")
  *             .assuranceTimes("Unlimited")
  *             .resourceGroupId(default_.ids()[0])
@@ -259,15 +259,15 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
      * Instance type. Currently, only one instance type is supported.
      * 
      */
-    @Export(name="instanceTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output<List<String>> instanceTypes;
+    @Export(name="instanceType", refs={String.class}, tree="[0]")
+    private Output<String> instanceType;
 
     /**
      * @return Instance type. Currently, only one instance type is supported.
      * 
      */
-    public Output<List<String>> instanceTypes() {
-        return this.instanceTypes;
+    public Output<String> instanceType() {
+        return this.instanceType;
     }
     /**
      * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.

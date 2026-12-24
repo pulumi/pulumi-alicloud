@@ -1017,29 +1017,45 @@ func (i RuleComplianceArgs) ToRuleComplianceOutputWithContext(ctx context.Contex
 	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceOutput)
 }
 
-// RuleComplianceArrayInput is an input type that accepts RuleComplianceArray and RuleComplianceArrayOutput values.
-// You can construct a concrete instance of `RuleComplianceArrayInput` via:
+func (i RuleComplianceArgs) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
+	return i.ToRuleCompliancePtrOutputWithContext(context.Background())
+}
+
+func (i RuleComplianceArgs) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceOutput).ToRuleCompliancePtrOutputWithContext(ctx)
+}
+
+// RuleCompliancePtrInput is an input type that accepts RuleComplianceArgs, RuleCompliancePtr and RuleCompliancePtrOutput values.
+// You can construct a concrete instance of `RuleCompliancePtrInput` via:
 //
-//	RuleComplianceArray{ RuleComplianceArgs{...} }
-type RuleComplianceArrayInput interface {
+//	        RuleComplianceArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleCompliancePtrInput interface {
 	pulumi.Input
 
-	ToRuleComplianceArrayOutput() RuleComplianceArrayOutput
-	ToRuleComplianceArrayOutputWithContext(context.Context) RuleComplianceArrayOutput
+	ToRuleCompliancePtrOutput() RuleCompliancePtrOutput
+	ToRuleCompliancePtrOutputWithContext(context.Context) RuleCompliancePtrOutput
 }
 
-type RuleComplianceArray []RuleComplianceInput
+type ruleCompliancePtrType RuleComplianceArgs
 
-func (RuleComplianceArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]RuleCompliance)(nil)).Elem()
+func RuleCompliancePtr(v *RuleComplianceArgs) RuleCompliancePtrInput {
+	return (*ruleCompliancePtrType)(v)
 }
 
-func (i RuleComplianceArray) ToRuleComplianceArrayOutput() RuleComplianceArrayOutput {
-	return i.ToRuleComplianceArrayOutputWithContext(context.Background())
+func (*ruleCompliancePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleCompliance)(nil)).Elem()
 }
 
-func (i RuleComplianceArray) ToRuleComplianceArrayOutputWithContext(ctx context.Context) RuleComplianceArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceArrayOutput)
+func (i *ruleCompliancePtrType) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
+	return i.ToRuleCompliancePtrOutputWithContext(context.Background())
+}
+
+func (i *ruleCompliancePtrType) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleCompliancePtrOutput)
 }
 
 type RuleComplianceOutput struct{ *pulumi.OutputState }
@@ -1056,6 +1072,16 @@ func (o RuleComplianceOutput) ToRuleComplianceOutputWithContext(ctx context.Cont
 	return o
 }
 
+func (o RuleComplianceOutput) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
+	return o.ToRuleCompliancePtrOutputWithContext(context.Background())
+}
+
+func (o RuleComplianceOutput) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleCompliance) *RuleCompliance {
+		return &v
+	}).(RuleCompliancePtrOutput)
+}
+
 // (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
 func (o RuleComplianceOutput) ComplianceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleCompliance) *string { return v.ComplianceType }).(pulumi.StringPtrOutput)
@@ -1066,24 +1092,48 @@ func (o RuleComplianceOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RuleCompliance) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-type RuleComplianceArrayOutput struct{ *pulumi.OutputState }
+type RuleCompliancePtrOutput struct{ *pulumi.OutputState }
 
-func (RuleComplianceArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]RuleCompliance)(nil)).Elem()
+func (RuleCompliancePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleCompliance)(nil)).Elem()
 }
 
-func (o RuleComplianceArrayOutput) ToRuleComplianceArrayOutput() RuleComplianceArrayOutput {
+func (o RuleCompliancePtrOutput) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
 	return o
 }
 
-func (o RuleComplianceArrayOutput) ToRuleComplianceArrayOutputWithContext(ctx context.Context) RuleComplianceArrayOutput {
+func (o RuleCompliancePtrOutput) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
 	return o
 }
 
-func (o RuleComplianceArrayOutput) Index(i pulumi.IntInput) RuleComplianceOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleCompliance {
-		return vs[0].([]RuleCompliance)[vs[1].(int)]
+func (o RuleCompliancePtrOutput) Elem() RuleComplianceOutput {
+	return o.ApplyT(func(v *RuleCompliance) RuleCompliance {
+		if v != nil {
+			return *v
+		}
+		var ret RuleCompliance
+		return ret
 	}).(RuleComplianceOutput)
+}
+
+// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+func (o RuleCompliancePtrOutput) ComplianceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleCompliance) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ComplianceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Int) The count of compliance.
+func (o RuleCompliancePtrOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RuleCompliance) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Count
+	}).(pulumi.IntPtrOutput)
 }
 
 type GetAggregateCompliancePacksPack struct {
@@ -3782,7 +3832,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeInput)(nil)).Elem(), ReportTemplateReportScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeArrayInput)(nil)).Elem(), ReportTemplateReportScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleComplianceInput)(nil)).Elem(), RuleComplianceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*RuleComplianceArrayInput)(nil)).Elem(), RuleComplianceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleCompliancePtrInput)(nil)).Elem(), RuleComplianceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackInput)(nil)).Elem(), GetAggregateCompliancePacksPackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackArrayInput)(nil)).Elem(), GetAggregateCompliancePacksPackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackConfigRuleInput)(nil)).Elem(), GetAggregateCompliancePacksPackConfigRuleArgs{})
@@ -3834,7 +3884,7 @@ func init() {
 	pulumi.RegisterOutputType(ReportTemplateReportScopeOutput{})
 	pulumi.RegisterOutputType(ReportTemplateReportScopeArrayOutput{})
 	pulumi.RegisterOutputType(RuleComplianceOutput{})
-	pulumi.RegisterOutputType(RuleComplianceArrayOutput{})
+	pulumi.RegisterOutputType(RuleCompliancePtrOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackArrayOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackConfigRuleOutput{})

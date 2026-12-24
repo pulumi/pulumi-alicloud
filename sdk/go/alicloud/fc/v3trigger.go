@@ -208,7 +208,7 @@ type V3Trigger struct {
 	// Function Name
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
 	// (Available since v1.234.0) HTTP trigger information
-	HttpTriggers V3TriggerHttpTriggerArrayOutput `pulumi:"httpTriggers"`
+	HttpTrigger V3TriggerHttpTriggerOutput `pulumi:"httpTrigger"`
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole pulumi.StringPtrOutput `pulumi:"invocationRole"`
 	// (String, Available since v1.234.0) The last modified time of the trigger
@@ -277,7 +277,7 @@ type v3triggerState struct {
 	// Function Name
 	FunctionName *string `pulumi:"functionName"`
 	// (Available since v1.234.0) HTTP trigger information
-	HttpTriggers []V3TriggerHttpTrigger `pulumi:"httpTriggers"`
+	HttpTrigger *V3TriggerHttpTrigger `pulumi:"httpTrigger"`
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole *string `pulumi:"invocationRole"`
 	// (String, Available since v1.234.0) The last modified time of the trigger
@@ -308,7 +308,7 @@ type V3TriggerState struct {
 	// Function Name
 	FunctionName pulumi.StringPtrInput
 	// (Available since v1.234.0) HTTP trigger information
-	HttpTriggers V3TriggerHttpTriggerArrayInput
+	HttpTrigger V3TriggerHttpTriggerPtrInput
 	// The role required by the event source (such as OSS) to call the function.
 	InvocationRole pulumi.StringPtrInput
 	// (String, Available since v1.234.0) The last modified time of the trigger
@@ -483,8 +483,8 @@ func (o V3TriggerOutput) FunctionName() pulumi.StringOutput {
 }
 
 // (Available since v1.234.0) HTTP trigger information
-func (o V3TriggerOutput) HttpTriggers() V3TriggerHttpTriggerArrayOutput {
-	return o.ApplyT(func(v *V3Trigger) V3TriggerHttpTriggerArrayOutput { return v.HttpTriggers }).(V3TriggerHttpTriggerArrayOutput)
+func (o V3TriggerOutput) HttpTrigger() V3TriggerHttpTriggerOutput {
+	return o.ApplyT(func(v *V3Trigger) V3TriggerHttpTriggerOutput { return v.HttpTrigger }).(V3TriggerHttpTriggerOutput)
 }
 
 // The role required by the event source (such as OSS) to call the function.

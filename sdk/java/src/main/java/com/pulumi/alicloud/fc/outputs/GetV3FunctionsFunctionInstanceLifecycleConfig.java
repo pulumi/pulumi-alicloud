@@ -7,7 +7,6 @@ import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionInstanceLifecycleCon
 import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionInstanceLifecycleConfigPreStop;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -16,27 +15,27 @@ public final class GetV3FunctionsFunctionInstanceLifecycleConfig {
      * @return Initializer handler method configuration.
      * 
      */
-    private List<GetV3FunctionsFunctionInstanceLifecycleConfigInitializer> initializers;
+    private GetV3FunctionsFunctionInstanceLifecycleConfigInitializer initializer;
     /**
      * @return PreStop handler method configuration.
      * 
      */
-    private List<GetV3FunctionsFunctionInstanceLifecycleConfigPreStop> preStops;
+    private GetV3FunctionsFunctionInstanceLifecycleConfigPreStop preStop;
 
     private GetV3FunctionsFunctionInstanceLifecycleConfig() {}
     /**
      * @return Initializer handler method configuration.
      * 
      */
-    public List<GetV3FunctionsFunctionInstanceLifecycleConfigInitializer> initializers() {
-        return this.initializers;
+    public GetV3FunctionsFunctionInstanceLifecycleConfigInitializer initializer() {
+        return this.initializer;
     }
     /**
      * @return PreStop handler method configuration.
      * 
      */
-    public List<GetV3FunctionsFunctionInstanceLifecycleConfigPreStop> preStops() {
-        return this.preStops;
+    public GetV3FunctionsFunctionInstanceLifecycleConfigPreStop preStop() {
+        return this.preStop;
     }
 
     public static Builder builder() {
@@ -48,41 +47,35 @@ public final class GetV3FunctionsFunctionInstanceLifecycleConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetV3FunctionsFunctionInstanceLifecycleConfigInitializer> initializers;
-        private List<GetV3FunctionsFunctionInstanceLifecycleConfigPreStop> preStops;
+        private GetV3FunctionsFunctionInstanceLifecycleConfigInitializer initializer;
+        private GetV3FunctionsFunctionInstanceLifecycleConfigPreStop preStop;
         public Builder() {}
         public Builder(GetV3FunctionsFunctionInstanceLifecycleConfig defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.initializers = defaults.initializers;
-    	      this.preStops = defaults.preStops;
+    	      this.initializer = defaults.initializer;
+    	      this.preStop = defaults.preStop;
         }
 
         @CustomType.Setter
-        public Builder initializers(List<GetV3FunctionsFunctionInstanceLifecycleConfigInitializer> initializers) {
-            if (initializers == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionInstanceLifecycleConfig", "initializers");
+        public Builder initializer(GetV3FunctionsFunctionInstanceLifecycleConfigInitializer initializer) {
+            if (initializer == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionInstanceLifecycleConfig", "initializer");
             }
-            this.initializers = initializers;
+            this.initializer = initializer;
             return this;
-        }
-        public Builder initializers(GetV3FunctionsFunctionInstanceLifecycleConfigInitializer... initializers) {
-            return initializers(List.of(initializers));
         }
         @CustomType.Setter
-        public Builder preStops(List<GetV3FunctionsFunctionInstanceLifecycleConfigPreStop> preStops) {
-            if (preStops == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionInstanceLifecycleConfig", "preStops");
+        public Builder preStop(GetV3FunctionsFunctionInstanceLifecycleConfigPreStop preStop) {
+            if (preStop == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionInstanceLifecycleConfig", "preStop");
             }
-            this.preStops = preStops;
+            this.preStop = preStop;
             return this;
-        }
-        public Builder preStops(GetV3FunctionsFunctionInstanceLifecycleConfigPreStop... preStops) {
-            return preStops(List.of(preStops));
         }
         public GetV3FunctionsFunctionInstanceLifecycleConfig build() {
             final var _resultValue = new GetV3FunctionsFunctionInstanceLifecycleConfig();
-            _resultValue.initializers = initializers;
-            _resultValue.preStops = preStops;
+            _resultValue.initializer = initializer;
+            _resultValue.preStop = preStop;
             return _resultValue;
         }
     }

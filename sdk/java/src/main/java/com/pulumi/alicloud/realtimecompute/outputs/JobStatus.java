@@ -8,7 +8,6 @@ import com.pulumi.alicloud.realtimecompute.outputs.JobStatusRunning;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -24,7 +23,7 @@ public final class JobStatus {
      * @return Job failure information
      * 
      */
-    private @Nullable List<JobStatusFailure> failures;
+    private @Nullable JobStatusFailure failure;
     /**
      * @return (Int) Job Run Health Score
      * 
@@ -39,7 +38,7 @@ public final class JobStatus {
      * @return job running status, which has value when the job is Running.
      * 
      */
-    private @Nullable List<JobStatusRunning> runnings;
+    private @Nullable JobStatusRunning running;
 
     private JobStatus() {}
     /**
@@ -53,8 +52,8 @@ public final class JobStatus {
      * @return Job failure information
      * 
      */
-    public List<JobStatusFailure> failures() {
-        return this.failures == null ? List.of() : this.failures;
+    public Optional<JobStatusFailure> failure() {
+        return Optional.ofNullable(this.failure);
     }
     /**
      * @return (Int) Job Run Health Score
@@ -74,8 +73,8 @@ public final class JobStatus {
      * @return job running status, which has value when the job is Running.
      * 
      */
-    public List<JobStatusRunning> runnings() {
-        return this.runnings == null ? List.of() : this.runnings;
+    public Optional<JobStatusRunning> running() {
+        return Optional.ofNullable(this.running);
     }
 
     public static Builder builder() {
@@ -88,18 +87,18 @@ public final class JobStatus {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String currentJobStatus;
-        private @Nullable List<JobStatusFailure> failures;
+        private @Nullable JobStatusFailure failure;
         private @Nullable Integer healthScore;
         private @Nullable String riskLevel;
-        private @Nullable List<JobStatusRunning> runnings;
+        private @Nullable JobStatusRunning running;
         public Builder() {}
         public Builder(JobStatus defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.currentJobStatus = defaults.currentJobStatus;
-    	      this.failures = defaults.failures;
+    	      this.failure = defaults.failure;
     	      this.healthScore = defaults.healthScore;
     	      this.riskLevel = defaults.riskLevel;
-    	      this.runnings = defaults.runnings;
+    	      this.running = defaults.running;
         }
 
         @CustomType.Setter
@@ -109,13 +108,10 @@ public final class JobStatus {
             return this;
         }
         @CustomType.Setter
-        public Builder failures(@Nullable List<JobStatusFailure> failures) {
+        public Builder failure(@Nullable JobStatusFailure failure) {
 
-            this.failures = failures;
+            this.failure = failure;
             return this;
-        }
-        public Builder failures(JobStatusFailure... failures) {
-            return failures(List.of(failures));
         }
         @CustomType.Setter
         public Builder healthScore(@Nullable Integer healthScore) {
@@ -130,21 +126,18 @@ public final class JobStatus {
             return this;
         }
         @CustomType.Setter
-        public Builder runnings(@Nullable List<JobStatusRunning> runnings) {
+        public Builder running(@Nullable JobStatusRunning running) {
 
-            this.runnings = runnings;
+            this.running = running;
             return this;
-        }
-        public Builder runnings(JobStatusRunning... runnings) {
-            return runnings(List.of(runnings));
         }
         public JobStatus build() {
             final var _resultValue = new JobStatus();
             _resultValue.currentJobStatus = currentJobStatus;
-            _resultValue.failures = failures;
+            _resultValue.failure = failure;
             _resultValue.healthScore = healthScore;
             _resultValue.riskLevel = riskLevel;
-            _resultValue.runnings = runnings;
+            _resultValue.running = running;
             return _resultValue;
         }
     }

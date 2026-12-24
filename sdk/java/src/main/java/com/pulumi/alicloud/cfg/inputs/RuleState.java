@@ -35,6 +35,21 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * compliance information.
+     * 
+     */
+    @Import(name="compliance")
+    private @Nullable Output<RuleComplianceArgs> compliance;
+
+    /**
+     * @return compliance information.
+     * 
+     */
+    public Optional<Output<RuleComplianceArgs>> compliance() {
+        return Optional.ofNullable(this.compliance);
+    }
+
+    /**
      * (String) Compliance Package ID.
      * 
      */
@@ -47,21 +62,6 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> compliancePackId() {
         return Optional.ofNullable(this.compliancePackId);
-    }
-
-    /**
-     * compliance information.
-     * 
-     */
-    @Import(name="compliances")
-    private @Nullable Output<List<RuleComplianceArgs>> compliances;
-
-    /**
-     * @return compliance information.
-     * 
-     */
-    public Optional<Output<List<RuleComplianceArgs>>> compliances() {
-        return Optional.ofNullable(this.compliances);
     }
 
     /**
@@ -435,8 +435,8 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
 
     private RuleState(RuleState $) {
         this.accountId = $.accountId;
+        this.compliance = $.compliance;
         this.compliancePackId = $.compliancePackId;
-        this.compliances = $.compliances;
         this.configRuleArn = $.configRuleArn;
         this.configRuleId = $.configRuleId;
         this.configRuleTriggerTypes = $.configRuleTriggerTypes;
@@ -502,6 +502,27 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param compliance compliance information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compliance(@Nullable Output<RuleComplianceArgs> compliance) {
+            $.compliance = compliance;
+            return this;
+        }
+
+        /**
+         * @param compliance compliance information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compliance(RuleComplianceArgs compliance) {
+            return compliance(Output.of(compliance));
+        }
+
+        /**
          * @param compliancePackId (String) Compliance Package ID.
          * 
          * @return builder
@@ -520,37 +541,6 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder compliancePackId(String compliancePackId) {
             return compliancePackId(Output.of(compliancePackId));
-        }
-
-        /**
-         * @param compliances compliance information.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder compliances(@Nullable Output<List<RuleComplianceArgs>> compliances) {
-            $.compliances = compliances;
-            return this;
-        }
-
-        /**
-         * @param compliances compliance information.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder compliances(List<RuleComplianceArgs> compliances) {
-            return compliances(Output.of(compliances));
-        }
-
-        /**
-         * @param compliances compliance information.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder compliances(RuleComplianceArgs... compliances) {
-            return compliances(List.of(compliances));
         }
 
         /**

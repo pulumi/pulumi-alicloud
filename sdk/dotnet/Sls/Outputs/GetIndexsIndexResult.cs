@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Full-text index
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetIndexsIndexLineResult> Lines;
+        public readonly Outputs.GetIndexsIndexLineResult Line;
         /// <summary>
         /// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
         /// </summary>
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string keys,
 
-            ImmutableArray<Outputs.GetIndexsIndexLineResult> lines,
+            Outputs.GetIndexsIndexLineResult line,
 
             ImmutableArray<string> logReduceBlackLists,
 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         {
             Id = id;
             Keys = keys;
-            Lines = lines;
+            Line = line;
             LogReduceBlackLists = logReduceBlackLists;
             LogReduceWhiteLists = logReduceWhiteLists;
             MaxTextLen = maxTextLen;

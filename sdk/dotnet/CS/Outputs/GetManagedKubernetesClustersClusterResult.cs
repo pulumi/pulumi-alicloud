@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetManagedKubernetesClustersClusterRrsaConfigResult> RrsaConfigs;
+        public readonly Outputs.GetManagedKubernetesClustersClusterRrsaConfigResult RrsaConfig;
         /// <summary>
         /// (String) The ID of security group where the current cluster worker node is located.
         /// </summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string natGatewayId,
 
-            ImmutableArray<Outputs.GetManagedKubernetesClustersClusterRrsaConfigResult> rrsaConfigs,
+            Outputs.GetManagedKubernetesClustersClusterRrsaConfigResult rrsaConfig,
 
             string securityGroupId,
 
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.CS.Outputs
             Id = id;
             Name = name;
             NatGatewayId = natGatewayId;
-            RrsaConfigs = rrsaConfigs;
+            RrsaConfig = rrsaConfig;
             SecurityGroupId = securityGroupId;
             State = state;
             VpcId = vpcId;

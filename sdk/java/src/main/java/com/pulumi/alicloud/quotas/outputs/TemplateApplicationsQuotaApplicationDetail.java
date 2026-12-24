@@ -8,7 +8,6 @@ import com.pulumi.core.annotations.CustomType;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -57,7 +56,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
      * @return Quota calculation period. See `period` below.
      * 
      */
-    private @Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods;
+    private @Nullable TemplateApplicationsQuotaApplicationDetailPeriod period;
     /**
      * @return (String) Quota ARN.
      * 
@@ -151,8 +150,8 @@ public final class TemplateApplicationsQuotaApplicationDetail {
      * @return Quota calculation period. See `period` below.
      * 
      */
-    public List<TemplateApplicationsQuotaApplicationDetailPeriod> periods() {
-        return this.periods == null ? List.of() : this.periods;
+    public Optional<TemplateApplicationsQuotaApplicationDetailPeriod> period() {
+        return Optional.ofNullable(this.period);
     }
     /**
      * @return (String) Quota ARN.
@@ -219,7 +218,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
         private @Nullable Map<String,String> dimensions;
         private @Nullable String envLanguage;
         private @Nullable Integer noticeType;
-        private @Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods;
+        private @Nullable TemplateApplicationsQuotaApplicationDetailPeriod period;
         private @Nullable String quotaArn;
         private @Nullable String quotaDescription;
         private @Nullable String quotaName;
@@ -236,7 +235,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
     	      this.dimensions = defaults.dimensions;
     	      this.envLanguage = defaults.envLanguage;
     	      this.noticeType = defaults.noticeType;
-    	      this.periods = defaults.periods;
+    	      this.period = defaults.period;
     	      this.quotaArn = defaults.quotaArn;
     	      this.quotaDescription = defaults.quotaDescription;
     	      this.quotaName = defaults.quotaName;
@@ -288,13 +287,10 @@ public final class TemplateApplicationsQuotaApplicationDetail {
             return this;
         }
         @CustomType.Setter
-        public Builder periods(@Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods) {
+        public Builder period(@Nullable TemplateApplicationsQuotaApplicationDetailPeriod period) {
 
-            this.periods = periods;
+            this.period = period;
             return this;
-        }
-        public Builder periods(TemplateApplicationsQuotaApplicationDetailPeriod... periods) {
-            return periods(List.of(periods));
         }
         @CustomType.Setter
         public Builder quotaArn(@Nullable String quotaArn) {
@@ -341,7 +337,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
             _resultValue.dimensions = dimensions;
             _resultValue.envLanguage = envLanguage;
             _resultValue.noticeType = noticeType;
-            _resultValue.periods = periods;
+            _resultValue.period = period;
             _resultValue.quotaArn = quotaArn;
             _resultValue.quotaDescription = quotaDescription;
             _resultValue.quotaName = quotaName;

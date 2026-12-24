@@ -511,12 +511,15 @@ namespace Pulumi.AliCloud.Rds
     ///         VswitchId = exampleSwitch.Id,
     ///         DbInstanceStorageType = "cloud_essd",
     ///         Category = "serverless_basic",
-    ///         ServerlessConfig = new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///         ServerlessConfigs = new[]
     ///         {
-    ///             MaxCapacity = 8.0,
-    ///             MinCapacity = 0.5,
-    ///             AutoPause = false,
-    ///             SwitchForce = false,
+    ///             new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///             {
+    ///                 MaxCapacity = 8.0,
+    ///                 MinCapacity = 0.5,
+    ///                 AutoPause = false,
+    ///                 SwitchForce = false,
+    ///             },
     ///         },
     ///     });
     /// 
@@ -578,10 +581,13 @@ namespace Pulumi.AliCloud.Rds
     ///         VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Ids[0]),
     ///         DbInstanceStorageType = "cloud_essd",
     ///         Category = "serverless_basic",
-    ///         ServerlessConfig = new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///         ServerlessConfigs = new[]
     ///         {
-    ///             MaxCapacity = 12.0,
-    ///             MinCapacity = 0.5,
+    ///             new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///             {
+    ///                 MaxCapacity = 12.0,
+    ///                 MinCapacity = 0.5,
+    ///             },
     ///         },
     ///     });
     /// 
@@ -656,10 +662,13 @@ namespace Pulumi.AliCloud.Rds
     ///         }).Apply(invoke =&gt; invoke.Result),
     ///         DbInstanceStorageType = "cloud_essd",
     ///         Category = "serverless_ha",
-    ///         ServerlessConfig = new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///         ServerlessConfigs = new[]
     ///         {
-    ///             MaxCapacity = 8.0,
-    ///             MinCapacity = 2.0,
+    ///             new AliCloud.Rds.Inputs.InstanceServerlessConfigArgs
+    ///             {
+    ///                 MaxCapacity = 8.0,
+    ///                 MinCapacity = 2.0,
+    ///             },
     ///         },
     ///     });
     /// 
@@ -1365,8 +1374,8 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `ServerlessConfig` below.
         /// </summary>
-        [Output("serverlessConfig")]
-        public Output<Outputs.InstanceServerlessConfig?> ServerlessConfig { get; private set; } = null!;
+        [Output("serverlessConfigs")]
+        public Output<ImmutableArray<Outputs.InstanceServerlessConfig>> ServerlessConfigs { get; private set; } = null!;
 
         /// <summary>
         /// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
@@ -2281,11 +2290,17 @@ namespace Pulumi.AliCloud.Rds
             }
         }
 
+        [Input("serverlessConfigs")]
+        private InputList<Inputs.InstanceServerlessConfigArgs>? _serverlessConfigs;
+
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `ServerlessConfig` below.
         /// </summary>
-        [Input("serverlessConfig")]
-        public Input<Inputs.InstanceServerlessConfigArgs>? ServerlessConfig { get; set; }
+        public InputList<Inputs.InstanceServerlessConfigArgs> ServerlessConfigs
+        {
+            get => _serverlessConfigs ?? (_serverlessConfigs = new InputList<Inputs.InstanceServerlessConfigArgs>());
+            set => _serverlessConfigs = value;
+        }
 
         /// <summary>
         /// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
@@ -3225,11 +3240,17 @@ namespace Pulumi.AliCloud.Rds
             }
         }
 
+        [Input("serverlessConfigs")]
+        private InputList<Inputs.InstanceServerlessConfigGetArgs>? _serverlessConfigs;
+
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `ServerlessConfig` below.
         /// </summary>
-        [Input("serverlessConfig")]
-        public Input<Inputs.InstanceServerlessConfigGetArgs>? ServerlessConfig { get; set; }
+        public InputList<Inputs.InstanceServerlessConfigGetArgs> ServerlessConfigs
+        {
+            get => _serverlessConfigs ?? (_serverlessConfigs = new InputList<Inputs.InstanceServerlessConfigGetArgs>());
+            set => _serverlessConfigs = value;
+        }
 
         /// <summary>
         /// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.

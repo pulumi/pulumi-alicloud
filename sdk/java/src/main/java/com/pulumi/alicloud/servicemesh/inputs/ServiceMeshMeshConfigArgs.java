@@ -16,7 +16,6 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -180,15 +179,15 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
      * Prometheus configuration
      * 
      */
-    @Import(name="prometheuses")
-    private @Nullable Output<List<ServiceMeshMeshConfigPrometheusArgs>> prometheuses;
+    @Import(name="prometheus")
+    private @Nullable Output<ServiceMeshMeshConfigPrometheusArgs> prometheus;
 
     /**
      * @return Prometheus configuration
      * 
      */
-    public Optional<Output<List<ServiceMeshMeshConfigPrometheusArgs>>> prometheuses() {
-        return Optional.ofNullable(this.prometheuses);
+    public Optional<Output<ServiceMeshMeshConfigPrometheusArgs>> prometheus() {
+        return Optional.ofNullable(this.prometheus);
     }
 
     /**
@@ -264,7 +263,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         this.opa = $.opa;
         this.outboundTrafficPolicy = $.outboundTrafficPolicy;
         this.pilot = $.pilot;
-        this.prometheuses = $.prometheuses;
+        this.prometheus = $.prometheus;
         this.proxy = $.proxy;
         this.sidecarInjector = $.sidecarInjector;
         this.telemetry = $.telemetry;
@@ -500,34 +499,24 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param prometheuses Prometheus configuration
+         * @param prometheus Prometheus configuration
          * 
          * @return builder
          * 
          */
-        public Builder prometheuses(@Nullable Output<List<ServiceMeshMeshConfigPrometheusArgs>> prometheuses) {
-            $.prometheuses = prometheuses;
+        public Builder prometheus(@Nullable Output<ServiceMeshMeshConfigPrometheusArgs> prometheus) {
+            $.prometheus = prometheus;
             return this;
         }
 
         /**
-         * @param prometheuses Prometheus configuration
+         * @param prometheus Prometheus configuration
          * 
          * @return builder
          * 
          */
-        public Builder prometheuses(List<ServiceMeshMeshConfigPrometheusArgs> prometheuses) {
-            return prometheuses(Output.of(prometheuses));
-        }
-
-        /**
-         * @param prometheuses Prometheus configuration
-         * 
-         * @return builder
-         * 
-         */
-        public Builder prometheuses(ServiceMeshMeshConfigPrometheusArgs... prometheuses) {
-            return prometheuses(List.of(prometheuses));
+        public Builder prometheus(ServiceMeshMeshConfigPrometheusArgs prometheus) {
+            return prometheus(Output.of(prometheus));
         }
 
         /**

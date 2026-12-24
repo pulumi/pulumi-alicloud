@@ -52,7 +52,7 @@ public final class AlertRuleV2ConditionConfig {
      * @return The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    private @Nullable AlertRuleV2ConditionConfigCompositeEscalation compositeEscalation;
+    private @Nullable List<AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations;
     /**
      * @return Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
      * 
@@ -172,7 +172,7 @@ public final class AlertRuleV2ConditionConfig {
      * @return Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    private @Nullable AlertRuleV2ConditionConfigSimpleEscalation simpleEscalation;
+    private @Nullable List<AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalations;
     /**
      * @return Threshold.
      * 
@@ -244,8 +244,8 @@ public final class AlertRuleV2ConditionConfig {
      * @return The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    public Optional<AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalation() {
-        return Optional.ofNullable(this.compositeEscalation);
+    public List<AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations() {
+        return this.compositeEscalations == null ? List.of() : this.compositeEscalations;
     }
     /**
      * @return Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
@@ -412,8 +412,8 @@ public final class AlertRuleV2ConditionConfig {
      * @return Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    public Optional<AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalation() {
-        return Optional.ofNullable(this.simpleEscalation);
+    public List<AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalations() {
+        return this.simpleEscalations == null ? List.of() : this.simpleEscalations;
     }
     /**
      * @return Threshold.
@@ -472,7 +472,7 @@ public final class AlertRuleV2ConditionConfig {
         private @Nullable Integer alertCount;
         private @Nullable String baselinePeriod;
         private @Nullable List<AlertRuleV2ConditionConfigCompareList> compareLists;
-        private @Nullable AlertRuleV2ConditionConfigCompositeEscalation compositeEscalation;
+        private @Nullable List<AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations;
         private @Nullable String countOperator;
         private @Nullable Integer countThreshold;
         private @Nullable Integer durationSecs;
@@ -496,7 +496,7 @@ public final class AlertRuleV2ConditionConfig {
         private @Nullable String relation;
         private @Nullable String sensitivity;
         private @Nullable String severity;
-        private @Nullable AlertRuleV2ConditionConfigSimpleEscalation simpleEscalation;
+        private @Nullable List<AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalations;
         private @Nullable Double threshold;
         private @Nullable List<AlertRuleV2ConditionConfigThresholdList> thresholdLists;
         private @Nullable List<AlertRuleV2ConditionConfigTrigger> triggers;
@@ -511,7 +511,7 @@ public final class AlertRuleV2ConditionConfig {
     	      this.alertCount = defaults.alertCount;
     	      this.baselinePeriod = defaults.baselinePeriod;
     	      this.compareLists = defaults.compareLists;
-    	      this.compositeEscalation = defaults.compositeEscalation;
+    	      this.compositeEscalations = defaults.compositeEscalations;
     	      this.countOperator = defaults.countOperator;
     	      this.countThreshold = defaults.countThreshold;
     	      this.durationSecs = defaults.durationSecs;
@@ -535,7 +535,7 @@ public final class AlertRuleV2ConditionConfig {
     	      this.relation = defaults.relation;
     	      this.sensitivity = defaults.sensitivity;
     	      this.severity = defaults.severity;
-    	      this.simpleEscalation = defaults.simpleEscalation;
+    	      this.simpleEscalations = defaults.simpleEscalations;
     	      this.threshold = defaults.threshold;
     	      this.thresholdLists = defaults.thresholdLists;
     	      this.triggers = defaults.triggers;
@@ -578,10 +578,13 @@ public final class AlertRuleV2ConditionConfig {
             return compareLists(List.of(compareLists));
         }
         @CustomType.Setter
-        public Builder compositeEscalation(@Nullable AlertRuleV2ConditionConfigCompositeEscalation compositeEscalation) {
+        public Builder compositeEscalations(@Nullable List<AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations) {
 
-            this.compositeEscalation = compositeEscalation;
+            this.compositeEscalations = compositeEscalations;
             return this;
+        }
+        public Builder compositeEscalations(AlertRuleV2ConditionConfigCompositeEscalation... compositeEscalations) {
+            return compositeEscalations(List.of(compositeEscalations));
         }
         @CustomType.Setter
         public Builder countOperator(@Nullable String countOperator) {
@@ -728,10 +731,13 @@ public final class AlertRuleV2ConditionConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder simpleEscalation(@Nullable AlertRuleV2ConditionConfigSimpleEscalation simpleEscalation) {
+        public Builder simpleEscalations(@Nullable List<AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalations) {
 
-            this.simpleEscalation = simpleEscalation;
+            this.simpleEscalations = simpleEscalations;
             return this;
+        }
+        public Builder simpleEscalations(AlertRuleV2ConditionConfigSimpleEscalation... simpleEscalations) {
+            return simpleEscalations(List.of(simpleEscalations));
         }
         @CustomType.Setter
         public Builder threshold(@Nullable Double threshold) {
@@ -784,7 +790,7 @@ public final class AlertRuleV2ConditionConfig {
             _resultValue.alertCount = alertCount;
             _resultValue.baselinePeriod = baselinePeriod;
             _resultValue.compareLists = compareLists;
-            _resultValue.compositeEscalation = compositeEscalation;
+            _resultValue.compositeEscalations = compositeEscalations;
             _resultValue.countOperator = countOperator;
             _resultValue.countThreshold = countThreshold;
             _resultValue.durationSecs = durationSecs;
@@ -808,7 +814,7 @@ public final class AlertRuleV2ConditionConfig {
             _resultValue.relation = relation;
             _resultValue.sensitivity = sensitivity;
             _resultValue.severity = severity;
-            _resultValue.simpleEscalation = simpleEscalation;
+            _resultValue.simpleEscalations = simpleEscalations;
             _resultValue.threshold = threshold;
             _resultValue.thresholdLists = thresholdLists;
             _resultValue.triggers = triggers;

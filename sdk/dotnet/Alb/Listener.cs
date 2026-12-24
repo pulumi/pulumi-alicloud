@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Alb
         /// The list of certificates. See `Certificates` below.
         /// </summary>
         [Output("certificates")]
-        public Output<ImmutableArray<Outputs.ListenerCertificate>> Certificates { get; private set; } = null!;
+        public Output<Outputs.ListenerCertificates?> Certificates { get; private set; } = null!;
 
         /// <summary>
         /// The Default Rule Action List See `DefaultActions` below.
@@ -422,17 +422,11 @@ namespace Pulumi.AliCloud.Alb
         [Input("caEnabled")]
         public Input<bool>? CaEnabled { get; set; }
 
-        [Input("certificates")]
-        private InputList<Inputs.ListenerCertificateArgs>? _certificates;
-
         /// <summary>
         /// The list of certificates. See `Certificates` below.
         /// </summary>
-        public InputList<Inputs.ListenerCertificateArgs> Certificates
-        {
-            get => _certificates ?? (_certificates = new InputList<Inputs.ListenerCertificateArgs>());
-            set => _certificates = value;
-        }
+        [Input("certificates")]
+        public Input<Inputs.ListenerCertificatesArgs>? Certificates { get; set; }
 
         [Input("defaultActions", required: true)]
         private InputList<Inputs.ListenerDefaultActionArgs>? _defaultActions;
@@ -591,17 +585,11 @@ namespace Pulumi.AliCloud.Alb
         [Input("caEnabled")]
         public Input<bool>? CaEnabled { get; set; }
 
-        [Input("certificates")]
-        private InputList<Inputs.ListenerCertificateGetArgs>? _certificates;
-
         /// <summary>
         /// The list of certificates. See `Certificates` below.
         /// </summary>
-        public InputList<Inputs.ListenerCertificateGetArgs> Certificates
-        {
-            get => _certificates ?? (_certificates = new InputList<Inputs.ListenerCertificateGetArgs>());
-            set => _certificates = value;
-        }
+        [Input("certificates")]
+        public Input<Inputs.ListenerCertificatesGetArgs>? Certificates { get; set; }
 
         [Input("defaultActions")]
         private InputList<Inputs.ListenerDefaultActionGetArgs>? _defaultActions;

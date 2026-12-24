@@ -9,7 +9,7 @@ import com.pulumi.alicloud.alb.inputs.ListenerState;
 import com.pulumi.alicloud.alb.outputs.ListenerAccessLogTracingConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerAclConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerCaCertificate;
-import com.pulumi.alicloud.alb.outputs.ListenerCertificate;
+import com.pulumi.alicloud.alb.outputs.ListenerCertificates;
 import com.pulumi.alicloud.alb.outputs.ListenerDefaultAction;
 import com.pulumi.alicloud.alb.outputs.ListenerQuicConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerXForwardedForConfig;
@@ -299,14 +299,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
      * The list of certificates. See `certificates` below.
      * 
      */
-    @Export(name="certificates", refs={List.class,ListenerCertificate.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<ListenerCertificate>> certificates;
+    @Export(name="certificates", refs={ListenerCertificates.class}, tree="[0]")
+    private Output</* @Nullable */ ListenerCertificates> certificates;
 
     /**
      * @return The list of certificates. See `certificates` below.
      * 
      */
-    public Output<Optional<List<ListenerCertificate>>> certificates() {
+    public Output<Optional<ListenerCertificates>> certificates() {
         return Codegen.optional(this.certificates);
     }
     /**

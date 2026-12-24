@@ -10,7 +10,7 @@ import com.pulumi.alicloud.ecs.outputs.InstanceCpuOptions;
 import com.pulumi.alicloud.ecs.outputs.InstanceDataDisk;
 import com.pulumi.alicloud.ecs.outputs.InstanceImageOptions;
 import com.pulumi.alicloud.ecs.outputs.InstanceMaintenanceTime;
-import com.pulumi.alicloud.ecs.outputs.InstanceNetworkInterface;
+import com.pulumi.alicloud.ecs.outputs.InstanceNetworkInterfaces;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -1009,14 +1009,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      * 
      */
-    @Export(name="networkInterfaces", refs={List.class,InstanceNetworkInterface.class}, tree="[0,1]")
-    private Output<List<InstanceNetworkInterface>> networkInterfaces;
+    @Export(name="networkInterfaces", refs={InstanceNetworkInterfaces.class}, tree="[0]")
+    private Output<InstanceNetworkInterfaces> networkInterfaces;
 
     /**
      * @return The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      * 
      */
-    public Output<List<InstanceNetworkInterface>> networkInterfaces() {
+    public Output<InstanceNetworkInterfaces> networkInterfaces() {
         return this.networkInterfaces;
     }
     /**

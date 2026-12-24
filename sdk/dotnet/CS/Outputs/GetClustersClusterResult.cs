@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Intelligent managed mode configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetClustersClusterAutoModeResult> AutoModes;
+        public readonly Outputs.GetClustersClusterAutoModeResult AutoMode;
         /// <summary>
         /// (String) The local domain name of the cluster.
         /// </summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Cluster maintenance window.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetClustersClusterMaintenanceWindowResult> MaintenanceWindows;
+        public readonly Outputs.GetClustersClusterMaintenanceWindowResult MaintenanceWindow;
         /// <summary>
         /// (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
         /// </summary>
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// The automatic operations and maintenance policy for the cluster.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetClustersClusterOperationPolicyResult> OperationPolicies;
+        public readonly Outputs.GetClustersClusterOperationPolicyResult OperationPolicy;
         /// <summary>
         /// (String) The CIDR block for the pod network.
         /// </summary>
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
         [OutputConstructor]
         private GetClustersClusterResult(
-            ImmutableArray<Outputs.GetClustersClusterAutoModeResult> autoModes,
+            Outputs.GetClustersClusterAutoModeResult autoMode,
 
             string clusterDomain,
 
@@ -156,11 +156,11 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string ipStack,
 
-            ImmutableArray<Outputs.GetClustersClusterMaintenanceWindowResult> maintenanceWindows,
+            Outputs.GetClustersClusterMaintenanceWindowResult maintenanceWindow,
 
             string nodeCidrMask,
 
-            ImmutableArray<Outputs.GetClustersClusterOperationPolicyResult> operationPolicies,
+            Outputs.GetClustersClusterOperationPolicyResult operationPolicy,
 
             string podCidr,
 
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             ImmutableArray<string> vswitchIds)
         {
-            AutoModes = autoModes;
+            AutoMode = autoMode;
             ClusterDomain = clusterDomain;
             ClusterId = clusterId;
             ClusterName = clusterName;
@@ -197,9 +197,9 @@ namespace Pulumi.AliCloud.CS.Outputs
             DeletionProtection = deletionProtection;
             Id = id;
             IpStack = ipStack;
-            MaintenanceWindows = maintenanceWindows;
+            MaintenanceWindow = maintenanceWindow;
             NodeCidrMask = nodeCidrMask;
-            OperationPolicies = operationPolicies;
+            OperationPolicy = operationPolicy;
             PodCidr = podCidr;
             Profile = profile;
             ProxyMode = proxyMode;

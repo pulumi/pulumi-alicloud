@@ -136,7 +136,7 @@ import (
 //						}
 //						return pulumi.String(tmp4), nil
 //					}).(pulumi.StringOutput),
-//					VswitcheLists: pulumi.StringArray{
+//					VswitcheLists: pulumi.Array{
 //						pulumi.All(defaultGetSwitches.ApplyT(func(defaultGetSwitches vpc.GetSwitchesResult) (pulumi.Int, error) {
 //							return pulumi.Int(len(defaultGetSwitches.Ids)), nil
 //						}).(pulumi.IntOutput), defaultGetSwitches, defaultSwitch[0].ID()).ApplyT(func(_args []interface{}) (*string, error) {

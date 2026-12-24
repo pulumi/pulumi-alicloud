@@ -74,10 +74,10 @@ type Rule struct {
 
 	// (Int) The ID of Alicloud account.
 	AccountId pulumi.IntOutput `pulumi:"accountId"`
+	// compliance information.
+	Compliance RuleComplianceOutput `pulumi:"compliance"`
 	// (String) Compliance Package ID.
 	CompliancePackId pulumi.StringOutput `pulumi:"compliancePackId"`
-	// compliance information.
-	Compliances RuleComplianceArrayOutput `pulumi:"compliances"`
 	// (String) config rule arn.
 	ConfigRuleArn pulumi.StringOutput `pulumi:"configRuleArn"`
 	// (String) The ID of the rule.
@@ -178,10 +178,10 @@ func GetRule(ctx *pulumi.Context,
 type ruleState struct {
 	// (Int) The ID of Alicloud account.
 	AccountId *int `pulumi:"accountId"`
+	// compliance information.
+	Compliance *RuleCompliance `pulumi:"compliance"`
 	// (String) Compliance Package ID.
 	CompliancePackId *string `pulumi:"compliancePackId"`
-	// compliance information.
-	Compliances []RuleCompliance `pulumi:"compliances"`
 	// (String) config rule arn.
 	ConfigRuleArn *string `pulumi:"configRuleArn"`
 	// (String) The ID of the rule.
@@ -241,10 +241,10 @@ type ruleState struct {
 type RuleState struct {
 	// (Int) The ID of Alicloud account.
 	AccountId pulumi.IntPtrInput
+	// compliance information.
+	Compliance RuleCompliancePtrInput
 	// (String) Compliance Package ID.
 	CompliancePackId pulumi.StringPtrInput
-	// compliance information.
-	Compliances RuleComplianceArrayInput
 	// (String) config rule arn.
 	ConfigRuleArn pulumi.StringPtrInput
 	// (String) The ID of the rule.
@@ -498,14 +498,14 @@ func (o RuleOutput) AccountId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.AccountId }).(pulumi.IntOutput)
 }
 
+// compliance information.
+func (o RuleOutput) Compliance() RuleComplianceOutput {
+	return o.ApplyT(func(v *Rule) RuleComplianceOutput { return v.Compliance }).(RuleComplianceOutput)
+}
+
 // (String) Compliance Package ID.
 func (o RuleOutput) CompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.CompliancePackId }).(pulumi.StringOutput)
-}
-
-// compliance information.
-func (o RuleOutput) Compliances() RuleComplianceArrayOutput {
-	return o.ApplyT(func(v *Rule) RuleComplianceArrayOutput { return v.Compliances }).(RuleComplianceArrayOutput)
 }
 
 // (String) config rule arn.

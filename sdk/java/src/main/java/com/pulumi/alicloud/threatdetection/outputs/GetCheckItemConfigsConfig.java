@@ -38,7 +38,7 @@ public final class GetCheckItemConfigsConfig {
      * @return The description of the check item.
      * 
      */
-    private List<GetCheckItemConfigsConfigDescription> descriptions;
+    private GetCheckItemConfigsConfigDescription description;
     /**
      * @return (Int) The estimated quota that will be consumed by this check item.
      * 
@@ -130,8 +130,8 @@ public final class GetCheckItemConfigsConfig {
      * @return The description of the check item.
      * 
      */
-    public List<GetCheckItemConfigsConfigDescription> descriptions() {
-        return this.descriptions;
+    public GetCheckItemConfigsConfigDescription description() {
+        return this.description;
     }
     /**
      * @return (Int) The estimated quota that will be consumed by this check item.
@@ -216,7 +216,7 @@ public final class GetCheckItemConfigsConfig {
         private String checkShowName;
         private String checkType;
         private List<GetCheckItemConfigsConfigCustomConfig> customConfigs;
-        private List<GetCheckItemConfigsConfigDescription> descriptions;
+        private GetCheckItemConfigsConfigDescription description;
         private Integer estimatedCount;
         private String instanceSubType;
         private String instanceType;
@@ -230,7 +230,7 @@ public final class GetCheckItemConfigsConfig {
     	      this.checkShowName = defaults.checkShowName;
     	      this.checkType = defaults.checkType;
     	      this.customConfigs = defaults.customConfigs;
-    	      this.descriptions = defaults.descriptions;
+    	      this.description = defaults.description;
     	      this.estimatedCount = defaults.estimatedCount;
     	      this.instanceSubType = defaults.instanceSubType;
     	      this.instanceType = defaults.instanceType;
@@ -275,15 +275,12 @@ public final class GetCheckItemConfigsConfig {
             return customConfigs(List.of(customConfigs));
         }
         @CustomType.Setter
-        public Builder descriptions(List<GetCheckItemConfigsConfigDescription> descriptions) {
-            if (descriptions == null) {
-              throw new MissingRequiredPropertyException("GetCheckItemConfigsConfig", "descriptions");
+        public Builder description(GetCheckItemConfigsConfigDescription description) {
+            if (description == null) {
+              throw new MissingRequiredPropertyException("GetCheckItemConfigsConfig", "description");
             }
-            this.descriptions = descriptions;
+            this.description = description;
             return this;
-        }
-        public Builder descriptions(GetCheckItemConfigsConfigDescription... descriptions) {
-            return descriptions(List.of(descriptions));
         }
         @CustomType.Setter
         public Builder estimatedCount(Integer estimatedCount) {
@@ -342,7 +339,7 @@ public final class GetCheckItemConfigsConfig {
             _resultValue.checkShowName = checkShowName;
             _resultValue.checkType = checkType;
             _resultValue.customConfigs = customConfigs;
-            _resultValue.descriptions = descriptions;
+            _resultValue.description = description;
             _resultValue.estimatedCount = estimatedCount;
             _resultValue.instanceSubType = instanceSubType;
             _resultValue.instanceType = instanceType;

@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OpenApiExplorerApiMcpServer{}
 	case "alicloud:index/polarDbExtension:PolarDbExtension":
 		r = &PolarDbExtension{}
+	case "alicloud:index/starRocksInstance:StarRocksInstance":
+		r = &StarRocksInstance{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -92,6 +94,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"index/polarDbExtension",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"index/starRocksInstance",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

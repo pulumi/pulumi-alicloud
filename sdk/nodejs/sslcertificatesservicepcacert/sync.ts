@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
  *
- * const root = new alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("root", {
+ * const root = new alicloud.sslcertificatesservice.PcaCertificate("root", {
  *     organization: "a",
  *     years: 1,
  *     locality: "a",
@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  *     state: "a",
  *     commonName: "cbc.certqa.cn",
  * });
- * const sub = new alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("sub", {
+ * const sub = new alicloud.sslcertificatesservice.PcaCertificate("sub", {
  *     parentIdentifier: root.id,
  *     organization: "a",
  *     years: 1,

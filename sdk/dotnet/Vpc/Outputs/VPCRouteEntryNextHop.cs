@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// <summary>
         /// Next hop information.
         /// </summary>
-        public readonly ImmutableArray<Outputs.VPCRouteEntryNextHopNextHopRelatedInfo> NextHopRelatedInfos;
+        public readonly Outputs.VPCRouteEntryNextHopNextHopRelatedInfo? NextHopRelatedInfo;
         /// <summary>
         /// ID of next hop
         /// </summary>
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
 
             string? nextHopRegionId,
 
-            ImmutableArray<Outputs.VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos,
+            Outputs.VPCRouteEntryNextHopNextHopRelatedInfo? nextHopRelatedInfo,
 
             string? nexthopId,
 
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         {
             Enabled = enabled;
             NextHopRegionId = nextHopRegionId;
-            NextHopRelatedInfos = nextHopRelatedInfos;
+            NextHopRelatedInfo = nextHopRelatedInfo;
             NexthopId = nexthopId;
             NexthopType = nexthopType;
             Weight = weight;

@@ -23,7 +23,7 @@ __all__ = [
     'ListenerAclConfig',
     'ListenerAclConfigAclRelation',
     'ListenerCaCertificate',
-    'ListenerCertificate',
+    'ListenerCertificates',
     'ListenerDefaultAction',
     'ListenerDefaultActionForwardGroupConfig',
     'ListenerDefaultActionForwardGroupConfigServerGroupTuple',
@@ -485,7 +485,7 @@ class ListenerCaCertificate(dict):
 
 
 @pulumi.output_type
-class ListenerCertificate(dict):
+class ListenerCertificates(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -493,14 +493,14 @@ class ListenerCertificate(dict):
             suggest = "certificate_id"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ListenerCertificate. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in ListenerCertificates. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        ListenerCertificate.__key_warning(key)
+        ListenerCertificates.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        ListenerCertificate.__key_warning(key)
+        ListenerCertificates.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,

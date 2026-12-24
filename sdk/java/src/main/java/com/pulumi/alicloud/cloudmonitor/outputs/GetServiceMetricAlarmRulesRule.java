@@ -4,7 +4,7 @@
 package com.pulumi.alicloud.cloudmonitor.outputs;
 
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleCompositeExpression;
-import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleEscalation;
+import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleEscalations;
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleLabel;
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRulePrometheus;
 import com.pulumi.core.annotations.CustomType;
@@ -20,7 +20,7 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Alert condition for multiple metrics.
      * 
      */
-    private List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions;
+    private GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression;
     /**
      * @return (String) Alarm contact groups.
      * 
@@ -46,7 +46,7 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return The trigger conditions for alert levels.
      * 
      */
-    private List<GetServiceMetricAlarmRulesRuleEscalation> escalations;
+    private GetServiceMetricAlarmRulesRuleEscalations escalations;
     /**
      * @return (String) The ID of the resource supplied above.
      * 
@@ -99,7 +99,7 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Prometheus alert.
      * 
      */
-    private List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses;
+    private GetServiceMetricAlarmRulesRulePrometheus prometheus;
     /**
      * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
      * 
@@ -147,8 +147,8 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Alert condition for multiple metrics.
      * 
      */
-    public List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions() {
-        return this.compositeExpressions;
+    public GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression() {
+        return this.compositeExpression;
     }
     /**
      * @return (String) Alarm contact groups.
@@ -183,7 +183,7 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return The trigger conditions for alert levels.
      * 
      */
-    public List<GetServiceMetricAlarmRulesRuleEscalation> escalations() {
+    public GetServiceMetricAlarmRulesRuleEscalations escalations() {
         return this.escalations;
     }
     /**
@@ -254,8 +254,8 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Prometheus alert.
      * 
      */
-    public List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses() {
-        return this.prometheuses;
+    public GetServiceMetricAlarmRulesRulePrometheus prometheus() {
+        return this.prometheus;
     }
     /**
      * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
@@ -322,12 +322,12 @@ public final class GetServiceMetricAlarmRulesRule {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions;
+        private GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression;
         private String contactGroups;
         private String dimensions;
         private String effectiveInterval;
         private String emailSubject;
-        private List<GetServiceMetricAlarmRulesRuleEscalation> escalations;
+        private GetServiceMetricAlarmRulesRuleEscalations escalations;
         private String id;
         private List<GetServiceMetricAlarmRulesRuleLabel> labels;
         private String metricAlarmRuleId;
@@ -336,7 +336,7 @@ public final class GetServiceMetricAlarmRulesRule {
         private String noDataPolicy;
         private String noEffectiveInterval;
         private String period;
-        private List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses;
+        private GetServiceMetricAlarmRulesRulePrometheus prometheus;
         private String resources;
         private String ruleName;
         private Boolean sendOk;
@@ -347,7 +347,7 @@ public final class GetServiceMetricAlarmRulesRule {
         public Builder() {}
         public Builder(GetServiceMetricAlarmRulesRule defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.compositeExpressions = defaults.compositeExpressions;
+    	      this.compositeExpression = defaults.compositeExpression;
     	      this.contactGroups = defaults.contactGroups;
     	      this.dimensions = defaults.dimensions;
     	      this.effectiveInterval = defaults.effectiveInterval;
@@ -361,7 +361,7 @@ public final class GetServiceMetricAlarmRulesRule {
     	      this.noDataPolicy = defaults.noDataPolicy;
     	      this.noEffectiveInterval = defaults.noEffectiveInterval;
     	      this.period = defaults.period;
-    	      this.prometheuses = defaults.prometheuses;
+    	      this.prometheus = defaults.prometheus;
     	      this.resources = defaults.resources;
     	      this.ruleName = defaults.ruleName;
     	      this.sendOk = defaults.sendOk;
@@ -372,15 +372,12 @@ public final class GetServiceMetricAlarmRulesRule {
         }
 
         @CustomType.Setter
-        public Builder compositeExpressions(List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions) {
-            if (compositeExpressions == null) {
-              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "compositeExpressions");
+        public Builder compositeExpression(GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression) {
+            if (compositeExpression == null) {
+              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "compositeExpression");
             }
-            this.compositeExpressions = compositeExpressions;
+            this.compositeExpression = compositeExpression;
             return this;
-        }
-        public Builder compositeExpressions(GetServiceMetricAlarmRulesRuleCompositeExpression... compositeExpressions) {
-            return compositeExpressions(List.of(compositeExpressions));
         }
         @CustomType.Setter
         public Builder contactGroups(String contactGroups) {
@@ -415,15 +412,12 @@ public final class GetServiceMetricAlarmRulesRule {
             return this;
         }
         @CustomType.Setter
-        public Builder escalations(List<GetServiceMetricAlarmRulesRuleEscalation> escalations) {
+        public Builder escalations(GetServiceMetricAlarmRulesRuleEscalations escalations) {
             if (escalations == null) {
               throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "escalations");
             }
             this.escalations = escalations;
             return this;
-        }
-        public Builder escalations(GetServiceMetricAlarmRulesRuleEscalation... escalations) {
-            return escalations(List.of(escalations));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -493,15 +487,12 @@ public final class GetServiceMetricAlarmRulesRule {
             return this;
         }
         @CustomType.Setter
-        public Builder prometheuses(List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses) {
-            if (prometheuses == null) {
-              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "prometheuses");
+        public Builder prometheus(GetServiceMetricAlarmRulesRulePrometheus prometheus) {
+            if (prometheus == null) {
+              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "prometheus");
             }
-            this.prometheuses = prometheuses;
+            this.prometheus = prometheus;
             return this;
-        }
-        public Builder prometheuses(GetServiceMetricAlarmRulesRulePrometheus... prometheuses) {
-            return prometheuses(List.of(prometheuses));
         }
         @CustomType.Setter
         public Builder resources(String resources) {
@@ -561,7 +552,7 @@ public final class GetServiceMetricAlarmRulesRule {
         }
         public GetServiceMetricAlarmRulesRule build() {
             final var _resultValue = new GetServiceMetricAlarmRulesRule();
-            _resultValue.compositeExpressions = compositeExpressions;
+            _resultValue.compositeExpression = compositeExpression;
             _resultValue.contactGroups = contactGroups;
             _resultValue.dimensions = dimensions;
             _resultValue.effectiveInterval = effectiveInterval;
@@ -575,7 +566,7 @@ public final class GetServiceMetricAlarmRulesRule {
             _resultValue.noDataPolicy = noDataPolicy;
             _resultValue.noEffectiveInterval = noEffectiveInterval;
             _resultValue.period = period;
-            _resultValue.prometheuses = prometheuses;
+            _resultValue.prometheus = prometheus;
             _resultValue.resources = resources;
             _resultValue.ruleName = ruleName;
             _resultValue.sendOk = sendOk;

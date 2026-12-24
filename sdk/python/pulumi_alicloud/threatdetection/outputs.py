@@ -2436,7 +2436,7 @@ class GetCheckItemConfigsConfigResult(dict):
                  check_show_name: _builtins.str,
                  check_type: _builtins.str,
                  custom_configs: Sequence['outputs.GetCheckItemConfigsConfigCustomConfigResult'],
-                 descriptions: Sequence['outputs.GetCheckItemConfigsConfigDescriptionResult'],
+                 description: 'outputs.GetCheckItemConfigsConfigDescriptionResult',
                  estimated_count: _builtins.int,
                  instance_sub_type: _builtins.str,
                  instance_type: _builtins.str,
@@ -2448,7 +2448,7 @@ class GetCheckItemConfigsConfigResult(dict):
         :param _builtins.str check_show_name: (String) The name of the check item.
         :param _builtins.str check_type: (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
         :param Sequence['GetCheckItemConfigsConfigCustomConfigArgs'] custom_configs: The custom configuration items of the check item.
-        :param Sequence['GetCheckItemConfigsConfigDescriptionArgs'] descriptions: The description of the check item.
+        :param 'GetCheckItemConfigsConfigDescriptionArgs' description: The description of the check item.
         :param _builtins.int estimated_count: (Int) The estimated quota that will be consumed by this check item.
         :param _builtins.str instance_sub_type: (String) The asset subtype of the cloud service. Valid values depend on `instance_type`:
                - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
@@ -2487,7 +2487,7 @@ class GetCheckItemConfigsConfigResult(dict):
         pulumi.set(__self__, "check_show_name", check_show_name)
         pulumi.set(__self__, "check_type", check_type)
         pulumi.set(__self__, "custom_configs", custom_configs)
-        pulumi.set(__self__, "descriptions", descriptions)
+        pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "estimated_count", estimated_count)
         pulumi.set(__self__, "instance_sub_type", instance_sub_type)
         pulumi.set(__self__, "instance_type", instance_type)
@@ -2529,11 +2529,11 @@ class GetCheckItemConfigsConfigResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def descriptions(self) -> Sequence['outputs.GetCheckItemConfigsConfigDescriptionResult']:
+    def description(self) -> 'outputs.GetCheckItemConfigsConfigDescriptionResult':
         """
         The description of the check item.
         """
-        return pulumi.get(self, "descriptions")
+        return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="estimatedCount")

@@ -33,15 +33,15 @@ import (
 //
 //	"fmt"
 //
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservice"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservicepcacert"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservicepcacertificate"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			root, err := sslcertificatesservicepcacertificate.NewSslCertificatesServicePcaCertificate(ctx, "root", &sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs{
+//			root, err := sslcertificatesservice.NewPcaCertificate(ctx, "root", &sslcertificatesservice.PcaCertificateArgs{
 //				Organization:     pulumi.String("a"),
 //				Years:            pulumi.Int(1),
 //				Locality:         pulumi.String("a"),
@@ -52,7 +52,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			sub, err := sslcertificatesservicepcacertificate.NewSslCertificatesServicePcaCertificate(ctx, "sub", &sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs{
+//			sub, err := sslcertificatesservice.NewPcaCertificate(ctx, "sub", &sslcertificatesservice.PcaCertificateArgs{
 //				ParentIdentifier: root.ID(),
 //				Organization:     pulumi.String("a"),
 //				Years:            pulumi.Int(1),

@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.alb.inputs.ListenerDefaultActionArgs;
  * import com.pulumi.alicloud.alb.inputs.ListenerDefaultActionForwardGroupConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.ListenerDefaultActionForwardGroupConfigServerGroupTupleArgs;
- * import com.pulumi.alicloud.alb.inputs.ListenerCertificateArgs;
+ * import com.pulumi.alicloud.alb.inputs.ListenerCertificatesArgs;
  * import com.pulumi.alicloud.alb.ListenerAdditionalCertificateAttachment;
  * import com.pulumi.alicloud.alb.ListenerAdditionalCertificateAttachmentArgs;
  * import com.pulumi.codegen.internal.KeyedValue;
@@ -225,7 +225,7 @@ import javax.annotation.Nullable;
  *                         .build())
  *                     .build())
  *                 .build())
- *             .certificates(ListenerCertificateArgs.builder()
+ *             .certificates(ListenerCertificatesArgs.builder()
  *                 .certificateId(StdFunctions.join(JoinArgs.builder()
  *                     .separator("")
  *                     .input(                    

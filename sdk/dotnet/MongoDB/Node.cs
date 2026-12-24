@@ -58,10 +58,13 @@ namespace Pulumi.AliCloud.MongoDB
     ///         Name = name,
     ///         StorageType = "cloud_auto",
     ///         ProvisionedIops = 60,
-    ///         ConfigServerList = new AliCloud.MongoDB.Inputs.ShardingInstanceConfigServerListArgs
+    ///         ConfigServerLists = new[]
     ///         {
-    ///             NodeClass = "mdb.shard.2x.xlarge.d",
-    ///             NodeStorage = 40,
+    ///             new AliCloud.MongoDB.Inputs.ShardingInstanceConfigServerListArgs
+    ///             {
+    ///                 NodeClass = "mdb.shard.2x.xlarge.d",
+    ///                 NodeStorage = 40,
+    ///             },
     ///         },
     ///         MongoLists = new[]
     ///         {

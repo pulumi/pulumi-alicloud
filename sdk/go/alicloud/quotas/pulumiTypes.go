@@ -455,7 +455,7 @@ type TemplateApplicationsQuotaApplicationDetail struct {
 	// Whether to send notification of the quota application result. Supported values:
 	NoticeType *int `pulumi:"noticeType"`
 	// Quota calculation period. See `period` below.
-	Periods []TemplateApplicationsQuotaApplicationDetailPeriod `pulumi:"periods"`
+	Period *TemplateApplicationsQuotaApplicationDetailPeriod `pulumi:"period"`
 	// (String) Quota ARN.
 	QuotaArn *string `pulumi:"quotaArn"`
 	// (String) The quota description.
@@ -505,7 +505,7 @@ type TemplateApplicationsQuotaApplicationDetailArgs struct {
 	// Whether to send notification of the quota application result. Supported values:
 	NoticeType pulumi.IntPtrInput `pulumi:"noticeType"`
 	// Quota calculation period. See `period` below.
-	Periods TemplateApplicationsQuotaApplicationDetailPeriodArrayInput `pulumi:"periods"`
+	Period TemplateApplicationsQuotaApplicationDetailPeriodPtrInput `pulumi:"period"`
 	// (String) Quota ARN.
 	QuotaArn pulumi.StringPtrInput `pulumi:"quotaArn"`
 	// (String) The quota description.
@@ -615,10 +615,10 @@ func (o TemplateApplicationsQuotaApplicationDetailOutput) NoticeType() pulumi.In
 }
 
 // Quota calculation period. See `period` below.
-func (o TemplateApplicationsQuotaApplicationDetailOutput) Periods() TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput {
-	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) []TemplateApplicationsQuotaApplicationDetailPeriod {
-		return v.Periods
-	}).(TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput)
+func (o TemplateApplicationsQuotaApplicationDetailOutput) Period() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetail) *TemplateApplicationsQuotaApplicationDetailPeriod {
+		return v.Period
+	}).(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput)
 }
 
 // (String) Quota ARN.
@@ -714,29 +714,45 @@ func (i TemplateApplicationsQuotaApplicationDetailPeriodArgs) ToTemplateApplicat
 	return pulumi.ToOutputWithContext(ctx, i).(TemplateApplicationsQuotaApplicationDetailPeriodOutput)
 }
 
-// TemplateApplicationsQuotaApplicationDetailPeriodArrayInput is an input type that accepts TemplateApplicationsQuotaApplicationDetailPeriodArray and TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput values.
-// You can construct a concrete instance of `TemplateApplicationsQuotaApplicationDetailPeriodArrayInput` via:
+func (i TemplateApplicationsQuotaApplicationDetailPeriodArgs) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutput() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return i.ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(context.Background())
+}
+
+func (i TemplateApplicationsQuotaApplicationDetailPeriodArgs) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateApplicationsQuotaApplicationDetailPeriodOutput).ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(ctx)
+}
+
+// TemplateApplicationsQuotaApplicationDetailPeriodPtrInput is an input type that accepts TemplateApplicationsQuotaApplicationDetailPeriodArgs, TemplateApplicationsQuotaApplicationDetailPeriodPtr and TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput values.
+// You can construct a concrete instance of `TemplateApplicationsQuotaApplicationDetailPeriodPtrInput` via:
 //
-//	TemplateApplicationsQuotaApplicationDetailPeriodArray{ TemplateApplicationsQuotaApplicationDetailPeriodArgs{...} }
-type TemplateApplicationsQuotaApplicationDetailPeriodArrayInput interface {
+//	        TemplateApplicationsQuotaApplicationDetailPeriodArgs{...}
+//
+//	or:
+//
+//	        nil
+type TemplateApplicationsQuotaApplicationDetailPeriodPtrInput interface {
 	pulumi.Input
 
-	ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutput() TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput
-	ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutputWithContext(context.Context) TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput
+	ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutput() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput
+	ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(context.Context) TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput
 }
 
-type TemplateApplicationsQuotaApplicationDetailPeriodArray []TemplateApplicationsQuotaApplicationDetailPeriodInput
+type templateApplicationsQuotaApplicationDetailPeriodPtrType TemplateApplicationsQuotaApplicationDetailPeriodArgs
 
-func (TemplateApplicationsQuotaApplicationDetailPeriodArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]TemplateApplicationsQuotaApplicationDetailPeriod)(nil)).Elem()
+func TemplateApplicationsQuotaApplicationDetailPeriodPtr(v *TemplateApplicationsQuotaApplicationDetailPeriodArgs) TemplateApplicationsQuotaApplicationDetailPeriodPtrInput {
+	return (*templateApplicationsQuotaApplicationDetailPeriodPtrType)(v)
 }
 
-func (i TemplateApplicationsQuotaApplicationDetailPeriodArray) ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutput() TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput {
-	return i.ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutputWithContext(context.Background())
+func (*templateApplicationsQuotaApplicationDetailPeriodPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateApplicationsQuotaApplicationDetailPeriod)(nil)).Elem()
 }
 
-func (i TemplateApplicationsQuotaApplicationDetailPeriodArray) ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput)
+func (i *templateApplicationsQuotaApplicationDetailPeriodPtrType) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutput() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return i.ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(context.Background())
+}
+
+func (i *templateApplicationsQuotaApplicationDetailPeriodPtrType) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput)
 }
 
 type TemplateApplicationsQuotaApplicationDetailPeriodOutput struct{ *pulumi.OutputState }
@@ -753,6 +769,16 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) ToTemplateApplic
 	return o
 }
 
+func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutput() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return o.ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(context.Background())
+}
+
+func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TemplateApplicationsQuotaApplicationDetailPeriod) *TemplateApplicationsQuotaApplicationDetailPeriod {
+		return &v
+	}).(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput)
+}
+
 // (String) Quota calculation cycle unit.
 func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetailPeriod) *string { return v.PeriodUnit }).(pulumi.StringPtrOutput)
@@ -763,24 +789,48 @@ func (o TemplateApplicationsQuotaApplicationDetailPeriodOutput) PeriodValue() pu
 	return o.ApplyT(func(v TemplateApplicationsQuotaApplicationDetailPeriod) *int { return v.PeriodValue }).(pulumi.IntPtrOutput)
 }
 
-type TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput struct{ *pulumi.OutputState }
+type TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput struct{ *pulumi.OutputState }
 
-func (TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]TemplateApplicationsQuotaApplicationDetailPeriod)(nil)).Elem()
+func (TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateApplicationsQuotaApplicationDetailPeriod)(nil)).Elem()
 }
 
-func (o TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutput() TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput {
+func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutput() TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
 	return o
 }
 
-func (o TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodArrayOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput {
+func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) ToTemplateApplicationsQuotaApplicationDetailPeriodPtrOutputWithContext(ctx context.Context) TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput {
 	return o
 }
 
-func (o TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput) Index(i pulumi.IntInput) TemplateApplicationsQuotaApplicationDetailPeriodOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TemplateApplicationsQuotaApplicationDetailPeriod {
-		return vs[0].([]TemplateApplicationsQuotaApplicationDetailPeriod)[vs[1].(int)]
+func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) Elem() TemplateApplicationsQuotaApplicationDetailPeriodOutput {
+	return o.ApplyT(func(v *TemplateApplicationsQuotaApplicationDetailPeriod) TemplateApplicationsQuotaApplicationDetailPeriod {
+		if v != nil {
+			return *v
+		}
+		var ret TemplateApplicationsQuotaApplicationDetailPeriod
+		return ret
 	}).(TemplateApplicationsQuotaApplicationDetailPeriodOutput)
+}
+
+// (String) Quota calculation cycle unit.
+func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodUnit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TemplateApplicationsQuotaApplicationDetailPeriod) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodUnit
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Int) The quota calculation period value.
+func (o TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput) PeriodValue() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TemplateApplicationsQuotaApplicationDetailPeriod) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodValue
+	}).(pulumi.IntPtrOutput)
 }
 
 type TemplateQuotaDimension struct {
@@ -2913,7 +2963,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateApplicationsQuotaApplicationDetailInput)(nil)).Elem(), TemplateApplicationsQuotaApplicationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateApplicationsQuotaApplicationDetailArrayInput)(nil)).Elem(), TemplateApplicationsQuotaApplicationDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateApplicationsQuotaApplicationDetailPeriodInput)(nil)).Elem(), TemplateApplicationsQuotaApplicationDetailPeriodArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TemplateApplicationsQuotaApplicationDetailPeriodArrayInput)(nil)).Elem(), TemplateApplicationsQuotaApplicationDetailPeriodArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateApplicationsQuotaApplicationDetailPeriodPtrInput)(nil)).Elem(), TemplateApplicationsQuotaApplicationDetailPeriodArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateQuotaDimensionInput)(nil)).Elem(), TemplateQuotaDimensionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateQuotaDimensionArrayInput)(nil)).Elem(), TemplateQuotaDimensionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApplicationInfosApplicationInput)(nil)).Elem(), GetApplicationInfosApplicationArgs{})
@@ -2955,7 +3005,7 @@ func init() {
 	pulumi.RegisterOutputType(TemplateApplicationsQuotaApplicationDetailOutput{})
 	pulumi.RegisterOutputType(TemplateApplicationsQuotaApplicationDetailArrayOutput{})
 	pulumi.RegisterOutputType(TemplateApplicationsQuotaApplicationDetailPeriodOutput{})
-	pulumi.RegisterOutputType(TemplateApplicationsQuotaApplicationDetailPeriodArrayOutput{})
+	pulumi.RegisterOutputType(TemplateApplicationsQuotaApplicationDetailPeriodPtrOutput{})
 	pulumi.RegisterOutputType(TemplateQuotaDimensionOutput{})
 	pulumi.RegisterOutputType(TemplateQuotaDimensionArrayOutput{})
 	pulumi.RegisterOutputType(GetApplicationInfosApplicationOutput{})

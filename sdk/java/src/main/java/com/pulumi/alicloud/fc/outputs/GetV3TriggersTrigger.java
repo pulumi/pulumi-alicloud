@@ -7,7 +7,6 @@ import com.pulumi.alicloud.fc.outputs.GetV3TriggersTriggerHttpTrigger;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -26,7 +25,7 @@ public final class GetV3TriggersTrigger {
      * @return HTTP trigger information
      * 
      */
-    private List<GetV3TriggersTriggerHttpTrigger> httpTriggers;
+    private GetV3TriggersTriggerHttpTrigger httpTrigger;
     /**
      * @return (String) The ID of the resource supplied above.
      * 
@@ -102,8 +101,8 @@ public final class GetV3TriggersTrigger {
      * @return HTTP trigger information
      * 
      */
-    public List<GetV3TriggersTriggerHttpTrigger> httpTriggers() {
-        return this.httpTriggers;
+    public GetV3TriggersTriggerHttpTrigger httpTrigger() {
+        return this.httpTrigger;
     }
     /**
      * @return (String) The ID of the resource supplied above.
@@ -194,7 +193,7 @@ public final class GetV3TriggersTrigger {
     public static final class Builder {
         private String createTime;
         private String description;
-        private List<GetV3TriggersTriggerHttpTrigger> httpTriggers;
+        private GetV3TriggersTriggerHttpTrigger httpTrigger;
         private String id;
         private String invocationRole;
         private String lastModifiedTime;
@@ -211,7 +210,7 @@ public final class GetV3TriggersTrigger {
     	      Objects.requireNonNull(defaults);
     	      this.createTime = defaults.createTime;
     	      this.description = defaults.description;
-    	      this.httpTriggers = defaults.httpTriggers;
+    	      this.httpTrigger = defaults.httpTrigger;
     	      this.id = defaults.id;
     	      this.invocationRole = defaults.invocationRole;
     	      this.lastModifiedTime = defaults.lastModifiedTime;
@@ -242,15 +241,12 @@ public final class GetV3TriggersTrigger {
             return this;
         }
         @CustomType.Setter
-        public Builder httpTriggers(List<GetV3TriggersTriggerHttpTrigger> httpTriggers) {
-            if (httpTriggers == null) {
-              throw new MissingRequiredPropertyException("GetV3TriggersTrigger", "httpTriggers");
+        public Builder httpTrigger(GetV3TriggersTriggerHttpTrigger httpTrigger) {
+            if (httpTrigger == null) {
+              throw new MissingRequiredPropertyException("GetV3TriggersTrigger", "httpTrigger");
             }
-            this.httpTriggers = httpTriggers;
+            this.httpTrigger = httpTrigger;
             return this;
-        }
-        public Builder httpTriggers(GetV3TriggersTriggerHttpTrigger... httpTriggers) {
-            return httpTriggers(List.of(httpTriggers));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -344,7 +340,7 @@ public final class GetV3TriggersTrigger {
             final var _resultValue = new GetV3TriggersTrigger();
             _resultValue.createTime = createTime;
             _resultValue.description = description;
-            _resultValue.httpTriggers = httpTriggers;
+            _resultValue.httpTrigger = httpTrigger;
             _resultValue.id = id;
             _resultValue.invocationRole = invocationRole;
             _resultValue.lastModifiedTime = lastModifiedTime;

@@ -187,15 +187,15 @@ public final class ElasticityAssuranceState extends com.pulumi.resources.Resourc
      * Instance type. Currently, only one instance type is supported.
      * 
      */
-    @Import(name="instanceTypes")
-    private @Nullable Output<List<String>> instanceTypes;
+    @Import(name="instanceType")
+    private @Nullable Output<String> instanceType;
 
     /**
      * @return Instance type. Currently, only one instance type is supported.
      * 
      */
-    public Optional<Output<List<String>>> instanceTypes() {
-        return Optional.ofNullable(this.instanceTypes);
+    public Optional<Output<String>> instanceType() {
+        return Optional.ofNullable(this.instanceType);
     }
 
     /**
@@ -432,7 +432,7 @@ public final class ElasticityAssuranceState extends com.pulumi.resources.Resourc
         this.endTime = $.endTime;
         this.instanceAmount = $.instanceAmount;
         this.instanceChargeType = $.instanceChargeType;
-        this.instanceTypes = $.instanceTypes;
+        this.instanceType = $.instanceType;
         this.period = $.period;
         this.periodDerived = $.periodDerived;
         this.periodUnit = $.periodUnit;
@@ -685,34 +685,24 @@ public final class ElasticityAssuranceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
+         * @param instanceType Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceTypes(@Nullable Output<List<String>> instanceTypes) {
-            $.instanceTypes = instanceTypes;
+        public Builder instanceType(@Nullable Output<String> instanceType) {
+            $.instanceType = instanceType;
             return this;
         }
 
         /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
+         * @param instanceType Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceTypes(List<String> instanceTypes) {
-            return instanceTypes(Output.of(instanceTypes));
-        }
-
-        /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder instanceTypes(String... instanceTypes) {
-            return instanceTypes(List.of(instanceTypes));
+        public Builder instanceType(String instanceType) {
+            return instanceType(Output.of(instanceType));
         }
 
         /**

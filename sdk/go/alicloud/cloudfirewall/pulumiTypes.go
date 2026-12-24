@@ -5890,7 +5890,7 @@ type GetVpcCenTrFirewallsFirewall struct {
 	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// IPS configuration information.
-	IpsConfigs []GetVpcCenTrFirewallsFirewallIpsConfig `pulumi:"ipsConfigs"`
+	IpsConfig GetVpcCenTrFirewallsFirewallIpsConfig `pulumi:"ipsConfig"`
 	// (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
 	PrecheckStatus string `pulumi:"precheckStatus"`
 	// The region ID of the transit router instance.
@@ -5930,7 +5930,7 @@ type GetVpcCenTrFirewallsFirewallArgs struct {
 	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// IPS configuration information.
-	IpsConfigs GetVpcCenTrFirewallsFirewallIpsConfigArrayInput `pulumi:"ipsConfigs"`
+	IpsConfig GetVpcCenTrFirewallsFirewallIpsConfigInput `pulumi:"ipsConfig"`
 	// (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
 	PrecheckStatus pulumi.StringInput `pulumi:"precheckStatus"`
 	// The region ID of the transit router instance.
@@ -6027,8 +6027,8 @@ func (o GetVpcCenTrFirewallsFirewallOutput) Id() pulumi.StringOutput {
 }
 
 // IPS configuration information.
-func (o GetVpcCenTrFirewallsFirewallOutput) IpsConfigs() GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput {
-	return o.ApplyT(func(v GetVpcCenTrFirewallsFirewall) []GetVpcCenTrFirewallsFirewallIpsConfig { return v.IpsConfigs }).(GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput)
+func (o GetVpcCenTrFirewallsFirewallOutput) IpsConfig() GetVpcCenTrFirewallsFirewallIpsConfigOutput {
+	return o.ApplyT(func(v GetVpcCenTrFirewallsFirewall) GetVpcCenTrFirewallsFirewallIpsConfig { return v.IpsConfig }).(GetVpcCenTrFirewallsFirewallIpsConfigOutput)
 }
 
 // (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
@@ -6122,31 +6122,6 @@ func (i GetVpcCenTrFirewallsFirewallIpsConfigArgs) ToGetVpcCenTrFirewallsFirewal
 	return pulumi.ToOutputWithContext(ctx, i).(GetVpcCenTrFirewallsFirewallIpsConfigOutput)
 }
 
-// GetVpcCenTrFirewallsFirewallIpsConfigArrayInput is an input type that accepts GetVpcCenTrFirewallsFirewallIpsConfigArray and GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput values.
-// You can construct a concrete instance of `GetVpcCenTrFirewallsFirewallIpsConfigArrayInput` via:
-//
-//	GetVpcCenTrFirewallsFirewallIpsConfigArray{ GetVpcCenTrFirewallsFirewallIpsConfigArgs{...} }
-type GetVpcCenTrFirewallsFirewallIpsConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutput() GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput
-	ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutputWithContext(context.Context) GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput
-}
-
-type GetVpcCenTrFirewallsFirewallIpsConfigArray []GetVpcCenTrFirewallsFirewallIpsConfigInput
-
-func (GetVpcCenTrFirewallsFirewallIpsConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetVpcCenTrFirewallsFirewallIpsConfig)(nil)).Elem()
-}
-
-func (i GetVpcCenTrFirewallsFirewallIpsConfigArray) ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutput() GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput {
-	return i.ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetVpcCenTrFirewallsFirewallIpsConfigArray) ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutputWithContext(ctx context.Context) GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput)
-}
-
 type GetVpcCenTrFirewallsFirewallIpsConfigOutput struct{ *pulumi.OutputState }
 
 func (GetVpcCenTrFirewallsFirewallIpsConfigOutput) ElementType() reflect.Type {
@@ -6174,26 +6149,6 @@ func (o GetVpcCenTrFirewallsFirewallIpsConfigOutput) EnableAllPatch() pulumi.Int
 // (Int) IPS defense mode. Value:-**1**: Intercept mode-**0**: Observation mode.
 func (o GetVpcCenTrFirewallsFirewallIpsConfigOutput) RunMode() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcCenTrFirewallsFirewallIpsConfig) int { return v.RunMode }).(pulumi.IntOutput)
-}
-
-type GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetVpcCenTrFirewallsFirewallIpsConfig)(nil)).Elem()
-}
-
-func (o GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput) ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutput() GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput {
-	return o
-}
-
-func (o GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput) ToGetVpcCenTrFirewallsFirewallIpsConfigArrayOutputWithContext(ctx context.Context) GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput {
-	return o
-}
-
-func (o GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput) Index(i pulumi.IntInput) GetVpcCenTrFirewallsFirewallIpsConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcCenTrFirewallsFirewallIpsConfig {
-		return vs[0].([]GetVpcCenTrFirewallsFirewallIpsConfig)[vs[1].(int)]
-	}).(GetVpcCenTrFirewallsFirewallIpsConfigOutput)
 }
 
 type GetVpcFirewallCensCen struct {
@@ -8220,7 +8175,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcCenTrFirewallsFirewallInput)(nil)).Elem(), GetVpcCenTrFirewallsFirewallArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcCenTrFirewallsFirewallArrayInput)(nil)).Elem(), GetVpcCenTrFirewallsFirewallArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcCenTrFirewallsFirewallIpsConfigInput)(nil)).Elem(), GetVpcCenTrFirewallsFirewallIpsConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcCenTrFirewallsFirewallIpsConfigArrayInput)(nil)).Elem(), GetVpcCenTrFirewallsFirewallIpsConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFirewallCensCenInput)(nil)).Elem(), GetVpcFirewallCensCenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFirewallCensCenArrayInput)(nil)).Elem(), GetVpcFirewallCensCenArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFirewallCensCenLocalVpcInput)(nil)).Elem(), GetVpcFirewallCensCenLocalVpcArgs{})
@@ -8320,7 +8274,6 @@ func init() {
 	pulumi.RegisterOutputType(GetVpcCenTrFirewallsFirewallOutput{})
 	pulumi.RegisterOutputType(GetVpcCenTrFirewallsFirewallArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcCenTrFirewallsFirewallIpsConfigOutput{})
-	pulumi.RegisterOutputType(GetVpcCenTrFirewallsFirewallIpsConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcFirewallCensCenOutput{})
 	pulumi.RegisterOutputType(GetVpcFirewallCensCenArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcFirewallCensCenLocalVpcOutput{})

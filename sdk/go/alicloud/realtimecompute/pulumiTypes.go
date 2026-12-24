@@ -3792,13 +3792,13 @@ type JobStatus struct {
 	// Job current status
 	CurrentJobStatus *string `pulumi:"currentJobStatus"`
 	// Job failure information
-	Failures []JobStatusFailure `pulumi:"failures"`
+	Failure *JobStatusFailure `pulumi:"failure"`
 	// (Int) Job Run Health Score
 	HealthScore *int `pulumi:"healthScore"`
 	// (String) Risk level, which indicates the risk level of the operation status of the job.
 	RiskLevel *string `pulumi:"riskLevel"`
 	// job running status, which has value when the job is Running.
-	Runnings []JobStatusRunning `pulumi:"runnings"`
+	Running *JobStatusRunning `pulumi:"running"`
 }
 
 // JobStatusInput is an input type that accepts JobStatusArgs and JobStatusOutput values.
@@ -3816,13 +3816,13 @@ type JobStatusArgs struct {
 	// Job current status
 	CurrentJobStatus pulumi.StringPtrInput `pulumi:"currentJobStatus"`
 	// Job failure information
-	Failures JobStatusFailureArrayInput `pulumi:"failures"`
+	Failure JobStatusFailurePtrInput `pulumi:"failure"`
 	// (Int) Job Run Health Score
 	HealthScore pulumi.IntPtrInput `pulumi:"healthScore"`
 	// (String) Risk level, which indicates the risk level of the operation status of the job.
 	RiskLevel pulumi.StringPtrInput `pulumi:"riskLevel"`
 	// job running status, which has value when the job is Running.
-	Runnings JobStatusRunningArrayInput `pulumi:"runnings"`
+	Running JobStatusRunningPtrInput `pulumi:"running"`
 }
 
 func (JobStatusArgs) ElementType() reflect.Type {
@@ -3908,8 +3908,8 @@ func (o JobStatusOutput) CurrentJobStatus() pulumi.StringPtrOutput {
 }
 
 // Job failure information
-func (o JobStatusOutput) Failures() JobStatusFailureArrayOutput {
-	return o.ApplyT(func(v JobStatus) []JobStatusFailure { return v.Failures }).(JobStatusFailureArrayOutput)
+func (o JobStatusOutput) Failure() JobStatusFailurePtrOutput {
+	return o.ApplyT(func(v JobStatus) *JobStatusFailure { return v.Failure }).(JobStatusFailurePtrOutput)
 }
 
 // (Int) Job Run Health Score
@@ -3923,8 +3923,8 @@ func (o JobStatusOutput) RiskLevel() pulumi.StringPtrOutput {
 }
 
 // job running status, which has value when the job is Running.
-func (o JobStatusOutput) Runnings() JobStatusRunningArrayOutput {
-	return o.ApplyT(func(v JobStatus) []JobStatusRunning { return v.Runnings }).(JobStatusRunningArrayOutput)
+func (o JobStatusOutput) Running() JobStatusRunningPtrOutput {
+	return o.ApplyT(func(v JobStatus) *JobStatusRunning { return v.Running }).(JobStatusRunningPtrOutput)
 }
 
 type JobStatusPtrOutput struct{ *pulumi.OutputState }
@@ -3962,13 +3962,13 @@ func (o JobStatusPtrOutput) CurrentJobStatus() pulumi.StringPtrOutput {
 }
 
 // Job failure information
-func (o JobStatusPtrOutput) Failures() JobStatusFailureArrayOutput {
-	return o.ApplyT(func(v *JobStatus) []JobStatusFailure {
+func (o JobStatusPtrOutput) Failure() JobStatusFailurePtrOutput {
+	return o.ApplyT(func(v *JobStatus) *JobStatusFailure {
 		if v == nil {
 			return nil
 		}
-		return v.Failures
-	}).(JobStatusFailureArrayOutput)
+		return v.Failure
+	}).(JobStatusFailurePtrOutput)
 }
 
 // (Int) Job Run Health Score
@@ -3992,13 +3992,13 @@ func (o JobStatusPtrOutput) RiskLevel() pulumi.StringPtrOutput {
 }
 
 // job running status, which has value when the job is Running.
-func (o JobStatusPtrOutput) Runnings() JobStatusRunningArrayOutput {
-	return o.ApplyT(func(v *JobStatus) []JobStatusRunning {
+func (o JobStatusPtrOutput) Running() JobStatusRunningPtrOutput {
+	return o.ApplyT(func(v *JobStatus) *JobStatusRunning {
 		if v == nil {
 			return nil
 		}
-		return v.Runnings
-	}).(JobStatusRunningArrayOutput)
+		return v.Running
+	}).(JobStatusRunningPtrOutput)
 }
 
 type JobStatusFailure struct {
@@ -4042,29 +4042,45 @@ func (i JobStatusFailureArgs) ToJobStatusFailureOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureOutput)
 }
 
-// JobStatusFailureArrayInput is an input type that accepts JobStatusFailureArray and JobStatusFailureArrayOutput values.
-// You can construct a concrete instance of `JobStatusFailureArrayInput` via:
+func (i JobStatusFailureArgs) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
+	return i.ToJobStatusFailurePtrOutputWithContext(context.Background())
+}
+
+func (i JobStatusFailureArgs) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureOutput).ToJobStatusFailurePtrOutputWithContext(ctx)
+}
+
+// JobStatusFailurePtrInput is an input type that accepts JobStatusFailureArgs, JobStatusFailurePtr and JobStatusFailurePtrOutput values.
+// You can construct a concrete instance of `JobStatusFailurePtrInput` via:
 //
-//	JobStatusFailureArray{ JobStatusFailureArgs{...} }
-type JobStatusFailureArrayInput interface {
+//	        JobStatusFailureArgs{...}
+//
+//	or:
+//
+//	        nil
+type JobStatusFailurePtrInput interface {
 	pulumi.Input
 
-	ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput
-	ToJobStatusFailureArrayOutputWithContext(context.Context) JobStatusFailureArrayOutput
+	ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput
+	ToJobStatusFailurePtrOutputWithContext(context.Context) JobStatusFailurePtrOutput
 }
 
-type JobStatusFailureArray []JobStatusFailureInput
+type jobStatusFailurePtrType JobStatusFailureArgs
 
-func (JobStatusFailureArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]JobStatusFailure)(nil)).Elem()
+func JobStatusFailurePtr(v *JobStatusFailureArgs) JobStatusFailurePtrInput {
+	return (*jobStatusFailurePtrType)(v)
 }
 
-func (i JobStatusFailureArray) ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput {
-	return i.ToJobStatusFailureArrayOutputWithContext(context.Background())
+func (*jobStatusFailurePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**JobStatusFailure)(nil)).Elem()
 }
 
-func (i JobStatusFailureArray) ToJobStatusFailureArrayOutputWithContext(ctx context.Context) JobStatusFailureArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureArrayOutput)
+func (i *jobStatusFailurePtrType) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
+	return i.ToJobStatusFailurePtrOutputWithContext(context.Background())
+}
+
+func (i *jobStatusFailurePtrType) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailurePtrOutput)
 }
 
 type JobStatusFailureOutput struct{ *pulumi.OutputState }
@@ -4079,6 +4095,16 @@ func (o JobStatusFailureOutput) ToJobStatusFailureOutput() JobStatusFailureOutpu
 
 func (o JobStatusFailureOutput) ToJobStatusFailureOutputWithContext(ctx context.Context) JobStatusFailureOutput {
 	return o
+}
+
+func (o JobStatusFailureOutput) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
+	return o.ToJobStatusFailurePtrOutputWithContext(context.Background())
+}
+
+func (o JobStatusFailureOutput) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v JobStatusFailure) *JobStatusFailure {
+		return &v
+	}).(JobStatusFailurePtrOutput)
 }
 
 // (Int) Job failure time
@@ -4096,24 +4122,58 @@ func (o JobStatusFailureOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobStatusFailure) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-type JobStatusFailureArrayOutput struct{ *pulumi.OutputState }
+type JobStatusFailurePtrOutput struct{ *pulumi.OutputState }
 
-func (JobStatusFailureArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]JobStatusFailure)(nil)).Elem()
+func (JobStatusFailurePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**JobStatusFailure)(nil)).Elem()
 }
 
-func (o JobStatusFailureArrayOutput) ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput {
+func (o JobStatusFailurePtrOutput) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
 	return o
 }
 
-func (o JobStatusFailureArrayOutput) ToJobStatusFailureArrayOutputWithContext(ctx context.Context) JobStatusFailureArrayOutput {
+func (o JobStatusFailurePtrOutput) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
 	return o
 }
 
-func (o JobStatusFailureArrayOutput) Index(i pulumi.IntInput) JobStatusFailureOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JobStatusFailure {
-		return vs[0].([]JobStatusFailure)[vs[1].(int)]
+func (o JobStatusFailurePtrOutput) Elem() JobStatusFailureOutput {
+	return o.ApplyT(func(v *JobStatusFailure) JobStatusFailure {
+		if v != nil {
+			return *v
+		}
+		var ret JobStatusFailure
+		return ret
 	}).(JobStatusFailureOutput)
+}
+
+// (Int) Job failure time
+func (o JobStatusFailurePtrOutput) FailedAt() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *JobStatusFailure) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailedAt
+	}).(pulumi.IntPtrOutput)
+}
+
+// (String) Failure Information Details
+func (o JobStatusFailurePtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *JobStatusFailure) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) Failure Reason
+func (o JobStatusFailurePtrOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *JobStatusFailure) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(pulumi.StringPtrOutput)
 }
 
 type JobStatusRunning struct {
@@ -4153,29 +4213,45 @@ func (i JobStatusRunningArgs) ToJobStatusRunningOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningOutput)
 }
 
-// JobStatusRunningArrayInput is an input type that accepts JobStatusRunningArray and JobStatusRunningArrayOutput values.
-// You can construct a concrete instance of `JobStatusRunningArrayInput` via:
+func (i JobStatusRunningArgs) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
+	return i.ToJobStatusRunningPtrOutputWithContext(context.Background())
+}
+
+func (i JobStatusRunningArgs) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningOutput).ToJobStatusRunningPtrOutputWithContext(ctx)
+}
+
+// JobStatusRunningPtrInput is an input type that accepts JobStatusRunningArgs, JobStatusRunningPtr and JobStatusRunningPtrOutput values.
+// You can construct a concrete instance of `JobStatusRunningPtrInput` via:
 //
-//	JobStatusRunningArray{ JobStatusRunningArgs{...} }
-type JobStatusRunningArrayInput interface {
+//	        JobStatusRunningArgs{...}
+//
+//	or:
+//
+//	        nil
+type JobStatusRunningPtrInput interface {
 	pulumi.Input
 
-	ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput
-	ToJobStatusRunningArrayOutputWithContext(context.Context) JobStatusRunningArrayOutput
+	ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput
+	ToJobStatusRunningPtrOutputWithContext(context.Context) JobStatusRunningPtrOutput
 }
 
-type JobStatusRunningArray []JobStatusRunningInput
+type jobStatusRunningPtrType JobStatusRunningArgs
 
-func (JobStatusRunningArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]JobStatusRunning)(nil)).Elem()
+func JobStatusRunningPtr(v *JobStatusRunningArgs) JobStatusRunningPtrInput {
+	return (*jobStatusRunningPtrType)(v)
 }
 
-func (i JobStatusRunningArray) ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput {
-	return i.ToJobStatusRunningArrayOutputWithContext(context.Background())
+func (*jobStatusRunningPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**JobStatusRunning)(nil)).Elem()
 }
 
-func (i JobStatusRunningArray) ToJobStatusRunningArrayOutputWithContext(ctx context.Context) JobStatusRunningArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningArrayOutput)
+func (i *jobStatusRunningPtrType) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
+	return i.ToJobStatusRunningPtrOutputWithContext(context.Background())
+}
+
+func (i *jobStatusRunningPtrType) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningPtrOutput)
 }
 
 type JobStatusRunningOutput struct{ *pulumi.OutputState }
@@ -4192,6 +4268,16 @@ func (o JobStatusRunningOutput) ToJobStatusRunningOutputWithContext(ctx context.
 	return o
 }
 
+func (o JobStatusRunningOutput) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
+	return o.ToJobStatusRunningPtrOutputWithContext(context.Background())
+}
+
+func (o JobStatusRunningOutput) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v JobStatusRunning) *JobStatusRunning {
+		return &v
+	}).(JobStatusRunningPtrOutput)
+}
+
 // (Int) Number of job restarts
 func (o JobStatusRunningOutput) ObservedFlinkJobRestarts() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobStatusRunning) *int { return v.ObservedFlinkJobRestarts }).(pulumi.IntPtrOutput)
@@ -4202,24 +4288,48 @@ func (o JobStatusRunningOutput) ObservedFlinkJobStatus() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v JobStatusRunning) *string { return v.ObservedFlinkJobStatus }).(pulumi.StringPtrOutput)
 }
 
-type JobStatusRunningArrayOutput struct{ *pulumi.OutputState }
+type JobStatusRunningPtrOutput struct{ *pulumi.OutputState }
 
-func (JobStatusRunningArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]JobStatusRunning)(nil)).Elem()
+func (JobStatusRunningPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**JobStatusRunning)(nil)).Elem()
 }
 
-func (o JobStatusRunningArrayOutput) ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput {
+func (o JobStatusRunningPtrOutput) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
 	return o
 }
 
-func (o JobStatusRunningArrayOutput) ToJobStatusRunningArrayOutputWithContext(ctx context.Context) JobStatusRunningArrayOutput {
+func (o JobStatusRunningPtrOutput) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
 	return o
 }
 
-func (o JobStatusRunningArrayOutput) Index(i pulumi.IntInput) JobStatusRunningOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JobStatusRunning {
-		return vs[0].([]JobStatusRunning)[vs[1].(int)]
+func (o JobStatusRunningPtrOutput) Elem() JobStatusRunningOutput {
+	return o.ApplyT(func(v *JobStatusRunning) JobStatusRunning {
+		if v != nil {
+			return *v
+		}
+		var ret JobStatusRunning
+		return ret
 	}).(JobStatusRunningOutput)
+}
+
+// (Int) Number of job restarts
+func (o JobStatusRunningPtrOutput) ObservedFlinkJobRestarts() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *JobStatusRunning) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ObservedFlinkJobRestarts
+	}).(pulumi.IntPtrOutput)
+}
+
+// (String) Flink job status
+func (o JobStatusRunningPtrOutput) ObservedFlinkJobStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *JobStatusRunning) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ObservedFlinkJobStatus
+	}).(pulumi.StringPtrOutput)
 }
 
 type VvpInstanceDefaultNamespaceResourceSpec struct {
@@ -6838,9 +6948,9 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusInput)(nil)).Elem(), JobStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusPtrInput)(nil)).Elem(), JobStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailureInput)(nil)).Elem(), JobStatusFailureArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailureArrayInput)(nil)).Elem(), JobStatusFailureArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailurePtrInput)(nil)).Elem(), JobStatusFailureArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningInput)(nil)).Elem(), JobStatusRunningArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningArrayInput)(nil)).Elem(), JobStatusRunningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningPtrInput)(nil)).Elem(), JobStatusRunningArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpecInput)(nil)).Elem(), VvpInstanceDefaultNamespaceResourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpecPtrInput)(nil)).Elem(), VvpInstanceDefaultNamespaceResourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceResourceSpecInput)(nil)).Elem(), VvpInstanceResourceSpecArgs{})
@@ -6930,9 +7040,9 @@ func init() {
 	pulumi.RegisterOutputType(JobStatusOutput{})
 	pulumi.RegisterOutputType(JobStatusPtrOutput{})
 	pulumi.RegisterOutputType(JobStatusFailureOutput{})
-	pulumi.RegisterOutputType(JobStatusFailureArrayOutput{})
+	pulumi.RegisterOutputType(JobStatusFailurePtrOutput{})
 	pulumi.RegisterOutputType(JobStatusRunningOutput{})
-	pulumi.RegisterOutputType(JobStatusRunningArrayOutput{})
+	pulumi.RegisterOutputType(JobStatusRunningPtrOutput{})
 	pulumi.RegisterOutputType(VvpInstanceDefaultNamespaceResourceSpecOutput{})
 	pulumi.RegisterOutputType(VvpInstanceDefaultNamespaceResourceSpecPtrOutput{})
 	pulumi.RegisterOutputType(VvpInstanceResourceSpecOutput{})

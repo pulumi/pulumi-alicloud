@@ -3145,7 +3145,7 @@ class GetVpcCenTrFirewallsFirewallResult(dict):
                  firewall_name: _builtins.str,
                  firewall_switch_status: _builtins.str,
                  id: _builtins.str,
-                 ips_configs: Sequence['outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult'],
+                 ips_config: 'outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult',
                  precheck_status: _builtins.str,
                  region_no: _builtins.str,
                  region_status: _builtins.str,
@@ -3159,7 +3159,7 @@ class GetVpcCenTrFirewallsFirewallResult(dict):
         :param _builtins.str firewall_name: The name of Cloud Firewall.
         :param _builtins.str firewall_switch_status: The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.> If this parameter is not set, the VPC boundary firewall in all states is queried.
         :param _builtins.str id: (String) The ID of the resource supplied above.
-        :param Sequence['GetVpcCenTrFirewallsFirewallIpsConfigArgs'] ips_configs: IPS configuration information.
+        :param 'GetVpcCenTrFirewallsFirewallIpsConfigArgs' ips_config: IPS configuration information.
         :param _builtins.str precheck_status: (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
         :param _builtins.str region_no: The region ID of the transit router instance.
         :param _builtins.str region_status: (String) Geographically open. Value:-**enable**: enabled, indicating that the VPC border firewall can be configured for the region.-**disable**: Not enabled, indicating that the VPC boundary firewall is not allowed for the region.
@@ -3173,7 +3173,7 @@ class GetVpcCenTrFirewallsFirewallResult(dict):
         pulumi.set(__self__, "firewall_name", firewall_name)
         pulumi.set(__self__, "firewall_switch_status", firewall_switch_status)
         pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "ips_configs", ips_configs)
+        pulumi.set(__self__, "ips_config", ips_config)
         pulumi.set(__self__, "precheck_status", precheck_status)
         pulumi.set(__self__, "region_no", region_no)
         pulumi.set(__self__, "region_status", region_status)
@@ -3230,12 +3230,12 @@ class GetVpcCenTrFirewallsFirewallResult(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
-    @pulumi.getter(name="ipsConfigs")
-    def ips_configs(self) -> Sequence['outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult']:
+    @pulumi.getter(name="ipsConfig")
+    def ips_config(self) -> 'outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult':
         """
         IPS configuration information.
         """
-        return pulumi.get(self, "ips_configs")
+        return pulumi.get(self, "ips_config")
 
     @_builtins.property
     @pulumi.getter(name="precheckStatus")

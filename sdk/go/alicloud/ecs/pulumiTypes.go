@@ -3792,7 +3792,7 @@ func (o InstanceMaintenanceTimePtrOutput) StartTime() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-type InstanceNetworkInterface struct {
+type InstanceNetworkInterfaces struct {
 	// The index of the network card for Secondary ENI.
 	NetworkCardIndex *int `pulumi:"networkCardIndex"`
 	// The ID of the Secondary ENI.
@@ -3811,18 +3811,18 @@ type InstanceNetworkInterface struct {
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
-// InstanceNetworkInterfaceInput is an input type that accepts InstanceNetworkInterfaceArgs and InstanceNetworkInterfaceOutput values.
-// You can construct a concrete instance of `InstanceNetworkInterfaceInput` via:
+// InstanceNetworkInterfacesInput is an input type that accepts InstanceNetworkInterfacesArgs and InstanceNetworkInterfacesOutput values.
+// You can construct a concrete instance of `InstanceNetworkInterfacesInput` via:
 //
-//	InstanceNetworkInterfaceArgs{...}
-type InstanceNetworkInterfaceInput interface {
+//	InstanceNetworkInterfacesArgs{...}
+type InstanceNetworkInterfacesInput interface {
 	pulumi.Input
 
-	ToInstanceNetworkInterfaceOutput() InstanceNetworkInterfaceOutput
-	ToInstanceNetworkInterfaceOutputWithContext(context.Context) InstanceNetworkInterfaceOutput
+	ToInstanceNetworkInterfacesOutput() InstanceNetworkInterfacesOutput
+	ToInstanceNetworkInterfacesOutputWithContext(context.Context) InstanceNetworkInterfacesOutput
 }
 
-type InstanceNetworkInterfaceArgs struct {
+type InstanceNetworkInterfacesArgs struct {
 	// The index of the network card for Secondary ENI.
 	NetworkCardIndex pulumi.IntPtrInput `pulumi:"networkCardIndex"`
 	// The ID of the Secondary ENI.
@@ -3841,112 +3841,214 @@ type InstanceNetworkInterfaceArgs struct {
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
 }
 
-func (InstanceNetworkInterfaceArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*InstanceNetworkInterface)(nil)).Elem()
+func (InstanceNetworkInterfacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceNetworkInterfaces)(nil)).Elem()
 }
 
-func (i InstanceNetworkInterfaceArgs) ToInstanceNetworkInterfaceOutput() InstanceNetworkInterfaceOutput {
-	return i.ToInstanceNetworkInterfaceOutputWithContext(context.Background())
+func (i InstanceNetworkInterfacesArgs) ToInstanceNetworkInterfacesOutput() InstanceNetworkInterfacesOutput {
+	return i.ToInstanceNetworkInterfacesOutputWithContext(context.Background())
 }
 
-func (i InstanceNetworkInterfaceArgs) ToInstanceNetworkInterfaceOutputWithContext(ctx context.Context) InstanceNetworkInterfaceOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(InstanceNetworkInterfaceOutput)
+func (i InstanceNetworkInterfacesArgs) ToInstanceNetworkInterfacesOutputWithContext(ctx context.Context) InstanceNetworkInterfacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceNetworkInterfacesOutput)
 }
 
-// InstanceNetworkInterfaceArrayInput is an input type that accepts InstanceNetworkInterfaceArray and InstanceNetworkInterfaceArrayOutput values.
-// You can construct a concrete instance of `InstanceNetworkInterfaceArrayInput` via:
+func (i InstanceNetworkInterfacesArgs) ToInstanceNetworkInterfacesPtrOutput() InstanceNetworkInterfacesPtrOutput {
+	return i.ToInstanceNetworkInterfacesPtrOutputWithContext(context.Background())
+}
+
+func (i InstanceNetworkInterfacesArgs) ToInstanceNetworkInterfacesPtrOutputWithContext(ctx context.Context) InstanceNetworkInterfacesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceNetworkInterfacesOutput).ToInstanceNetworkInterfacesPtrOutputWithContext(ctx)
+}
+
+// InstanceNetworkInterfacesPtrInput is an input type that accepts InstanceNetworkInterfacesArgs, InstanceNetworkInterfacesPtr and InstanceNetworkInterfacesPtrOutput values.
+// You can construct a concrete instance of `InstanceNetworkInterfacesPtrInput` via:
 //
-//	InstanceNetworkInterfaceArray{ InstanceNetworkInterfaceArgs{...} }
-type InstanceNetworkInterfaceArrayInput interface {
+//	        InstanceNetworkInterfacesArgs{...}
+//
+//	or:
+//
+//	        nil
+type InstanceNetworkInterfacesPtrInput interface {
 	pulumi.Input
 
-	ToInstanceNetworkInterfaceArrayOutput() InstanceNetworkInterfaceArrayOutput
-	ToInstanceNetworkInterfaceArrayOutputWithContext(context.Context) InstanceNetworkInterfaceArrayOutput
+	ToInstanceNetworkInterfacesPtrOutput() InstanceNetworkInterfacesPtrOutput
+	ToInstanceNetworkInterfacesPtrOutputWithContext(context.Context) InstanceNetworkInterfacesPtrOutput
 }
 
-type InstanceNetworkInterfaceArray []InstanceNetworkInterfaceInput
+type instanceNetworkInterfacesPtrType InstanceNetworkInterfacesArgs
 
-func (InstanceNetworkInterfaceArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]InstanceNetworkInterface)(nil)).Elem()
+func InstanceNetworkInterfacesPtr(v *InstanceNetworkInterfacesArgs) InstanceNetworkInterfacesPtrInput {
+	return (*instanceNetworkInterfacesPtrType)(v)
 }
 
-func (i InstanceNetworkInterfaceArray) ToInstanceNetworkInterfaceArrayOutput() InstanceNetworkInterfaceArrayOutput {
-	return i.ToInstanceNetworkInterfaceArrayOutputWithContext(context.Background())
+func (*instanceNetworkInterfacesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceNetworkInterfaces)(nil)).Elem()
 }
 
-func (i InstanceNetworkInterfaceArray) ToInstanceNetworkInterfaceArrayOutputWithContext(ctx context.Context) InstanceNetworkInterfaceArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(InstanceNetworkInterfaceArrayOutput)
+func (i *instanceNetworkInterfacesPtrType) ToInstanceNetworkInterfacesPtrOutput() InstanceNetworkInterfacesPtrOutput {
+	return i.ToInstanceNetworkInterfacesPtrOutputWithContext(context.Background())
 }
 
-type InstanceNetworkInterfaceOutput struct{ *pulumi.OutputState }
-
-func (InstanceNetworkInterfaceOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*InstanceNetworkInterface)(nil)).Elem()
+func (i *instanceNetworkInterfacesPtrType) ToInstanceNetworkInterfacesPtrOutputWithContext(ctx context.Context) InstanceNetworkInterfacesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceNetworkInterfacesPtrOutput)
 }
 
-func (o InstanceNetworkInterfaceOutput) ToInstanceNetworkInterfaceOutput() InstanceNetworkInterfaceOutput {
+type InstanceNetworkInterfacesOutput struct{ *pulumi.OutputState }
+
+func (InstanceNetworkInterfacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceNetworkInterfaces)(nil)).Elem()
+}
+
+func (o InstanceNetworkInterfacesOutput) ToInstanceNetworkInterfacesOutput() InstanceNetworkInterfacesOutput {
 	return o
 }
 
-func (o InstanceNetworkInterfaceOutput) ToInstanceNetworkInterfaceOutputWithContext(ctx context.Context) InstanceNetworkInterfaceOutput {
+func (o InstanceNetworkInterfacesOutput) ToInstanceNetworkInterfacesOutputWithContext(ctx context.Context) InstanceNetworkInterfacesOutput {
 	return o
+}
+
+func (o InstanceNetworkInterfacesOutput) ToInstanceNetworkInterfacesPtrOutput() InstanceNetworkInterfacesPtrOutput {
+	return o.ToInstanceNetworkInterfacesPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceNetworkInterfacesOutput) ToInstanceNetworkInterfacesPtrOutputWithContext(ctx context.Context) InstanceNetworkInterfacesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceNetworkInterfaces) *InstanceNetworkInterfaces {
+		return &v
+	}).(InstanceNetworkInterfacesPtrOutput)
 }
 
 // The index of the network card for Secondary ENI.
-func (o InstanceNetworkInterfaceOutput) NetworkCardIndex() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *int { return v.NetworkCardIndex }).(pulumi.IntPtrOutput)
+func (o InstanceNetworkInterfacesOutput) NetworkCardIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *int { return v.NetworkCardIndex }).(pulumi.IntPtrOutput)
 }
 
 // The ID of the Secondary ENI.
-func (o InstanceNetworkInterfaceOutput) NetworkInterfaceId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *string { return v.NetworkInterfaceId }).(pulumi.StringPtrOutput)
+func (o InstanceNetworkInterfacesOutput) NetworkInterfaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *string { return v.NetworkInterfaceId }).(pulumi.StringPtrOutput)
 }
 
 // The communication mode of the Secondary ENI. Default value: `Standard`. Valid values:
 // - `Standard`: Uses the TCP communication mode.
 // - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-func (o InstanceNetworkInterfaceOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringPtrOutput)
+func (o InstanceNetworkInterfacesOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *string { return v.NetworkInterfaceTrafficMode }).(pulumi.StringPtrOutput)
 }
 
 // The number of queues supported by the ERI.
-func (o InstanceNetworkInterfaceOutput) QueuePairNumber() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *int { return v.QueuePairNumber }).(pulumi.IntPtrOutput)
+func (o InstanceNetworkInterfacesOutput) QueuePairNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *int { return v.QueuePairNumber }).(pulumi.IntPtrOutput)
 }
 
 // The ID of security group N to which to assign Secondary ENI N.
-func (o InstanceNetworkInterfaceOutput) SecurityGroupIds() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
+func (o InstanceNetworkInterfacesOutput) SecurityGroupIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
 // Specifies whether to enable the source and destination IP address check feature. We recommend that you enable the feature to improve network security. Valid values: `true`, `false`.
-func (o InstanceNetworkInterfaceOutput) SourceDestCheck() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *bool { return v.SourceDestCheck }).(pulumi.BoolPtrOutput)
+func (o InstanceNetworkInterfacesOutput) SourceDestCheck() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *bool { return v.SourceDestCheck }).(pulumi.BoolPtrOutput)
 }
 
 // The ID of the vSwitch to which to connect Secondary ENI N.
-func (o InstanceNetworkInterfaceOutput) VswitchId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v InstanceNetworkInterface) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
+func (o InstanceNetworkInterfacesOutput) VswitchId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceNetworkInterfaces) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
 
-type InstanceNetworkInterfaceArrayOutput struct{ *pulumi.OutputState }
+type InstanceNetworkInterfacesPtrOutput struct{ *pulumi.OutputState }
 
-func (InstanceNetworkInterfaceArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]InstanceNetworkInterface)(nil)).Elem()
+func (InstanceNetworkInterfacesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceNetworkInterfaces)(nil)).Elem()
 }
 
-func (o InstanceNetworkInterfaceArrayOutput) ToInstanceNetworkInterfaceArrayOutput() InstanceNetworkInterfaceArrayOutput {
+func (o InstanceNetworkInterfacesPtrOutput) ToInstanceNetworkInterfacesPtrOutput() InstanceNetworkInterfacesPtrOutput {
 	return o
 }
 
-func (o InstanceNetworkInterfaceArrayOutput) ToInstanceNetworkInterfaceArrayOutputWithContext(ctx context.Context) InstanceNetworkInterfaceArrayOutput {
+func (o InstanceNetworkInterfacesPtrOutput) ToInstanceNetworkInterfacesPtrOutputWithContext(ctx context.Context) InstanceNetworkInterfacesPtrOutput {
 	return o
 }
 
-func (o InstanceNetworkInterfaceArrayOutput) Index(i pulumi.IntInput) InstanceNetworkInterfaceOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceNetworkInterface {
-		return vs[0].([]InstanceNetworkInterface)[vs[1].(int)]
-	}).(InstanceNetworkInterfaceOutput)
+func (o InstanceNetworkInterfacesPtrOutput) Elem() InstanceNetworkInterfacesOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) InstanceNetworkInterfaces {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceNetworkInterfaces
+		return ret
+	}).(InstanceNetworkInterfacesOutput)
+}
+
+// The index of the network card for Secondary ENI.
+func (o InstanceNetworkInterfacesPtrOutput) NetworkCardIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkCardIndex
+	}).(pulumi.IntPtrOutput)
+}
+
+// The ID of the Secondary ENI.
+func (o InstanceNetworkInterfacesPtrOutput) NetworkInterfaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The communication mode of the Secondary ENI. Default value: `Standard`. Valid values:
+// - `Standard`: Uses the TCP communication mode.
+// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
+func (o InstanceNetworkInterfacesPtrOutput) NetworkInterfaceTrafficMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaceTrafficMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of queues supported by the ERI.
+func (o InstanceNetworkInterfacesPtrOutput) QueuePairNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *int {
+		if v == nil {
+			return nil
+		}
+		return v.QueuePairNumber
+	}).(pulumi.IntPtrOutput)
+}
+
+// The ID of security group N to which to assign Secondary ENI N.
+func (o InstanceNetworkInterfacesPtrOutput) SecurityGroupIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityGroupIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Specifies whether to enable the source and destination IP address check feature. We recommend that you enable the feature to improve network security. Valid values: `true`, `false`.
+func (o InstanceNetworkInterfacesPtrOutput) SourceDestCheck() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SourceDestCheck
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ID of the vSwitch to which to connect Secondary ENI N.
+func (o InstanceNetworkInterfacesPtrOutput) VswitchId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceNetworkInterfaces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VswitchId
+	}).(pulumi.StringPtrOutput)
 }
 
 type LaunchTemplateDataDisk struct {
@@ -21016,8 +21118,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceImageOptionsPtrInput)(nil)).Elem(), InstanceImageOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceMaintenanceTimeInput)(nil)).Elem(), InstanceMaintenanceTimeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceMaintenanceTimePtrInput)(nil)).Elem(), InstanceMaintenanceTimeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNetworkInterfaceInput)(nil)).Elem(), InstanceNetworkInterfaceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNetworkInterfaceArrayInput)(nil)).Elem(), InstanceNetworkInterfaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNetworkInterfacesInput)(nil)).Elem(), InstanceNetworkInterfacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNetworkInterfacesPtrInput)(nil)).Elem(), InstanceNetworkInterfacesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateDataDiskInput)(nil)).Elem(), LaunchTemplateDataDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateDataDiskArrayInput)(nil)).Elem(), LaunchTemplateDataDiskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchTemplateImageOptionsInput)(nil)).Elem(), LaunchTemplateImageOptionsArgs{})
@@ -21249,8 +21351,8 @@ func init() {
 	pulumi.RegisterOutputType(InstanceImageOptionsPtrOutput{})
 	pulumi.RegisterOutputType(InstanceMaintenanceTimeOutput{})
 	pulumi.RegisterOutputType(InstanceMaintenanceTimePtrOutput{})
-	pulumi.RegisterOutputType(InstanceNetworkInterfaceOutput{})
-	pulumi.RegisterOutputType(InstanceNetworkInterfaceArrayOutput{})
+	pulumi.RegisterOutputType(InstanceNetworkInterfacesOutput{})
+	pulumi.RegisterOutputType(InstanceNetworkInterfacesPtrOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateDataDiskOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateDataDiskArrayOutput{})
 	pulumi.RegisterOutputType(LaunchTemplateImageOptionsOutput{})

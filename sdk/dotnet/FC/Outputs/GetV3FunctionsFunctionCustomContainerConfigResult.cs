@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// Image Acceleration Information (Obsolete).
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult> AccelerationInfos;
+        public readonly Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult AccelerationInfo;
         /// <summary>
         /// (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
         /// </summary>
@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// Function custom health check configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult> HealthCheckConfigs;
+        public readonly Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult HealthCheckConfig;
         /// <summary>
         /// (String) The container Image address.
         /// </summary>
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
         [OutputConstructor]
         private GetV3FunctionsFunctionCustomContainerConfigResult(
-            ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult> accelerationInfos,
+            Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult accelerationInfo,
 
             string accelerationType,
 
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             ImmutableArray<string> entrypoints,
 
-            ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult> healthCheckConfigs,
+            Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult healthCheckConfig,
 
             string image,
 
@@ -76,12 +76,12 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string resolvedImageUri)
         {
-            AccelerationInfos = accelerationInfos;
+            AccelerationInfo = accelerationInfo;
             AccelerationType = accelerationType;
             AcrInstanceId = acrInstanceId;
             Commands = commands;
             Entrypoints = entrypoints;
-            HealthCheckConfigs = healthCheckConfigs;
+            HealthCheckConfig = healthCheckConfig;
             Image = image;
             Port = port;
             RegistryConfigs = registryConfigs;

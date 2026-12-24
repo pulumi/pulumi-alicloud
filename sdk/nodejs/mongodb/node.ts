@@ -44,10 +44,10 @@ import * as utilities from "../utilities";
  *     name: name,
  *     storageType: "cloud_auto",
  *     provisionedIops: 60,
- *     configServerList: {
+ *     configServerLists: [{
  *         nodeClass: "mdb.shard.2x.xlarge.d",
  *         nodeStorage: 40,
- *     },
+ *     }],
  *     mongoLists: [
  *         {
  *             nodeClass: "mdb.shard.2x.xlarge.d",

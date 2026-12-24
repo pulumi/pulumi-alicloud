@@ -66,7 +66,7 @@ type SasTrail struct {
 	// Service trace configuration information.
 	// - **on:** Open
 	// - **off:** off.
-	ServiceTrails SasTrailServiceTrailArrayOutput `pulumi:"serviceTrails"`
+	ServiceTrail SasTrailServiceTrailOutput `pulumi:"serviceTrail"`
 }
 
 // NewSasTrail registers a new resource with the given unique name, arguments, and options.
@@ -104,7 +104,7 @@ type sasTrailState struct {
 	// Service trace configuration information.
 	// - **on:** Open
 	// - **off:** off.
-	ServiceTrails []SasTrailServiceTrail `pulumi:"serviceTrails"`
+	ServiceTrail *SasTrailServiceTrail `pulumi:"serviceTrail"`
 }
 
 type SasTrailState struct {
@@ -113,7 +113,7 @@ type SasTrailState struct {
 	// Service trace configuration information.
 	// - **on:** Open
 	// - **off:** off.
-	ServiceTrails SasTrailServiceTrailArrayInput
+	ServiceTrail SasTrailServiceTrailPtrInput
 }
 
 func (SasTrailState) ElementType() reflect.Type {
@@ -228,8 +228,8 @@ func (o SasTrailOutput) CreateTime() pulumi.IntOutput {
 // Service trace configuration information.
 // - **on:** Open
 // - **off:** off.
-func (o SasTrailOutput) ServiceTrails() SasTrailServiceTrailArrayOutput {
-	return o.ApplyT(func(v *SasTrail) SasTrailServiceTrailArrayOutput { return v.ServiceTrails }).(SasTrailServiceTrailArrayOutput)
+func (o SasTrailOutput) ServiceTrail() SasTrailServiceTrailOutput {
+	return o.ApplyT(func(v *SasTrail) SasTrailServiceTrailOutput { return v.ServiceTrail }).(SasTrailServiceTrailOutput)
 }
 
 type SasTrailArrayOutput struct{ *pulumi.OutputState }

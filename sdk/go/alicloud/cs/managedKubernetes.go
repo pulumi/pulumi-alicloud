@@ -772,7 +772,7 @@ type ManagedKubernetes struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources pulumi.StringArrayOutput `pulumi:"retainResources"`
 	// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas ManagedKubernetesRrsaMetadataArrayOutput `pulumi:"rrsaMetadatas"`
+	RrsaMetadata ManagedKubernetesRrsaMetadataOutput `pulumi:"rrsaMetadata"`
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	//
 	// > **NOTE:** Please take of note before updating the `securityGroupId`:
@@ -967,7 +967,7 @@ type managedKubernetesState struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources []string `pulumi:"retainResources"`
 	// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas []ManagedKubernetesRrsaMetadata `pulumi:"rrsaMetadatas"`
+	RrsaMetadata *ManagedKubernetesRrsaMetadata `pulumi:"rrsaMetadata"`
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	//
 	// > **NOTE:** Please take of note before updating the `securityGroupId`:
@@ -1133,7 +1133,7 @@ type ManagedKubernetesState struct {
 	// Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retainResources`. There are several aspects to pay attention to when using `retainResources` to retain resources. After configuring `retainResources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
 	RetainResources pulumi.StringArrayInput
 	// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
-	RrsaMetadatas ManagedKubernetesRrsaMetadataArrayInput
+	RrsaMetadata ManagedKubernetesRrsaMetadataPtrInput
 	// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
 	//
 	// > **NOTE:** Please take of note before updating the `securityGroupId`:
@@ -1803,8 +1803,8 @@ func (o ManagedKubernetesOutput) RetainResources() pulumi.StringArrayOutput {
 }
 
 // (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
-func (o ManagedKubernetesOutput) RrsaMetadatas() ManagedKubernetesRrsaMetadataArrayOutput {
-	return o.ApplyT(func(v *ManagedKubernetes) ManagedKubernetesRrsaMetadataArrayOutput { return v.RrsaMetadatas }).(ManagedKubernetesRrsaMetadataArrayOutput)
+func (o ManagedKubernetesOutput) RrsaMetadata() ManagedKubernetesRrsaMetadataOutput {
+	return o.ApplyT(func(v *ManagedKubernetes) ManagedKubernetesRrsaMetadataOutput { return v.RrsaMetadata }).(ManagedKubernetesRrsaMetadataOutput)
 }
 
 // The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.

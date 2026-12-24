@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// <summary>
         /// Alert condition for multiple metrics.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult> CompositeExpressions;
+        public readonly Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult CompositeExpression;
         /// <summary>
         /// (String) Alarm contact groups.
         /// </summary>
@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// <summary>
         /// The trigger conditions for alert levels.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleEscalationResult> Escalations;
+        public readonly Outputs.GetServiceMetricAlarmRulesRuleEscalationsResult Escalations;
         /// <summary>
         /// (String) The ID of the resource supplied above.
         /// </summary>
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// <summary>
         /// Prometheus alert.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRulePrometheusResult> Prometheuses;
+        public readonly Outputs.GetServiceMetricAlarmRulesRulePrometheusResult Prometheus;
         /// <summary>
         /// (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
         /// </summary>
@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
         [OutputConstructor]
         private GetServiceMetricAlarmRulesRuleResult(
-            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult> compositeExpressions,
+            Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult compositeExpression,
 
             string contactGroups,
 
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string emailSubject,
 
-            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleEscalationResult> escalations,
+            Outputs.GetServiceMetricAlarmRulesRuleEscalationsResult escalations,
 
             string id,
 
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string period,
 
-            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRulePrometheusResult> prometheuses,
+            Outputs.GetServiceMetricAlarmRulesRulePrometheusResult prometheus,
 
             string resources,
 
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string webhook)
         {
-            CompositeExpressions = compositeExpressions;
+            CompositeExpression = compositeExpression;
             ContactGroups = contactGroups;
             Dimensions = dimensions;
             EffectiveInterval = effectiveInterval;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
             NoDataPolicy = noDataPolicy;
             NoEffectiveInterval = noEffectiveInterval;
             Period = period;
-            Prometheuses = prometheuses;
+            Prometheus = prometheus;
             Resources = resources;
             RuleName = ruleName;
             SendOk = sendOk;

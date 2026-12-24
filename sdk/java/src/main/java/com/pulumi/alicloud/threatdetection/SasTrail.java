@@ -12,7 +12,6 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Integer;
-import java.util.List;
 import javax.annotation.Nullable;
 
 /**
@@ -89,8 +88,8 @@ public class SasTrail extends com.pulumi.resources.CustomResource {
      * - **off:** off.
      * 
      */
-    @Export(name="serviceTrails", refs={List.class,SasTrailServiceTrail.class}, tree="[0,1]")
-    private Output<List<SasTrailServiceTrail>> serviceTrails;
+    @Export(name="serviceTrail", refs={SasTrailServiceTrail.class}, tree="[0]")
+    private Output<SasTrailServiceTrail> serviceTrail;
 
     /**
      * @return Service trace configuration information.
@@ -98,8 +97,8 @@ public class SasTrail extends com.pulumi.resources.CustomResource {
      * - **off:** off.
      * 
      */
-    public Output<List<SasTrailServiceTrail>> serviceTrails() {
-        return this.serviceTrails;
+    public Output<SasTrailServiceTrail> serviceTrail() {
+        return this.serviceTrail;
     }
 
     /**

@@ -164,7 +164,7 @@ import * as utilities from "../utilities";
  *             }],
  *         },
  *     }],
- *     certificates: [{
+ *     certificates: {
  *         certificateId: std.joinOutput({
  *             separator: "",
  *             input: [
@@ -172,7 +172,7 @@ import * as utilities from "../utilities";
  *                 "-cn-hangzhou",
  *             ],
  *         }).result,
- *     }],
+ *     },
  * });
  * const defaultListenerAdditionalCertificateAttachment = new alicloud.alb.ListenerAdditionalCertificateAttachment("default", {
  *     certificateId: std.joinOutput({

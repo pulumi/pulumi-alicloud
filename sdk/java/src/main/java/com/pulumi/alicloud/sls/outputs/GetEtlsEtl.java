@@ -8,7 +8,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -17,7 +16,7 @@ public final class GetEtlsEtl {
      * @return Detailed configuration of data processing tasks
      * 
      */
-    private List<GetEtlsEtlConfiguration> configurations;
+    private GetEtlsEtlConfiguration configuration;
     /**
      * @return (Int) Task creation time. Example value: 1718787534
      * 
@@ -64,8 +63,8 @@ public final class GetEtlsEtl {
      * @return Detailed configuration of data processing tasks
      * 
      */
-    public List<GetEtlsEtlConfiguration> configurations() {
-        return this.configurations;
+    public GetEtlsEtlConfiguration configuration() {
+        return this.configuration;
     }
     /**
      * @return (Int) Task creation time. Example value: 1718787534
@@ -133,7 +132,7 @@ public final class GetEtlsEtl {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetEtlsEtlConfiguration> configurations;
+        private GetEtlsEtlConfiguration configuration;
         private Integer createTime;
         private String description;
         private String displayName;
@@ -145,7 +144,7 @@ public final class GetEtlsEtl {
         public Builder() {}
         public Builder(GetEtlsEtl defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.configurations = defaults.configurations;
+    	      this.configuration = defaults.configuration;
     	      this.createTime = defaults.createTime;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
@@ -157,15 +156,12 @@ public final class GetEtlsEtl {
         }
 
         @CustomType.Setter
-        public Builder configurations(List<GetEtlsEtlConfiguration> configurations) {
-            if (configurations == null) {
-              throw new MissingRequiredPropertyException("GetEtlsEtl", "configurations");
+        public Builder configuration(GetEtlsEtlConfiguration configuration) {
+            if (configuration == null) {
+              throw new MissingRequiredPropertyException("GetEtlsEtl", "configuration");
             }
-            this.configurations = configurations;
+            this.configuration = configuration;
             return this;
-        }
-        public Builder configurations(GetEtlsEtlConfiguration... configurations) {
-            return configurations(List.of(configurations));
         }
         @CustomType.Setter
         public Builder createTime(Integer createTime) {
@@ -233,7 +229,7 @@ public final class GetEtlsEtl {
         }
         public GetEtlsEtl build() {
             final var _resultValue = new GetEtlsEtl();
-            _resultValue.configurations = configurations;
+            _resultValue.configuration = configuration;
             _resultValue.createTime = createTime;
             _resultValue.description = description;
             _resultValue.displayName = displayName;

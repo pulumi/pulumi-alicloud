@@ -7,7 +7,6 @@ import com.pulumi.alicloud.threatdetection.inputs.SasTrailServiceTrailArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -38,8 +37,8 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
      * - **off:** off.
      * 
      */
-    @Import(name="serviceTrails")
-    private @Nullable Output<List<SasTrailServiceTrailArgs>> serviceTrails;
+    @Import(name="serviceTrail")
+    private @Nullable Output<SasTrailServiceTrailArgs> serviceTrail;
 
     /**
      * @return Service trace configuration information.
@@ -47,15 +46,15 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
      * - **off:** off.
      * 
      */
-    public Optional<Output<List<SasTrailServiceTrailArgs>>> serviceTrails() {
-        return Optional.ofNullable(this.serviceTrails);
+    public Optional<Output<SasTrailServiceTrailArgs>> serviceTrail() {
+        return Optional.ofNullable(this.serviceTrail);
     }
 
     private SasTrailState() {}
 
     private SasTrailState(SasTrailState $) {
         this.createTime = $.createTime;
-        this.serviceTrails = $.serviceTrails;
+        this.serviceTrail = $.serviceTrail;
     }
 
     public static Builder builder() {
@@ -98,40 +97,28 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceTrails Service trace configuration information.
+         * @param serviceTrail Service trace configuration information.
          * - **on:** Open
          * - **off:** off.
          * 
          * @return builder
          * 
          */
-        public Builder serviceTrails(@Nullable Output<List<SasTrailServiceTrailArgs>> serviceTrails) {
-            $.serviceTrails = serviceTrails;
+        public Builder serviceTrail(@Nullable Output<SasTrailServiceTrailArgs> serviceTrail) {
+            $.serviceTrail = serviceTrail;
             return this;
         }
 
         /**
-         * @param serviceTrails Service trace configuration information.
+         * @param serviceTrail Service trace configuration information.
          * - **on:** Open
          * - **off:** off.
          * 
          * @return builder
          * 
          */
-        public Builder serviceTrails(List<SasTrailServiceTrailArgs> serviceTrails) {
-            return serviceTrails(Output.of(serviceTrails));
-        }
-
-        /**
-         * @param serviceTrails Service trace configuration information.
-         * - **on:** Open
-         * - **off:** off.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder serviceTrails(SasTrailServiceTrailArgs... serviceTrails) {
-            return serviceTrails(List.of(serviceTrails));
+        public Builder serviceTrail(SasTrailServiceTrailArgs serviceTrail) {
+            return serviceTrail(Output.of(serviceTrail));
         }
 
         public SasTrailState build() {

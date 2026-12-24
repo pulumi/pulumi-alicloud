@@ -27,8 +27,8 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
      * 
      */
     @Deprecated
-    @Import(name="accelerationInfos")
-    private @Nullable Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfos;
+    @Import(name="accelerationInfo")
+    private @Nullable Output<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfo;
 
     /**
      * @return (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
@@ -37,8 +37,8 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
      * 
      */
     @Deprecated
-    public Optional<Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>>> accelerationInfos() {
-        return Optional.ofNullable(this.accelerationInfos);
+    public Optional<Output<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfo() {
+        return Optional.ofNullable(this.accelerationInfo);
     }
 
     /**
@@ -191,7 +191,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     private V3FunctionCustomContainerConfigArgs() {}
 
     private V3FunctionCustomContainerConfigArgs(V3FunctionCustomContainerConfigArgs $) {
-        this.accelerationInfos = $.accelerationInfos;
+        this.accelerationInfo = $.accelerationInfo;
         this.accelerationType = $.accelerationType;
         this.acrInstanceId = $.acrInstanceId;
         this.commands = $.commands;
@@ -222,7 +222,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+         * @param accelerationInfo (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
          * 
          * @return builder
          * 
@@ -230,13 +230,13 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
          * 
          */
         @Deprecated
-        public Builder accelerationInfos(@Nullable Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfos) {
-            $.accelerationInfos = accelerationInfos;
+        public Builder accelerationInfo(@Nullable Output<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfo) {
+            $.accelerationInfo = accelerationInfo;
             return this;
         }
 
         /**
-         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+         * @param accelerationInfo (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
          * 
          * @return builder
          * 
@@ -244,21 +244,8 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
          * 
          */
         @Deprecated
-        public Builder accelerationInfos(List<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfos) {
-            return accelerationInfos(Output.of(accelerationInfos));
-        }
-
-        /**
-         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
-         * 
-         * @return builder
-         * 
-         * @deprecated Field &#39;acceleration_info&#39; has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
-         * 
-         */
-        @Deprecated
-        public Builder accelerationInfos(V3FunctionCustomContainerConfigAccelerationInfoArgs... accelerationInfos) {
-            return accelerationInfos(List.of(accelerationInfos));
+        public Builder accelerationInfo(V3FunctionCustomContainerConfigAccelerationInfoArgs accelerationInfo) {
+            return accelerationInfo(Output.of(accelerationInfo));
         }
 
         /**

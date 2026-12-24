@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// The bgp config of Tunnel.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult> TunnelBgpConfigs;
+        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult TunnelBgpConfig;
         /// <summary>
         /// (String) The ID of the tunnel.
         /// </summary>
@@ -52,11 +52,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// The configuration of Phase 1 negotiations in Tunnel.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult> TunnelIkeConfigs;
+        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult TunnelIkeConfig;
         /// <summary>
         /// IPsec configuration in Tunnel.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult> TunnelIpsecConfigs;
+        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult TunnelIpsecConfig;
         /// <summary>
         /// (String) The zone of the tunnel.
         /// </summary>
@@ -78,13 +78,13 @@ namespace Pulumi.AliCloud.Vpn.Outputs
 
             string status,
 
-            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult> tunnelBgpConfigs,
+            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult tunnelBgpConfig,
 
             string tunnelId,
 
-            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult> tunnelIkeConfigs,
+            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult tunnelIkeConfig,
 
-            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult> tunnelIpsecConfigs,
+            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult tunnelIpsecConfig,
 
             string zoneNo)
         {
@@ -95,10 +95,10 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             Role = role;
             State = state;
             Status = status;
-            TunnelBgpConfigs = tunnelBgpConfigs;
+            TunnelBgpConfig = tunnelBgpConfig;
             TunnelId = tunnelId;
-            TunnelIkeConfigs = tunnelIkeConfigs;
-            TunnelIpsecConfigs = tunnelIpsecConfigs;
+            TunnelIkeConfig = tunnelIkeConfig;
+            TunnelIpsecConfig = tunnelIpsecConfig;
             ZoneNo = zoneNo;
         }
     }

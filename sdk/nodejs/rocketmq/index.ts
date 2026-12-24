@@ -15,10 +15,20 @@ export type Acl = import("./acl").Acl;
 export const Acl: typeof import("./acl").Acl = null as any;
 utilities.lazyLoad(exports, ["Acl"], () => require("./acl"));
 
+export { ClientUserArgs, ClientUserState } from "./clientUser";
+export type ClientUser = import("./clientUser").ClientUser;
+export const ClientUser: typeof import("./clientUser").ClientUser = null as any;
+utilities.lazyLoad(exports, ["ClientUser"], () => require("./clientUser"));
+
 export { ConsumerGroupArgs, ConsumerGroupState } from "./consumerGroup";
 export type ConsumerGroup = import("./consumerGroup").ConsumerGroup;
 export const ConsumerGroup: typeof import("./consumerGroup").ConsumerGroup = null as any;
 utilities.lazyLoad(exports, ["ConsumerGroup"], () => require("./consumerGroup"));
+
+export { DnatEntryArgs, DnatEntryState } from "./dnatEntry";
+export type DnatEntry = import("./dnatEntry").DnatEntry;
+export const DnatEntry: typeof import("./dnatEntry").DnatEntry = null as any;
+utilities.lazyLoad(exports, ["DnatEntry"], () => require("./dnatEntry"));
 
 export { GetConsumerGroupsArgs, GetConsumerGroupsResult, GetConsumerGroupsOutputArgs } from "./getConsumerGroups";
 export const getConsumerGroups: typeof import("./getConsumerGroups").getConsumerGroups = null as any;
@@ -65,6 +75,21 @@ export type Instance = import("./instance").Instance;
 export const Instance: typeof import("./instance").Instance = null as any;
 utilities.lazyLoad(exports, ["Instance"], () => require("./instance"));
 
+export { QosArgs, QosState } from "./qos";
+export type Qos = import("./qos").Qos;
+export const Qos: typeof import("./qos").Qos = null as any;
+utilities.lazyLoad(exports, ["Qos"], () => require("./qos"));
+
+export { QosCarArgs, QosCarState } from "./qosCar";
+export type QosCar = import("./qosCar").QosCar;
+export const QosCar: typeof import("./qosCar").QosCar = null as any;
+utilities.lazyLoad(exports, ["QosCar"], () => require("./qosCar"));
+
+export { QosPolicyArgs, QosPolicyState } from "./qosPolicy";
+export type QosPolicy = import("./qosPolicy").QosPolicy;
+export const QosPolicy: typeof import("./qosPolicy").QosPolicy = null as any;
+utilities.lazyLoad(exports, ["QosPolicy"], () => require("./qosPolicy"));
+
 export { RocketMQInstanceArgs, RocketMQInstanceState } from "./rocketMQInstance";
 export type RocketMQInstance = import("./rocketMQInstance").RocketMQInstance;
 export const RocketMQInstance: typeof import("./rocketMQInstance").RocketMQInstance = null as any;
@@ -74,6 +99,11 @@ export { RocketMQTopicArgs, RocketMQTopicState } from "./rocketMQTopic";
 export type RocketMQTopic = import("./rocketMQTopic").RocketMQTopic;
 export const RocketMQTopic: typeof import("./rocketMQTopic").RocketMQTopic = null as any;
 utilities.lazyLoad(exports, ["RocketMQTopic"], () => require("./rocketMQTopic"));
+
+export { SnatEntryArgs, SnatEntryState } from "./snatEntry";
+export type SnatEntry = import("./snatEntry").SnatEntry;
+export const SnatEntry: typeof import("./snatEntry").SnatEntry = null as any;
+utilities.lazyLoad(exports, ["SnatEntry"], () => require("./snatEntry"));
 
 export { TopicArgs, TopicState } from "./topic";
 export type Topic = import("./topic").Topic;
@@ -89,16 +119,28 @@ const _module = {
                 return new Account(name, <any>undefined, { urn })
             case "alicloud:rocketmq/acl:Acl":
                 return new Acl(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/clientUser:ClientUser":
+                return new ClientUser(name, <any>undefined, { urn })
             case "alicloud:rocketmq/consumerGroup:ConsumerGroup":
                 return new ConsumerGroup(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/dnatEntry:DnatEntry":
+                return new DnatEntry(name, <any>undefined, { urn })
             case "alicloud:rocketmq/group:Group":
                 return new Group(name, <any>undefined, { urn })
             case "alicloud:rocketmq/instance:Instance":
                 return new Instance(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/qos:Qos":
+                return new Qos(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/qosCar:QosCar":
+                return new QosCar(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/qosPolicy:QosPolicy":
+                return new QosPolicy(name, <any>undefined, { urn })
             case "alicloud:rocketmq/rocketMQInstance:RocketMQInstance":
                 return new RocketMQInstance(name, <any>undefined, { urn })
             case "alicloud:rocketmq/rocketMQTopic:RocketMQTopic":
                 return new RocketMQTopic(name, <any>undefined, { urn })
+            case "alicloud:rocketmq/snatEntry:SnatEntry":
+                return new SnatEntry(name, <any>undefined, { urn })
             case "alicloud:rocketmq/topic:Topic":
                 return new Topic(name, <any>undefined, { urn })
             default:
@@ -108,9 +150,15 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/account", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/acl", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/clientUser", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/consumerGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/dnatEntry", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/group", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/instance", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/qos", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/qosCar", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/qosPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/rocketMQInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/rocketMQTopic", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rocketmq/snatEntry", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rocketmq/topic", _module)

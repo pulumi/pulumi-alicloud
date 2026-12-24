@@ -895,15 +895,15 @@ public class RdsCloneDbInstance extends com.pulumi.resources.CustomResource {
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      * 
      */
-    @Export(name="serverlessConfig", refs={RdsCloneDbInstanceServerlessConfig.class}, tree="[0]")
-    private Output</* @Nullable */ RdsCloneDbInstanceServerlessConfig> serverlessConfig;
+    @Export(name="serverlessConfigs", refs={List.class,RdsCloneDbInstanceServerlessConfig.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<RdsCloneDbInstanceServerlessConfig>> serverlessConfigs;
 
     /**
      * @return The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      * 
      */
-    public Output<Optional<RdsCloneDbInstanceServerlessConfig>> serverlessConfig() {
-        return Codegen.optional(this.serverlessConfig);
+    public Output<Optional<List<RdsCloneDbInstanceServerlessConfig>>> serverlessConfigs() {
+        return Codegen.optional(this.serverlessConfigs);
     }
     /**
      * The source biz.

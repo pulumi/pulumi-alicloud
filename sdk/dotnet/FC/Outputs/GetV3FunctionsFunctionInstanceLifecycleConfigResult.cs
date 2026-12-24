@@ -16,20 +16,20 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// Initializer handler method configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult> Initializers;
+        public readonly Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult Initializer;
         /// <summary>
         /// PreStop handler method configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult> PreStops;
+        public readonly Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult PreStop;
 
         [OutputConstructor]
         private GetV3FunctionsFunctionInstanceLifecycleConfigResult(
-            ImmutableArray<Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult> initializers,
+            Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigInitializerResult initializer,
 
-            ImmutableArray<Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult> preStops)
+            Outputs.GetV3FunctionsFunctionInstanceLifecycleConfigPreStopResult preStop)
         {
-            Initializers = initializers;
-            PreStops = preStops;
+            Initializer = initializer;
+            PreStop = preStop;
         }
     }
 }

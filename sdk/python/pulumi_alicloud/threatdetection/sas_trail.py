@@ -31,19 +31,19 @@ class SasTrailArgs:
 class _SasTrailState:
     def __init__(__self__, *,
                  create_time: pulumi.Input[Optional[_builtins.int]] = None,
-                 service_trails: pulumi.Input[Optional[Sequence[pulumi.Input['SasTrailServiceTrailArgs']]]] = None):
+                 service_trail: pulumi.Input[Optional['SasTrailServiceTrailArgs']] = None):
         """
         Input properties used for looking up and filtering SasTrail resources.
 
         :param pulumi.Input[_builtins.int] create_time: (Int) The service trace creation timestamp, in milliseconds.
-        :param pulumi.Input[Sequence[pulumi.Input['SasTrailServiceTrailArgs']]] service_trails: Service trace configuration information.
+        :param pulumi.Input['SasTrailServiceTrailArgs'] service_trail: Service trace configuration information.
                - **on:** Open
                - **off:** off.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
-        if service_trails is not None:
-            pulumi.set(__self__, "service_trails", service_trails)
+        if service_trail is not None:
+            pulumi.set(__self__, "service_trail", service_trail)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
@@ -58,18 +58,18 @@ class _SasTrailState:
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
-    @pulumi.getter(name="serviceTrails")
-    def service_trails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SasTrailServiceTrailArgs']]]]:
+    @pulumi.getter(name="serviceTrail")
+    def service_trail(self) -> pulumi.Input[Optional['SasTrailServiceTrailArgs']]:
         """
         Service trace configuration information.
         - **on:** Open
         - **off:** off.
         """
-        return pulumi.get(self, "service_trails")
+        return pulumi.get(self, "service_trail")
 
-    @service_trails.setter
-    def service_trails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SasTrailServiceTrailArgs']]]]):
-        pulumi.set(self, "service_trails", value)
+    @service_trail.setter
+    def service_trail(self, value: pulumi.Input[Optional['SasTrailServiceTrailArgs']]):
+        pulumi.set(self, "service_trail", value)
 
 
 @pulumi.type_token("alicloud:threatdetection/sasTrail:SasTrail")
@@ -179,7 +179,7 @@ class SasTrail(pulumi.CustomResource):
             __props__ = SasTrailArgs.__new__(SasTrailArgs)
 
             __props__.__dict__["create_time"] = None
-            __props__.__dict__["service_trails"] = None
+            __props__.__dict__["service_trail"] = None
         super(SasTrail, __self__).__init__(
             'alicloud:threatdetection/sasTrail:SasTrail',
             resource_name,
@@ -191,7 +191,7 @@ class SasTrail(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.int]] = None,
-            service_trails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']]]]] = None) -> 'SasTrail':
+            service_trail: pulumi.Input[Optional[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']]] = None) -> 'SasTrail':
         """
         Get an existing SasTrail resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -200,7 +200,7 @@ class SasTrail(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] create_time: (Int) The service trace creation timestamp, in milliseconds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']]]] service_trails: Service trace configuration information.
+        :param pulumi.Input[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']] service_trail: Service trace configuration information.
                - **on:** Open
                - **off:** off.
         """
@@ -209,17 +209,17 @@ class SasTrail(pulumi.CustomResource):
         __props__ = _SasTrailState.__new__(_SasTrailState)
 
         __props__.__dict__["create_time"] = create_time
-        __props__.__dict__["service_trails"] = service_trails
+        __props__.__dict__["service_trail"] = service_trail
         return SasTrail(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.int]] = None,
-            service_trails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']]]]] = None) -> pulumi.Output[bool]:
+            service_trail: pulumi.Input[Optional[Union['SasTrailServiceTrailArgs', 'SasTrailServiceTrailArgsDict', 'outputs.SasTrailServiceTrail']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createTime"] = create_time
-        __props__["serviceTrails"] = service_trails
+        __props__["serviceTrail"] = service_trail
         return pulumi.runtime.exists_resource(None, 'alicloud:threatdetection/sasTrail:SasTrail', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -231,12 +231,12 @@ class SasTrail(pulumi.CustomResource):
         return pulumi.get(self, "create_time")
 
     @_builtins.property
-    @pulumi.getter(name="serviceTrails")
-    def service_trails(self) -> pulumi.Output[Sequence['outputs.SasTrailServiceTrail']]:
+    @pulumi.getter(name="serviceTrail")
+    def service_trail(self) -> pulumi.Output['outputs.SasTrailServiceTrail']:
         """
         Service trace configuration information.
         - **on:** Open
         - **off:** off.
         """
-        return pulumi.get(self, "service_trails")
+        return pulumi.get(self, "service_trail")
 

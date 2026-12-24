@@ -61,8 +61,8 @@ __all__ = [
     'InstanceImageOptionsArgsDict',
     'InstanceMaintenanceTimeArgs',
     'InstanceMaintenanceTimeArgsDict',
-    'InstanceNetworkInterfaceArgs',
-    'InstanceNetworkInterfaceArgsDict',
+    'InstanceNetworkInterfacesArgs',
+    'InstanceNetworkInterfacesArgsDict',
     'LaunchTemplateDataDiskArgs',
     'LaunchTemplateDataDiskArgsDict',
     'LaunchTemplateImageOptionsArgs',
@@ -2447,7 +2447,7 @@ class InstanceMaintenanceTimeArgs:
         pulumi.set(self, "start_time", value)
 
 
-class InstanceNetworkInterfaceArgsDict(TypedDict):
+class InstanceNetworkInterfacesArgsDict(TypedDict):
     network_card_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The index of the network card for Secondary ENI.
@@ -2480,7 +2480,7 @@ class InstanceNetworkInterfaceArgsDict(TypedDict):
     """
 
 @pulumi.input_type
-class InstanceNetworkInterfaceArgs:
+class InstanceNetworkInterfacesArgs:
     def __init__(__self__, *,
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,

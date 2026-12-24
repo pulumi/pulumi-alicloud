@@ -966,14 +966,14 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        root = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("root",
+        root = alicloud.sslcertificatesservice.PcaCertificate("root",
             organization="a",
             years=1,
             locality="a",
             organization_unit="a",
             state="a",
             common_name="cbc.certqa.cn")
-        sub = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("sub",
+        sub = alicloud.sslcertificatesservice.PcaCertificate("sub",
             parent_identifier=root.id,
             organization="a",
             years=1,
@@ -1104,14 +1104,14 @@ class SslCertificatesServicePcaCert(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        root = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("root",
+        root = alicloud.sslcertificatesservice.PcaCertificate("root",
             organization="a",
             years=1,
             locality="a",
             organization_unit="a",
             state="a",
             common_name="cbc.certqa.cn")
-        sub = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("sub",
+        sub = alicloud.sslcertificatesservice.PcaCertificate("sub",
             parent_identifier=root.id,
             organization="a",
             years=1,

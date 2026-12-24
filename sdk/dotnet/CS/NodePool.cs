@@ -478,10 +478,7 @@ namespace Pulumi.AliCloud.CS
     ///         PrivatePoolOptionsName = name,
     ///         Period = 1,
     ///         PrivatePoolOptionsMatchCriteria = "Target",
-    ///         InstanceTypes = new[]
-    ///         {
-    ///             cloudEssd.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-    ///         },
+    ///         InstanceType = cloudEssd.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         PeriodUnit = "Month",
     ///         AssuranceTimes = "Unlimited",
     ///     });

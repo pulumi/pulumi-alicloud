@@ -623,11 +623,13 @@ import (
 //				VswitchId:             exampleSwitch.ID(),
 //				DbInstanceStorageType: pulumi.String("cloud_essd"),
 //				Category:              pulumi.String("serverless_basic"),
-//				ServerlessConfig: &rds.InstanceServerlessConfigArgs{
-//					MaxCapacity: pulumi.Float64(8),
-//					MinCapacity: pulumi.Float64(0.5),
-//					AutoPause:   pulumi.Bool(false),
-//					SwitchForce: pulumi.Bool(false),
+//				ServerlessConfigs: rds.InstanceServerlessConfigArray{
+//					&rds.InstanceServerlessConfigArgs{
+//						MaxCapacity: pulumi.Float64(8),
+//						MinCapacity: pulumi.Float64(0.5),
+//						AutoPause:   pulumi.Bool(false),
+//						SwitchForce: pulumi.Bool(false),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -706,9 +708,11 @@ import (
 //				VswitchId:             pulumi.String(defaultGetSwitches.Ids[0]),
 //				DbInstanceStorageType: pulumi.String("cloud_essd"),
 //				Category:              pulumi.String("serverless_basic"),
-//				ServerlessConfig: &rds.InstanceServerlessConfigArgs{
-//					MaxCapacity: pulumi.Float64(12),
-//					MinCapacity: pulumi.Float64(0.5),
+//				ServerlessConfigs: rds.InstanceServerlessConfigArray{
+//					&rds.InstanceServerlessConfigArgs{
+//						MaxCapacity: pulumi.Float64(12),
+//						MinCapacity: pulumi.Float64(0.5),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -798,9 +802,11 @@ import (
 //				}, nil).Result(),
 //				DbInstanceStorageType: pulumi.String("cloud_essd"),
 //				Category:              pulumi.String("serverless_ha"),
-//				ServerlessConfig: &rds.InstanceServerlessConfigArgs{
-//					MaxCapacity: pulumi.Float64(8),
-//					MinCapacity: pulumi.Float64(2),
+//				ServerlessConfigs: rds.InstanceServerlessConfigArray{
+//					&rds.InstanceServerlessConfigArgs{
+//						MaxCapacity: pulumi.Float64(8),
+//						MinCapacity: pulumi.Float64(2),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -1257,7 +1263,7 @@ type Instance struct {
 	// > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
 	ServerKey pulumi.StringOutput `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-	ServerlessConfig InstanceServerlessConfigPtrOutput `pulumi:"serverlessConfig"`
+	ServerlessConfigs InstanceServerlessConfigArrayOutput `pulumi:"serverlessConfigs"`
 	// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
 	//
 	// > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
@@ -1754,7 +1760,7 @@ type instanceState struct {
 	// > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
 	ServerKey *string `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-	ServerlessConfig *InstanceServerlessConfig `pulumi:"serverlessConfig"`
+	ServerlessConfigs []InstanceServerlessConfig `pulumi:"serverlessConfigs"`
 	// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
 	//
 	// > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
@@ -2175,7 +2181,7 @@ type InstanceState struct {
 	// > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
 	ServerKey pulumi.StringPtrInput
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-	ServerlessConfig InstanceServerlessConfigPtrInput
+	ServerlessConfigs InstanceServerlessConfigArrayInput
 	// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
 	//
 	// > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
@@ -2598,7 +2604,7 @@ type instanceArgs struct {
 	// > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
 	ServerKey *string `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-	ServerlessConfig *InstanceServerlessConfig `pulumi:"serverlessConfig"`
+	ServerlessConfigs []InstanceServerlessConfig `pulumi:"serverlessConfigs"`
 	// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
 	//
 	// > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
@@ -3006,7 +3012,7 @@ type InstanceArgs struct {
 	// > **NOTE:** From version 1.231.0, `serverKey` start support `MySQL` engine.
 	ServerKey pulumi.StringPtrInput
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-	ServerlessConfig InstanceServerlessConfigPtrInput
+	ServerlessConfigs InstanceServerlessConfigArrayInput
 	// The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
 	//
 	// > **NOTE:** This parameter takes effect when sqlCollectorStatus is set to Enabled and does not take effect when sqlCollectorStatus is set to Disabled.
@@ -3711,8 +3717,8 @@ func (o InstanceOutput) ServerKey() pulumi.StringOutput {
 }
 
 // The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
-func (o InstanceOutput) ServerlessConfig() InstanceServerlessConfigPtrOutput {
-	return o.ApplyT(func(v *Instance) InstanceServerlessConfigPtrOutput { return v.ServerlessConfig }).(InstanceServerlessConfigPtrOutput)
+func (o InstanceOutput) ServerlessConfigs() InstanceServerlessConfigArrayOutput {
+	return o.ApplyT(func(v *Instance) InstanceServerlessConfigArrayOutput { return v.ServerlessConfigs }).(InstanceServerlessConfigArrayOutput)
 }
 
 // The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.

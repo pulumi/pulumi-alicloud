@@ -39,7 +39,7 @@ __all__ = [
     'InstanceDataDisk',
     'InstanceImageOptions',
     'InstanceMaintenanceTime',
-    'InstanceNetworkInterface',
+    'InstanceNetworkInterfaces',
     'LaunchTemplateDataDisk',
     'LaunchTemplateImageOptions',
     'LaunchTemplateNetworkInterfaces',
@@ -2015,7 +2015,7 @@ class InstanceMaintenanceTime(dict):
 
 
 @pulumi.output_type
-class InstanceNetworkInterface(dict):
+class InstanceNetworkInterfaces(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -2035,14 +2035,14 @@ class InstanceNetworkInterface(dict):
             suggest = "vswitch_id"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InstanceNetworkInterface. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in InstanceNetworkInterfaces. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        InstanceNetworkInterface.__key_warning(key)
+        InstanceNetworkInterfaces.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        InstanceNetworkInterface.__key_warning(key)
+        InstanceNetworkInterfaces.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,

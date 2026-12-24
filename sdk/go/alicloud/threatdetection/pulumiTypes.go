@@ -4267,29 +4267,45 @@ func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailOutput)
 }
 
-// SasTrailServiceTrailArrayInput is an input type that accepts SasTrailServiceTrailArray and SasTrailServiceTrailArrayOutput values.
-// You can construct a concrete instance of `SasTrailServiceTrailArrayInput` via:
+func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
+	return i.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
+}
+
+func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailOutput).ToSasTrailServiceTrailPtrOutputWithContext(ctx)
+}
+
+// SasTrailServiceTrailPtrInput is an input type that accepts SasTrailServiceTrailArgs, SasTrailServiceTrailPtr and SasTrailServiceTrailPtrOutput values.
+// You can construct a concrete instance of `SasTrailServiceTrailPtrInput` via:
 //
-//	SasTrailServiceTrailArray{ SasTrailServiceTrailArgs{...} }
-type SasTrailServiceTrailArrayInput interface {
+//	        SasTrailServiceTrailArgs{...}
+//
+//	or:
+//
+//	        nil
+type SasTrailServiceTrailPtrInput interface {
 	pulumi.Input
 
-	ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput
-	ToSasTrailServiceTrailArrayOutputWithContext(context.Context) SasTrailServiceTrailArrayOutput
+	ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput
+	ToSasTrailServiceTrailPtrOutputWithContext(context.Context) SasTrailServiceTrailPtrOutput
 }
 
-type SasTrailServiceTrailArray []SasTrailServiceTrailInput
+type sasTrailServiceTrailPtrType SasTrailServiceTrailArgs
 
-func (SasTrailServiceTrailArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]SasTrailServiceTrail)(nil)).Elem()
+func SasTrailServiceTrailPtr(v *SasTrailServiceTrailArgs) SasTrailServiceTrailPtrInput {
+	return (*sasTrailServiceTrailPtrType)(v)
 }
 
-func (i SasTrailServiceTrailArray) ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput {
-	return i.ToSasTrailServiceTrailArrayOutputWithContext(context.Background())
+func (*sasTrailServiceTrailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SasTrailServiceTrail)(nil)).Elem()
 }
 
-func (i SasTrailServiceTrailArray) ToSasTrailServiceTrailArrayOutputWithContext(ctx context.Context) SasTrailServiceTrailArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailArrayOutput)
+func (i *sasTrailServiceTrailPtrType) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
+	return i.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
+}
+
+func (i *sasTrailServiceTrailPtrType) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailPtrOutput)
 }
 
 type SasTrailServiceTrailOutput struct{ *pulumi.OutputState }
@@ -4306,6 +4322,16 @@ func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailOutputWithContext(ctx 
 	return o
 }
 
+func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
+	return o.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
+}
+
+func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SasTrailServiceTrail) *SasTrailServiceTrail {
+		return &v
+	}).(SasTrailServiceTrailPtrOutput)
+}
+
 // (String) Service tracking on status. The value is:
 func (o SasTrailServiceTrailOutput) Config() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SasTrailServiceTrail) *string { return v.Config }).(pulumi.StringPtrOutput)
@@ -4316,24 +4342,48 @@ func (o SasTrailServiceTrailOutput) UpdateTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SasTrailServiceTrail) *int { return v.UpdateTime }).(pulumi.IntPtrOutput)
 }
 
-type SasTrailServiceTrailArrayOutput struct{ *pulumi.OutputState }
+type SasTrailServiceTrailPtrOutput struct{ *pulumi.OutputState }
 
-func (SasTrailServiceTrailArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]SasTrailServiceTrail)(nil)).Elem()
+func (SasTrailServiceTrailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SasTrailServiceTrail)(nil)).Elem()
 }
 
-func (o SasTrailServiceTrailArrayOutput) ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput {
+func (o SasTrailServiceTrailPtrOutput) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
 	return o
 }
 
-func (o SasTrailServiceTrailArrayOutput) ToSasTrailServiceTrailArrayOutputWithContext(ctx context.Context) SasTrailServiceTrailArrayOutput {
+func (o SasTrailServiceTrailPtrOutput) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
 	return o
 }
 
-func (o SasTrailServiceTrailArrayOutput) Index(i pulumi.IntInput) SasTrailServiceTrailOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SasTrailServiceTrail {
-		return vs[0].([]SasTrailServiceTrail)[vs[1].(int)]
+func (o SasTrailServiceTrailPtrOutput) Elem() SasTrailServiceTrailOutput {
+	return o.ApplyT(func(v *SasTrailServiceTrail) SasTrailServiceTrail {
+		if v != nil {
+			return *v
+		}
+		var ret SasTrailServiceTrail
+		return ret
 	}).(SasTrailServiceTrailOutput)
+}
+
+// (String) Service tracking on status. The value is:
+func (o SasTrailServiceTrailPtrOutput) Config() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SasTrailServiceTrail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Config
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Int) The timestamp of the last service update. Unit: milliseconds.
+func (o SasTrailServiceTrailPtrOutput) UpdateTime() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SasTrailServiceTrail) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UpdateTime
+	}).(pulumi.IntPtrOutput)
 }
 
 type GetAntiBruteForceRulesRule struct {
@@ -5353,7 +5403,7 @@ type GetCheckItemConfigsConfig struct {
 	// The custom configuration items of the check item.
 	CustomConfigs []GetCheckItemConfigsConfigCustomConfig `pulumi:"customConfigs"`
 	// The description of the check item.
-	Descriptions []GetCheckItemConfigsConfigDescription `pulumi:"descriptions"`
+	Description GetCheckItemConfigsConfigDescription `pulumi:"description"`
 	// (Int) The estimated quota that will be consumed by this check item.
 	EstimatedCount int `pulumi:"estimatedCount"`
 	// (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
@@ -5416,7 +5466,7 @@ type GetCheckItemConfigsConfigArgs struct {
 	// The custom configuration items of the check item.
 	CustomConfigs GetCheckItemConfigsConfigCustomConfigArrayInput `pulumi:"customConfigs"`
 	// The description of the check item.
-	Descriptions GetCheckItemConfigsConfigDescriptionArrayInput `pulumi:"descriptions"`
+	Description GetCheckItemConfigsConfigDescriptionInput `pulumi:"description"`
 	// (Int) The estimated quota that will be consumed by this check item.
 	EstimatedCount pulumi.IntInput `pulumi:"estimatedCount"`
 	// (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
@@ -5530,8 +5580,8 @@ func (o GetCheckItemConfigsConfigOutput) CustomConfigs() GetCheckItemConfigsConf
 }
 
 // The description of the check item.
-func (o GetCheckItemConfigsConfigOutput) Descriptions() GetCheckItemConfigsConfigDescriptionArrayOutput {
-	return o.ApplyT(func(v GetCheckItemConfigsConfig) []GetCheckItemConfigsConfigDescription { return v.Descriptions }).(GetCheckItemConfigsConfigDescriptionArrayOutput)
+func (o GetCheckItemConfigsConfigOutput) Description() GetCheckItemConfigsConfigDescriptionOutput {
+	return o.ApplyT(func(v GetCheckItemConfigsConfig) GetCheckItemConfigsConfigDescription { return v.Description }).(GetCheckItemConfigsConfigDescriptionOutput)
 }
 
 // (Int) The estimated quota that will be consumed by this check item.
@@ -5781,31 +5831,6 @@ func (i GetCheckItemConfigsConfigDescriptionArgs) ToGetCheckItemConfigsConfigDes
 	return pulumi.ToOutputWithContext(ctx, i).(GetCheckItemConfigsConfigDescriptionOutput)
 }
 
-// GetCheckItemConfigsConfigDescriptionArrayInput is an input type that accepts GetCheckItemConfigsConfigDescriptionArray and GetCheckItemConfigsConfigDescriptionArrayOutput values.
-// You can construct a concrete instance of `GetCheckItemConfigsConfigDescriptionArrayInput` via:
-//
-//	GetCheckItemConfigsConfigDescriptionArray{ GetCheckItemConfigsConfigDescriptionArgs{...} }
-type GetCheckItemConfigsConfigDescriptionArrayInput interface {
-	pulumi.Input
-
-	ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput
-	ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput
-}
-
-type GetCheckItemConfigsConfigDescriptionArray []GetCheckItemConfigsConfigDescriptionInput
-
-func (GetCheckItemConfigsConfigDescriptionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetCheckItemConfigsConfigDescription)(nil)).Elem()
-}
-
-func (i GetCheckItemConfigsConfigDescriptionArray) ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput {
-	return i.ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(context.Background())
-}
-
-func (i GetCheckItemConfigsConfigDescriptionArray) ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(ctx context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetCheckItemConfigsConfigDescriptionArrayOutput)
-}
-
 type GetCheckItemConfigsConfigDescriptionOutput struct{ *pulumi.OutputState }
 
 func (GetCheckItemConfigsConfigDescriptionOutput) ElementType() reflect.Type {
@@ -5828,26 +5853,6 @@ func (o GetCheckItemConfigsConfigDescriptionOutput) Type() pulumi.StringOutput {
 // (String) The content of the description for the check item when the Type parameter is text.
 func (o GetCheckItemConfigsConfigDescriptionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigDescription) string { return v.Value }).(pulumi.StringOutput)
-}
-
-type GetCheckItemConfigsConfigDescriptionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetCheckItemConfigsConfigDescriptionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetCheckItemConfigsConfigDescription)(nil)).Elem()
-}
-
-func (o GetCheckItemConfigsConfigDescriptionArrayOutput) ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput {
-	return o
-}
-
-func (o GetCheckItemConfigsConfigDescriptionArrayOutput) ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(ctx context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput {
-	return o
-}
-
-func (o GetCheckItemConfigsConfigDescriptionArrayOutput) Index(i pulumi.IntInput) GetCheckItemConfigsConfigDescriptionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckItemConfigsConfigDescription {
-		return vs[0].([]GetCheckItemConfigsConfigDescription)[vs[1].(int)]
-	}).(GetCheckItemConfigsConfigDescriptionOutput)
 }
 
 type GetCheckStructuresStructure struct {
@@ -10243,7 +10248,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleTimeoutsInput)(nil)).Elem(), ResponseRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleTimeoutsPtrInput)(nil)).Elem(), ResponseRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailInput)(nil)).Elem(), SasTrailServiceTrailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailArrayInput)(nil)).Elem(), SasTrailServiceTrailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailPtrInput)(nil)).Elem(), SasTrailServiceTrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAntiBruteForceRulesRuleInput)(nil)).Elem(), GetAntiBruteForceRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAntiBruteForceRulesRuleArrayInput)(nil)).Elem(), GetAntiBruteForceRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAssetsAssetInput)(nil)).Elem(), GetAssetsAssetArgs{})
@@ -10261,7 +10266,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigCustomConfigInput)(nil)).Elem(), GetCheckItemConfigsConfigCustomConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigCustomConfigArrayInput)(nil)).Elem(), GetCheckItemConfigsConfigCustomConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigDescriptionInput)(nil)).Elem(), GetCheckItemConfigsConfigDescriptionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigDescriptionArrayInput)(nil)).Elem(), GetCheckItemConfigsConfigDescriptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureInput)(nil)).Elem(), GetCheckStructuresStructureArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureArrayInput)(nil)).Elem(), GetCheckStructuresStructureArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureStandardInput)(nil)).Elem(), GetCheckStructuresStructureStandardArgs{})
@@ -10367,7 +10371,7 @@ func init() {
 	pulumi.RegisterOutputType(ResponseRuleTimeoutsOutput{})
 	pulumi.RegisterOutputType(ResponseRuleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(SasTrailServiceTrailOutput{})
-	pulumi.RegisterOutputType(SasTrailServiceTrailArrayOutput{})
+	pulumi.RegisterOutputType(SasTrailServiceTrailPtrOutput{})
 	pulumi.RegisterOutputType(GetAntiBruteForceRulesRuleOutput{})
 	pulumi.RegisterOutputType(GetAntiBruteForceRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetAssetsAssetOutput{})
@@ -10385,7 +10389,6 @@ func init() {
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigCustomConfigOutput{})
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigCustomConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigDescriptionOutput{})
-	pulumi.RegisterOutputType(GetCheckItemConfigsConfigDescriptionArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureStandardOutput{})

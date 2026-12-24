@@ -263,7 +263,7 @@ type RdsCloneDbInstance struct {
 	// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
 	ServerKey pulumi.StringOutput `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-	ServerlessConfig RdsCloneDbInstanceServerlessConfigPtrOutput `pulumi:"serverlessConfig"`
+	ServerlessConfigs RdsCloneDbInstanceServerlessConfigArrayOutput `pulumi:"serverlessConfigs"`
 	// The source biz.
 	SourceBiz pulumi.StringPtrOutput `pulumi:"sourceBiz"`
 	// The source db instance id.
@@ -501,7 +501,7 @@ type rdsCloneDbInstanceState struct {
 	// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
 	ServerKey *string `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-	ServerlessConfig *RdsCloneDbInstanceServerlessConfig `pulumi:"serverlessConfig"`
+	ServerlessConfigs []RdsCloneDbInstanceServerlessConfig `pulumi:"serverlessConfigs"`
 	// The source biz.
 	SourceBiz *string `pulumi:"sourceBiz"`
 	// The source db instance id.
@@ -701,7 +701,7 @@ type RdsCloneDbInstanceState struct {
 	// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
 	ServerKey pulumi.StringPtrInput
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-	ServerlessConfig RdsCloneDbInstanceServerlessConfigPtrInput
+	ServerlessConfigs RdsCloneDbInstanceServerlessConfigArrayInput
 	// The source biz.
 	SourceBiz pulumi.StringPtrInput
 	// The source db instance id.
@@ -909,7 +909,7 @@ type rdsCloneDbInstanceArgs struct {
 	// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
 	ServerKey *string `pulumi:"serverKey"`
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-	ServerlessConfig *RdsCloneDbInstanceServerlessConfig `pulumi:"serverlessConfig"`
+	ServerlessConfigs []RdsCloneDbInstanceServerlessConfig `pulumi:"serverlessConfigs"`
 	// The source biz.
 	SourceBiz *string `pulumi:"sourceBiz"`
 	// The source db instance id.
@@ -1108,7 +1108,7 @@ type RdsCloneDbInstanceArgs struct {
 	// This parameter is only supported by the RDS PostgreSQL cloud disk version. It indicates the private key of the server certificate. If the value of CAType is custom, this parameter must be configured.
 	ServerKey pulumi.StringPtrInput
 	// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-	ServerlessConfig RdsCloneDbInstanceServerlessConfigPtrInput
+	ServerlessConfigs RdsCloneDbInstanceServerlessConfigArrayInput
 	// The source biz.
 	SourceBiz pulumi.StringPtrInput
 	// The source db instance id.
@@ -1535,8 +1535,8 @@ func (o RdsCloneDbInstanceOutput) ServerKey() pulumi.StringOutput {
 }
 
 // The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
-func (o RdsCloneDbInstanceOutput) ServerlessConfig() RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstance) RdsCloneDbInstanceServerlessConfigPtrOutput { return v.ServerlessConfig }).(RdsCloneDbInstanceServerlessConfigPtrOutput)
+func (o RdsCloneDbInstanceOutput) ServerlessConfigs() RdsCloneDbInstanceServerlessConfigArrayOutput {
+	return o.ApplyT(func(v *RdsCloneDbInstance) RdsCloneDbInstanceServerlessConfigArrayOutput { return v.ServerlessConfigs }).(RdsCloneDbInstanceServerlessConfigArrayOutput)
 }
 
 // The source biz.

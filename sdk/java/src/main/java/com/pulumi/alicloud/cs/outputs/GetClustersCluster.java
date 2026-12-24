@@ -21,7 +21,7 @@ public final class GetClustersCluster {
      * @return Intelligent managed mode configuration.
      * 
      */
-    private List<GetClustersClusterAutoMode> autoModes;
+    private GetClustersClusterAutoMode autoMode;
     /**
      * @return (String) The local domain name of the cluster.
      * 
@@ -86,7 +86,7 @@ public final class GetClustersCluster {
      * @return Cluster maintenance window.
      * 
      */
-    private List<GetClustersClusterMaintenanceWindow> maintenanceWindows;
+    private GetClustersClusterMaintenanceWindow maintenanceWindow;
     /**
      * @return (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
      * 
@@ -96,7 +96,7 @@ public final class GetClustersCluster {
      * @return The automatic operations and maintenance policy for the cluster.
      * 
      */
-    private List<GetClustersClusterOperationPolicy> operationPolicies;
+    private GetClustersClusterOperationPolicy operationPolicy;
     /**
      * @return (String) The CIDR block for the pod network.
      * 
@@ -167,8 +167,8 @@ public final class GetClustersCluster {
      * @return Intelligent managed mode configuration.
      * 
      */
-    public List<GetClustersClusterAutoMode> autoModes() {
-        return this.autoModes;
+    public GetClustersClusterAutoMode autoMode() {
+        return this.autoMode;
     }
     /**
      * @return (String) The local domain name of the cluster.
@@ -254,8 +254,8 @@ public final class GetClustersCluster {
      * @return Cluster maintenance window.
      * 
      */
-    public List<GetClustersClusterMaintenanceWindow> maintenanceWindows() {
-        return this.maintenanceWindows;
+    public GetClustersClusterMaintenanceWindow maintenanceWindow() {
+        return this.maintenanceWindow;
     }
     /**
      * @return (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
@@ -268,8 +268,8 @@ public final class GetClustersCluster {
      * @return The automatic operations and maintenance policy for the cluster.
      * 
      */
-    public List<GetClustersClusterOperationPolicy> operationPolicies() {
-        return this.operationPolicies;
+    public GetClustersClusterOperationPolicy operationPolicy() {
+        return this.operationPolicy;
     }
     /**
      * @return (String) The CIDR block for the pod network.
@@ -369,7 +369,7 @@ public final class GetClustersCluster {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetClustersClusterAutoMode> autoModes;
+        private GetClustersClusterAutoMode autoMode;
         private String clusterDomain;
         private String clusterId;
         private String clusterName;
@@ -380,9 +380,9 @@ public final class GetClustersCluster {
         private Boolean deletionProtection;
         private String id;
         private String ipStack;
-        private List<GetClustersClusterMaintenanceWindow> maintenanceWindows;
+        private GetClustersClusterMaintenanceWindow maintenanceWindow;
         private String nodeCidrMask;
-        private List<GetClustersClusterOperationPolicy> operationPolicies;
+        private GetClustersClusterOperationPolicy operationPolicy;
         private String podCidr;
         private String profile;
         private String proxyMode;
@@ -398,7 +398,7 @@ public final class GetClustersCluster {
         public Builder() {}
         public Builder(GetClustersCluster defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.autoModes = defaults.autoModes;
+    	      this.autoMode = defaults.autoMode;
     	      this.clusterDomain = defaults.clusterDomain;
     	      this.clusterId = defaults.clusterId;
     	      this.clusterName = defaults.clusterName;
@@ -409,9 +409,9 @@ public final class GetClustersCluster {
     	      this.deletionProtection = defaults.deletionProtection;
     	      this.id = defaults.id;
     	      this.ipStack = defaults.ipStack;
-    	      this.maintenanceWindows = defaults.maintenanceWindows;
+    	      this.maintenanceWindow = defaults.maintenanceWindow;
     	      this.nodeCidrMask = defaults.nodeCidrMask;
-    	      this.operationPolicies = defaults.operationPolicies;
+    	      this.operationPolicy = defaults.operationPolicy;
     	      this.podCidr = defaults.podCidr;
     	      this.profile = defaults.profile;
     	      this.proxyMode = defaults.proxyMode;
@@ -427,15 +427,12 @@ public final class GetClustersCluster {
         }
 
         @CustomType.Setter
-        public Builder autoModes(List<GetClustersClusterAutoMode> autoModes) {
-            if (autoModes == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "autoModes");
+        public Builder autoMode(GetClustersClusterAutoMode autoMode) {
+            if (autoMode == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "autoMode");
             }
-            this.autoModes = autoModes;
+            this.autoMode = autoMode;
             return this;
-        }
-        public Builder autoModes(GetClustersClusterAutoMode... autoModes) {
-            return autoModes(List.of(autoModes));
         }
         @CustomType.Setter
         public Builder clusterDomain(String clusterDomain) {
@@ -521,15 +518,12 @@ public final class GetClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder maintenanceWindows(List<GetClustersClusterMaintenanceWindow> maintenanceWindows) {
-            if (maintenanceWindows == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "maintenanceWindows");
+        public Builder maintenanceWindow(GetClustersClusterMaintenanceWindow maintenanceWindow) {
+            if (maintenanceWindow == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "maintenanceWindow");
             }
-            this.maintenanceWindows = maintenanceWindows;
+            this.maintenanceWindow = maintenanceWindow;
             return this;
-        }
-        public Builder maintenanceWindows(GetClustersClusterMaintenanceWindow... maintenanceWindows) {
-            return maintenanceWindows(List.of(maintenanceWindows));
         }
         @CustomType.Setter
         public Builder nodeCidrMask(String nodeCidrMask) {
@@ -540,15 +534,12 @@ public final class GetClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder operationPolicies(List<GetClustersClusterOperationPolicy> operationPolicies) {
-            if (operationPolicies == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "operationPolicies");
+        public Builder operationPolicy(GetClustersClusterOperationPolicy operationPolicy) {
+            if (operationPolicy == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "operationPolicy");
             }
-            this.operationPolicies = operationPolicies;
+            this.operationPolicy = operationPolicy;
             return this;
-        }
-        public Builder operationPolicies(GetClustersClusterOperationPolicy... operationPolicies) {
-            return operationPolicies(List.of(operationPolicies));
         }
         @CustomType.Setter
         public Builder podCidr(String podCidr) {
@@ -651,7 +642,7 @@ public final class GetClustersCluster {
         }
         public GetClustersCluster build() {
             final var _resultValue = new GetClustersCluster();
-            _resultValue.autoModes = autoModes;
+            _resultValue.autoMode = autoMode;
             _resultValue.clusterDomain = clusterDomain;
             _resultValue.clusterId = clusterId;
             _resultValue.clusterName = clusterName;
@@ -662,9 +653,9 @@ public final class GetClustersCluster {
             _resultValue.deletionProtection = deletionProtection;
             _resultValue.id = id;
             _resultValue.ipStack = ipStack;
-            _resultValue.maintenanceWindows = maintenanceWindows;
+            _resultValue.maintenanceWindow = maintenanceWindow;
             _resultValue.nodeCidrMask = nodeCidrMask;
-            _resultValue.operationPolicies = operationPolicies;
+            _resultValue.operationPolicy = operationPolicy;
             _resultValue.podCidr = podCidr;
             _resultValue.profile = profile;
             _resultValue.proxyMode = proxyMode;

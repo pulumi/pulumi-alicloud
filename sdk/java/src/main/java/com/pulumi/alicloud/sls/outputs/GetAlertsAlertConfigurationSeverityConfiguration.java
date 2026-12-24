@@ -7,7 +7,6 @@ import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSeverityConfig
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -16,7 +15,7 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
      * @return Trigger condition.
      * 
      */
-    private List<GetAlertsAlertConfigurationSeverityConfigurationEvalCondition> evalConditions;
+    private GetAlertsAlertConfigurationSeverityConfigurationEvalCondition evalCondition;
     /**
      * @return (Int) Alarm severity.
      * 
@@ -28,8 +27,8 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
      * @return Trigger condition.
      * 
      */
-    public List<GetAlertsAlertConfigurationSeverityConfigurationEvalCondition> evalConditions() {
-        return this.evalConditions;
+    public GetAlertsAlertConfigurationSeverityConfigurationEvalCondition evalCondition() {
+        return this.evalCondition;
     }
     /**
      * @return (Int) Alarm severity.
@@ -48,25 +47,22 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetAlertsAlertConfigurationSeverityConfigurationEvalCondition> evalConditions;
+        private GetAlertsAlertConfigurationSeverityConfigurationEvalCondition evalCondition;
         private Integer severity;
         public Builder() {}
         public Builder(GetAlertsAlertConfigurationSeverityConfiguration defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.evalConditions = defaults.evalConditions;
+    	      this.evalCondition = defaults.evalCondition;
     	      this.severity = defaults.severity;
         }
 
         @CustomType.Setter
-        public Builder evalConditions(List<GetAlertsAlertConfigurationSeverityConfigurationEvalCondition> evalConditions) {
-            if (evalConditions == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfigurationSeverityConfiguration", "evalConditions");
+        public Builder evalCondition(GetAlertsAlertConfigurationSeverityConfigurationEvalCondition evalCondition) {
+            if (evalCondition == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfigurationSeverityConfiguration", "evalCondition");
             }
-            this.evalConditions = evalConditions;
+            this.evalCondition = evalCondition;
             return this;
-        }
-        public Builder evalConditions(GetAlertsAlertConfigurationSeverityConfigurationEvalCondition... evalConditions) {
-            return evalConditions(List.of(evalConditions));
         }
         @CustomType.Setter
         public Builder severity(Integer severity) {
@@ -78,7 +74,7 @@ public final class GetAlertsAlertConfigurationSeverityConfiguration {
         }
         public GetAlertsAlertConfigurationSeverityConfiguration build() {
             final var _resultValue = new GetAlertsAlertConfigurationSeverityConfiguration();
-            _resultValue.evalConditions = evalConditions;
+            _resultValue.evalCondition = evalCondition;
             _resultValue.severity = severity;
             return _resultValue;
         }

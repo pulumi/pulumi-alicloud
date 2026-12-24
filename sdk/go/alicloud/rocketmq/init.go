@@ -25,16 +25,28 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Account{}
 	case "alicloud:rocketmq/acl:Acl":
 		r = &Acl{}
+	case "alicloud:rocketmq/clientUser:ClientUser":
+		r = &ClientUser{}
 	case "alicloud:rocketmq/consumerGroup:ConsumerGroup":
 		r = &ConsumerGroup{}
+	case "alicloud:rocketmq/dnatEntry:DnatEntry":
+		r = &DnatEntry{}
 	case "alicloud:rocketmq/group:Group":
 		r = &Group{}
 	case "alicloud:rocketmq/instance:Instance":
 		r = &Instance{}
+	case "alicloud:rocketmq/qos:Qos":
+		r = &Qos{}
+	case "alicloud:rocketmq/qosCar:QosCar":
+		r = &QosCar{}
+	case "alicloud:rocketmq/qosPolicy:QosPolicy":
+		r = &QosPolicy{}
 	case "alicloud:rocketmq/rocketMQInstance:RocketMQInstance":
 		r = &RocketMQInstance{}
 	case "alicloud:rocketmq/rocketMQTopic:RocketMQTopic":
 		r = &RocketMQTopic{}
+	case "alicloud:rocketmq/snatEntry:SnatEntry":
+		r = &SnatEntry{}
 	case "alicloud:rocketmq/topic:Topic":
 		r = &Topic{}
 	default:
@@ -62,7 +74,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"rocketmq/clientUser",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"rocketmq/consumerGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"rocketmq/dnatEntry",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -77,12 +99,32 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"rocketmq/qos",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"rocketmq/qosCar",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"rocketmq/qosPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"rocketmq/rocketMQInstance",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"rocketmq/rocketMQTopic",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"rocketmq/snatEntry",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

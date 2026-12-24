@@ -343,7 +343,7 @@ import * as utilities from "../utilities";
  *     privatePoolOptionsName: name,
  *     period: 1,
  *     privatePoolOptionsMatchCriteria: "Target",
- *     instanceTypes: [cloudEssd.then(cloudEssd => cloudEssd.instanceTypes?.[0]?.id)],
+ *     instanceType: cloudEssd.then(cloudEssd => cloudEssd.instanceTypes?.[0]?.id),
  *     periodUnit: "Month",
  *     assuranceTimes: "Unlimited",
  * });

@@ -143,15 +143,15 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
      * Instance type. Currently, only one instance type is supported.
      * 
      */
-    @Import(name="instanceTypes", required=true)
-    private Output<List<String>> instanceTypes;
+    @Import(name="instanceType", required=true)
+    private Output<String> instanceType;
 
     /**
      * @return Instance type. Currently, only one instance type is supported.
      * 
      */
-    public Output<List<String>> instanceTypes() {
-        return this.instanceTypes;
+    public Output<String> instanceType() {
+        return this.instanceType;
     }
 
     /**
@@ -310,7 +310,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         this.autoRenewPeriodUnit = $.autoRenewPeriodUnit;
         this.description = $.description;
         this.instanceAmount = $.instanceAmount;
-        this.instanceTypes = $.instanceTypes;
+        this.instanceType = $.instanceType;
         this.period = $.period;
         this.periodUnit = $.periodUnit;
         this.privatePoolOptionsMatchCriteria = $.privatePoolOptionsMatchCriteria;
@@ -495,34 +495,24 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
+         * @param instanceType Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceTypes(Output<List<String>> instanceTypes) {
-            $.instanceTypes = instanceTypes;
+        public Builder instanceType(Output<String> instanceType) {
+            $.instanceType = instanceType;
             return this;
         }
 
         /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
+         * @param instanceType Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceTypes(List<String> instanceTypes) {
-            return instanceTypes(Output.of(instanceTypes));
-        }
-
-        /**
-         * @param instanceTypes Instance type. Currently, only one instance type is supported.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder instanceTypes(String... instanceTypes) {
-            return instanceTypes(List.of(instanceTypes));
+        public Builder instanceType(String instanceType) {
+            return instanceType(Output.of(instanceType));
         }
 
         /**
@@ -750,8 +740,8 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
             if ($.instanceAmount == null) {
                 throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceAmount");
             }
-            if ($.instanceTypes == null) {
-                throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceTypes");
+            if ($.instanceType == null) {
+                throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceType");
             }
             if ($.zoneIds == null) {
                 throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "zoneIds");

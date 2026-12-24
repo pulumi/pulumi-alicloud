@@ -17,7 +17,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
         [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
-        public readonly ImmutableArray<Outputs.V3FunctionCustomContainerConfigAccelerationInfo> AccelerationInfos;
+        public readonly Outputs.V3FunctionCustomContainerConfigAccelerationInfo? AccelerationInfo;
         /// <summary>
         /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         /// </summary>
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
         [OutputConstructor]
         private V3FunctionCustomContainerConfig(
-            ImmutableArray<Outputs.V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos,
+            Outputs.V3FunctionCustomContainerConfigAccelerationInfo? accelerationInfo,
 
             string? accelerationType,
 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.FC.Outputs
             string? resolvedImageUri)
         {
 #pragma warning disable CS0618
-            AccelerationInfos = accelerationInfos;
+            AccelerationInfo = accelerationInfo;
 #pragma warning restore CS0618
 #pragma warning disable CS0618
             AccelerationType = accelerationType;

@@ -72,16 +72,16 @@ namespace Pulumi.AliCloud.Cfg
         public Output<int> AccountId { get; private set; } = null!;
 
         /// <summary>
+        /// compliance information.
+        /// </summary>
+        [Output("compliance")]
+        public Output<Outputs.RuleCompliance> Compliance { get; private set; } = null!;
+
+        /// <summary>
         /// (String) Compliance Package ID.
         /// </summary>
         [Output("compliancePackId")]
         public Output<string> CompliancePackId { get; private set; } = null!;
-
-        /// <summary>
-        /// compliance information.
-        /// </summary>
-        [Output("compliances")]
-        public Output<ImmutableArray<Outputs.RuleCompliance>> Compliances { get; private set; } = null!;
 
         /// <summary>
         /// (String) config rule arn.
@@ -412,22 +412,16 @@ namespace Pulumi.AliCloud.Cfg
         public Input<int>? AccountId { get; set; }
 
         /// <summary>
+        /// compliance information.
+        /// </summary>
+        [Input("compliance")]
+        public Input<Inputs.RuleComplianceGetArgs>? Compliance { get; set; }
+
+        /// <summary>
         /// (String) Compliance Package ID.
         /// </summary>
         [Input("compliancePackId")]
         public Input<string>? CompliancePackId { get; set; }
-
-        [Input("compliances")]
-        private InputList<Inputs.RuleComplianceGetArgs>? _compliances;
-
-        /// <summary>
-        /// compliance information.
-        /// </summary>
-        public InputList<Inputs.RuleComplianceGetArgs> Compliances
-        {
-            get => _compliances ?? (_compliances = new InputList<Inputs.RuleComplianceGetArgs>());
-            set => _compliances = value;
-        }
 
         /// <summary>
         /// (String) config rule arn.

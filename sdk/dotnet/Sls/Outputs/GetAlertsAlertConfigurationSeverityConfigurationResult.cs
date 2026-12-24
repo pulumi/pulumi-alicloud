@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Trigger condition.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult> EvalConditions;
+        public readonly Outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult EvalCondition;
         /// <summary>
         /// (Int) Alarm severity.
         /// </summary>
@@ -24,11 +24,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
         [OutputConstructor]
         private GetAlertsAlertConfigurationSeverityConfigurationResult(
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult> evalConditions,
+            Outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult evalCondition,
 
             int severity)
         {
-            EvalConditions = evalConditions;
+            EvalCondition = evalCondition;
             Severity = severity;
         }
     }

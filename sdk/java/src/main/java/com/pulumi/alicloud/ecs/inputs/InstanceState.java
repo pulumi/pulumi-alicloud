@@ -7,7 +7,7 @@ import com.pulumi.alicloud.ecs.inputs.InstanceCpuOptionsArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceDataDiskArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceImageOptionsArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceMaintenanceTimeArgs;
-import com.pulumi.alicloud.ecs.inputs.InstanceNetworkInterfaceArgs;
+import com.pulumi.alicloud.ecs.inputs.InstanceNetworkInterfacesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
@@ -941,13 +941,13 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="networkInterfaces")
-    private @Nullable Output<List<InstanceNetworkInterfaceArgs>> networkInterfaces;
+    private @Nullable Output<InstanceNetworkInterfacesArgs> networkInterfaces;
 
     /**
      * @return The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      * 
      */
-    public Optional<Output<List<InstanceNetworkInterfaceArgs>>> networkInterfaces() {
+    public Optional<Output<InstanceNetworkInterfacesArgs>> networkInterfaces() {
         return Optional.ofNullable(this.networkInterfaces);
     }
 
@@ -3157,7 +3157,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder networkInterfaces(@Nullable Output<List<InstanceNetworkInterfaceArgs>> networkInterfaces) {
+        public Builder networkInterfaces(@Nullable Output<InstanceNetworkInterfacesArgs> networkInterfaces) {
             $.networkInterfaces = networkInterfaces;
             return this;
         }
@@ -3168,18 +3168,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder networkInterfaces(List<InstanceNetworkInterfaceArgs> networkInterfaces) {
+        public Builder networkInterfaces(InstanceNetworkInterfacesArgs networkInterfaces) {
             return networkInterfaces(Output.of(networkInterfaces));
-        }
-
-        /**
-         * @param networkInterfaces The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder networkInterfaces(InstanceNetworkInterfaceArgs... networkInterfaces) {
-            return networkInterfaces(List.of(networkInterfaces));
         }
 
         /**

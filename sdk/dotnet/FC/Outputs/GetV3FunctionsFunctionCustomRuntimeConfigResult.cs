@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// Function custom health check configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult> HealthCheckConfigs;
+        public readonly Outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult HealthCheckConfig;
         /// <summary>
         /// (Int) The listening port of the HTTP Server.
         /// </summary>
@@ -36,13 +36,13 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             ImmutableArray<string> commands,
 
-            ImmutableArray<Outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult> healthCheckConfigs,
+            Outputs.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigResult healthCheckConfig,
 
             int port)
         {
             Args = args;
             Commands = commands;
-            HealthCheckConfigs = healthCheckConfigs;
+            HealthCheckConfig = healthCheckConfig;
             Port = port;
         }
     }

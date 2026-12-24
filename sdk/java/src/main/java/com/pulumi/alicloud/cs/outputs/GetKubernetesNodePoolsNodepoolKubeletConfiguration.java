@@ -168,7 +168,7 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
      * @return OpenTelemetry tracks the configuration information for client settings versioning.
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing> tracings;
+    private GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing tracing;
 
     private GetKubernetesNodePoolsNodepoolKubeletConfiguration() {}
     /**
@@ -385,8 +385,8 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
      * @return OpenTelemetry tracks the configuration information for client settings versioning.
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing> tracings() {
-        return this.tracings;
+    public GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing tracing() {
+        return this.tracing;
     }
 
     public static Builder builder() {
@@ -428,7 +428,7 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
         private String serializeImagePulls;
         private Map<String,String> systemReserved;
         private String topologyManagerPolicy;
-        private List<GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing> tracings;
+        private GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing tracing;
         public Builder() {}
         public Builder(GetKubernetesNodePoolsNodepoolKubeletConfiguration defaults) {
     	      Objects.requireNonNull(defaults);
@@ -462,7 +462,7 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
     	      this.serializeImagePulls = defaults.serializeImagePulls;
     	      this.systemReserved = defaults.systemReserved;
     	      this.topologyManagerPolicy = defaults.topologyManagerPolicy;
-    	      this.tracings = defaults.tracings;
+    	      this.tracing = defaults.tracing;
         }
 
         @CustomType.Setter
@@ -715,15 +715,12 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
             return this;
         }
         @CustomType.Setter
-        public Builder tracings(List<GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing> tracings) {
-            if (tracings == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolKubeletConfiguration", "tracings");
+        public Builder tracing(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing tracing) {
+            if (tracing == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolKubeletConfiguration", "tracing");
             }
-            this.tracings = tracings;
+            this.tracing = tracing;
             return this;
-        }
-        public Builder tracings(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing... tracings) {
-            return tracings(List.of(tracings));
         }
         public GetKubernetesNodePoolsNodepoolKubeletConfiguration build() {
             final var _resultValue = new GetKubernetesNodePoolsNodepoolKubeletConfiguration();
@@ -757,7 +754,7 @@ public final class GetKubernetesNodePoolsNodepoolKubeletConfiguration {
             _resultValue.serializeImagePulls = serializeImagePulls;
             _resultValue.systemReserved = systemReserved;
             _resultValue.topologyManagerPolicy = topologyManagerPolicy;
-            _resultValue.tracings = tracings;
+            _resultValue.tracing = tracing;
             return _resultValue;
         }
     }

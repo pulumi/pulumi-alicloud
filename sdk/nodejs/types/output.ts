@@ -430,6 +430,142 @@ export interface OpenApiExplorerApiMcpServerTerraformTool {
     name?: string;
 }
 
+export interface StarRocksInstanceBackendNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: number;
+    /**
+     * The number of disks.
+     */
+    diskNumber?: number;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: string;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: number;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     * - localSSD
+     * - bigData
+     * - ramEnhanced
+     * - networkEnhanced
+     */
+    specType?: string;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: string;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: number;
+    /**
+     * Zone ID.
+     */
+    zoneId?: string;
+}
+
+export interface StarRocksInstanceFrontendNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: number;
+    /**
+     * DiskNumber
+     */
+    diskNumber?: number;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: string;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: number;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     * - ramEnhanced
+     */
+    specType?: string;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: string;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: number;
+    /**
+     * Zone ID.
+     */
+    zoneId?: string;
+}
+
+export interface StarRocksInstanceObserverNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: number;
+    /**
+     * DiskNumber
+     */
+    diskNumber?: number;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: string;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: number;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     */
+    specType?: string;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: string;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: number;
+    /**
+     * Zone ID.
+     */
+    zoneId?: string;
+}
+
+export interface StarRocksInstanceVswitch {
+    /**
+     * ID of VSwitch.
+     */
+    vswitchId: string;
+    /**
+     * Zone ID of VSwitch.
+     */
+    zoneId?: string;
+}
+
 export namespace ackone {
     export interface ClusterNetwork {
         /**
@@ -3151,7 +3287,7 @@ export namespace alb {
         certificateId?: string;
     }
 
-    export interface ListenerCertificate {
+    export interface ListenerCertificates {
         /**
          * The ID of the certificate. Currently, only server certificates are supported.
          */
@@ -13122,7 +13258,7 @@ export namespace cloudcontrol {
         /**
          * Supported resource operation information (including RAM permissions).
          */
-        handlers: outputs.cloudcontrol.GetResourceTypesTypeHandler[];
+        handlers: outputs.cloudcontrol.GetResourceTypesTypeHandlers;
         /**
          * (String) The ID of the resource supplied above.
          */
@@ -13181,58 +13317,58 @@ export namespace cloudcontrol {
         updateTypeProperties: string[];
     }
 
-    export interface GetResourceTypesTypeHandler {
+    export interface GetResourceTypesTypeHandlers {
         /**
          * Create operation association information.
          */
-        creates: outputs.cloudcontrol.GetResourceTypesTypeHandlerCreate[];
+        creates: outputs.cloudcontrol.GetResourceTypesTypeHandlersCreate[];
         /**
          * Delete operation association information.
          */
-        deletes: outputs.cloudcontrol.GetResourceTypesTypeHandlerDelete[];
+        deletes: outputs.cloudcontrol.GetResourceTypesTypeHandlersDelete[];
         /**
          * Query operation association information.
          */
-        gets: outputs.cloudcontrol.GetResourceTypesTypeHandlerGet[];
+        gets: outputs.cloudcontrol.GetResourceTypesTypeHandlersGet[];
         /**
          * List operation association information.
          */
-        lists: outputs.cloudcontrol.GetResourceTypesTypeHandlerList[];
+        lists: outputs.cloudcontrol.GetResourceTypesTypeHandlersList[];
         /**
          * Update operation association information.
          */
-        updates: outputs.cloudcontrol.GetResourceTypesTypeHandlerUpdate[];
+        updates: outputs.cloudcontrol.GetResourceTypesTypeHandlersUpdate[];
     }
 
-    export interface GetResourceTypesTypeHandlerCreate {
+    export interface GetResourceTypesTypeHandlersCreate {
         /**
          * (List) The collection of required RAM permission information.
          */
         permissions: string[];
     }
 
-    export interface GetResourceTypesTypeHandlerDelete {
+    export interface GetResourceTypesTypeHandlersDelete {
         /**
          * (List) The collection of required RAM permission information.
          */
         permissions: string[];
     }
 
-    export interface GetResourceTypesTypeHandlerGet {
+    export interface GetResourceTypesTypeHandlersGet {
         /**
          * (List) The collection of required RAM permission information.
          */
         permissions: string[];
     }
 
-    export interface GetResourceTypesTypeHandlerList {
+    export interface GetResourceTypesTypeHandlersList {
         /**
          * (List) The collection of required RAM permission information.
          */
         permissions: string[];
     }
 
-    export interface GetResourceTypesTypeHandlerUpdate {
+    export interface GetResourceTypesTypeHandlersUpdate {
         /**
          * (List) The collection of required RAM permission information.
          */
@@ -14150,7 +14286,7 @@ export namespace cloudfirewall {
         /**
          * IPS configuration information.
          */
-        ipsConfigs: outputs.cloudfirewall.GetVpcCenTrFirewallsFirewallIpsConfig[];
+        ipsConfig: outputs.cloudfirewall.GetVpcCenTrFirewallsFirewallIpsConfig;
         /**
          * (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
          */
@@ -14685,7 +14821,7 @@ export namespace cloudmonitor {
         /**
          * Alert condition for multiple metrics.
          */
-        compositeExpressions: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleCompositeExpression[];
+        compositeExpression: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleCompositeExpression;
         /**
          * (String) Alarm contact groups.
          */
@@ -14706,7 +14842,7 @@ export namespace cloudmonitor {
         /**
          * The trigger conditions for alert levels.
          */
-        escalations: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalation[];
+        escalations: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalations;
         /**
          * (String) The ID of the resource supplied above.
          */
@@ -14750,7 +14886,7 @@ export namespace cloudmonitor {
         /**
          * Prometheus alert.
          */
-        prometheuses: outputs.cloudmonitor.GetServiceMetricAlarmRulesRulePrometheus[];
+        prometheus: outputs.cloudmonitor.GetServiceMetricAlarmRulesRulePrometheus;
         /**
          * (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
          */
@@ -14835,22 +14971,22 @@ export namespace cloudmonitor {
         threshold: string;
     }
 
-    export interface GetServiceMetricAlarmRulesRuleEscalation {
+    export interface GetServiceMetricAlarmRulesRuleEscalations {
         /**
          * The trigger condition for Critical-level alerts.
          */
-        criticals: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationCritical[];
+        critical: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationsCritical;
         /**
          * Trigger conditions for Info-level alerts.
          */
-        infos: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationInfo[];
+        info: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationsInfo;
         /**
          * Trigger condition for Warn-level alerts.
          */
-        warns: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationWarn[];
+        warn: outputs.cloudmonitor.GetServiceMetricAlarmRulesRuleEscalationsWarn;
     }
 
-    export interface GetServiceMetricAlarmRulesRuleEscalationCritical {
+    export interface GetServiceMetricAlarmRulesRuleEscalationsCritical {
         /**
          * (String) Comparison operator for the Warn-level threshold.
          */
@@ -14873,7 +15009,7 @@ export namespace cloudmonitor {
         times: number;
     }
 
-    export interface GetServiceMetricAlarmRulesRuleEscalationInfo {
+    export interface GetServiceMetricAlarmRulesRuleEscalationsInfo {
         /**
          * (String) Comparison operator for the Warn-level threshold.
          */
@@ -14896,7 +15032,7 @@ export namespace cloudmonitor {
         times: number;
     }
 
-    export interface GetServiceMetricAlarmRulesRuleEscalationWarn {
+    export interface GetServiceMetricAlarmRulesRuleEscalationsWarn {
         /**
          * (String) Comparison operator for the Warn-level threshold.
          */
@@ -16734,7 +16870,7 @@ export namespace cms {
         /**
          * The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          */
-        compositeEscalation: outputs.cms.AlertRuleV2ConditionConfigCompositeEscalation;
+        compositeEscalations: outputs.cms.AlertRuleV2ConditionConfigCompositeEscalation[];
         /**
          * Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
          */
@@ -16830,7 +16966,7 @@ export namespace cms {
         /**
          * Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          */
-        simpleEscalation: outputs.cms.AlertRuleV2ConditionConfigSimpleEscalation;
+        simpleEscalations: outputs.cms.AlertRuleV2ConditionConfigSimpleEscalation[];
         /**
          * Threshold.
          */
@@ -22074,6 +22210,24 @@ export namespace config {
         replaceOnImageUpdate?: boolean;
     }
 
+    export interface ReportTemplateReportScope {
+        /**
+         * Key for reporting scope, currently supported:
+         * - AggregatorId
+         * - CompliancePackId
+         * - RuleId
+         */
+        key?: string;
+        /**
+         * The matching logic. Currently, only In is supported. Valid values: `In`.
+         */
+        matchType?: string;
+        /**
+         * The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
+         */
+        value?: string;
+    }
+
     export interface SignVersion {
         /**
          * Overrides the default request signature version for CMS calls.
@@ -23024,7 +23178,7 @@ export namespace cs {
         /**
          * Intelligent managed mode configuration.
          */
-        autoModes: outputs.cs.GetClustersClusterAutoMode[];
+        autoMode: outputs.cs.GetClustersClusterAutoMode;
         /**
          * (String) The local domain name of the cluster.
          */
@@ -23078,7 +23232,7 @@ export namespace cs {
         /**
          * Cluster maintenance window.
          */
-        maintenanceWindows: outputs.cs.GetClustersClusterMaintenanceWindow[];
+        maintenanceWindow: outputs.cs.GetClustersClusterMaintenanceWindow;
         /**
          * (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
          */
@@ -23086,7 +23240,7 @@ export namespace cs {
         /**
          * The automatic operations and maintenance policy for the cluster.
          */
-        operationPolicies: outputs.cs.GetClustersClusterOperationPolicy[];
+        operationPolicy: outputs.cs.GetClustersClusterOperationPolicy;
         /**
          * (String) The CIDR block for the pod network.
          */
@@ -23194,7 +23348,7 @@ export namespace cs {
         /**
          * Cluster automatic upgrade.
          */
-        clusterAutoUpgrades: outputs.cs.GetClustersClusterOperationPolicyClusterAutoUpgrade[];
+        clusterAutoUpgrade: outputs.cs.GetClustersClusterOperationPolicyClusterAutoUpgrade;
     }
 
     export interface GetClustersClusterOperationPolicyClusterAutoUpgrade {
@@ -23575,7 +23729,7 @@ export namespace cs {
         /**
          * Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
          */
-        kubeletConfigurations: outputs.cs.GetKubernetesNodePoolsNodepoolKubeletConfiguration[];
+        kubeletConfiguration: outputs.cs.GetKubernetesNodePoolsNodepoolKubeletConfiguration;
         /**
          * A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
          */
@@ -23587,7 +23741,7 @@ export namespace cs {
         /**
          * Managed node pool configuration.
          */
-        managements: outputs.cs.GetKubernetesNodePoolsNodepoolManagement[];
+        management: outputs.cs.GetKubernetesNodePoolsNodepoolManagement;
         /**
          * (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
          */
@@ -23635,7 +23789,7 @@ export namespace cs {
         /**
          * Private node pool configuration.
          */
-        privatePoolOptions: outputs.cs.GetKubernetesNodePoolsNodepoolPrivatePoolOption[];
+        privatePoolOptions: outputs.cs.GetKubernetesNodePoolsNodepoolPrivatePoolOptions;
         /**
          * (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
          */
@@ -23659,7 +23813,7 @@ export namespace cs {
         /**
          * Automatic scaling configuration.
          */
-        scalingConfigs: outputs.cs.GetKubernetesNodePoolsNodepoolScalingConfig[];
+        scalingConfig: outputs.cs.GetKubernetesNodePoolsNodepoolScalingConfig;
         /**
          * (String) The ID of the scaling group.
          */
@@ -23751,7 +23905,7 @@ export namespace cs {
         /**
          * The configuration about confidential computing for the cluster.
          */
-        teeConfigs: outputs.cs.GetKubernetesNodePoolsNodepoolTeeConfig[];
+        teeConfig: outputs.cs.GetKubernetesNodePoolsNodepoolTeeConfig;
         /**
          * (Bool) Whether the node after expansion can be scheduled.
          */
@@ -23949,7 +24103,7 @@ export namespace cs {
         /**
          * OpenTelemetry tracks the configuration information for client settings versioning.
          */
-        tracings: outputs.cs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing[];
+        tracing: outputs.cs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing;
     }
 
     export interface GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemory {
@@ -23993,7 +24147,7 @@ export namespace cs {
         /**
          * Automatic repair node policy.
          */
-        autoRepairPolicies: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy[];
+        autoRepairPolicy: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy;
         /**
          * (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
          */
@@ -24001,7 +24155,7 @@ export namespace cs {
         /**
          * The auto update policy.
          */
-        autoUpgradePolicies: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy[];
+        autoUpgradePolicy: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy;
         /**
          * (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
          */
@@ -24009,7 +24163,7 @@ export namespace cs {
         /**
          * The auto CVE patching policy.
          */
-        autoVulFixPolicies: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy[];
+        autoVulFixPolicy: outputs.cs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy;
         /**
          * (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
          */
@@ -24053,7 +24207,7 @@ export namespace cs {
         vulLevel: string;
     }
 
-    export interface GetKubernetesNodePoolsNodepoolPrivatePoolOption {
+    export interface GetKubernetesNodePoolsNodepoolPrivatePoolOptions {
         /**
          * (String) The ID of the private node pool.
          */
@@ -24205,7 +24359,7 @@ export namespace cs {
         /**
          * (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
          */
-        rrsaConfigs: outputs.cs.GetManagedKubernetesClustersClusterRrsaConfig[];
+        rrsaConfig: outputs.cs.GetManagedKubernetesClustersClusterRrsaConfig;
         /**
          * (String) The ID of security group where the current cluster worker node is located.
          */
@@ -37334,7 +37488,7 @@ export namespace ecs {
         startTime?: string;
     }
 
-    export interface InstanceNetworkInterface {
+    export interface InstanceNetworkInterfaces {
         /**
          * The index of the network card for Secondary ENI.
          */
@@ -48282,7 +48436,7 @@ export namespace fc {
         /**
          * The configuration of HTTPS certificate.
          */
-        certConfigs: outputs.fc.GetCustomDomainsDomainCertConfig[];
+        certConfig: outputs.fc.GetCustomDomainsDomainCertConfig;
         /**
          * (String) The created time of the custom domain.
          */
@@ -48457,7 +48611,7 @@ export namespace fc {
         /**
          * A list of one element containing information about the associated log store.
          */
-        logConfigs: outputs.fc.GetServicesServiceLogConfig[];
+        logConfig: outputs.fc.GetServicesServiceLogConfig;
         /**
          * (String) FC service name.
          */
@@ -48465,7 +48619,7 @@ export namespace fc {
         /**
          * A list of one element about the nas configuration.
          */
-        nasConfigs: outputs.fc.GetServicesServiceNasConfig[];
+        nasConfig: outputs.fc.GetServicesServiceNasConfig;
         /**
          * (String) FC service role ARN.
          */
@@ -48473,7 +48627,7 @@ export namespace fc {
         /**
          * A list of one element containing information about accessible VPC resources.
          */
-        vpcConfigs: outputs.fc.GetServicesServiceVpcConfig[];
+        vpcConfig: outputs.fc.GetServicesServiceVpcConfig;
     }
 
     export interface GetServicesServiceLogConfig {
@@ -48579,15 +48733,15 @@ export namespace fc {
         /**
          * The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
          */
-        customContainerConfigs: outputs.fc.GetV3FunctionsFunctionCustomContainerConfig[];
+        customContainerConfig: outputs.fc.GetV3FunctionsFunctionCustomContainerConfig;
         /**
          * Function custom DNS configuration
          */
-        customDns: outputs.fc.GetV3FunctionsFunctionCustomDn[];
+        customDns: outputs.fc.GetV3FunctionsFunctionCustomDns;
         /**
          * Customize the runtime configuration.
          */
-        customRuntimeConfigs: outputs.fc.GetV3FunctionsFunctionCustomRuntimeConfig[];
+        customRuntimeConfig: outputs.fc.GetV3FunctionsFunctionCustomRuntimeConfig;
         /**
          * (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
          */
@@ -48615,7 +48769,7 @@ export namespace fc {
         /**
          * Function GPU configuration.
          */
-        gpuConfigs: outputs.fc.GetV3FunctionsFunctionGpuConfig[];
+        gpuConfig: outputs.fc.GetV3FunctionsFunctionGpuConfig;
         /**
          * (String) The execution entry of the callback method, which is similar to the request handler.
          */
@@ -48639,7 +48793,7 @@ export namespace fc {
         /**
          * Instance lifecycle callback method configuration.
          */
-        instanceLifecycleConfigs: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfig[];
+        instanceLifecycleConfig: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfig;
         /**
          * (Bool) Allow function to access public network
          */
@@ -48647,7 +48801,7 @@ export namespace fc {
         /**
          * Invocation Restriction Detail
          */
-        invocationRestrictions: outputs.fc.GetV3FunctionsFunctionInvocationRestriction[];
+        invocationRestriction: outputs.fc.GetV3FunctionsFunctionInvocationRestriction;
         /**
          * (String) Last modified time of invocation restriction.
          */
@@ -48671,7 +48825,7 @@ export namespace fc {
         /**
          * The logs generated by the function are written to the configured Logstore.
          */
-        logConfigs: outputs.fc.GetV3FunctionsFunctionLogConfig[];
+        logConfig: outputs.fc.GetV3FunctionsFunctionLogConfig;
         /**
          * (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
          */
@@ -48679,11 +48833,11 @@ export namespace fc {
         /**
          * NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
          */
-        nasConfigs: outputs.fc.GetV3FunctionsFunctionNasConfig[];
+        nasConfig: outputs.fc.GetV3FunctionsFunctionNasConfig;
         /**
          * OSS mount configuration
          */
-        ossMountConfigs: outputs.fc.GetV3FunctionsFunctionOssMountConfig[];
+        ossMountConfig: outputs.fc.GetV3FunctionsFunctionOssMountConfig;
         /**
          * Resource Group ID
          */
@@ -48727,18 +48881,18 @@ export namespace fc {
         /**
          * Tracing configuration
          */
-        tracingConfigs: outputs.fc.GetV3FunctionsFunctionTracingConfig[];
+        tracingConfig: outputs.fc.GetV3FunctionsFunctionTracingConfig;
         /**
          * VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
          */
-        vpcConfigs: outputs.fc.GetV3FunctionsFunctionVpcConfig[];
+        vpcConfig: outputs.fc.GetV3FunctionsFunctionVpcConfig;
     }
 
     export interface GetV3FunctionsFunctionCustomContainerConfig {
         /**
          * Image Acceleration Information (Obsolete).
          */
-        accelerationInfos: outputs.fc.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo[];
+        accelerationInfo: outputs.fc.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo;
         /**
          * (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
          */
@@ -48758,7 +48912,7 @@ export namespace fc {
         /**
          * Function custom health check configuration.
          */
-        healthCheckConfigs: outputs.fc.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig[];
+        healthCheckConfig: outputs.fc.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig;
         /**
          * (String) The container Image address.
          */
@@ -48848,11 +49002,11 @@ export namespace fc {
         vswitchId: string;
     }
 
-    export interface GetV3FunctionsFunctionCustomDn {
+    export interface GetV3FunctionsFunctionCustomDns {
         /**
          * List of configuration items in the resolv.conf file. Each item corresponds to a key-value pair in the format of key:value, where the key is required.
          */
-        dnsOptions: outputs.fc.GetV3FunctionsFunctionCustomDnDnsOption[];
+        dnsOptions: outputs.fc.GetV3FunctionsFunctionCustomDnsDnsOption[];
         /**
          * (List) IP Address List of DNS servers.
          */
@@ -48863,7 +49017,7 @@ export namespace fc {
         searches: string[];
     }
 
-    export interface GetV3FunctionsFunctionCustomDnDnsOption {
+    export interface GetV3FunctionsFunctionCustomDnsDnsOption {
         /**
          * (String) Configuration Item Name.
          */
@@ -48886,7 +49040,7 @@ export namespace fc {
         /**
          * Function custom health check configuration.
          */
-        healthCheckConfigs: outputs.fc.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig[];
+        healthCheckConfig: outputs.fc.GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig;
         /**
          * (Int) The listening port of the HTTP Server.
          */
@@ -48935,11 +49089,11 @@ export namespace fc {
         /**
          * Initializer handler method configuration.
          */
-        initializers: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfigInitializer[];
+        initializer: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfigInitializer;
         /**
          * PreStop handler method configuration.
          */
-        preStops: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfigPreStop[];
+        preStop: outputs.fc.GetV3FunctionsFunctionInstanceLifecycleConfigPreStop;
     }
 
     export interface GetV3FunctionsFunctionInstanceLifecycleConfigInitializer {
@@ -49115,7 +49269,7 @@ export namespace fc {
         /**
          * HTTP trigger information
          */
-        httpTriggers: outputs.fc.GetV3TriggersTriggerHttpTrigger[];
+        httpTrigger: outputs.fc.GetV3TriggersTriggerHttpTrigger;
         /**
          * (String) The ID of the resource supplied above.
          */
@@ -49589,7 +49743,7 @@ export namespace fc {
          *
          * @deprecated Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
          */
-        accelerationInfos: outputs.fc.V3FunctionCustomContainerConfigAccelerationInfo[];
+        accelerationInfo: outputs.fc.V3FunctionCustomContainerConfigAccelerationInfo;
         /**
          * Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          *
@@ -56432,7 +56586,7 @@ export namespace maxcompute {
         /**
          * IP whitelist
          */
-        ipWhiteLists: outputs.maxcompute.GetProjectsProjectIpWhiteList[];
+        ipWhiteList: outputs.maxcompute.GetProjectsProjectIpWhiteList;
         /**
          * (String) Project owner
          */
@@ -56444,11 +56598,11 @@ export namespace maxcompute {
         /**
          * Project base attributes
          */
-        properties: outputs.maxcompute.GetProjectsProjectProperty[];
+        properties: outputs.maxcompute.GetProjectsProjectProperties;
         /**
          * Security-related attributes
          */
-        securityProperties: outputs.maxcompute.GetProjectsProjectSecurityProperty[];
+        securityProperties: outputs.maxcompute.GetProjectsProjectSecurityProperties;
         /**
          * (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
          */
@@ -56470,7 +56624,7 @@ export namespace maxcompute {
         vpcIpList: string;
     }
 
-    export interface GetProjectsProjectProperty {
+    export interface GetProjectsProjectProperties {
         /**
          * (Bool) Whether to allow full table scan. Default: `false`.
          */
@@ -56482,7 +56636,7 @@ export namespace maxcompute {
         /**
          * Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
          */
-        encryptions: outputs.maxcompute.GetProjectsProjectPropertyEncryption[];
+        encryption: outputs.maxcompute.GetProjectsProjectPropertiesEncryption;
         /**
          * (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
          */
@@ -56494,7 +56648,7 @@ export namespace maxcompute {
         /**
          * Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
          */
-        tableLifecycles: outputs.maxcompute.GetProjectsProjectPropertyTableLifecycle[];
+        tableLifecycle: outputs.maxcompute.GetProjectsProjectPropertiesTableLifecycle;
         /**
          * (String) Project time zone, example value: Asia/Shanghai.
          */
@@ -56505,7 +56659,7 @@ export namespace maxcompute {
         typeSystem: string;
     }
 
-    export interface GetProjectsProjectPropertyEncryption {
+    export interface GetProjectsProjectPropertiesEncryption {
         /**
          * (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
          */
@@ -56520,7 +56674,7 @@ export namespace maxcompute {
         key: string;
     }
 
-    export interface GetProjectsProjectPropertyTableLifecycle {
+    export interface GetProjectsProjectPropertiesTableLifecycle {
         /**
          * (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
          */
@@ -56531,7 +56685,7 @@ export namespace maxcompute {
         value: string;
     }
 
-    export interface GetProjectsProjectSecurityProperty {
+    export interface GetProjectsProjectSecurityProperties {
         /**
          * (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
          */
@@ -56551,7 +56705,7 @@ export namespace maxcompute {
         /**
          * Project protection.
          */
-        projectProtections: outputs.maxcompute.GetProjectsProjectSecurityPropertyProjectProtection[];
+        projectProtection: outputs.maxcompute.GetProjectsProjectSecurityPropertiesProjectProtection;
         /**
          * (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
          */
@@ -56562,7 +56716,7 @@ export namespace maxcompute {
         usingPolicy: boolean;
     }
 
-    export interface GetProjectsProjectSecurityPropertyProjectProtection {
+    export interface GetProjectsProjectSecurityPropertiesProjectProtection {
         /**
          * (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
          */
@@ -61742,7 +61896,7 @@ export namespace oss {
         /**
          * A list of one element containing configuration parameters used for storing access log information.
          */
-        loggings: outputs.oss.GetBucketsBucketLogging[];
+        logging: outputs.oss.GetBucketsBucketLogging;
         /**
          * (String) Bucket name.
          */
@@ -61762,11 +61916,11 @@ export namespace oss {
         /**
          * A list of one element containing referer configuration.
          */
-        refererConfigs: outputs.oss.GetBucketsBucketRefererConfig[];
+        refererConfig: outputs.oss.GetBucketsBucketRefererConfig;
         /**
          * A configuration of default encryption for a bucket.
          */
-        serverSideEncryptionRules: outputs.oss.GetBucketsBucketServerSideEncryptionRule[];
+        serverSideEncryptionRule: outputs.oss.GetBucketsBucketServerSideEncryptionRule;
         /**
          * (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
          */
@@ -61778,11 +61932,11 @@ export namespace oss {
         /**
          * If present , the versioning state has been set on the bucket. It contains the following attribute.
          */
-        versionings: outputs.oss.GetBucketsBucketVersioning[];
+        versioning: outputs.oss.GetBucketsBucketVersioning;
         /**
          * A list of one element containing configuration parameters used when the bucket is used as a website.
          */
-        websites: outputs.oss.GetBucketsBucketWebsite[];
+        website: outputs.oss.GetBucketsBucketWebsite;
     }
 
     export interface GetBucketsBucketCorsRule {
@@ -61816,7 +61970,7 @@ export namespace oss {
         /**
          * A list of one element containing expiration attributes of an object.
          */
-        expirations: outputs.oss.GetBucketsBucketLifecycleRuleExpiration[];
+        expiration: outputs.oss.GetBucketsBucketLifecycleRuleExpiration;
         /**
          * (String) Unique ID of the rule.
          */
@@ -65365,7 +65519,7 @@ export namespace quotas {
         /**
          * Quota calculation period. See `period` below.
          */
-        periods: outputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod[];
+        period: outputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod;
         /**
          * (String) Quota ARN.
          */
@@ -67723,7 +67877,7 @@ export namespace realtimecompute {
         /**
          * Job failure information
          */
-        failures: outputs.realtimecompute.JobStatusFailure[];
+        failure: outputs.realtimecompute.JobStatusFailure;
         /**
          * (Int) Job Run Health Score
          */
@@ -67735,7 +67889,7 @@ export namespace realtimecompute {
         /**
          * job running status, which has value when the job is Running.
          */
-        runnings: outputs.realtimecompute.JobStatusRunning[];
+        running: outputs.realtimecompute.JobStatusRunning;
     }
 
     export interface JobStatusFailure {
@@ -73574,7 +73728,7 @@ export namespace servicemesh {
         /**
          * Prometheus configuration
          */
-        prometheuses: outputs.servicemesh.ServiceMeshMeshConfigPrometheus[];
+        prometheus: outputs.servicemesh.ServiceMeshMeshConfigPrometheus;
         /**
          * Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
          */
@@ -73880,7 +74034,7 @@ export namespace servicemesh {
         /**
          * Virtual Switch ID
          */
-        vswitcheLists: string[];
+        vswitcheList: string;
     }
 
     export interface UserPermissionPermission {
@@ -75812,7 +75966,7 @@ export namespace sls {
         /**
          * Detailed configuration of alarm monitoring rules
          */
-        configurations: outputs.sls.GetAlertsAlertConfiguration[];
+        configuration: outputs.sls.GetAlertsAlertConfiguration;
         /**
          * (String) Compatible fields, set to empty strings.
          */
@@ -75828,7 +75982,7 @@ export namespace sls {
         /**
          * Check the frequency-dependent configuration
          */
-        schedules: outputs.sls.GetAlertsAlertSchedule[];
+        schedule: outputs.sls.GetAlertsAlertSchedule;
     }
 
     export interface GetAlertsAlertConfiguration {
@@ -75843,7 +75997,7 @@ export namespace sls {
         /**
          * Alarm trigger condition.
          */
-        conditionConfigurations: outputs.sls.GetAlertsAlertConfigurationConditionConfiguration[];
+        conditionConfiguration: outputs.sls.GetAlertsAlertConfigurationConditionConfiguration;
         /**
          * (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
          */
@@ -75851,7 +76005,7 @@ export namespace sls {
         /**
          * Group evaluation configuration.
          */
-        groupConfigurations: outputs.sls.GetAlertsAlertConfigurationGroupConfiguration[];
+        groupConfiguration: outputs.sls.GetAlertsAlertConfigurationGroupConfiguration;
         /**
          * Set operation configuration.
          */
@@ -75875,7 +76029,7 @@ export namespace sls {
         /**
          * Alert policy configuration.
          */
-        policyConfigurations: outputs.sls.GetAlertsAlertConfigurationPolicyConfiguration[];
+        policyConfiguration: outputs.sls.GetAlertsAlertConfigurationPolicyConfiguration;
         /**
          * Query the statistical list.
          */
@@ -75891,15 +76045,15 @@ export namespace sls {
         /**
          * Configuration of Alerts Sent to Alerthub.
          */
-        sinkAlerthubs: outputs.sls.GetAlertsAlertConfigurationSinkAlerthub[];
+        sinkAlerthub: outputs.sls.GetAlertsAlertConfigurationSinkAlerthub;
         /**
          * Configure alerts sent to CloudMonitor.
          */
-        sinkCms: outputs.sls.GetAlertsAlertConfigurationSinkCm[];
+        sinkCms: outputs.sls.GetAlertsAlertConfigurationSinkCms;
         /**
          * Configuration of sending alarms to EventStore.
          */
-        sinkEventStores: outputs.sls.GetAlertsAlertConfigurationSinkEventStore[];
+        sinkEventStore: outputs.sls.GetAlertsAlertConfigurationSinkEventStore;
         /**
          * (List) Customize the category of alarm monitoring rules.
          */
@@ -75907,7 +76061,7 @@ export namespace sls {
         /**
          * Alarm rule template configuration.
          */
-        templateConfigurations: outputs.sls.GetAlertsAlertConfigurationTemplateConfiguration[];
+        templateConfiguration: outputs.sls.GetAlertsAlertConfigurationTemplateConfiguration;
         /**
          * (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
          */
@@ -76051,7 +76205,7 @@ export namespace sls {
         /**
          * Trigger condition.
          */
-        evalConditions: outputs.sls.GetAlertsAlertConfigurationSeverityConfigurationEvalCondition[];
+        evalCondition: outputs.sls.GetAlertsAlertConfigurationSeverityConfigurationEvalCondition;
         /**
          * (Int) Alarm severity.
          */
@@ -76076,7 +76230,7 @@ export namespace sls {
         enabled: boolean;
     }
 
-    export interface GetAlertsAlertConfigurationSinkCm {
+    export interface GetAlertsAlertConfigurationSinkCms {
         /**
          * (Bool) Open.
          */
@@ -76164,7 +76318,7 @@ export namespace sls {
         /**
          * Detailed configuration of data processing tasks
          */
-        configurations: outputs.sls.GetEtlsEtlConfiguration[];
+        configuration: outputs.sls.GetEtlsEtlConfiguration;
         /**
          * (Int) Task creation time. Example value: 1718787534
          */
@@ -76273,7 +76427,7 @@ export namespace sls {
         /**
          * Full-text index
          */
-        lines: outputs.sls.GetIndexsIndexLine[];
+        line: outputs.sls.GetIndexsIndexLine;
         /**
          * (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
          */
@@ -76729,6 +76883,92 @@ export namespace sls {
 }
 
 export namespace sslcertificatesservice {
+    export interface CompaniesCompany {
+        /**
+         * (String) The city where the company is located.
+         */
+        city: string;
+        /**
+         * (String) The address of the company.
+         */
+        companyAddress: string;
+        /**
+         * (String) The code of the company.
+         */
+        companyCode: string;
+        /**
+         * (String) The email address of the company.
+         */
+        companyEmail: string;
+        /**
+         * The ID of the company used to filter the results.
+         */
+        companyId: number;
+        /**
+         * (String) The name of the company.
+         */
+        companyName: string;
+        /**
+         * (String) The contact phone number of the company.
+         */
+        companyPhone: string;
+        /**
+         * (Int) The type of the company.
+         */
+        companyType: number;
+        /**
+         * (String) The country code of the company.
+         */
+        countryCode: string;
+        /**
+         * (String) The department of the company.
+         */
+        department: string;
+        /**
+         * (Int) The ID of the Company.
+         */
+        id: number;
+        /**
+         * (String) The natural language of the content within the request and response.
+         */
+        lang: string;
+        /**
+         * (String) The postal code of the company.
+         */
+        postCode: string;
+        /**
+         * (String) The province where the company is located.
+         */
+        province: string;
+    }
+
+    export interface ContactsContact {
+        /**
+         * (Int) The first ID of the resource.
+         */
+        contactId: number;
+        /**
+         * (String) The email address of the contact.
+         */
+        email: string;
+        /**
+         * (Int) The ID of the resource supplied above.
+         */
+        id: number;
+        /**
+         * (String) The mobile phone number of the contact.
+         */
+        mobile: string;
+        /**
+         * The name of the resource
+         */
+        name: string;
+        /**
+         * (String) The Webhook address used to receive notifications.
+         */
+        webhooks: string;
+    }
+
     export interface GetCompaniesCompany {
         /**
          * (String) The city where the company is located.
@@ -76934,6 +77174,125 @@ export namespace sslcertificatesservice {
         wildcardDomainCount: number;
     }
 
+    export interface InstancesInstance {
+        /**
+         * (String) Specifies whether to enable managed renewal.
+         */
+        autoReissue: string;
+        /**
+         * (String) Average waiting time for issuing a certificate of this specification, in seconds.
+         */
+        averageWaitingTime: string;
+        /**
+         * The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
+         */
+        brand: string;
+        /**
+         * The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
+         */
+        certificateType: string;
+        /**
+         * (String) The city where the company or organization to which the certificate purchaser belongs is located.
+         */
+        city: string;
+        /**
+         * (String) The company information ID.
+         */
+        companyId: string;
+        /**
+         * (List) The list of contact IDs.
+         */
+        contactIdLists: number[];
+        /**
+         * (String) The code of the country or region where the certificate organization is located.
+         */
+        countryCode: string;
+        /**
+         * (String) The CSR content.
+         */
+        csr: string;
+        /**
+         * (String) The domain names to be bound to the certificate.
+         */
+        domain: string;
+        /**
+         * (Int) The number of single domain names included in the instance.
+         */
+        fullDomainCount: number;
+        /**
+         * (String) The method used to generate the Certificate Signing Request (CSR).
+         */
+        generateCsrMethod: string;
+        /**
+         * (String) The ID of the resource supplied above.
+         */
+        id: string;
+        /**
+         * (Int) Instance expiration time, a UNIX timestamp in seconds.
+         */
+        instanceEndTime: number;
+        /**
+         * (String) The instance ID.
+         */
+        instanceId: string;
+        /**
+         * (String) The name of the instance.
+         */
+        instanceName: string;
+        /**
+         * (Int) Instance start time, a UNIX timestamp in seconds.
+         */
+        instanceStartTime: number;
+        /**
+         * The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
+         */
+        instanceType: string;
+        /**
+         * (String) The certificate algorithm.
+         */
+        keyAlgorithm: string;
+        /**
+         * (Int) Order end time, a UNIX timestamp in seconds.
+         */
+        orderEndTime: number;
+        /**
+         * (Int) Order start time, a UNIX timestamp in seconds.
+         */
+        orderStartTime: number;
+        /**
+         * (String) The province or region where the company is located.
+         */
+        province: string;
+        /**
+         * The ID of the resource group.
+         */
+        resourceGroupId: string;
+        /**
+         * (String) The specification of the purchased instance.
+         */
+        spec: string;
+        /**
+         * The instance status.
+         */
+        status: string;
+        /**
+         * (Map) The tags of the instance.
+         */
+        tags: {[key: string]: string};
+        /**
+         * (String) The upgrade status of the instance.
+         */
+        upgradeStatus: string;
+        /**
+         * (String) The verification method for the certificate application.
+         */
+        validationMethod: string;
+        /**
+         * (Int) The number of wildcard domain names included in the instance.
+         */
+        wildcardDomainCount: number;
+    }
+
 }
 
 export namespace sslcertificatesservicecertificate {
@@ -76971,6 +77330,73 @@ export namespace sslcertificatesservicecertificate {
 }
 
 export namespace sslcertificatesserviceinstance {
+    export interface CertificatesCertificate {
+        /**
+         * (String) The encryption algorithm of the certificate.
+         */
+        algorithm: string;
+        /**
+         * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+         */
+        certIdentifier: string;
+        /**
+         * (Int) The ID of the certificate.
+         */
+        certificateId: number;
+        /**
+         * (String) The name of the certificate.
+         */
+        certificateName: string;
+        /**
+         * The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+         */
+        certificateSource: string;
+        /**
+         * The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+         */
+        certificateStatus: string;
+        /**
+         * (String) The common name of the certificate.
+         */
+        commonName: string;
+        /**
+         * (String) All domain names covered by the certificate, separated by commas.
+         */
+        domain: string;
+        /**
+         * (Bool) Indicates whether the private key of the certificate is held on the server side.
+         */
+        existPrivateKey: boolean;
+        /**
+         * (String) The public key fingerprint of the certificate.
+         */
+        fingerPrint: string;
+        /**
+         * (Int) The ID of the resource supplied above.
+         */
+        id: number;
+        /**
+         * The ID of the certificate instance that issued the certificate. Use it to list the certificates a single instance has issued.
+         */
+        instanceId: string;
+        /**
+         * (String) The certificate authority that issued the certificate.
+         */
+        issuer: string;
+        /**
+         * (Int) The key length of the certificate algorithm.
+         */
+        keySize: number;
+        /**
+         * (Int) The end of the certificate validity period.
+         */
+        notAfter: number;
+        /**
+         * (Int) The start of the certificate validity period.
+         */
+        notBefore: number;
+    }
+
     export interface GetCertificatesCertificate {
         /**
          * (String) The encryption algorithm of the certificate.
@@ -77791,7 +78217,7 @@ export namespace threatdetection {
         /**
          * The description of the check item.
          */
-        descriptions: outputs.threatdetection.GetCheckItemConfigsConfigDescription[];
+        description: outputs.threatdetection.GetCheckItemConfigsConfigDescription;
         /**
          * (Int) The estimated quota that will be consumed by this check item.
          */
@@ -82144,7 +82570,7 @@ export namespace vpc {
         /**
          * Next hop information.
          */
-        nextHopRelatedInfos: outputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo[];
+        nextHopRelatedInfo: outputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo;
         /**
          * ID of next hop
          */
@@ -82772,7 +83198,7 @@ export namespace vpn {
         /**
          * The bgp config of Tunnel.
          */
-        tunnelBgpConfigs: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig[];
+        tunnelBgpConfig: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig;
         /**
          * (String) The ID of the tunnel.
          */
@@ -82780,11 +83206,11 @@ export namespace vpn {
         /**
          * The configuration of Phase 1 negotiations in Tunnel.
          */
-        tunnelIkeConfigs: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig[];
+        tunnelIkeConfig: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig;
         /**
          * IPsec configuration in Tunnel.
          */
-        tunnelIpsecConfigs: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig[];
+        tunnelIpsecConfig: outputs.vpn.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig;
         /**
          * (String) The zone of the tunnel.
          */
@@ -83306,7 +83732,7 @@ export namespace vpn {
         /**
          * Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
          */
-        tunnelBgpConfigs: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig[];
+        tunnelBgpConfig: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig;
         /**
          * (String) The tunnel ID of IPsec-VPN connection.
          */
@@ -83314,7 +83740,7 @@ export namespace vpn {
         /**
          * Configuration information for the first phase negotiation.
          */
-        tunnelIkeConfigs: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig[];
+        tunnelIkeConfig: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig;
         /**
          * (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
          */
@@ -83322,7 +83748,7 @@ export namespace vpn {
         /**
          * Configuration information for the second-stage negotiation.
          */
-        tunnelIpsecConfigs: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig[];
+        tunnelIpsecConfig: outputs.vpn.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig;
         /**
          * (String) The zoneNo of tunnel.
          */

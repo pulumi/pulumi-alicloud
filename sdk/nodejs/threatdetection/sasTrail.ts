@@ -84,7 +84,7 @@ export class SasTrail extends pulumi.CustomResource {
      * - **on:** Open
      * - **off:** off.
      */
-    declare public /*out*/ readonly serviceTrails: pulumi.Output<outputs.threatdetection.SasTrailServiceTrail[]>;
+    declare public /*out*/ readonly serviceTrail: pulumi.Output<outputs.threatdetection.SasTrailServiceTrail>;
 
     /**
      * Create a SasTrail resource with the given unique name, arguments, and options.
@@ -100,11 +100,11 @@ export class SasTrail extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SasTrailState | undefined;
             resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["serviceTrails"] = state?.serviceTrails;
+            resourceInputs["serviceTrail"] = state?.serviceTrail;
         } else {
             const args = argsOrState as SasTrailArgs | undefined;
             resourceInputs["createTime"] = undefined /*out*/;
-            resourceInputs["serviceTrails"] = undefined /*out*/;
+            resourceInputs["serviceTrail"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SasTrail.__pulumiType, name, resourceInputs, opts);
@@ -124,7 +124,7 @@ export interface SasTrailState {
      * - **on:** Open
      * - **off:** off.
      */
-    serviceTrails?: pulumi.Input<pulumi.Input<inputs.threatdetection.SasTrailServiceTrail>[] | undefined>;
+    serviceTrail?: pulumi.Input<inputs.threatdetection.SasTrailServiceTrail | undefined>;
 }
 
 /**

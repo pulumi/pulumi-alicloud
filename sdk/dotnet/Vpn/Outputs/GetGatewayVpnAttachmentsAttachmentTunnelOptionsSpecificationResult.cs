@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult> TunnelBgpConfigs;
+        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult TunnelBgpConfig;
         /// <summary>
         /// (String) The tunnel ID of IPsec-VPN connection.
         /// </summary>
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// Configuration information for the first phase negotiation.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult> TunnelIkeConfigs;
+        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult TunnelIkeConfig;
         /// <summary>
         /// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
         /// </summary>
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// Configuration information for the second-stage negotiation.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult> TunnelIpsecConfigs;
+        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult TunnelIpsecConfig;
         /// <summary>
         /// (String) The zoneNo of tunnel.
         /// </summary>
@@ -82,15 +82,15 @@ namespace Pulumi.AliCloud.Vpn.Outputs
 
             string status,
 
-            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult> tunnelBgpConfigs,
+            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult tunnelBgpConfig,
 
             string tunnelId,
 
-            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult> tunnelIkeConfigs,
+            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult tunnelIkeConfig,
 
             int tunnelIndex,
 
-            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult> tunnelIpsecConfigs,
+            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult tunnelIpsecConfig,
 
             string zoneNo)
         {
@@ -101,11 +101,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             Role = role;
             State = state;
             Status = status;
-            TunnelBgpConfigs = tunnelBgpConfigs;
+            TunnelBgpConfig = tunnelBgpConfig;
             TunnelId = tunnelId;
-            TunnelIkeConfigs = tunnelIkeConfigs;
+            TunnelIkeConfig = tunnelIkeConfig;
             TunnelIndex = tunnelIndex;
-            TunnelIpsecConfigs = tunnelIpsecConfigs;
+            TunnelIpsecConfig = tunnelIpsecConfig;
             ZoneNo = zoneNo;
         }
     }

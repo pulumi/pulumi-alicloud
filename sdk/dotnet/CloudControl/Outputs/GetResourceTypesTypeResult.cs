@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// <summary>
         /// Supported resource operation information (including RAM permissions).
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetResourceTypesTypeHandlerResult> Handlers;
+        public readonly Outputs.GetResourceTypesTypeHandlersResult Handlers;
         /// <summary>
         /// (String) The ID of the resource supplied above.
         /// </summary>
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
 
             ImmutableArray<string> getResponseProperties,
 
-            ImmutableArray<Outputs.GetResourceTypesTypeHandlerResult> handlers,
+            Outputs.GetResourceTypesTypeHandlersResult handlers,
 
             string id,
 

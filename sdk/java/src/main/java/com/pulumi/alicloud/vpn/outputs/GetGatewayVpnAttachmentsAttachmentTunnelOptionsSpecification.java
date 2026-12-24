@@ -11,7 +11,6 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -55,7 +54,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
      * 
      */
-    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
+    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
     /**
      * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
@@ -65,7 +64,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the first phase negotiation.
      * 
      */
-    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
+    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
     /**
      * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
      * 
@@ -75,7 +74,7 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the second-stage negotiation.
      * 
      */
-    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
+    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
     /**
      * @return (String) The zoneNo of tunnel.
      * 
@@ -136,8 +135,8 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
      * 
      */
-    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs() {
-        return this.tunnelBgpConfigs;
+    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig() {
+        return this.tunnelBgpConfig;
     }
     /**
      * @return (String) The tunnel ID of IPsec-VPN connection.
@@ -150,8 +149,8 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the first phase negotiation.
      * 
      */
-    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs() {
-        return this.tunnelIkeConfigs;
+    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig() {
+        return this.tunnelIkeConfig;
     }
     /**
      * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
@@ -164,8 +163,8 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the second-stage negotiation.
      * 
      */
-    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs() {
-        return this.tunnelIpsecConfigs;
+    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig() {
+        return this.tunnelIpsecConfig;
     }
     /**
      * @return (String) The zoneNo of tunnel.
@@ -191,11 +190,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
         private String role;
         private String state;
         private String status;
-        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
+        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
         private String tunnelId;
-        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
+        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
         private Integer tunnelIndex;
-        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
+        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
         private String zoneNo;
         public Builder() {}
         public Builder(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification defaults) {
@@ -207,11 +206,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
     	      this.role = defaults.role;
     	      this.state = defaults.state;
     	      this.status = defaults.status;
-    	      this.tunnelBgpConfigs = defaults.tunnelBgpConfigs;
+    	      this.tunnelBgpConfig = defaults.tunnelBgpConfig;
     	      this.tunnelId = defaults.tunnelId;
-    	      this.tunnelIkeConfigs = defaults.tunnelIkeConfigs;
+    	      this.tunnelIkeConfig = defaults.tunnelIkeConfig;
     	      this.tunnelIndex = defaults.tunnelIndex;
-    	      this.tunnelIpsecConfigs = defaults.tunnelIpsecConfigs;
+    	      this.tunnelIpsecConfig = defaults.tunnelIpsecConfig;
     	      this.zoneNo = defaults.zoneNo;
         }
 
@@ -272,15 +271,12 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelBgpConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs) {
-            if (tunnelBgpConfigs == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelBgpConfigs");
+        public Builder tunnelBgpConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig) {
+            if (tunnelBgpConfig == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelBgpConfig");
             }
-            this.tunnelBgpConfigs = tunnelBgpConfigs;
+            this.tunnelBgpConfig = tunnelBgpConfig;
             return this;
-        }
-        public Builder tunnelBgpConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig... tunnelBgpConfigs) {
-            return tunnelBgpConfigs(List.of(tunnelBgpConfigs));
         }
         @CustomType.Setter
         public Builder tunnelId(String tunnelId) {
@@ -291,15 +287,12 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelIkeConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs) {
-            if (tunnelIkeConfigs == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIkeConfigs");
+        public Builder tunnelIkeConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig) {
+            if (tunnelIkeConfig == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIkeConfig");
             }
-            this.tunnelIkeConfigs = tunnelIkeConfigs;
+            this.tunnelIkeConfig = tunnelIkeConfig;
             return this;
-        }
-        public Builder tunnelIkeConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig... tunnelIkeConfigs) {
-            return tunnelIkeConfigs(List.of(tunnelIkeConfigs));
         }
         @CustomType.Setter
         public Builder tunnelIndex(Integer tunnelIndex) {
@@ -310,15 +303,12 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelIpsecConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs) {
-            if (tunnelIpsecConfigs == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIpsecConfigs");
+        public Builder tunnelIpsecConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig) {
+            if (tunnelIpsecConfig == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIpsecConfig");
             }
-            this.tunnelIpsecConfigs = tunnelIpsecConfigs;
+            this.tunnelIpsecConfig = tunnelIpsecConfig;
             return this;
-        }
-        public Builder tunnelIpsecConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig... tunnelIpsecConfigs) {
-            return tunnelIpsecConfigs(List.of(tunnelIpsecConfigs));
         }
         @CustomType.Setter
         public Builder zoneNo(String zoneNo) {
@@ -337,11 +327,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             _resultValue.role = role;
             _resultValue.state = state;
             _resultValue.status = status;
-            _resultValue.tunnelBgpConfigs = tunnelBgpConfigs;
+            _resultValue.tunnelBgpConfig = tunnelBgpConfig;
             _resultValue.tunnelId = tunnelId;
-            _resultValue.tunnelIkeConfigs = tunnelIkeConfigs;
+            _resultValue.tunnelIkeConfig = tunnelIkeConfig;
             _resultValue.tunnelIndex = tunnelIndex;
-            _resultValue.tunnelIpsecConfigs = tunnelIpsecConfigs;
+            _resultValue.tunnelIpsecConfig = tunnelIpsecConfig;
             _resultValue.zoneNo = zoneNo;
             return _resultValue;
         }

@@ -64,7 +64,7 @@ __all__ = [
     'GetAlertsAlertConfigurationSeverityConfigurationResult',
     'GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult',
     'GetAlertsAlertConfigurationSinkAlerthubResult',
-    'GetAlertsAlertConfigurationSinkCmResult',
+    'GetAlertsAlertConfigurationSinkCmsResult',
     'GetAlertsAlertConfigurationSinkEventStoreResult',
     'GetAlertsAlertConfigurationTemplateConfigurationResult',
     'GetAlertsAlertScheduleResult',
@@ -2990,25 +2990,25 @@ class StoreViewStore(dict):
 class GetAlertsAlertResult(dict):
     def __init__(__self__, *,
                  alert_name: _builtins.str,
-                 configurations: Sequence['outputs.GetAlertsAlertConfigurationResult'],
+                 configuration: 'outputs.GetAlertsAlertConfigurationResult',
                  description: _builtins.str,
                  display_name: _builtins.str,
                  id: _builtins.str,
-                 schedules: Sequence['outputs.GetAlertsAlertScheduleResult']):
+                 schedule: 'outputs.GetAlertsAlertScheduleResult'):
         """
         :param _builtins.str alert_name: (String) Alert rule ID, unique under Project
-        :param Sequence['GetAlertsAlertConfigurationArgs'] configurations: Detailed configuration of alarm monitoring rules
+        :param 'GetAlertsAlertConfigurationArgs' configuration: Detailed configuration of alarm monitoring rules
         :param _builtins.str description: (String) Compatible fields, set to empty strings.
         :param _builtins.str display_name: (String) Display name of the alarm rule
         :param _builtins.str id: (String) The ID of the resource supplied above.
-        :param Sequence['GetAlertsAlertScheduleArgs'] schedules: Check the frequency-dependent configuration
+        :param 'GetAlertsAlertScheduleArgs' schedule: Check the frequency-dependent configuration
         """
         pulumi.set(__self__, "alert_name", alert_name)
-        pulumi.set(__self__, "configurations", configurations)
+        pulumi.set(__self__, "configuration", configuration)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "schedules", schedules)
+        pulumi.set(__self__, "schedule", schedule)
 
     @_builtins.property
     @pulumi.getter(name="alertName")
@@ -3020,11 +3020,11 @@ class GetAlertsAlertResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def configurations(self) -> Sequence['outputs.GetAlertsAlertConfigurationResult']:
+    def configuration(self) -> 'outputs.GetAlertsAlertConfigurationResult':
         """
         Detailed configuration of alarm monitoring rules
         """
-        return pulumi.get(self, "configurations")
+        return pulumi.get(self, "configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -3052,11 +3052,11 @@ class GetAlertsAlertResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def schedules(self) -> Sequence['outputs.GetAlertsAlertScheduleResult']:
+    def schedule(self) -> 'outputs.GetAlertsAlertScheduleResult':
         """
         Check the frequency-dependent configuration
         """
-        return pulumi.get(self, "schedules")
+        return pulumi.get(self, "schedule")
 
 
 @pulumi.output_type
@@ -3064,69 +3064,69 @@ class GetAlertsAlertConfigurationResult(dict):
     def __init__(__self__, *,
                  annotations: Sequence['outputs.GetAlertsAlertConfigurationAnnotationResult'],
                  auto_annotation: _builtins.bool,
-                 condition_configurations: Sequence['outputs.GetAlertsAlertConfigurationConditionConfigurationResult'],
+                 condition_configuration: 'outputs.GetAlertsAlertConfigurationConditionConfigurationResult',
                  dashboard: _builtins.str,
-                 group_configurations: Sequence['outputs.GetAlertsAlertConfigurationGroupConfigurationResult'],
+                 group_configuration: 'outputs.GetAlertsAlertConfigurationGroupConfigurationResult',
                  join_configurations: Sequence['outputs.GetAlertsAlertConfigurationJoinConfigurationResult'],
                  labels: Sequence['outputs.GetAlertsAlertConfigurationLabelResult'],
                  mute_until: _builtins.int,
                  no_data_fire: _builtins.bool,
                  no_data_severity: _builtins.int,
-                 policy_configurations: Sequence['outputs.GetAlertsAlertConfigurationPolicyConfigurationResult'],
+                 policy_configuration: 'outputs.GetAlertsAlertConfigurationPolicyConfigurationResult',
                  query_lists: Sequence['outputs.GetAlertsAlertConfigurationQueryListResult'],
                  send_resolved: _builtins.bool,
                  severity_configurations: Sequence['outputs.GetAlertsAlertConfigurationSeverityConfigurationResult'],
-                 sink_alerthubs: Sequence['outputs.GetAlertsAlertConfigurationSinkAlerthubResult'],
-                 sink_cms: Sequence['outputs.GetAlertsAlertConfigurationSinkCmResult'],
-                 sink_event_stores: Sequence['outputs.GetAlertsAlertConfigurationSinkEventStoreResult'],
+                 sink_alerthub: 'outputs.GetAlertsAlertConfigurationSinkAlerthubResult',
+                 sink_cms: 'outputs.GetAlertsAlertConfigurationSinkCmsResult',
+                 sink_event_store: 'outputs.GetAlertsAlertConfigurationSinkEventStoreResult',
                  tags: Sequence[_builtins.str],
-                 template_configurations: Sequence['outputs.GetAlertsAlertConfigurationTemplateConfigurationResult'],
+                 template_configuration: 'outputs.GetAlertsAlertConfigurationTemplateConfigurationResult',
                  threshold: _builtins.int,
                  type: _builtins.str,
                  version: _builtins.str):
         """
         :param Sequence['GetAlertsAlertConfigurationAnnotationArgs'] annotations: (Map) Template Annotations.
         :param _builtins.bool auto_annotation: (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
-        :param Sequence['GetAlertsAlertConfigurationConditionConfigurationArgs'] condition_configurations: Alarm trigger condition.
+        :param 'GetAlertsAlertConfigurationConditionConfigurationArgs' condition_configuration: Alarm trigger condition.
         :param _builtins.str dashboard: (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
-        :param Sequence['GetAlertsAlertConfigurationGroupConfigurationArgs'] group_configurations: Group evaluation configuration.
+        :param 'GetAlertsAlertConfigurationGroupConfigurationArgs' group_configuration: Group evaluation configuration.
         :param Sequence['GetAlertsAlertConfigurationJoinConfigurationArgs'] join_configurations: Set operation configuration.
         :param Sequence['GetAlertsAlertConfigurationLabelArgs'] labels: Label.
         :param _builtins.int mute_until: (Int) Second-level timestamp representing the temporary shutdown deadline.
         :param _builtins.bool no_data_fire: (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
         :param _builtins.int no_data_severity: (Int) Alarm severity when no data triggers an alarm.
-        :param Sequence['GetAlertsAlertConfigurationPolicyConfigurationArgs'] policy_configurations: Alert policy configuration.
+        :param 'GetAlertsAlertConfigurationPolicyConfigurationArgs' policy_configuration: Alert policy configuration.
         :param Sequence['GetAlertsAlertConfigurationQueryListArgs'] query_lists: Query the statistical list.
         :param _builtins.bool send_resolved: (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
         :param Sequence['GetAlertsAlertConfigurationSeverityConfigurationArgs'] severity_configurations: Trigger condition, set at least one trigger condition.
-        :param Sequence['GetAlertsAlertConfigurationSinkAlerthubArgs'] sink_alerthubs: Configuration of Alerts Sent to Alerthub.
-        :param Sequence['GetAlertsAlertConfigurationSinkCmArgs'] sink_cms: Configure alerts sent to CloudMonitor.
-        :param Sequence['GetAlertsAlertConfigurationSinkEventStoreArgs'] sink_event_stores: Configuration of sending alarms to EventStore.
+        :param 'GetAlertsAlertConfigurationSinkAlerthubArgs' sink_alerthub: Configuration of Alerts Sent to Alerthub.
+        :param 'GetAlertsAlertConfigurationSinkCmsArgs' sink_cms: Configure alerts sent to CloudMonitor.
+        :param 'GetAlertsAlertConfigurationSinkEventStoreArgs' sink_event_store: Configuration of sending alarms to EventStore.
         :param Sequence[_builtins.str] tags: (List) Customize the category of alarm monitoring rules.
-        :param Sequence['GetAlertsAlertConfigurationTemplateConfigurationArgs'] template_configurations: Alarm rule template configuration.
+        :param 'GetAlertsAlertConfigurationTemplateConfigurationArgs' template_configuration: Alarm rule template configuration.
         :param _builtins.int threshold: (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
         :param _builtins.str type: (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         :param _builtins.str version: (String) Template Version.
         """
         pulumi.set(__self__, "annotations", annotations)
         pulumi.set(__self__, "auto_annotation", auto_annotation)
-        pulumi.set(__self__, "condition_configurations", condition_configurations)
+        pulumi.set(__self__, "condition_configuration", condition_configuration)
         pulumi.set(__self__, "dashboard", dashboard)
-        pulumi.set(__self__, "group_configurations", group_configurations)
+        pulumi.set(__self__, "group_configuration", group_configuration)
         pulumi.set(__self__, "join_configurations", join_configurations)
         pulumi.set(__self__, "labels", labels)
         pulumi.set(__self__, "mute_until", mute_until)
         pulumi.set(__self__, "no_data_fire", no_data_fire)
         pulumi.set(__self__, "no_data_severity", no_data_severity)
-        pulumi.set(__self__, "policy_configurations", policy_configurations)
+        pulumi.set(__self__, "policy_configuration", policy_configuration)
         pulumi.set(__self__, "query_lists", query_lists)
         pulumi.set(__self__, "send_resolved", send_resolved)
         pulumi.set(__self__, "severity_configurations", severity_configurations)
-        pulumi.set(__self__, "sink_alerthubs", sink_alerthubs)
+        pulumi.set(__self__, "sink_alerthub", sink_alerthub)
         pulumi.set(__self__, "sink_cms", sink_cms)
-        pulumi.set(__self__, "sink_event_stores", sink_event_stores)
+        pulumi.set(__self__, "sink_event_store", sink_event_store)
         pulumi.set(__self__, "tags", tags)
-        pulumi.set(__self__, "template_configurations", template_configurations)
+        pulumi.set(__self__, "template_configuration", template_configuration)
         pulumi.set(__self__, "threshold", threshold)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "version", version)
@@ -3148,12 +3148,12 @@ class GetAlertsAlertConfigurationResult(dict):
         return pulumi.get(self, "auto_annotation")
 
     @_builtins.property
-    @pulumi.getter(name="conditionConfigurations")
-    def condition_configurations(self) -> Sequence['outputs.GetAlertsAlertConfigurationConditionConfigurationResult']:
+    @pulumi.getter(name="conditionConfiguration")
+    def condition_configuration(self) -> 'outputs.GetAlertsAlertConfigurationConditionConfigurationResult':
         """
         Alarm trigger condition.
         """
-        return pulumi.get(self, "condition_configurations")
+        return pulumi.get(self, "condition_configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -3164,12 +3164,12 @@ class GetAlertsAlertConfigurationResult(dict):
         return pulumi.get(self, "dashboard")
 
     @_builtins.property
-    @pulumi.getter(name="groupConfigurations")
-    def group_configurations(self) -> Sequence['outputs.GetAlertsAlertConfigurationGroupConfigurationResult']:
+    @pulumi.getter(name="groupConfiguration")
+    def group_configuration(self) -> 'outputs.GetAlertsAlertConfigurationGroupConfigurationResult':
         """
         Group evaluation configuration.
         """
-        return pulumi.get(self, "group_configurations")
+        return pulumi.get(self, "group_configuration")
 
     @_builtins.property
     @pulumi.getter(name="joinConfigurations")
@@ -3212,12 +3212,12 @@ class GetAlertsAlertConfigurationResult(dict):
         return pulumi.get(self, "no_data_severity")
 
     @_builtins.property
-    @pulumi.getter(name="policyConfigurations")
-    def policy_configurations(self) -> Sequence['outputs.GetAlertsAlertConfigurationPolicyConfigurationResult']:
+    @pulumi.getter(name="policyConfiguration")
+    def policy_configuration(self) -> 'outputs.GetAlertsAlertConfigurationPolicyConfigurationResult':
         """
         Alert policy configuration.
         """
-        return pulumi.get(self, "policy_configurations")
+        return pulumi.get(self, "policy_configuration")
 
     @_builtins.property
     @pulumi.getter(name="queryLists")
@@ -3244,28 +3244,28 @@ class GetAlertsAlertConfigurationResult(dict):
         return pulumi.get(self, "severity_configurations")
 
     @_builtins.property
-    @pulumi.getter(name="sinkAlerthubs")
-    def sink_alerthubs(self) -> Sequence['outputs.GetAlertsAlertConfigurationSinkAlerthubResult']:
+    @pulumi.getter(name="sinkAlerthub")
+    def sink_alerthub(self) -> 'outputs.GetAlertsAlertConfigurationSinkAlerthubResult':
         """
         Configuration of Alerts Sent to Alerthub.
         """
-        return pulumi.get(self, "sink_alerthubs")
+        return pulumi.get(self, "sink_alerthub")
 
     @_builtins.property
     @pulumi.getter(name="sinkCms")
-    def sink_cms(self) -> Sequence['outputs.GetAlertsAlertConfigurationSinkCmResult']:
+    def sink_cms(self) -> 'outputs.GetAlertsAlertConfigurationSinkCmsResult':
         """
         Configure alerts sent to CloudMonitor.
         """
         return pulumi.get(self, "sink_cms")
 
     @_builtins.property
-    @pulumi.getter(name="sinkEventStores")
-    def sink_event_stores(self) -> Sequence['outputs.GetAlertsAlertConfigurationSinkEventStoreResult']:
+    @pulumi.getter(name="sinkEventStore")
+    def sink_event_store(self) -> 'outputs.GetAlertsAlertConfigurationSinkEventStoreResult':
         """
         Configuration of sending alarms to EventStore.
         """
-        return pulumi.get(self, "sink_event_stores")
+        return pulumi.get(self, "sink_event_store")
 
     @_builtins.property
     @pulumi.getter
@@ -3276,12 +3276,12 @@ class GetAlertsAlertConfigurationResult(dict):
         return pulumi.get(self, "tags")
 
     @_builtins.property
-    @pulumi.getter(name="templateConfigurations")
-    def template_configurations(self) -> Sequence['outputs.GetAlertsAlertConfigurationTemplateConfigurationResult']:
+    @pulumi.getter(name="templateConfiguration")
+    def template_configuration(self) -> 'outputs.GetAlertsAlertConfigurationTemplateConfigurationResult':
         """
         Alarm rule template configuration.
         """
-        return pulumi.get(self, "template_configurations")
+        return pulumi.get(self, "template_configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -3646,22 +3646,22 @@ class GetAlertsAlertConfigurationQueryListResult(dict):
 @pulumi.output_type
 class GetAlertsAlertConfigurationSeverityConfigurationResult(dict):
     def __init__(__self__, *,
-                 eval_conditions: Sequence['outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult'],
+                 eval_condition: 'outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult',
                  severity: _builtins.int):
         """
-        :param Sequence['GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs'] eval_conditions: Trigger condition.
+        :param 'GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs' eval_condition: Trigger condition.
         :param _builtins.int severity: (Int) Alarm severity.
         """
-        pulumi.set(__self__, "eval_conditions", eval_conditions)
+        pulumi.set(__self__, "eval_condition", eval_condition)
         pulumi.set(__self__, "severity", severity)
 
     @_builtins.property
-    @pulumi.getter(name="evalConditions")
-    def eval_conditions(self) -> Sequence['outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult']:
+    @pulumi.getter(name="evalCondition")
+    def eval_condition(self) -> 'outputs.GetAlertsAlertConfigurationSeverityConfigurationEvalConditionResult':
         """
         Trigger condition.
         """
-        return pulumi.get(self, "eval_conditions")
+        return pulumi.get(self, "eval_condition")
 
     @_builtins.property
     @pulumi.getter
@@ -3720,7 +3720,7 @@ class GetAlertsAlertConfigurationSinkAlerthubResult(dict):
 
 
 @pulumi.output_type
-class GetAlertsAlertConfigurationSinkCmResult(dict):
+class GetAlertsAlertConfigurationSinkCmsResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
@@ -3948,7 +3948,7 @@ class GetAlertsAlertScheduleResult(dict):
 @pulumi.output_type
 class GetEtlsEtlResult(dict):
     def __init__(__self__, *,
-                 configurations: Sequence['outputs.GetEtlsEtlConfigurationResult'],
+                 configuration: 'outputs.GetEtlsEtlConfigurationResult',
                  create_time: _builtins.int,
                  description: _builtins.str,
                  display_name: _builtins.str,
@@ -3958,7 +3958,7 @@ class GetEtlsEtlResult(dict):
                  schedule_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param Sequence['GetEtlsEtlConfigurationArgs'] configurations: Detailed configuration of data processing tasks
+        :param 'GetEtlsEtlConfigurationArgs' configuration: Detailed configuration of data processing tasks
         :param _builtins.int create_time: (Int) Task creation time. Example value: 1718787534
         :param _builtins.str description: (String) Data Processing Task Description
         :param _builtins.str display_name: (String) Data processing task display name
@@ -3968,7 +3968,7 @@ class GetEtlsEtlResult(dict):
         :param _builtins.str schedule_id: (String) The task ID. Example values:
         :param _builtins.str status: (String) Task Status
         """
-        pulumi.set(__self__, "configurations", configurations)
+        pulumi.set(__self__, "configuration", configuration)
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "display_name", display_name)
@@ -3980,11 +3980,11 @@ class GetEtlsEtlResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def configurations(self) -> Sequence['outputs.GetEtlsEtlConfigurationResult']:
+    def configuration(self) -> 'outputs.GetEtlsEtlConfigurationResult':
         """
         Detailed configuration of data processing tasks
         """
-        return pulumi.get(self, "configurations")
+        return pulumi.get(self, "configuration")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
@@ -4224,7 +4224,7 @@ class GetIndexsIndexResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  keys: _builtins.str,
-                 lines: Sequence['outputs.GetIndexsIndexLineResult'],
+                 line: 'outputs.GetIndexsIndexLineResult',
                  log_reduce_black_lists: Sequence[_builtins.str],
                  log_reduce_white_lists: Sequence[_builtins.str],
                  max_text_len: _builtins.int,
@@ -4232,7 +4232,7 @@ class GetIndexsIndexResult(dict):
         """
         :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str keys: (String) Field index
-        :param Sequence['GetIndexsIndexLineArgs'] lines: Full-text index
+        :param 'GetIndexsIndexLineArgs' line: Full-text index
         :param Sequence[_builtins.str] log_reduce_black_lists: (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
         :param Sequence[_builtins.str] log_reduce_white_lists: (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
         :param _builtins.int max_text_len: (Int) Maximum length of statistical field
@@ -4240,7 +4240,7 @@ class GetIndexsIndexResult(dict):
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "keys", keys)
-        pulumi.set(__self__, "lines", lines)
+        pulumi.set(__self__, "line", line)
         pulumi.set(__self__, "log_reduce_black_lists", log_reduce_black_lists)
         pulumi.set(__self__, "log_reduce_white_lists", log_reduce_white_lists)
         pulumi.set(__self__, "max_text_len", max_text_len)
@@ -4264,11 +4264,11 @@ class GetIndexsIndexResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def lines(self) -> Sequence['outputs.GetIndexsIndexLineResult']:
+    def line(self) -> 'outputs.GetIndexsIndexLineResult':
         """
         Full-text index
         """
-        return pulumi.get(self, "lines")
+        return pulumi.get(self, "line")
 
     @_builtins.property
     @pulumi.getter(name="logReduceBlackLists")

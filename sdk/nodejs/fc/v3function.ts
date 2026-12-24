@@ -307,7 +307,7 @@ export class V3Function extends pulumi.CustomResource {
     /**
      * Tracing configuration
      */
-    declare public /*out*/ readonly tracingConfigs: pulumi.Output<outputs.fc.V3FunctionTracingConfig[]>;
+    declare public /*out*/ readonly tracingConfig: pulumi.Output<outputs.fc.V3FunctionTracingConfig>;
     /**
      * VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
      */
@@ -366,7 +366,7 @@ export class V3Function extends pulumi.CustomResource {
             resourceInputs["stateReasonCode"] = state?.stateReasonCode;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["timeout"] = state?.timeout;
-            resourceInputs["tracingConfigs"] = state?.tracingConfigs;
+            resourceInputs["tracingConfig"] = state?.tracingConfig;
             resourceInputs["vpcConfig"] = state?.vpcConfig;
         } else {
             const args = argsOrState as V3FunctionArgs | undefined;
@@ -417,7 +417,7 @@ export class V3Function extends pulumi.CustomResource {
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["stateReason"] = undefined /*out*/;
             resourceInputs["stateReasonCode"] = undefined /*out*/;
-            resourceInputs["tracingConfigs"] = undefined /*out*/;
+            resourceInputs["tracingConfig"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(V3Function.__pulumiType, name, resourceInputs, opts);
@@ -596,7 +596,7 @@ export interface V3FunctionState {
     /**
      * Tracing configuration
      */
-    tracingConfigs?: pulumi.Input<pulumi.Input<inputs.fc.V3FunctionTracingConfig>[] | undefined>;
+    tracingConfig?: pulumi.Input<inputs.fc.V3FunctionTracingConfig | undefined>;
     /**
      * VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
      */

@@ -13,6 +13,711 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type CompaniesCompany struct {
+	// (String) The city where the company is located.
+	City string `pulumi:"city"`
+	// (String) The address of the company.
+	CompanyAddress string `pulumi:"companyAddress"`
+	// (String) The code of the company.
+	CompanyCode string `pulumi:"companyCode"`
+	// (String) The email address of the company.
+	CompanyEmail string `pulumi:"companyEmail"`
+	// The ID of the company used to filter the results.
+	CompanyId int `pulumi:"companyId"`
+	// (String) The name of the company.
+	CompanyName string `pulumi:"companyName"`
+	// (String) The contact phone number of the company.
+	CompanyPhone string `pulumi:"companyPhone"`
+	// (Int) The type of the company.
+	CompanyType int `pulumi:"companyType"`
+	// (String) The country code of the company.
+	CountryCode string `pulumi:"countryCode"`
+	// (String) The department of the company.
+	Department string `pulumi:"department"`
+	// (Int) The ID of the Company.
+	Id int `pulumi:"id"`
+	// (String) The natural language of the content within the request and response.
+	Lang string `pulumi:"lang"`
+	// (String) The postal code of the company.
+	PostCode string `pulumi:"postCode"`
+	// (String) The province where the company is located.
+	Province string `pulumi:"province"`
+}
+
+// CompaniesCompanyInput is an input type that accepts CompaniesCompanyArgs and CompaniesCompanyOutput values.
+// You can construct a concrete instance of `CompaniesCompanyInput` via:
+//
+//	CompaniesCompanyArgs{...}
+type CompaniesCompanyInput interface {
+	pulumi.Input
+
+	ToCompaniesCompanyOutput() CompaniesCompanyOutput
+	ToCompaniesCompanyOutputWithContext(context.Context) CompaniesCompanyOutput
+}
+
+type CompaniesCompanyArgs struct {
+	// (String) The city where the company is located.
+	City pulumi.StringInput `pulumi:"city"`
+	// (String) The address of the company.
+	CompanyAddress pulumi.StringInput `pulumi:"companyAddress"`
+	// (String) The code of the company.
+	CompanyCode pulumi.StringInput `pulumi:"companyCode"`
+	// (String) The email address of the company.
+	CompanyEmail pulumi.StringInput `pulumi:"companyEmail"`
+	// The ID of the company used to filter the results.
+	CompanyId pulumi.IntInput `pulumi:"companyId"`
+	// (String) The name of the company.
+	CompanyName pulumi.StringInput `pulumi:"companyName"`
+	// (String) The contact phone number of the company.
+	CompanyPhone pulumi.StringInput `pulumi:"companyPhone"`
+	// (Int) The type of the company.
+	CompanyType pulumi.IntInput `pulumi:"companyType"`
+	// (String) The country code of the company.
+	CountryCode pulumi.StringInput `pulumi:"countryCode"`
+	// (String) The department of the company.
+	Department pulumi.StringInput `pulumi:"department"`
+	// (Int) The ID of the Company.
+	Id pulumi.IntInput `pulumi:"id"`
+	// (String) The natural language of the content within the request and response.
+	Lang pulumi.StringInput `pulumi:"lang"`
+	// (String) The postal code of the company.
+	PostCode pulumi.StringInput `pulumi:"postCode"`
+	// (String) The province where the company is located.
+	Province pulumi.StringInput `pulumi:"province"`
+}
+
+func (CompaniesCompanyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompaniesCompany)(nil)).Elem()
+}
+
+func (i CompaniesCompanyArgs) ToCompaniesCompanyOutput() CompaniesCompanyOutput {
+	return i.ToCompaniesCompanyOutputWithContext(context.Background())
+}
+
+func (i CompaniesCompanyArgs) ToCompaniesCompanyOutputWithContext(ctx context.Context) CompaniesCompanyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompaniesCompanyOutput)
+}
+
+// CompaniesCompanyArrayInput is an input type that accepts CompaniesCompanyArray and CompaniesCompanyArrayOutput values.
+// You can construct a concrete instance of `CompaniesCompanyArrayInput` via:
+//
+//	CompaniesCompanyArray{ CompaniesCompanyArgs{...} }
+type CompaniesCompanyArrayInput interface {
+	pulumi.Input
+
+	ToCompaniesCompanyArrayOutput() CompaniesCompanyArrayOutput
+	ToCompaniesCompanyArrayOutputWithContext(context.Context) CompaniesCompanyArrayOutput
+}
+
+type CompaniesCompanyArray []CompaniesCompanyInput
+
+func (CompaniesCompanyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CompaniesCompany)(nil)).Elem()
+}
+
+func (i CompaniesCompanyArray) ToCompaniesCompanyArrayOutput() CompaniesCompanyArrayOutput {
+	return i.ToCompaniesCompanyArrayOutputWithContext(context.Background())
+}
+
+func (i CompaniesCompanyArray) ToCompaniesCompanyArrayOutputWithContext(ctx context.Context) CompaniesCompanyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompaniesCompanyArrayOutput)
+}
+
+type CompaniesCompanyOutput struct{ *pulumi.OutputState }
+
+func (CompaniesCompanyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompaniesCompany)(nil)).Elem()
+}
+
+func (o CompaniesCompanyOutput) ToCompaniesCompanyOutput() CompaniesCompanyOutput {
+	return o
+}
+
+func (o CompaniesCompanyOutput) ToCompaniesCompanyOutputWithContext(ctx context.Context) CompaniesCompanyOutput {
+	return o
+}
+
+// (String) The city where the company is located.
+func (o CompaniesCompanyOutput) City() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.City }).(pulumi.StringOutput)
+}
+
+// (String) The address of the company.
+func (o CompaniesCompanyOutput) CompanyAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyAddress }).(pulumi.StringOutput)
+}
+
+// (String) The code of the company.
+func (o CompaniesCompanyOutput) CompanyCode() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyCode }).(pulumi.StringOutput)
+}
+
+// (String) The email address of the company.
+func (o CompaniesCompanyOutput) CompanyEmail() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyEmail }).(pulumi.StringOutput)
+}
+
+// The ID of the company used to filter the results.
+func (o CompaniesCompanyOutput) CompanyId() pulumi.IntOutput {
+	return o.ApplyT(func(v CompaniesCompany) int { return v.CompanyId }).(pulumi.IntOutput)
+}
+
+// (String) The name of the company.
+func (o CompaniesCompanyOutput) CompanyName() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyName }).(pulumi.StringOutput)
+}
+
+// (String) The contact phone number of the company.
+func (o CompaniesCompanyOutput) CompanyPhone() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CompanyPhone }).(pulumi.StringOutput)
+}
+
+// (Int) The type of the company.
+func (o CompaniesCompanyOutput) CompanyType() pulumi.IntOutput {
+	return o.ApplyT(func(v CompaniesCompany) int { return v.CompanyType }).(pulumi.IntOutput)
+}
+
+// (String) The country code of the company.
+func (o CompaniesCompanyOutput) CountryCode() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.CountryCode }).(pulumi.StringOutput)
+}
+
+// (String) The department of the company.
+func (o CompaniesCompanyOutput) Department() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.Department }).(pulumi.StringOutput)
+}
+
+// (Int) The ID of the Company.
+func (o CompaniesCompanyOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v CompaniesCompany) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// (String) The natural language of the content within the request and response.
+func (o CompaniesCompanyOutput) Lang() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.Lang }).(pulumi.StringOutput)
+}
+
+// (String) The postal code of the company.
+func (o CompaniesCompanyOutput) PostCode() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.PostCode }).(pulumi.StringOutput)
+}
+
+// (String) The province where the company is located.
+func (o CompaniesCompanyOutput) Province() pulumi.StringOutput {
+	return o.ApplyT(func(v CompaniesCompany) string { return v.Province }).(pulumi.StringOutput)
+}
+
+type CompaniesCompanyArrayOutput struct{ *pulumi.OutputState }
+
+func (CompaniesCompanyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CompaniesCompany)(nil)).Elem()
+}
+
+func (o CompaniesCompanyArrayOutput) ToCompaniesCompanyArrayOutput() CompaniesCompanyArrayOutput {
+	return o
+}
+
+func (o CompaniesCompanyArrayOutput) ToCompaniesCompanyArrayOutputWithContext(ctx context.Context) CompaniesCompanyArrayOutput {
+	return o
+}
+
+func (o CompaniesCompanyArrayOutput) Index(i pulumi.IntInput) CompaniesCompanyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CompaniesCompany {
+		return vs[0].([]CompaniesCompany)[vs[1].(int)]
+	}).(CompaniesCompanyOutput)
+}
+
+type ContactsContact struct {
+	// (Int) The first ID of the resource.
+	ContactId int `pulumi:"contactId"`
+	// (String) The email address of the contact.
+	Email string `pulumi:"email"`
+	// (Int) The ID of the resource supplied above.
+	Id int `pulumi:"id"`
+	// (String) The mobile phone number of the contact.
+	Mobile string `pulumi:"mobile"`
+	// The name of the resource
+	Name string `pulumi:"name"`
+	// (String) The Webhook address used to receive notifications.
+	Webhooks string `pulumi:"webhooks"`
+}
+
+// ContactsContactInput is an input type that accepts ContactsContactArgs and ContactsContactOutput values.
+// You can construct a concrete instance of `ContactsContactInput` via:
+//
+//	ContactsContactArgs{...}
+type ContactsContactInput interface {
+	pulumi.Input
+
+	ToContactsContactOutput() ContactsContactOutput
+	ToContactsContactOutputWithContext(context.Context) ContactsContactOutput
+}
+
+type ContactsContactArgs struct {
+	// (Int) The first ID of the resource.
+	ContactId pulumi.IntInput `pulumi:"contactId"`
+	// (String) The email address of the contact.
+	Email pulumi.StringInput `pulumi:"email"`
+	// (Int) The ID of the resource supplied above.
+	Id pulumi.IntInput `pulumi:"id"`
+	// (String) The mobile phone number of the contact.
+	Mobile pulumi.StringInput `pulumi:"mobile"`
+	// The name of the resource
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The Webhook address used to receive notifications.
+	Webhooks pulumi.StringInput `pulumi:"webhooks"`
+}
+
+func (ContactsContactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContactsContact)(nil)).Elem()
+}
+
+func (i ContactsContactArgs) ToContactsContactOutput() ContactsContactOutput {
+	return i.ToContactsContactOutputWithContext(context.Background())
+}
+
+func (i ContactsContactArgs) ToContactsContactOutputWithContext(ctx context.Context) ContactsContactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContactsContactOutput)
+}
+
+// ContactsContactArrayInput is an input type that accepts ContactsContactArray and ContactsContactArrayOutput values.
+// You can construct a concrete instance of `ContactsContactArrayInput` via:
+//
+//	ContactsContactArray{ ContactsContactArgs{...} }
+type ContactsContactArrayInput interface {
+	pulumi.Input
+
+	ToContactsContactArrayOutput() ContactsContactArrayOutput
+	ToContactsContactArrayOutputWithContext(context.Context) ContactsContactArrayOutput
+}
+
+type ContactsContactArray []ContactsContactInput
+
+func (ContactsContactArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContactsContact)(nil)).Elem()
+}
+
+func (i ContactsContactArray) ToContactsContactArrayOutput() ContactsContactArrayOutput {
+	return i.ToContactsContactArrayOutputWithContext(context.Background())
+}
+
+func (i ContactsContactArray) ToContactsContactArrayOutputWithContext(ctx context.Context) ContactsContactArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContactsContactArrayOutput)
+}
+
+type ContactsContactOutput struct{ *pulumi.OutputState }
+
+func (ContactsContactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContactsContact)(nil)).Elem()
+}
+
+func (o ContactsContactOutput) ToContactsContactOutput() ContactsContactOutput {
+	return o
+}
+
+func (o ContactsContactOutput) ToContactsContactOutputWithContext(ctx context.Context) ContactsContactOutput {
+	return o
+}
+
+// (Int) The first ID of the resource.
+func (o ContactsContactOutput) ContactId() pulumi.IntOutput {
+	return o.ApplyT(func(v ContactsContact) int { return v.ContactId }).(pulumi.IntOutput)
+}
+
+// (String) The email address of the contact.
+func (o ContactsContactOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v ContactsContact) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// (Int) The ID of the resource supplied above.
+func (o ContactsContactOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v ContactsContact) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// (String) The mobile phone number of the contact.
+func (o ContactsContactOutput) Mobile() pulumi.StringOutput {
+	return o.ApplyT(func(v ContactsContact) string { return v.Mobile }).(pulumi.StringOutput)
+}
+
+// The name of the resource
+func (o ContactsContactOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ContactsContact) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The Webhook address used to receive notifications.
+func (o ContactsContactOutput) Webhooks() pulumi.StringOutput {
+	return o.ApplyT(func(v ContactsContact) string { return v.Webhooks }).(pulumi.StringOutput)
+}
+
+type ContactsContactArrayOutput struct{ *pulumi.OutputState }
+
+func (ContactsContactArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContactsContact)(nil)).Elem()
+}
+
+func (o ContactsContactArrayOutput) ToContactsContactArrayOutput() ContactsContactArrayOutput {
+	return o
+}
+
+func (o ContactsContactArrayOutput) ToContactsContactArrayOutputWithContext(ctx context.Context) ContactsContactArrayOutput {
+	return o
+}
+
+func (o ContactsContactArrayOutput) Index(i pulumi.IntInput) ContactsContactOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ContactsContact {
+		return vs[0].([]ContactsContact)[vs[1].(int)]
+	}).(ContactsContactOutput)
+}
+
+type InstancesInstance struct {
+	// (String) Specifies whether to enable managed renewal.
+	AutoReissue string `pulumi:"autoReissue"`
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
+	AverageWaitingTime string `pulumi:"averageWaitingTime"`
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
+	Brand string `pulumi:"brand"`
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
+	CertificateType string `pulumi:"certificateType"`
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
+	City string `pulumi:"city"`
+	// (String) The company information ID.
+	CompanyId string `pulumi:"companyId"`
+	// (List) The list of contact IDs.
+	ContactIdLists []int `pulumi:"contactIdLists"`
+	// (String) The code of the country or region where the certificate organization is located.
+	CountryCode string `pulumi:"countryCode"`
+	// (String) The CSR content.
+	Csr string `pulumi:"csr"`
+	// (String) The domain names to be bound to the certificate.
+	Domain string `pulumi:"domain"`
+	// (Int) The number of single domain names included in the instance.
+	FullDomainCount int `pulumi:"fullDomainCount"`
+	// (String) The method used to generate the Certificate Signing Request (CSR).
+	GenerateCsrMethod string `pulumi:"generateCsrMethod"`
+	// (String) The ID of the resource supplied above.
+	Id string `pulumi:"id"`
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
+	InstanceEndTime int `pulumi:"instanceEndTime"`
+	// (String) The instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (Int) Instance start time, a UNIX timestamp in seconds.
+	InstanceStartTime int `pulumi:"instanceStartTime"`
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
+	InstanceType string `pulumi:"instanceType"`
+	// (String) The certificate algorithm.
+	KeyAlgorithm string `pulumi:"keyAlgorithm"`
+	// (Int) Order end time, a UNIX timestamp in seconds.
+	OrderEndTime int `pulumi:"orderEndTime"`
+	// (Int) Order start time, a UNIX timestamp in seconds.
+	OrderStartTime int `pulumi:"orderStartTime"`
+	// (String) The province or region where the company is located.
+	Province string `pulumi:"province"`
+	// The ID of the resource group.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// (String) The specification of the purchased instance.
+	Spec string `pulumi:"spec"`
+	// The instance status.
+	Status string `pulumi:"status"`
+	// (Map) The tags of the instance.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) The upgrade status of the instance.
+	UpgradeStatus string `pulumi:"upgradeStatus"`
+	// (String) The verification method for the certificate application.
+	ValidationMethod string `pulumi:"validationMethod"`
+	// (Int) The number of wildcard domain names included in the instance.
+	WildcardDomainCount int `pulumi:"wildcardDomainCount"`
+}
+
+// InstancesInstanceInput is an input type that accepts InstancesInstanceArgs and InstancesInstanceOutput values.
+// You can construct a concrete instance of `InstancesInstanceInput` via:
+//
+//	InstancesInstanceArgs{...}
+type InstancesInstanceInput interface {
+	pulumi.Input
+
+	ToInstancesInstanceOutput() InstancesInstanceOutput
+	ToInstancesInstanceOutputWithContext(context.Context) InstancesInstanceOutput
+}
+
+type InstancesInstanceArgs struct {
+	// (String) Specifies whether to enable managed renewal.
+	AutoReissue pulumi.StringInput `pulumi:"autoReissue"`
+	// (String) Average waiting time for issuing a certificate of this specification, in seconds.
+	AverageWaitingTime pulumi.StringInput `pulumi:"averageWaitingTime"`
+	// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
+	Brand pulumi.StringInput `pulumi:"brand"`
+	// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
+	CertificateType pulumi.StringInput `pulumi:"certificateType"`
+	// (String) The city where the company or organization to which the certificate purchaser belongs is located.
+	City pulumi.StringInput `pulumi:"city"`
+	// (String) The company information ID.
+	CompanyId pulumi.StringInput `pulumi:"companyId"`
+	// (List) The list of contact IDs.
+	ContactIdLists pulumi.IntArrayInput `pulumi:"contactIdLists"`
+	// (String) The code of the country or region where the certificate organization is located.
+	CountryCode pulumi.StringInput `pulumi:"countryCode"`
+	// (String) The CSR content.
+	Csr pulumi.StringInput `pulumi:"csr"`
+	// (String) The domain names to be bound to the certificate.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// (Int) The number of single domain names included in the instance.
+	FullDomainCount pulumi.IntInput `pulumi:"fullDomainCount"`
+	// (String) The method used to generate the Certificate Signing Request (CSR).
+	GenerateCsrMethod pulumi.StringInput `pulumi:"generateCsrMethod"`
+	// (String) The ID of the resource supplied above.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) Instance expiration time, a UNIX timestamp in seconds.
+	InstanceEndTime pulumi.IntInput `pulumi:"instanceEndTime"`
+	// (String) The instance ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (Int) Instance start time, a UNIX timestamp in seconds.
+	InstanceStartTime pulumi.IntInput `pulumi:"instanceStartTime"`
+	// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// (String) The certificate algorithm.
+	KeyAlgorithm pulumi.StringInput `pulumi:"keyAlgorithm"`
+	// (Int) Order end time, a UNIX timestamp in seconds.
+	OrderEndTime pulumi.IntInput `pulumi:"orderEndTime"`
+	// (Int) Order start time, a UNIX timestamp in seconds.
+	OrderStartTime pulumi.IntInput `pulumi:"orderStartTime"`
+	// (String) The province or region where the company is located.
+	Province pulumi.StringInput `pulumi:"province"`
+	// The ID of the resource group.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// (String) The specification of the purchased instance.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// The instance status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Map) The tags of the instance.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// (String) The upgrade status of the instance.
+	UpgradeStatus pulumi.StringInput `pulumi:"upgradeStatus"`
+	// (String) The verification method for the certificate application.
+	ValidationMethod pulumi.StringInput `pulumi:"validationMethod"`
+	// (Int) The number of wildcard domain names included in the instance.
+	WildcardDomainCount pulumi.IntInput `pulumi:"wildcardDomainCount"`
+}
+
+func (InstancesInstanceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstancesInstance)(nil)).Elem()
+}
+
+func (i InstancesInstanceArgs) ToInstancesInstanceOutput() InstancesInstanceOutput {
+	return i.ToInstancesInstanceOutputWithContext(context.Background())
+}
+
+func (i InstancesInstanceArgs) ToInstancesInstanceOutputWithContext(ctx context.Context) InstancesInstanceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstancesInstanceOutput)
+}
+
+// InstancesInstanceArrayInput is an input type that accepts InstancesInstanceArray and InstancesInstanceArrayOutput values.
+// You can construct a concrete instance of `InstancesInstanceArrayInput` via:
+//
+//	InstancesInstanceArray{ InstancesInstanceArgs{...} }
+type InstancesInstanceArrayInput interface {
+	pulumi.Input
+
+	ToInstancesInstanceArrayOutput() InstancesInstanceArrayOutput
+	ToInstancesInstanceArrayOutputWithContext(context.Context) InstancesInstanceArrayOutput
+}
+
+type InstancesInstanceArray []InstancesInstanceInput
+
+func (InstancesInstanceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstancesInstance)(nil)).Elem()
+}
+
+func (i InstancesInstanceArray) ToInstancesInstanceArrayOutput() InstancesInstanceArrayOutput {
+	return i.ToInstancesInstanceArrayOutputWithContext(context.Background())
+}
+
+func (i InstancesInstanceArray) ToInstancesInstanceArrayOutputWithContext(ctx context.Context) InstancesInstanceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstancesInstanceArrayOutput)
+}
+
+type InstancesInstanceOutput struct{ *pulumi.OutputState }
+
+func (InstancesInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstancesInstance)(nil)).Elem()
+}
+
+func (o InstancesInstanceOutput) ToInstancesInstanceOutput() InstancesInstanceOutput {
+	return o
+}
+
+func (o InstancesInstanceOutput) ToInstancesInstanceOutputWithContext(ctx context.Context) InstancesInstanceOutput {
+	return o
+}
+
+// (String) Specifies whether to enable managed renewal.
+func (o InstancesInstanceOutput) AutoReissue() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.AutoReissue }).(pulumi.StringOutput)
+}
+
+// (String) Average waiting time for issuing a certificate of this specification, in seconds.
+func (o InstancesInstanceOutput) AverageWaitingTime() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.AverageWaitingTime }).(pulumi.StringOutput)
+}
+
+// The certificate brand. Valid values: `WoSign`, `CFCA`, `DigiCert`, `GeoTrust`, `GlobalSign`, `vTrus`, and `Alibaba`.
+func (o InstancesInstanceOutput) Brand() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Brand }).(pulumi.StringOutput)
+}
+
+// The type of the certificate. Valid values: `DV`, `OV`, and `EV`.
+func (o InstancesInstanceOutput) CertificateType() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.CertificateType }).(pulumi.StringOutput)
+}
+
+// (String) The city where the company or organization to which the certificate purchaser belongs is located.
+func (o InstancesInstanceOutput) City() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.City }).(pulumi.StringOutput)
+}
+
+// (String) The company information ID.
+func (o InstancesInstanceOutput) CompanyId() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.CompanyId }).(pulumi.StringOutput)
+}
+
+// (List) The list of contact IDs.
+func (o InstancesInstanceOutput) ContactIdLists() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v InstancesInstance) []int { return v.ContactIdLists }).(pulumi.IntArrayOutput)
+}
+
+// (String) The code of the country or region where the certificate organization is located.
+func (o InstancesInstanceOutput) CountryCode() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.CountryCode }).(pulumi.StringOutput)
+}
+
+// (String) The CSR content.
+func (o InstancesInstanceOutput) Csr() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Csr }).(pulumi.StringOutput)
+}
+
+// (String) The domain names to be bound to the certificate.
+func (o InstancesInstanceOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// (Int) The number of single domain names included in the instance.
+func (o InstancesInstanceOutput) FullDomainCount() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.FullDomainCount }).(pulumi.IntOutput)
+}
+
+// (String) The method used to generate the Certificate Signing Request (CSR).
+func (o InstancesInstanceOutput) GenerateCsrMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.GenerateCsrMethod }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the resource supplied above.
+func (o InstancesInstanceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Int) Instance expiration time, a UNIX timestamp in seconds.
+func (o InstancesInstanceOutput) InstanceEndTime() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.InstanceEndTime }).(pulumi.IntOutput)
+}
+
+// (String) The instance ID.
+func (o InstancesInstanceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the instance.
+func (o InstancesInstanceOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// (Int) Instance start time, a UNIX timestamp in seconds.
+func (o InstancesInstanceOutput) InstanceStartTime() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.InstanceStartTime }).(pulumi.IntOutput)
+}
+
+// The instance type. Valid values: `BUY`: official certificate; TEST: test certificate.
+func (o InstancesInstanceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// (String) The certificate algorithm.
+func (o InstancesInstanceOutput) KeyAlgorithm() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.KeyAlgorithm }).(pulumi.StringOutput)
+}
+
+// (Int) Order end time, a UNIX timestamp in seconds.
+func (o InstancesInstanceOutput) OrderEndTime() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.OrderEndTime }).(pulumi.IntOutput)
+}
+
+// (Int) Order start time, a UNIX timestamp in seconds.
+func (o InstancesInstanceOutput) OrderStartTime() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.OrderStartTime }).(pulumi.IntOutput)
+}
+
+// (String) The province or region where the company is located.
+func (o InstancesInstanceOutput) Province() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Province }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group.
+func (o InstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// (String) The specification of the purchased instance.
+func (o InstancesInstanceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// The instance status.
+func (o InstancesInstanceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Map) The tags of the instance.
+func (o InstancesInstanceOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v InstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// (String) The upgrade status of the instance.
+func (o InstancesInstanceOutput) UpgradeStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.UpgradeStatus }).(pulumi.StringOutput)
+}
+
+// (String) The verification method for the certificate application.
+func (o InstancesInstanceOutput) ValidationMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v InstancesInstance) string { return v.ValidationMethod }).(pulumi.StringOutput)
+}
+
+// (Int) The number of wildcard domain names included in the instance.
+func (o InstancesInstanceOutput) WildcardDomainCount() pulumi.IntOutput {
+	return o.ApplyT(func(v InstancesInstance) int { return v.WildcardDomainCount }).(pulumi.IntOutput)
+}
+
+type InstancesInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (InstancesInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstancesInstance)(nil)).Elem()
+}
+
+func (o InstancesInstanceArrayOutput) ToInstancesInstanceArrayOutput() InstancesInstanceArrayOutput {
+	return o
+}
+
+func (o InstancesInstanceArrayOutput) ToInstancesInstanceArrayOutputWithContext(ctx context.Context) InstancesInstanceArrayOutput {
+	return o
+}
+
+func (o InstancesInstanceArrayOutput) Index(i pulumi.IntInput) InstancesInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstancesInstance {
+		return vs[0].([]InstancesInstance)[vs[1].(int)]
+	}).(InstancesInstanceOutput)
+}
+
 type GetCompaniesCompany struct {
 	// (String) The city where the company is located.
 	City string `pulumi:"city"`
@@ -719,12 +1424,24 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CompaniesCompanyInput)(nil)).Elem(), CompaniesCompanyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompaniesCompanyArrayInput)(nil)).Elem(), CompaniesCompanyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContactsContactInput)(nil)).Elem(), ContactsContactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContactsContactArrayInput)(nil)).Elem(), ContactsContactArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstancesInstanceInput)(nil)).Elem(), InstancesInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstancesInstanceArrayInput)(nil)).Elem(), InstancesInstanceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCompaniesCompanyInput)(nil)).Elem(), GetCompaniesCompanyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCompaniesCompanyArrayInput)(nil)).Elem(), GetCompaniesCompanyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetContactsContactInput)(nil)).Elem(), GetContactsContactArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetContactsContactArrayInput)(nil)).Elem(), GetContactsContactArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
+	pulumi.RegisterOutputType(CompaniesCompanyOutput{})
+	pulumi.RegisterOutputType(CompaniesCompanyArrayOutput{})
+	pulumi.RegisterOutputType(ContactsContactOutput{})
+	pulumi.RegisterOutputType(ContactsContactArrayOutput{})
+	pulumi.RegisterOutputType(InstancesInstanceOutput{})
+	pulumi.RegisterOutputType(InstancesInstanceArrayOutput{})
 	pulumi.RegisterOutputType(GetCompaniesCompanyOutput{})
 	pulumi.RegisterOutputType(GetCompaniesCompanyArrayOutput{})
 	pulumi.RegisterOutputType(GetContactsContactOutput{})

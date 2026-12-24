@@ -926,101 +926,141 @@ func (o ListenerCaCertificateArrayOutput) Index(i pulumi.IntInput) ListenerCaCer
 	}).(ListenerCaCertificateOutput)
 }
 
-type ListenerCertificate struct {
+type ListenerCertificates struct {
 	// The ID of the certificate. Currently, only server certificates are supported.
 	CertificateId *string `pulumi:"certificateId"`
 }
 
-// ListenerCertificateInput is an input type that accepts ListenerCertificateArgs and ListenerCertificateOutput values.
-// You can construct a concrete instance of `ListenerCertificateInput` via:
+// ListenerCertificatesInput is an input type that accepts ListenerCertificatesArgs and ListenerCertificatesOutput values.
+// You can construct a concrete instance of `ListenerCertificatesInput` via:
 //
-//	ListenerCertificateArgs{...}
-type ListenerCertificateInput interface {
+//	ListenerCertificatesArgs{...}
+type ListenerCertificatesInput interface {
 	pulumi.Input
 
-	ToListenerCertificateOutput() ListenerCertificateOutput
-	ToListenerCertificateOutputWithContext(context.Context) ListenerCertificateOutput
+	ToListenerCertificatesOutput() ListenerCertificatesOutput
+	ToListenerCertificatesOutputWithContext(context.Context) ListenerCertificatesOutput
 }
 
-type ListenerCertificateArgs struct {
+type ListenerCertificatesArgs struct {
 	// The ID of the certificate. Currently, only server certificates are supported.
 	CertificateId pulumi.StringPtrInput `pulumi:"certificateId"`
 }
 
-func (ListenerCertificateArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ListenerCertificate)(nil)).Elem()
+func (ListenerCertificatesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerCertificates)(nil)).Elem()
 }
 
-func (i ListenerCertificateArgs) ToListenerCertificateOutput() ListenerCertificateOutput {
-	return i.ToListenerCertificateOutputWithContext(context.Background())
+func (i ListenerCertificatesArgs) ToListenerCertificatesOutput() ListenerCertificatesOutput {
+	return i.ToListenerCertificatesOutputWithContext(context.Background())
 }
 
-func (i ListenerCertificateArgs) ToListenerCertificateOutputWithContext(ctx context.Context) ListenerCertificateOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ListenerCertificateOutput)
+func (i ListenerCertificatesArgs) ToListenerCertificatesOutputWithContext(ctx context.Context) ListenerCertificatesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerCertificatesOutput)
 }
 
-// ListenerCertificateArrayInput is an input type that accepts ListenerCertificateArray and ListenerCertificateArrayOutput values.
-// You can construct a concrete instance of `ListenerCertificateArrayInput` via:
+func (i ListenerCertificatesArgs) ToListenerCertificatesPtrOutput() ListenerCertificatesPtrOutput {
+	return i.ToListenerCertificatesPtrOutputWithContext(context.Background())
+}
+
+func (i ListenerCertificatesArgs) ToListenerCertificatesPtrOutputWithContext(ctx context.Context) ListenerCertificatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerCertificatesOutput).ToListenerCertificatesPtrOutputWithContext(ctx)
+}
+
+// ListenerCertificatesPtrInput is an input type that accepts ListenerCertificatesArgs, ListenerCertificatesPtr and ListenerCertificatesPtrOutput values.
+// You can construct a concrete instance of `ListenerCertificatesPtrInput` via:
 //
-//	ListenerCertificateArray{ ListenerCertificateArgs{...} }
-type ListenerCertificateArrayInput interface {
+//	        ListenerCertificatesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListenerCertificatesPtrInput interface {
 	pulumi.Input
 
-	ToListenerCertificateArrayOutput() ListenerCertificateArrayOutput
-	ToListenerCertificateArrayOutputWithContext(context.Context) ListenerCertificateArrayOutput
+	ToListenerCertificatesPtrOutput() ListenerCertificatesPtrOutput
+	ToListenerCertificatesPtrOutputWithContext(context.Context) ListenerCertificatesPtrOutput
 }
 
-type ListenerCertificateArray []ListenerCertificateInput
+type listenerCertificatesPtrType ListenerCertificatesArgs
 
-func (ListenerCertificateArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ListenerCertificate)(nil)).Elem()
+func ListenerCertificatesPtr(v *ListenerCertificatesArgs) ListenerCertificatesPtrInput {
+	return (*listenerCertificatesPtrType)(v)
 }
 
-func (i ListenerCertificateArray) ToListenerCertificateArrayOutput() ListenerCertificateArrayOutput {
-	return i.ToListenerCertificateArrayOutputWithContext(context.Background())
+func (*listenerCertificatesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerCertificates)(nil)).Elem()
 }
 
-func (i ListenerCertificateArray) ToListenerCertificateArrayOutputWithContext(ctx context.Context) ListenerCertificateArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ListenerCertificateArrayOutput)
+func (i *listenerCertificatesPtrType) ToListenerCertificatesPtrOutput() ListenerCertificatesPtrOutput {
+	return i.ToListenerCertificatesPtrOutputWithContext(context.Background())
 }
 
-type ListenerCertificateOutput struct{ *pulumi.OutputState }
-
-func (ListenerCertificateOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ListenerCertificate)(nil)).Elem()
+func (i *listenerCertificatesPtrType) ToListenerCertificatesPtrOutputWithContext(ctx context.Context) ListenerCertificatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerCertificatesPtrOutput)
 }
 
-func (o ListenerCertificateOutput) ToListenerCertificateOutput() ListenerCertificateOutput {
+type ListenerCertificatesOutput struct{ *pulumi.OutputState }
+
+func (ListenerCertificatesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerCertificates)(nil)).Elem()
+}
+
+func (o ListenerCertificatesOutput) ToListenerCertificatesOutput() ListenerCertificatesOutput {
 	return o
 }
 
-func (o ListenerCertificateOutput) ToListenerCertificateOutputWithContext(ctx context.Context) ListenerCertificateOutput {
+func (o ListenerCertificatesOutput) ToListenerCertificatesOutputWithContext(ctx context.Context) ListenerCertificatesOutput {
 	return o
+}
+
+func (o ListenerCertificatesOutput) ToListenerCertificatesPtrOutput() ListenerCertificatesPtrOutput {
+	return o.ToListenerCertificatesPtrOutputWithContext(context.Background())
+}
+
+func (o ListenerCertificatesOutput) ToListenerCertificatesPtrOutputWithContext(ctx context.Context) ListenerCertificatesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListenerCertificates) *ListenerCertificates {
+		return &v
+	}).(ListenerCertificatesPtrOutput)
 }
 
 // The ID of the certificate. Currently, only server certificates are supported.
-func (o ListenerCertificateOutput) CertificateId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ListenerCertificate) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
+func (o ListenerCertificatesOutput) CertificateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerCertificates) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
 }
 
-type ListenerCertificateArrayOutput struct{ *pulumi.OutputState }
+type ListenerCertificatesPtrOutput struct{ *pulumi.OutputState }
 
-func (ListenerCertificateArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ListenerCertificate)(nil)).Elem()
+func (ListenerCertificatesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerCertificates)(nil)).Elem()
 }
 
-func (o ListenerCertificateArrayOutput) ToListenerCertificateArrayOutput() ListenerCertificateArrayOutput {
+func (o ListenerCertificatesPtrOutput) ToListenerCertificatesPtrOutput() ListenerCertificatesPtrOutput {
 	return o
 }
 
-func (o ListenerCertificateArrayOutput) ToListenerCertificateArrayOutputWithContext(ctx context.Context) ListenerCertificateArrayOutput {
+func (o ListenerCertificatesPtrOutput) ToListenerCertificatesPtrOutputWithContext(ctx context.Context) ListenerCertificatesPtrOutput {
 	return o
 }
 
-func (o ListenerCertificateArrayOutput) Index(i pulumi.IntInput) ListenerCertificateOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ListenerCertificate {
-		return vs[0].([]ListenerCertificate)[vs[1].(int)]
-	}).(ListenerCertificateOutput)
+func (o ListenerCertificatesPtrOutput) Elem() ListenerCertificatesOutput {
+	return o.ApplyT(func(v *ListenerCertificates) ListenerCertificates {
+		if v != nil {
+			return *v
+		}
+		var ret ListenerCertificates
+		return ret
+	}).(ListenerCertificatesOutput)
+}
+
+// The ID of the certificate. Currently, only server certificates are supported.
+func (o ListenerCertificatesPtrOutput) CertificateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerCertificates) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CertificateId
+	}).(pulumi.StringPtrOutput)
 }
 
 type ListenerDefaultAction struct {
@@ -15939,8 +15979,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerAclConfigAclRelationArrayInput)(nil)).Elem(), ListenerAclConfigAclRelationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCaCertificateInput)(nil)).Elem(), ListenerCaCertificateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCaCertificateArrayInput)(nil)).Elem(), ListenerCaCertificateArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCertificateInput)(nil)).Elem(), ListenerCertificateArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCertificateArrayInput)(nil)).Elem(), ListenerCertificateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCertificatesInput)(nil)).Elem(), ListenerCertificatesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerCertificatesPtrInput)(nil)).Elem(), ListenerCertificatesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionInput)(nil)).Elem(), ListenerDefaultActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionArrayInput)(nil)).Elem(), ListenerDefaultActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionForwardGroupConfigInput)(nil)).Elem(), ListenerDefaultActionForwardGroupConfigArgs{})
@@ -16155,8 +16195,8 @@ func init() {
 	pulumi.RegisterOutputType(ListenerAclConfigAclRelationArrayOutput{})
 	pulumi.RegisterOutputType(ListenerCaCertificateOutput{})
 	pulumi.RegisterOutputType(ListenerCaCertificateArrayOutput{})
-	pulumi.RegisterOutputType(ListenerCertificateOutput{})
-	pulumi.RegisterOutputType(ListenerCertificateArrayOutput{})
+	pulumi.RegisterOutputType(ListenerCertificatesOutput{})
+	pulumi.RegisterOutputType(ListenerCertificatesPtrOutput{})
 	pulumi.RegisterOutputType(ListenerDefaultActionOutput{})
 	pulumi.RegisterOutputType(ListenerDefaultActionArrayOutput{})
 	pulumi.RegisterOutputType(ListenerDefaultActionForwardGroupConfigOutput{})

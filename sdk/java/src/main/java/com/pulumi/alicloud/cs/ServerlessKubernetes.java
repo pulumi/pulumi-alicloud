@@ -498,15 +498,15 @@ public class ServerlessKubernetes extends com.pulumi.resources.CustomResource {
      * Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    @Export(name="rrsaMetadatas", refs={List.class,ServerlessKubernetesRrsaMetadata.class}, tree="[0,1]")
-    private Output<List<ServerlessKubernetesRrsaMetadata>> rrsaMetadatas;
+    @Export(name="rrsaMetadata", refs={ServerlessKubernetesRrsaMetadata.class}, tree="[0]")
+    private Output<ServerlessKubernetesRrsaMetadata> rrsaMetadata;
 
     /**
      * @return Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public Output<List<ServerlessKubernetesRrsaMetadata>> rrsaMetadatas() {
-        return this.rrsaMetadatas;
+    public Output<ServerlessKubernetesRrsaMetadata> rrsaMetadata() {
+        return this.rrsaMetadata;
     }
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.

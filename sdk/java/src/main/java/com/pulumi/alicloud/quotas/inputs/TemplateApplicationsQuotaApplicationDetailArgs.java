@@ -9,7 +9,6 @@ import com.pulumi.core.annotations.Import;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -133,15 +132,15 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
      * Quota calculation period. See `period` below.
      * 
      */
-    @Import(name="periods")
-    private @Nullable Output<List<TemplateApplicationsQuotaApplicationDetailPeriodArgs>> periods;
+    @Import(name="period")
+    private @Nullable Output<TemplateApplicationsQuotaApplicationDetailPeriodArgs> period;
 
     /**
      * @return Quota calculation period. See `period` below.
      * 
      */
-    public Optional<Output<List<TemplateApplicationsQuotaApplicationDetailPeriodArgs>>> periods() {
-        return Optional.ofNullable(this.periods);
+    public Optional<Output<TemplateApplicationsQuotaApplicationDetailPeriodArgs>> period() {
+        return Optional.ofNullable(this.period);
     }
 
     /**
@@ -256,7 +255,7 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         this.dimensions = $.dimensions;
         this.envLanguage = $.envLanguage;
         this.noticeType = $.noticeType;
-        this.periods = $.periods;
+        this.period = $.period;
         this.quotaArn = $.quotaArn;
         this.quotaDescription = $.quotaDescription;
         this.quotaName = $.quotaName;
@@ -435,34 +434,24 @@ public final class TemplateApplicationsQuotaApplicationDetailArgs extends com.pu
         }
 
         /**
-         * @param periods Quota calculation period. See `period` below.
+         * @param period Quota calculation period. See `period` below.
          * 
          * @return builder
          * 
          */
-        public Builder periods(@Nullable Output<List<TemplateApplicationsQuotaApplicationDetailPeriodArgs>> periods) {
-            $.periods = periods;
+        public Builder period(@Nullable Output<TemplateApplicationsQuotaApplicationDetailPeriodArgs> period) {
+            $.period = period;
             return this;
         }
 
         /**
-         * @param periods Quota calculation period. See `period` below.
+         * @param period Quota calculation period. See `period` below.
          * 
          * @return builder
          * 
          */
-        public Builder periods(List<TemplateApplicationsQuotaApplicationDetailPeriodArgs> periods) {
-            return periods(Output.of(periods));
-        }
-
-        /**
-         * @param periods Quota calculation period. See `period` below.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder periods(TemplateApplicationsQuotaApplicationDetailPeriodArgs... periods) {
-            return periods(List.of(periods));
+        public Builder period(TemplateApplicationsQuotaApplicationDetailPeriodArgs period) {
+            return period(Output.of(period));
         }
 
         /**

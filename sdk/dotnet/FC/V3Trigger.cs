@@ -177,8 +177,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// (Available since v1.234.0) HTTP trigger information
         /// </summary>
-        [Output("httpTriggers")]
-        public Output<ImmutableArray<Outputs.V3TriggerHttpTrigger>> HttpTriggers { get; private set; } = null!;
+        [Output("httpTrigger")]
+        public Output<Outputs.V3TriggerHttpTrigger> HttpTrigger { get; private set; } = null!;
 
         /// <summary>
         /// The role required by the event source (such as OSS) to call the function.
@@ -360,17 +360,11 @@ namespace Pulumi.AliCloud.FC
         [Input("functionName")]
         public Input<string>? FunctionName { get; set; }
 
-        [Input("httpTriggers")]
-        private InputList<Inputs.V3TriggerHttpTriggerGetArgs>? _httpTriggers;
-
         /// <summary>
         /// (Available since v1.234.0) HTTP trigger information
         /// </summary>
-        public InputList<Inputs.V3TriggerHttpTriggerGetArgs> HttpTriggers
-        {
-            get => _httpTriggers ?? (_httpTriggers = new InputList<Inputs.V3TriggerHttpTriggerGetArgs>());
-            set => _httpTriggers = value;
-        }
+        [Input("httpTrigger")]
+        public Input<Inputs.V3TriggerHttpTriggerGetArgs>? HttpTrigger { get; set; }
 
         /// <summary>
         /// The role required by the event source (such as OSS) to call the function.

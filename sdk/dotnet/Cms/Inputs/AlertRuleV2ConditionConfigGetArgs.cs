@@ -48,11 +48,17 @@ namespace Pulumi.AliCloud.Cms.Inputs
             set => _compareLists = value;
         }
 
+        [Input("compositeEscalations")]
+        private InputList<Inputs.AlertRuleV2ConditionConfigCompositeEscalationGetArgs>? _compositeEscalations;
+
         /// <summary>
         /// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "COMPOSITE"`. If this is the only configured escalation block and `EscalationType` is omitted, `COMPOSITE` is inferred. See `CompositeEscalation` below.
         /// </summary>
-        [Input("compositeEscalation")]
-        public Input<Inputs.AlertRuleV2ConditionConfigCompositeEscalationGetArgs>? CompositeEscalation { get; set; }
+        public InputList<Inputs.AlertRuleV2ConditionConfigCompositeEscalationGetArgs> CompositeEscalations
+        {
+            get => _compositeEscalations ?? (_compositeEscalations = new InputList<Inputs.AlertRuleV2ConditionConfigCompositeEscalationGetArgs>());
+            set => _compositeEscalations = value;
+        }
 
         /// <summary>
         /// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `CountCondition` instead.
@@ -204,11 +210,17 @@ namespace Pulumi.AliCloud.Cms.Inputs
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
+        [Input("simpleEscalations")]
+        private InputList<Inputs.AlertRuleV2ConditionConfigSimpleEscalationGetArgs>? _simpleEscalations;
+
         /// <summary>
         /// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "SIMPLE"`. If this is the only configured escalation block and `EscalationType` is omitted, `SIMPLE` is inferred. See `SimpleEscalation` below.
         /// </summary>
-        [Input("simpleEscalation")]
-        public Input<Inputs.AlertRuleV2ConditionConfigSimpleEscalationGetArgs>? SimpleEscalation { get; set; }
+        public InputList<Inputs.AlertRuleV2ConditionConfigSimpleEscalationGetArgs> SimpleEscalations
+        {
+            get => _simpleEscalations ?? (_simpleEscalations = new InputList<Inputs.AlertRuleV2ConditionConfigSimpleEscalationGetArgs>());
+            set => _simpleEscalations = value;
+        }
 
         /// <summary>
         /// Threshold.

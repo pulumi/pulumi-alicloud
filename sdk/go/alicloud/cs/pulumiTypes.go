@@ -4554,29 +4554,45 @@ func (i ManagedKubernetesRrsaMetadataArgs) ToManagedKubernetesRrsaMetadataOutput
 	return pulumi.ToOutputWithContext(ctx, i).(ManagedKubernetesRrsaMetadataOutput)
 }
 
-// ManagedKubernetesRrsaMetadataArrayInput is an input type that accepts ManagedKubernetesRrsaMetadataArray and ManagedKubernetesRrsaMetadataArrayOutput values.
-// You can construct a concrete instance of `ManagedKubernetesRrsaMetadataArrayInput` via:
+func (i ManagedKubernetesRrsaMetadataArgs) ToManagedKubernetesRrsaMetadataPtrOutput() ManagedKubernetesRrsaMetadataPtrOutput {
+	return i.ToManagedKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i ManagedKubernetesRrsaMetadataArgs) ToManagedKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedKubernetesRrsaMetadataOutput).ToManagedKubernetesRrsaMetadataPtrOutputWithContext(ctx)
+}
+
+// ManagedKubernetesRrsaMetadataPtrInput is an input type that accepts ManagedKubernetesRrsaMetadataArgs, ManagedKubernetesRrsaMetadataPtr and ManagedKubernetesRrsaMetadataPtrOutput values.
+// You can construct a concrete instance of `ManagedKubernetesRrsaMetadataPtrInput` via:
 //
-//	ManagedKubernetesRrsaMetadataArray{ ManagedKubernetesRrsaMetadataArgs{...} }
-type ManagedKubernetesRrsaMetadataArrayInput interface {
+//	        ManagedKubernetesRrsaMetadataArgs{...}
+//
+//	or:
+//
+//	        nil
+type ManagedKubernetesRrsaMetadataPtrInput interface {
 	pulumi.Input
 
-	ToManagedKubernetesRrsaMetadataArrayOutput() ManagedKubernetesRrsaMetadataArrayOutput
-	ToManagedKubernetesRrsaMetadataArrayOutputWithContext(context.Context) ManagedKubernetesRrsaMetadataArrayOutput
+	ToManagedKubernetesRrsaMetadataPtrOutput() ManagedKubernetesRrsaMetadataPtrOutput
+	ToManagedKubernetesRrsaMetadataPtrOutputWithContext(context.Context) ManagedKubernetesRrsaMetadataPtrOutput
 }
 
-type ManagedKubernetesRrsaMetadataArray []ManagedKubernetesRrsaMetadataInput
+type managedKubernetesRrsaMetadataPtrType ManagedKubernetesRrsaMetadataArgs
 
-func (ManagedKubernetesRrsaMetadataArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ManagedKubernetesRrsaMetadata)(nil)).Elem()
+func ManagedKubernetesRrsaMetadataPtr(v *ManagedKubernetesRrsaMetadataArgs) ManagedKubernetesRrsaMetadataPtrInput {
+	return (*managedKubernetesRrsaMetadataPtrType)(v)
 }
 
-func (i ManagedKubernetesRrsaMetadataArray) ToManagedKubernetesRrsaMetadataArrayOutput() ManagedKubernetesRrsaMetadataArrayOutput {
-	return i.ToManagedKubernetesRrsaMetadataArrayOutputWithContext(context.Background())
+func (*managedKubernetesRrsaMetadataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedKubernetesRrsaMetadata)(nil)).Elem()
 }
 
-func (i ManagedKubernetesRrsaMetadataArray) ToManagedKubernetesRrsaMetadataArrayOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ManagedKubernetesRrsaMetadataArrayOutput)
+func (i *managedKubernetesRrsaMetadataPtrType) ToManagedKubernetesRrsaMetadataPtrOutput() ManagedKubernetesRrsaMetadataPtrOutput {
+	return i.ToManagedKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i *managedKubernetesRrsaMetadataPtrType) ToManagedKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedKubernetesRrsaMetadataPtrOutput)
 }
 
 type ManagedKubernetesRrsaMetadataOutput struct{ *pulumi.OutputState }
@@ -4591,6 +4607,16 @@ func (o ManagedKubernetesRrsaMetadataOutput) ToManagedKubernetesRrsaMetadataOutp
 
 func (o ManagedKubernetesRrsaMetadataOutput) ToManagedKubernetesRrsaMetadataOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataOutput {
 	return o
+}
+
+func (o ManagedKubernetesRrsaMetadataOutput) ToManagedKubernetesRrsaMetadataPtrOutput() ManagedKubernetesRrsaMetadataPtrOutput {
+	return o.ToManagedKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (o ManagedKubernetesRrsaMetadataOutput) ToManagedKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ManagedKubernetesRrsaMetadata) *ManagedKubernetesRrsaMetadata {
+		return &v
+	}).(ManagedKubernetesRrsaMetadataPtrOutput)
 }
 
 // (Bool) Whether the RRSA feature has been enabled.
@@ -4613,24 +4639,68 @@ func (o ManagedKubernetesRrsaMetadataOutput) RrsaOidcIssuerUrl() pulumi.StringPt
 	return o.ApplyT(func(v ManagedKubernetesRrsaMetadata) *string { return v.RrsaOidcIssuerUrl }).(pulumi.StringPtrOutput)
 }
 
-type ManagedKubernetesRrsaMetadataArrayOutput struct{ *pulumi.OutputState }
+type ManagedKubernetesRrsaMetadataPtrOutput struct{ *pulumi.OutputState }
 
-func (ManagedKubernetesRrsaMetadataArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ManagedKubernetesRrsaMetadata)(nil)).Elem()
+func (ManagedKubernetesRrsaMetadataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedKubernetesRrsaMetadata)(nil)).Elem()
 }
 
-func (o ManagedKubernetesRrsaMetadataArrayOutput) ToManagedKubernetesRrsaMetadataArrayOutput() ManagedKubernetesRrsaMetadataArrayOutput {
+func (o ManagedKubernetesRrsaMetadataPtrOutput) ToManagedKubernetesRrsaMetadataPtrOutput() ManagedKubernetesRrsaMetadataPtrOutput {
 	return o
 }
 
-func (o ManagedKubernetesRrsaMetadataArrayOutput) ToManagedKubernetesRrsaMetadataArrayOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataArrayOutput {
+func (o ManagedKubernetesRrsaMetadataPtrOutput) ToManagedKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ManagedKubernetesRrsaMetadataPtrOutput {
 	return o
 }
 
-func (o ManagedKubernetesRrsaMetadataArrayOutput) Index(i pulumi.IntInput) ManagedKubernetesRrsaMetadataOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ManagedKubernetesRrsaMetadata {
-		return vs[0].([]ManagedKubernetesRrsaMetadata)[vs[1].(int)]
+func (o ManagedKubernetesRrsaMetadataPtrOutput) Elem() ManagedKubernetesRrsaMetadataOutput {
+	return o.ApplyT(func(v *ManagedKubernetesRrsaMetadata) ManagedKubernetesRrsaMetadata {
+		if v != nil {
+			return *v
+		}
+		var ret ManagedKubernetesRrsaMetadata
+		return ret
 	}).(ManagedKubernetesRrsaMetadataOutput)
+}
+
+// (Bool) Whether the RRSA feature has been enabled.
+func (o ManagedKubernetesRrsaMetadataPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ManagedKubernetesRrsaMetadata) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// (String) The arn of OIDC provider that was registered in RAM.
+func (o ManagedKubernetesRrsaMetadataPtrOutput) RamOidcProviderArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RamOidcProviderArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The name of OIDC Provider that was registered in RAM.
+func (o ManagedKubernetesRrsaMetadataPtrOutput) RamOidcProviderName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RamOidcProviderName
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The issuer URL of RRSA OIDC Token.
+func (o ManagedKubernetesRrsaMetadataPtrOutput) RrsaOidcIssuerUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RrsaOidcIssuerUrl
+	}).(pulumi.StringPtrOutput)
 }
 
 type ManagedKubernetesUpgradePolicy struct {
@@ -9992,29 +10062,45 @@ func (i ServerlessKubernetesRrsaMetadataArgs) ToServerlessKubernetesRrsaMetadata
 	return pulumi.ToOutputWithContext(ctx, i).(ServerlessKubernetesRrsaMetadataOutput)
 }
 
-// ServerlessKubernetesRrsaMetadataArrayInput is an input type that accepts ServerlessKubernetesRrsaMetadataArray and ServerlessKubernetesRrsaMetadataArrayOutput values.
-// You can construct a concrete instance of `ServerlessKubernetesRrsaMetadataArrayInput` via:
+func (i ServerlessKubernetesRrsaMetadataArgs) ToServerlessKubernetesRrsaMetadataPtrOutput() ServerlessKubernetesRrsaMetadataPtrOutput {
+	return i.ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i ServerlessKubernetesRrsaMetadataArgs) ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerlessKubernetesRrsaMetadataOutput).ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(ctx)
+}
+
+// ServerlessKubernetesRrsaMetadataPtrInput is an input type that accepts ServerlessKubernetesRrsaMetadataArgs, ServerlessKubernetesRrsaMetadataPtr and ServerlessKubernetesRrsaMetadataPtrOutput values.
+// You can construct a concrete instance of `ServerlessKubernetesRrsaMetadataPtrInput` via:
 //
-//	ServerlessKubernetesRrsaMetadataArray{ ServerlessKubernetesRrsaMetadataArgs{...} }
-type ServerlessKubernetesRrsaMetadataArrayInput interface {
+//	        ServerlessKubernetesRrsaMetadataArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServerlessKubernetesRrsaMetadataPtrInput interface {
 	pulumi.Input
 
-	ToServerlessKubernetesRrsaMetadataArrayOutput() ServerlessKubernetesRrsaMetadataArrayOutput
-	ToServerlessKubernetesRrsaMetadataArrayOutputWithContext(context.Context) ServerlessKubernetesRrsaMetadataArrayOutput
+	ToServerlessKubernetesRrsaMetadataPtrOutput() ServerlessKubernetesRrsaMetadataPtrOutput
+	ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(context.Context) ServerlessKubernetesRrsaMetadataPtrOutput
 }
 
-type ServerlessKubernetesRrsaMetadataArray []ServerlessKubernetesRrsaMetadataInput
+type serverlessKubernetesRrsaMetadataPtrType ServerlessKubernetesRrsaMetadataArgs
 
-func (ServerlessKubernetesRrsaMetadataArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ServerlessKubernetesRrsaMetadata)(nil)).Elem()
+func ServerlessKubernetesRrsaMetadataPtr(v *ServerlessKubernetesRrsaMetadataArgs) ServerlessKubernetesRrsaMetadataPtrInput {
+	return (*serverlessKubernetesRrsaMetadataPtrType)(v)
 }
 
-func (i ServerlessKubernetesRrsaMetadataArray) ToServerlessKubernetesRrsaMetadataArrayOutput() ServerlessKubernetesRrsaMetadataArrayOutput {
-	return i.ToServerlessKubernetesRrsaMetadataArrayOutputWithContext(context.Background())
+func (*serverlessKubernetesRrsaMetadataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerlessKubernetesRrsaMetadata)(nil)).Elem()
 }
 
-func (i ServerlessKubernetesRrsaMetadataArray) ToServerlessKubernetesRrsaMetadataArrayOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ServerlessKubernetesRrsaMetadataArrayOutput)
+func (i *serverlessKubernetesRrsaMetadataPtrType) ToServerlessKubernetesRrsaMetadataPtrOutput() ServerlessKubernetesRrsaMetadataPtrOutput {
+	return i.ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i *serverlessKubernetesRrsaMetadataPtrType) ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServerlessKubernetesRrsaMetadataPtrOutput)
 }
 
 type ServerlessKubernetesRrsaMetadataOutput struct{ *pulumi.OutputState }
@@ -10029,6 +10115,16 @@ func (o ServerlessKubernetesRrsaMetadataOutput) ToServerlessKubernetesRrsaMetada
 
 func (o ServerlessKubernetesRrsaMetadataOutput) ToServerlessKubernetesRrsaMetadataOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataOutput {
 	return o
+}
+
+func (o ServerlessKubernetesRrsaMetadataOutput) ToServerlessKubernetesRrsaMetadataPtrOutput() ServerlessKubernetesRrsaMetadataPtrOutput {
+	return o.ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(context.Background())
+}
+
+func (o ServerlessKubernetesRrsaMetadataOutput) ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServerlessKubernetesRrsaMetadata) *ServerlessKubernetesRrsaMetadata {
+		return &v
+	}).(ServerlessKubernetesRrsaMetadataPtrOutput)
 }
 
 // (Bool) Whether the RRSA feature has been enabled.
@@ -10051,24 +10147,68 @@ func (o ServerlessKubernetesRrsaMetadataOutput) RrsaOidcIssuerUrl() pulumi.Strin
 	return o.ApplyT(func(v ServerlessKubernetesRrsaMetadata) *string { return v.RrsaOidcIssuerUrl }).(pulumi.StringPtrOutput)
 }
 
-type ServerlessKubernetesRrsaMetadataArrayOutput struct{ *pulumi.OutputState }
+type ServerlessKubernetesRrsaMetadataPtrOutput struct{ *pulumi.OutputState }
 
-func (ServerlessKubernetesRrsaMetadataArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ServerlessKubernetesRrsaMetadata)(nil)).Elem()
+func (ServerlessKubernetesRrsaMetadataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServerlessKubernetesRrsaMetadata)(nil)).Elem()
 }
 
-func (o ServerlessKubernetesRrsaMetadataArrayOutput) ToServerlessKubernetesRrsaMetadataArrayOutput() ServerlessKubernetesRrsaMetadataArrayOutput {
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) ToServerlessKubernetesRrsaMetadataPtrOutput() ServerlessKubernetesRrsaMetadataPtrOutput {
 	return o
 }
 
-func (o ServerlessKubernetesRrsaMetadataArrayOutput) ToServerlessKubernetesRrsaMetadataArrayOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataArrayOutput {
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) ToServerlessKubernetesRrsaMetadataPtrOutputWithContext(ctx context.Context) ServerlessKubernetesRrsaMetadataPtrOutput {
 	return o
 }
 
-func (o ServerlessKubernetesRrsaMetadataArrayOutput) Index(i pulumi.IntInput) ServerlessKubernetesRrsaMetadataOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServerlessKubernetesRrsaMetadata {
-		return vs[0].([]ServerlessKubernetesRrsaMetadata)[vs[1].(int)]
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) Elem() ServerlessKubernetesRrsaMetadataOutput {
+	return o.ApplyT(func(v *ServerlessKubernetesRrsaMetadata) ServerlessKubernetesRrsaMetadata {
+		if v != nil {
+			return *v
+		}
+		var ret ServerlessKubernetesRrsaMetadata
+		return ret
 	}).(ServerlessKubernetesRrsaMetadataOutput)
+}
+
+// (Bool) Whether the RRSA feature has been enabled.
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ServerlessKubernetesRrsaMetadata) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// (String) The arn of OIDC provider that was registered in RAM.
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) RamOidcProviderArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RamOidcProviderArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The name of OIDC Provider that was registered in RAM.
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) RamOidcProviderName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RamOidcProviderName
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The issuer URL of RRSA OIDC Token.
+func (o ServerlessKubernetesRrsaMetadataPtrOutput) RrsaOidcIssuerUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServerlessKubernetesRrsaMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RrsaOidcIssuerUrl
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetAutoRepairPoliciesPolicy struct {
@@ -10348,7 +10488,7 @@ func (o GetClusterCredentialCertificateAuthorityArrayOutput) Index(i pulumi.IntI
 
 type GetClustersCluster struct {
 	// Intelligent managed mode configuration.
-	AutoModes []GetClustersClusterAutoMode `pulumi:"autoModes"`
+	AutoMode GetClustersClusterAutoMode `pulumi:"autoMode"`
 	// (String) The local domain name of the cluster.
 	ClusterDomain string `pulumi:"clusterDomain"`
 	// The cluster ID.
@@ -10380,11 +10520,11 @@ type GetClustersCluster struct {
 	// (String) The IP protocol stack of the cluster.
 	IpStack string `pulumi:"ipStack"`
 	// Cluster maintenance window.
-	MaintenanceWindows []GetClustersClusterMaintenanceWindow `pulumi:"maintenanceWindows"`
+	MaintenanceWindow GetClustersClusterMaintenanceWindow `pulumi:"maintenanceWindow"`
 	// (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
 	NodeCidrMask string `pulumi:"nodeCidrMask"`
 	// The automatic operations and maintenance policy for the cluster.
-	OperationPolicies []GetClustersClusterOperationPolicy `pulumi:"operationPolicies"`
+	OperationPolicy GetClustersClusterOperationPolicy `pulumi:"operationPolicy"`
 	// (String) The CIDR block for the pod network.
 	PodCidr string `pulumi:"podCidr"`
 	// The subtype of the clusters to query. Valid values:
@@ -10428,7 +10568,7 @@ type GetClustersClusterInput interface {
 
 type GetClustersClusterArgs struct {
 	// Intelligent managed mode configuration.
-	AutoModes GetClustersClusterAutoModeArrayInput `pulumi:"autoModes"`
+	AutoMode GetClustersClusterAutoModeInput `pulumi:"autoMode"`
 	// (String) The local domain name of the cluster.
 	ClusterDomain pulumi.StringInput `pulumi:"clusterDomain"`
 	// The cluster ID.
@@ -10460,11 +10600,11 @@ type GetClustersClusterArgs struct {
 	// (String) The IP protocol stack of the cluster.
 	IpStack pulumi.StringInput `pulumi:"ipStack"`
 	// Cluster maintenance window.
-	MaintenanceWindows GetClustersClusterMaintenanceWindowArrayInput `pulumi:"maintenanceWindows"`
+	MaintenanceWindow GetClustersClusterMaintenanceWindowInput `pulumi:"maintenanceWindow"`
 	// (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
 	NodeCidrMask pulumi.StringInput `pulumi:"nodeCidrMask"`
 	// The automatic operations and maintenance policy for the cluster.
-	OperationPolicies GetClustersClusterOperationPolicyArrayInput `pulumi:"operationPolicies"`
+	OperationPolicy GetClustersClusterOperationPolicyInput `pulumi:"operationPolicy"`
 	// (String) The CIDR block for the pod network.
 	PodCidr pulumi.StringInput `pulumi:"podCidr"`
 	// The subtype of the clusters to query. Valid values:
@@ -10547,8 +10687,8 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 }
 
 // Intelligent managed mode configuration.
-func (o GetClustersClusterOutput) AutoModes() GetClustersClusterAutoModeArrayOutput {
-	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterAutoMode { return v.AutoModes }).(GetClustersClusterAutoModeArrayOutput)
+func (o GetClustersClusterOutput) AutoMode() GetClustersClusterAutoModeOutput {
+	return o.ApplyT(func(v GetClustersCluster) GetClustersClusterAutoMode { return v.AutoMode }).(GetClustersClusterAutoModeOutput)
 }
 
 // (String) The local domain name of the cluster.
@@ -10612,8 +10752,8 @@ func (o GetClustersClusterOutput) IpStack() pulumi.StringOutput {
 }
 
 // Cluster maintenance window.
-func (o GetClustersClusterOutput) MaintenanceWindows() GetClustersClusterMaintenanceWindowArrayOutput {
-	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterMaintenanceWindow { return v.MaintenanceWindows }).(GetClustersClusterMaintenanceWindowArrayOutput)
+func (o GetClustersClusterOutput) MaintenanceWindow() GetClustersClusterMaintenanceWindowOutput {
+	return o.ApplyT(func(v GetClustersCluster) GetClustersClusterMaintenanceWindow { return v.MaintenanceWindow }).(GetClustersClusterMaintenanceWindowOutput)
 }
 
 // (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
@@ -10622,8 +10762,8 @@ func (o GetClustersClusterOutput) NodeCidrMask() pulumi.StringOutput {
 }
 
 // The automatic operations and maintenance policy for the cluster.
-func (o GetClustersClusterOutput) OperationPolicies() GetClustersClusterOperationPolicyArrayOutput {
-	return o.ApplyT(func(v GetClustersCluster) []GetClustersClusterOperationPolicy { return v.OperationPolicies }).(GetClustersClusterOperationPolicyArrayOutput)
+func (o GetClustersClusterOutput) OperationPolicy() GetClustersClusterOperationPolicyOutput {
+	return o.ApplyT(func(v GetClustersCluster) GetClustersClusterOperationPolicy { return v.OperationPolicy }).(GetClustersClusterOperationPolicyOutput)
 }
 
 // (String) The CIDR block for the pod network.
@@ -10743,31 +10883,6 @@ func (i GetClustersClusterAutoModeArgs) ToGetClustersClusterAutoModeOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterAutoModeOutput)
 }
 
-// GetClustersClusterAutoModeArrayInput is an input type that accepts GetClustersClusterAutoModeArray and GetClustersClusterAutoModeArrayOutput values.
-// You can construct a concrete instance of `GetClustersClusterAutoModeArrayInput` via:
-//
-//	GetClustersClusterAutoModeArray{ GetClustersClusterAutoModeArgs{...} }
-type GetClustersClusterAutoModeArrayInput interface {
-	pulumi.Input
-
-	ToGetClustersClusterAutoModeArrayOutput() GetClustersClusterAutoModeArrayOutput
-	ToGetClustersClusterAutoModeArrayOutputWithContext(context.Context) GetClustersClusterAutoModeArrayOutput
-}
-
-type GetClustersClusterAutoModeArray []GetClustersClusterAutoModeInput
-
-func (GetClustersClusterAutoModeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterAutoMode)(nil)).Elem()
-}
-
-func (i GetClustersClusterAutoModeArray) ToGetClustersClusterAutoModeArrayOutput() GetClustersClusterAutoModeArrayOutput {
-	return i.ToGetClustersClusterAutoModeArrayOutputWithContext(context.Background())
-}
-
-func (i GetClustersClusterAutoModeArray) ToGetClustersClusterAutoModeArrayOutputWithContext(ctx context.Context) GetClustersClusterAutoModeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterAutoModeArrayOutput)
-}
-
 type GetClustersClusterAutoModeOutput struct{ *pulumi.OutputState }
 
 func (GetClustersClusterAutoModeOutput) ElementType() reflect.Type {
@@ -10785,26 +10900,6 @@ func (o GetClustersClusterAutoModeOutput) ToGetClustersClusterAutoModeOutputWith
 // (Bool) Whether to enable cluster automatic upgrade.
 func (o GetClustersClusterAutoModeOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersClusterAutoMode) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetClustersClusterAutoModeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClustersClusterAutoModeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterAutoMode)(nil)).Elem()
-}
-
-func (o GetClustersClusterAutoModeArrayOutput) ToGetClustersClusterAutoModeArrayOutput() GetClustersClusterAutoModeArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterAutoModeArrayOutput) ToGetClustersClusterAutoModeArrayOutputWithContext(ctx context.Context) GetClustersClusterAutoModeArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterAutoModeArrayOutput) Index(i pulumi.IntInput) GetClustersClusterAutoModeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterAutoMode {
-		return vs[0].([]GetClustersClusterAutoMode)[vs[1].(int)]
-	}).(GetClustersClusterAutoModeOutput)
 }
 
 type GetClustersClusterConnection struct {
@@ -10980,31 +11075,6 @@ func (i GetClustersClusterMaintenanceWindowArgs) ToGetClustersClusterMaintenance
 	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterMaintenanceWindowOutput)
 }
 
-// GetClustersClusterMaintenanceWindowArrayInput is an input type that accepts GetClustersClusterMaintenanceWindowArray and GetClustersClusterMaintenanceWindowArrayOutput values.
-// You can construct a concrete instance of `GetClustersClusterMaintenanceWindowArrayInput` via:
-//
-//	GetClustersClusterMaintenanceWindowArray{ GetClustersClusterMaintenanceWindowArgs{...} }
-type GetClustersClusterMaintenanceWindowArrayInput interface {
-	pulumi.Input
-
-	ToGetClustersClusterMaintenanceWindowArrayOutput() GetClustersClusterMaintenanceWindowArrayOutput
-	ToGetClustersClusterMaintenanceWindowArrayOutputWithContext(context.Context) GetClustersClusterMaintenanceWindowArrayOutput
-}
-
-type GetClustersClusterMaintenanceWindowArray []GetClustersClusterMaintenanceWindowInput
-
-func (GetClustersClusterMaintenanceWindowArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (i GetClustersClusterMaintenanceWindowArray) ToGetClustersClusterMaintenanceWindowArrayOutput() GetClustersClusterMaintenanceWindowArrayOutput {
-	return i.ToGetClustersClusterMaintenanceWindowArrayOutputWithContext(context.Background())
-}
-
-func (i GetClustersClusterMaintenanceWindowArray) ToGetClustersClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetClustersClusterMaintenanceWindowArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterMaintenanceWindowArrayOutput)
-}
-
 type GetClustersClusterMaintenanceWindowOutput struct{ *pulumi.OutputState }
 
 func (GetClustersClusterMaintenanceWindowOutput) ElementType() reflect.Type {
@@ -11044,29 +11114,9 @@ func (o GetClustersClusterMaintenanceWindowOutput) WeeklyPeriod() pulumi.StringO
 	return o.ApplyT(func(v GetClustersClusterMaintenanceWindow) string { return v.WeeklyPeriod }).(pulumi.StringOutput)
 }
 
-type GetClustersClusterMaintenanceWindowArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClustersClusterMaintenanceWindowArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (o GetClustersClusterMaintenanceWindowArrayOutput) ToGetClustersClusterMaintenanceWindowArrayOutput() GetClustersClusterMaintenanceWindowArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterMaintenanceWindowArrayOutput) ToGetClustersClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetClustersClusterMaintenanceWindowArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterMaintenanceWindowArrayOutput) Index(i pulumi.IntInput) GetClustersClusterMaintenanceWindowOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterMaintenanceWindow {
-		return vs[0].([]GetClustersClusterMaintenanceWindow)[vs[1].(int)]
-	}).(GetClustersClusterMaintenanceWindowOutput)
-}
-
 type GetClustersClusterOperationPolicy struct {
 	// Cluster automatic upgrade.
-	ClusterAutoUpgrades []GetClustersClusterOperationPolicyClusterAutoUpgrade `pulumi:"clusterAutoUpgrades"`
+	ClusterAutoUpgrade GetClustersClusterOperationPolicyClusterAutoUpgrade `pulumi:"clusterAutoUpgrade"`
 }
 
 // GetClustersClusterOperationPolicyInput is an input type that accepts GetClustersClusterOperationPolicyArgs and GetClustersClusterOperationPolicyOutput values.
@@ -11082,7 +11132,7 @@ type GetClustersClusterOperationPolicyInput interface {
 
 type GetClustersClusterOperationPolicyArgs struct {
 	// Cluster automatic upgrade.
-	ClusterAutoUpgrades GetClustersClusterOperationPolicyClusterAutoUpgradeArrayInput `pulumi:"clusterAutoUpgrades"`
+	ClusterAutoUpgrade GetClustersClusterOperationPolicyClusterAutoUpgradeInput `pulumi:"clusterAutoUpgrade"`
 }
 
 func (GetClustersClusterOperationPolicyArgs) ElementType() reflect.Type {
@@ -11095,31 +11145,6 @@ func (i GetClustersClusterOperationPolicyArgs) ToGetClustersClusterOperationPoli
 
 func (i GetClustersClusterOperationPolicyArgs) ToGetClustersClusterOperationPolicyOutputWithContext(ctx context.Context) GetClustersClusterOperationPolicyOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOperationPolicyOutput)
-}
-
-// GetClustersClusterOperationPolicyArrayInput is an input type that accepts GetClustersClusterOperationPolicyArray and GetClustersClusterOperationPolicyArrayOutput values.
-// You can construct a concrete instance of `GetClustersClusterOperationPolicyArrayInput` via:
-//
-//	GetClustersClusterOperationPolicyArray{ GetClustersClusterOperationPolicyArgs{...} }
-type GetClustersClusterOperationPolicyArrayInput interface {
-	pulumi.Input
-
-	ToGetClustersClusterOperationPolicyArrayOutput() GetClustersClusterOperationPolicyArrayOutput
-	ToGetClustersClusterOperationPolicyArrayOutputWithContext(context.Context) GetClustersClusterOperationPolicyArrayOutput
-}
-
-type GetClustersClusterOperationPolicyArray []GetClustersClusterOperationPolicyInput
-
-func (GetClustersClusterOperationPolicyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterOperationPolicy)(nil)).Elem()
-}
-
-func (i GetClustersClusterOperationPolicyArray) ToGetClustersClusterOperationPolicyArrayOutput() GetClustersClusterOperationPolicyArrayOutput {
-	return i.ToGetClustersClusterOperationPolicyArrayOutputWithContext(context.Background())
-}
-
-func (i GetClustersClusterOperationPolicyArray) ToGetClustersClusterOperationPolicyArrayOutputWithContext(ctx context.Context) GetClustersClusterOperationPolicyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOperationPolicyArrayOutput)
 }
 
 type GetClustersClusterOperationPolicyOutput struct{ *pulumi.OutputState }
@@ -11137,30 +11162,10 @@ func (o GetClustersClusterOperationPolicyOutput) ToGetClustersClusterOperationPo
 }
 
 // Cluster automatic upgrade.
-func (o GetClustersClusterOperationPolicyOutput) ClusterAutoUpgrades() GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput {
-	return o.ApplyT(func(v GetClustersClusterOperationPolicy) []GetClustersClusterOperationPolicyClusterAutoUpgrade {
-		return v.ClusterAutoUpgrades
-	}).(GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput)
-}
-
-type GetClustersClusterOperationPolicyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClustersClusterOperationPolicyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterOperationPolicy)(nil)).Elem()
-}
-
-func (o GetClustersClusterOperationPolicyArrayOutput) ToGetClustersClusterOperationPolicyArrayOutput() GetClustersClusterOperationPolicyArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterOperationPolicyArrayOutput) ToGetClustersClusterOperationPolicyArrayOutputWithContext(ctx context.Context) GetClustersClusterOperationPolicyArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterOperationPolicyArrayOutput) Index(i pulumi.IntInput) GetClustersClusterOperationPolicyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterOperationPolicy {
-		return vs[0].([]GetClustersClusterOperationPolicy)[vs[1].(int)]
-	}).(GetClustersClusterOperationPolicyOutput)
+func (o GetClustersClusterOperationPolicyOutput) ClusterAutoUpgrade() GetClustersClusterOperationPolicyClusterAutoUpgradeOutput {
+	return o.ApplyT(func(v GetClustersClusterOperationPolicy) GetClustersClusterOperationPolicyClusterAutoUpgrade {
+		return v.ClusterAutoUpgrade
+	}).(GetClustersClusterOperationPolicyClusterAutoUpgradeOutput)
 }
 
 type GetClustersClusterOperationPolicyClusterAutoUpgrade struct {
@@ -11200,31 +11205,6 @@ func (i GetClustersClusterOperationPolicyClusterAutoUpgradeArgs) ToGetClustersCl
 	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOperationPolicyClusterAutoUpgradeOutput)
 }
 
-// GetClustersClusterOperationPolicyClusterAutoUpgradeArrayInput is an input type that accepts GetClustersClusterOperationPolicyClusterAutoUpgradeArray and GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput values.
-// You can construct a concrete instance of `GetClustersClusterOperationPolicyClusterAutoUpgradeArrayInput` via:
-//
-//	GetClustersClusterOperationPolicyClusterAutoUpgradeArray{ GetClustersClusterOperationPolicyClusterAutoUpgradeArgs{...} }
-type GetClustersClusterOperationPolicyClusterAutoUpgradeArrayInput interface {
-	pulumi.Input
-
-	ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput() GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput
-	ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutputWithContext(context.Context) GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput
-}
-
-type GetClustersClusterOperationPolicyClusterAutoUpgradeArray []GetClustersClusterOperationPolicyClusterAutoUpgradeInput
-
-func (GetClustersClusterOperationPolicyClusterAutoUpgradeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterOperationPolicyClusterAutoUpgrade)(nil)).Elem()
-}
-
-func (i GetClustersClusterOperationPolicyClusterAutoUpgradeArray) ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput() GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput {
-	return i.ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutputWithContext(context.Background())
-}
-
-func (i GetClustersClusterOperationPolicyClusterAutoUpgradeArray) ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutputWithContext(ctx context.Context) GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput)
-}
-
 type GetClustersClusterOperationPolicyClusterAutoUpgradeOutput struct{ *pulumi.OutputState }
 
 func (GetClustersClusterOperationPolicyClusterAutoUpgradeOutput) ElementType() reflect.Type {
@@ -11247,26 +11227,6 @@ func (o GetClustersClusterOperationPolicyClusterAutoUpgradeOutput) Channel() pul
 // (Bool) Whether to enable cluster automatic upgrade.
 func (o GetClustersClusterOperationPolicyClusterAutoUpgradeOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClustersClusterOperationPolicyClusterAutoUpgrade) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetClustersClusterOperationPolicyClusterAutoUpgrade)(nil)).Elem()
-}
-
-func (o GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput) ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput() GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput) ToGetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutputWithContext(ctx context.Context) GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput {
-	return o
-}
-
-func (o GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput) Index(i pulumi.IntInput) GetClustersClusterOperationPolicyClusterAutoUpgradeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterOperationPolicyClusterAutoUpgrade {
-		return vs[0].([]GetClustersClusterOperationPolicyClusterAutoUpgrade)[vs[1].(int)]
-	}).(GetClustersClusterOperationPolicyClusterAutoUpgradeOutput)
 }
 
 type GetEdgeKubernetesClustersCluster struct {
@@ -12711,13 +12671,13 @@ type GetKubernetesNodePoolsNodepool struct {
 	// (String) The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
 	KeyName string `pulumi:"keyName"`
 	// Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
-	KubeletConfigurations []GetKubernetesNodePoolsNodepoolKubeletConfiguration `pulumi:"kubeletConfigurations"`
+	KubeletConfiguration GetKubernetesNodePoolsNodepoolKubeletConfiguration `pulumi:"kubeletConfiguration"`
 	// A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
 	Labels []GetKubernetesNodePoolsNodepoolLabel `pulumi:"labels"`
 	// (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
 	LoginAsNonRoot bool `pulumi:"loginAsNonRoot"`
 	// Managed node pool configuration.
-	Managements []GetKubernetesNodePoolsNodepoolManagement `pulumi:"managements"`
+	Management GetKubernetesNodePoolsNodepoolManagement `pulumi:"management"`
 	// (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
 	MultiAzPolicy string `pulumi:"multiAzPolicy"`
 	// (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
@@ -12741,7 +12701,7 @@ type GetKubernetesNodePoolsNodepool struct {
 	// (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
 	PreUserData string `pulumi:"preUserData"`
 	// Private node pool configuration.
-	PrivatePoolOptions []GetKubernetesNodePoolsNodepoolPrivatePoolOption `pulumi:"privatePoolOptions"`
+	PrivatePoolOptions GetKubernetesNodePoolsNodepoolPrivatePoolOptions `pulumi:"privatePoolOptions"`
 	// (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
 	RamRoleName string `pulumi:"ramRoleName"`
 	// (List) The list of RDS instances.
@@ -12753,7 +12713,7 @@ type GetKubernetesNodePoolsNodepool struct {
 	// (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
 	RuntimeVersion string `pulumi:"runtimeVersion"`
 	// Automatic scaling configuration.
-	ScalingConfigs []GetKubernetesNodePoolsNodepoolScalingConfig `pulumi:"scalingConfigs"`
+	ScalingConfig GetKubernetesNodePoolsNodepoolScalingConfig `pulumi:"scalingConfig"`
 	// (String) The ID of the scaling group.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
 	// (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
@@ -12799,7 +12759,7 @@ type GetKubernetesNodePoolsNodepool struct {
 	// A List of Kubernetes taints to assign to the nodes. Detailed below. More information in [Taints and Toleration](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 	Taints []GetKubernetesNodePoolsNodepoolTaint `pulumi:"taints"`
 	// The configuration about confidential computing for the cluster.
-	TeeConfigs []GetKubernetesNodePoolsNodepoolTeeConfig `pulumi:"teeConfigs"`
+	TeeConfig GetKubernetesNodePoolsNodepoolTeeConfig `pulumi:"teeConfig"`
 	// (Bool) Whether the node after expansion can be scheduled.
 	Unschedulable bool `pulumi:"unschedulable"`
 	// (String) Node custom data, base64-encoded.
@@ -12853,13 +12813,13 @@ type GetKubernetesNodePoolsNodepoolArgs struct {
 	// (String) The name of the key pair. When the node pool is a managed node pool, only `keyName` is supported.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
 	// Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
-	KubeletConfigurations GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayInput `pulumi:"kubeletConfigurations"`
+	KubeletConfiguration GetKubernetesNodePoolsNodepoolKubeletConfigurationInput `pulumi:"kubeletConfiguration"`
 	// A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
 	Labels GetKubernetesNodePoolsNodepoolLabelArrayInput `pulumi:"labels"`
 	// (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
 	LoginAsNonRoot pulumi.BoolInput `pulumi:"loginAsNonRoot"`
 	// Managed node pool configuration.
-	Managements GetKubernetesNodePoolsNodepoolManagementArrayInput `pulumi:"managements"`
+	Management GetKubernetesNodePoolsNodepoolManagementInput `pulumi:"management"`
 	// (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
 	MultiAzPolicy pulumi.StringInput `pulumi:"multiAzPolicy"`
 	// (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
@@ -12883,7 +12843,7 @@ type GetKubernetesNodePoolsNodepoolArgs struct {
 	// (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
 	PreUserData pulumi.StringInput `pulumi:"preUserData"`
 	// Private node pool configuration.
-	PrivatePoolOptions GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayInput `pulumi:"privatePoolOptions"`
+	PrivatePoolOptions GetKubernetesNodePoolsNodepoolPrivatePoolOptionsInput `pulumi:"privatePoolOptions"`
 	// (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
 	RamRoleName pulumi.StringInput `pulumi:"ramRoleName"`
 	// (List) The list of RDS instances.
@@ -12895,7 +12855,7 @@ type GetKubernetesNodePoolsNodepoolArgs struct {
 	// (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
 	RuntimeVersion pulumi.StringInput `pulumi:"runtimeVersion"`
 	// Automatic scaling configuration.
-	ScalingConfigs GetKubernetesNodePoolsNodepoolScalingConfigArrayInput `pulumi:"scalingConfigs"`
+	ScalingConfig GetKubernetesNodePoolsNodepoolScalingConfigInput `pulumi:"scalingConfig"`
 	// (String) The ID of the scaling group.
 	ScalingGroupId pulumi.StringInput `pulumi:"scalingGroupId"`
 	// (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
@@ -12941,7 +12901,7 @@ type GetKubernetesNodePoolsNodepoolArgs struct {
 	// A List of Kubernetes taints to assign to the nodes. Detailed below. More information in [Taints and Toleration](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 	Taints GetKubernetesNodePoolsNodepoolTaintArrayInput `pulumi:"taints"`
 	// The configuration about confidential computing for the cluster.
-	TeeConfigs GetKubernetesNodePoolsNodepoolTeeConfigArrayInput `pulumi:"teeConfigs"`
+	TeeConfig GetKubernetesNodePoolsNodepoolTeeConfigInput `pulumi:"teeConfig"`
 	// (Bool) Whether the node after expansion can be scheduled.
 	Unschedulable pulumi.BoolInput `pulumi:"unschedulable"`
 	// (String) Node custom data, base64-encoded.
@@ -13082,10 +13042,10 @@ func (o GetKubernetesNodePoolsNodepoolOutput) KeyName() pulumi.StringOutput {
 }
 
 // Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
-func (o GetKubernetesNodePoolsNodepoolOutput) KubeletConfigurations() GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) []GetKubernetesNodePoolsNodepoolKubeletConfiguration {
-		return v.KubeletConfigurations
-	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolOutput) KubeletConfiguration() GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) GetKubernetesNodePoolsNodepoolKubeletConfiguration {
+		return v.KubeletConfiguration
+	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput)
 }
 
 // A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
@@ -13099,10 +13059,8 @@ func (o GetKubernetesNodePoolsNodepoolOutput) LoginAsNonRoot() pulumi.BoolOutput
 }
 
 // Managed node pool configuration.
-func (o GetKubernetesNodePoolsNodepoolOutput) Managements() GetKubernetesNodePoolsNodepoolManagementArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) []GetKubernetesNodePoolsNodepoolManagement {
-		return v.Managements
-	}).(GetKubernetesNodePoolsNodepoolManagementArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolOutput) Management() GetKubernetesNodePoolsNodepoolManagementOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) GetKubernetesNodePoolsNodepoolManagement { return v.Management }).(GetKubernetesNodePoolsNodepoolManagementOutput)
 }
 
 // (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
@@ -13161,10 +13119,10 @@ func (o GetKubernetesNodePoolsNodepoolOutput) PreUserData() pulumi.StringOutput 
 }
 
 // Private node pool configuration.
-func (o GetKubernetesNodePoolsNodepoolOutput) PrivatePoolOptions() GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) []GetKubernetesNodePoolsNodepoolPrivatePoolOption {
+func (o GetKubernetesNodePoolsNodepoolOutput) PrivatePoolOptions() GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) GetKubernetesNodePoolsNodepoolPrivatePoolOptions {
 		return v.PrivatePoolOptions
-	}).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput)
+	}).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput)
 }
 
 // (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
@@ -13193,10 +13151,10 @@ func (o GetKubernetesNodePoolsNodepoolOutput) RuntimeVersion() pulumi.StringOutp
 }
 
 // Automatic scaling configuration.
-func (o GetKubernetesNodePoolsNodepoolOutput) ScalingConfigs() GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) []GetKubernetesNodePoolsNodepoolScalingConfig {
-		return v.ScalingConfigs
-	}).(GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolOutput) ScalingConfig() GetKubernetesNodePoolsNodepoolScalingConfigOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) GetKubernetesNodePoolsNodepoolScalingConfig {
+		return v.ScalingConfig
+	}).(GetKubernetesNodePoolsNodepoolScalingConfigOutput)
 }
 
 // (String) The ID of the scaling group.
@@ -13312,8 +13270,8 @@ func (o GetKubernetesNodePoolsNodepoolOutput) Taints() GetKubernetesNodePoolsNod
 }
 
 // The configuration about confidential computing for the cluster.
-func (o GetKubernetesNodePoolsNodepoolOutput) TeeConfigs() GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) []GetKubernetesNodePoolsNodepoolTeeConfig { return v.TeeConfigs }).(GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolOutput) TeeConfig() GetKubernetesNodePoolsNodepoolTeeConfigOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepool) GetKubernetesNodePoolsNodepoolTeeConfig { return v.TeeConfig }).(GetKubernetesNodePoolsNodepoolTeeConfigOutput)
 }
 
 // (Bool) Whether the node after expansion can be scheduled.
@@ -13627,7 +13585,7 @@ type GetKubernetesNodePoolsNodepoolKubeletConfiguration struct {
 	// (String) Name of the Topology Manager policy used.
 	TopologyManagerPolicy string `pulumi:"topologyManagerPolicy"`
 	// OpenTelemetry tracks the configuration information for client settings versioning.
-	Tracings []GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing `pulumi:"tracings"`
+	Tracing GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing `pulumi:"tracing"`
 }
 
 // GetKubernetesNodePoolsNodepoolKubeletConfigurationInput is an input type that accepts GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs and GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput values.
@@ -13703,7 +13661,7 @@ type GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs struct {
 	// (String) Name of the Topology Manager policy used.
 	TopologyManagerPolicy pulumi.StringInput `pulumi:"topologyManagerPolicy"`
 	// OpenTelemetry tracks the configuration information for client settings versioning.
-	Tracings GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayInput `pulumi:"tracings"`
+	Tracing GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingInput `pulumi:"tracing"`
 }
 
 func (GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs) ElementType() reflect.Type {
@@ -13716,31 +13674,6 @@ func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs) ToGetKubernetesN
 
 func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput)
-}
-
-// GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolKubeletConfigurationArray and GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolKubeletConfigurationArray{ GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs{...} }
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput
-	ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationArray []GetKubernetesNodePoolsNodepoolKubeletConfigurationInput
-
-func (GetKubernetesNodePoolsNodepoolKubeletConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolKubeletConfiguration)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationArray) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationArray) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput struct{ *pulumi.OutputState }
@@ -13916,30 +13849,10 @@ func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput) TopologyManage
 }
 
 // OpenTelemetry tracks the configuration information for client settings versioning.
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput) Tracings() GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolKubeletConfiguration) []GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing {
-		return v.Tracings
-	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolKubeletConfiguration)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolKubeletConfiguration {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolKubeletConfiguration)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput)
+func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput) Tracing() GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolKubeletConfiguration) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing {
+		return v.Tracing
+	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemory struct {
@@ -14087,31 +14000,6 @@ func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs) ToGetKube
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray and GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray{ GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs{...} }
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput
-	ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray []GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingInput
-
-func (GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput) ElementType() reflect.Type {
@@ -14136,26 +14024,6 @@ func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput) Samplin
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing) string {
 		return v.SamplingRatePerMillion
 	}).(pulumi.StringOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput() GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput) ToGetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolKubeletConfigurationTracing)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolLabel struct {
@@ -14268,15 +14136,15 @@ type GetKubernetesNodePoolsNodepoolManagement struct {
 	// (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
 	AutoRepair bool `pulumi:"autoRepair"`
 	// Automatic repair node policy.
-	AutoRepairPolicies []GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy `pulumi:"autoRepairPolicies"`
+	AutoRepairPolicy GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy `pulumi:"autoRepairPolicy"`
 	// (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
 	AutoUpgrade bool `pulumi:"autoUpgrade"`
 	// The auto update policy.
-	AutoUpgradePolicies []GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy `pulumi:"autoUpgradePolicies"`
+	AutoUpgradePolicy GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy `pulumi:"autoUpgradePolicy"`
 	// (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
 	AutoVulFix bool `pulumi:"autoVulFix"`
 	// The auto CVE patching policy.
-	AutoVulFixPolicies []GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy `pulumi:"autoVulFixPolicies"`
+	AutoVulFixPolicy GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy `pulumi:"autoVulFixPolicy"`
 	// (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
 	Enable bool `pulumi:"enable"`
 	// (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\[1,1000\].
@@ -14302,15 +14170,15 @@ type GetKubernetesNodePoolsNodepoolManagementArgs struct {
 	// (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
 	AutoRepair pulumi.BoolInput `pulumi:"autoRepair"`
 	// Automatic repair node policy.
-	AutoRepairPolicies GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayInput `pulumi:"autoRepairPolicies"`
+	AutoRepairPolicy GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyInput `pulumi:"autoRepairPolicy"`
 	// (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
 	AutoUpgrade pulumi.BoolInput `pulumi:"autoUpgrade"`
 	// The auto update policy.
-	AutoUpgradePolicies GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayInput `pulumi:"autoUpgradePolicies"`
+	AutoUpgradePolicy GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyInput `pulumi:"autoUpgradePolicy"`
 	// (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
 	AutoVulFix pulumi.BoolInput `pulumi:"autoVulFix"`
 	// The auto CVE patching policy.
-	AutoVulFixPolicies GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayInput `pulumi:"autoVulFixPolicies"`
+	AutoVulFixPolicy GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyInput `pulumi:"autoVulFixPolicy"`
 	// (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
 	Enable pulumi.BoolInput `pulumi:"enable"`
 	// (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\[1,1000\].
@@ -14333,31 +14201,6 @@ func (i GetKubernetesNodePoolsNodepoolManagementArgs) ToGetKubernetesNodePoolsNo
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolManagementArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolManagementArray and GetKubernetesNodePoolsNodepoolManagementArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolManagementArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolManagementArray{ GetKubernetesNodePoolsNodepoolManagementArgs{...} }
-type GetKubernetesNodePoolsNodepoolManagementArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolManagementArrayOutput() GetKubernetesNodePoolsNodepoolManagementArrayOutput
-	ToGetKubernetesNodePoolsNodepoolManagementArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolManagementArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolManagementArray []GetKubernetesNodePoolsNodepoolManagementInput
-
-func (GetKubernetesNodePoolsNodepoolManagementArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagement)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementArray) ToGetKubernetesNodePoolsNodepoolManagementArrayOutput() GetKubernetesNodePoolsNodepoolManagementArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolManagementArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementArray) ToGetKubernetesNodePoolsNodepoolManagementArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolManagementOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolManagementOutput) ElementType() reflect.Type {
@@ -14378,10 +14221,10 @@ func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoRepair() pulumi.Bool
 }
 
 // Automatic repair node policy.
-func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoRepairPolicies() GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) []GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy {
-		return v.AutoRepairPolicies
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoRepairPolicy() GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy {
+		return v.AutoRepairPolicy
+	}).(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput)
 }
 
 // (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
@@ -14390,10 +14233,10 @@ func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoUpgrade() pulumi.Boo
 }
 
 // The auto update policy.
-func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoUpgradePolicies() GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) []GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy {
-		return v.AutoUpgradePolicies
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoUpgradePolicy() GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy {
+		return v.AutoUpgradePolicy
+	}).(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput)
 }
 
 // (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
@@ -14402,10 +14245,10 @@ func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoVulFix() pulumi.Bool
 }
 
 // The auto CVE patching policy.
-func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoVulFixPolicies() GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) []GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy {
-		return v.AutoVulFixPolicies
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput)
+func (o GetKubernetesNodePoolsNodepoolManagementOutput) AutoVulFixPolicy() GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy {
+		return v.AutoVulFixPolicy
+	}).(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput)
 }
 
 // (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
@@ -14426,26 +14269,6 @@ func (o GetKubernetesNodePoolsNodepoolManagementOutput) Surge() pulumi.IntOutput
 // (Int) Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
 func (o GetKubernetesNodePoolsNodepoolManagementOutput) SurgePercentage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagement) int { return v.SurgePercentage }).(pulumi.IntOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolManagementArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolManagementArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagement)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementArrayOutput() GetKubernetesNodePoolsNodepoolManagementArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolManagementOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolManagement {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolManagement)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolManagementOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy struct {
@@ -14481,31 +14304,6 @@ func (i GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs) ToGetKuber
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray and GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray{ GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs{...} }
-type GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput
-	ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray []GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyInput
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput) ElementType() reflect.Type {
@@ -14523,26 +14321,6 @@ func (o GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput) ToGetKub
 // (Bool) Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
 func (o GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput) RestartNode() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy) bool { return v.RestartNode }).(pulumi.BoolOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy struct {
@@ -14578,31 +14356,6 @@ func (i GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs) ToGetKube
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray and GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray{ GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs{...} }
-type GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput
-	ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray []GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyInput
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput) ElementType() reflect.Type {
@@ -14620,26 +14373,6 @@ func (o GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput) ToGetKu
 // (Bool) Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
 func (o GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput) AutoUpgradeKubelet() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy) bool { return v.AutoUpgradeKubelet }).(pulumi.BoolOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy struct {
@@ -14679,31 +14412,6 @@ func (i GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs) ToGetKuber
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray and GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray{ GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs{...} }
-type GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput
-	ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray []GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyInput
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray) ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput) ElementType() reflect.Type {
@@ -14728,132 +14436,67 @@ func (o GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput) VulLevel
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy) string { return v.VulLevel }).(pulumi.StringOutput)
 }
 
-type GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput() GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput) ToGetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolPrivatePoolOption struct {
+type GetKubernetesNodePoolsNodepoolPrivatePoolOptions struct {
 	// (String) The ID of the private node pool.
 	PrivatePoolOptionsId string `pulumi:"privatePoolOptionsId"`
 	// (String) The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
 	PrivatePoolOptionsMatchCriteria string `pulumi:"privatePoolOptionsMatchCriteria"`
 }
 
-// GetKubernetesNodePoolsNodepoolPrivatePoolOptionInput is an input type that accepts GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs and GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolPrivatePoolOptionInput` via:
+// GetKubernetesNodePoolsNodepoolPrivatePoolOptionsInput is an input type that accepts GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs and GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput values.
+// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolPrivatePoolOptionsInput` via:
 //
-//	GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs{...}
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionInput interface {
+//	GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs{...}
+type GetKubernetesNodePoolsNodepoolPrivatePoolOptionsInput interface {
 	pulumi.Input
 
-	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput
-	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput
+	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput
+	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput
 }
 
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs struct {
+type GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs struct {
 	// (String) The ID of the private node pool.
 	PrivatePoolOptionsId pulumi.StringInput `pulumi:"privatePoolOptionsId"`
 	// (String) The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
 	PrivatePoolOptionsMatchCriteria pulumi.StringInput `pulumi:"privatePoolOptionsMatchCriteria"`
 }
 
-func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOption)(nil)).Elem()
+func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOptions)(nil)).Elem()
 }
 
-func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutputWithContext(context.Background())
+func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput {
+	return i.ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutputWithContext(context.Background())
 }
 
-func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput)
+func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray and GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray{ GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs{...} }
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayInput interface {
-	pulumi.Input
+type GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput struct{ *pulumi.OutputState }
 
-	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput
-	ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput
+func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOptions)(nil)).Elem()
 }
 
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray []GetKubernetesNodePoolsNodepoolPrivatePoolOptionInput
-
-func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolPrivatePoolOption)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOption)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput {
+func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput {
 	return o
 }
 
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput {
+func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput {
 	return o
 }
 
 // (String) The ID of the private node pool.
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput) PrivatePoolOptionsId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolPrivatePoolOption) string { return v.PrivatePoolOptionsId }).(pulumi.StringOutput)
+func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput) PrivatePoolOptionsId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolPrivatePoolOptions) string { return v.PrivatePoolOptionsId }).(pulumi.StringOutput)
 }
 
 // (String) The type of private node pool. This parameter specifies the type of the private pool that you want to use to create instances. A private node pool is generated when an elasticity assurance or a capacity reservation service takes effect. The system selects a private node pool to launch instances. Valid values: `Open`: specifies an open private node pool. The system selects an open private node pool to launch instances. If no matching open private node pool is available, the resources in the public node pool are used. `Target`: specifies a private node pool. The system uses the resources of the specified private node pool to launch instances. If the specified private node pool is unavailable, instances cannot be started. `None`: no private node pool is used. The resources of private node pools are not used to launch the instances.
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput) PrivatePoolOptionsMatchCriteria() pulumi.StringOutput {
-	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolPrivatePoolOption) string {
+func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput) PrivatePoolOptionsMatchCriteria() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolPrivatePoolOptions) string {
 		return v.PrivatePoolOptionsMatchCriteria
 	}).(pulumi.StringOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolPrivatePoolOption)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput() GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput) ToGetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolPrivatePoolOption {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolPrivatePoolOption)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolScalingConfig struct {
@@ -14913,31 +14556,6 @@ func (i GetKubernetesNodePoolsNodepoolScalingConfigArgs) ToGetKubernetesNodePool
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolScalingConfigOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolScalingConfigArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolScalingConfigArray and GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolScalingConfigArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolScalingConfigArray{ GetKubernetesNodePoolsNodepoolScalingConfigArgs{...} }
-type GetKubernetesNodePoolsNodepoolScalingConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutput() GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput
-	ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolScalingConfigArray []GetKubernetesNodePoolsNodepoolScalingConfigInput
-
-func (GetKubernetesNodePoolsNodepoolScalingConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolScalingConfig)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolScalingConfigArray) ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutput() GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolScalingConfigArray) ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolScalingConfigOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolScalingConfigOutput) ElementType() reflect.Type {
@@ -14985,26 +14603,6 @@ func (o GetKubernetesNodePoolsNodepoolScalingConfigOutput) MinSize() pulumi.IntO
 // (String) Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instanceTypes`.
 func (o GetKubernetesNodePoolsNodepoolScalingConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolScalingConfig) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolScalingConfig)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput) ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutput() GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput) ToGetKubernetesNodePoolsNodepoolScalingConfigArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolScalingConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolScalingConfig {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolScalingConfig)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolScalingConfigOutput)
 }
 
 type GetKubernetesNodePoolsNodepoolSpotPriceLimit struct {
@@ -15261,31 +14859,6 @@ func (i GetKubernetesNodePoolsNodepoolTeeConfigArgs) ToGetKubernetesNodePoolsNod
 	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolTeeConfigOutput)
 }
 
-// GetKubernetesNodePoolsNodepoolTeeConfigArrayInput is an input type that accepts GetKubernetesNodePoolsNodepoolTeeConfigArray and GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput values.
-// You can construct a concrete instance of `GetKubernetesNodePoolsNodepoolTeeConfigArrayInput` via:
-//
-//	GetKubernetesNodePoolsNodepoolTeeConfigArray{ GetKubernetesNodePoolsNodepoolTeeConfigArgs{...} }
-type GetKubernetesNodePoolsNodepoolTeeConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutput() GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput
-	ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutputWithContext(context.Context) GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput
-}
-
-type GetKubernetesNodePoolsNodepoolTeeConfigArray []GetKubernetesNodePoolsNodepoolTeeConfigInput
-
-func (GetKubernetesNodePoolsNodepoolTeeConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolTeeConfig)(nil)).Elem()
-}
-
-func (i GetKubernetesNodePoolsNodepoolTeeConfigArray) ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutput() GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput {
-	return i.ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetKubernetesNodePoolsNodepoolTeeConfigArray) ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput)
-}
-
 type GetKubernetesNodePoolsNodepoolTeeConfigOutput struct{ *pulumi.OutputState }
 
 func (GetKubernetesNodePoolsNodepoolTeeConfigOutput) ElementType() reflect.Type {
@@ -15303,26 +14876,6 @@ func (o GetKubernetesNodePoolsNodepoolTeeConfigOutput) ToGetKubernetesNodePoolsN
 // (Bool) Specifies whether to enable confidential computing for the cluster.
 func (o GetKubernetesNodePoolsNodepoolTeeConfigOutput) TeeEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetKubernetesNodePoolsNodepoolTeeConfig) bool { return v.TeeEnable }).(pulumi.BoolOutput)
-}
-
-type GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetKubernetesNodePoolsNodepoolTeeConfig)(nil)).Elem()
-}
-
-func (o GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput) ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutput() GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput) ToGetKubernetesNodePoolsNodepoolTeeConfigArrayOutputWithContext(ctx context.Context) GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput {
-	return o
-}
-
-func (o GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput) Index(i pulumi.IntInput) GetKubernetesNodePoolsNodepoolTeeConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesNodePoolsNodepoolTeeConfig {
-		return vs[0].([]GetKubernetesNodePoolsNodepoolTeeConfig)[vs[1].(int)]
-	}).(GetKubernetesNodePoolsNodepoolTeeConfigOutput)
 }
 
 type GetKubernetesPermissionPermission struct {
@@ -15700,7 +15253,7 @@ type GetManagedKubernetesClustersCluster struct {
 	// (String) The ID of nat gateway used to launch kubernetes cluster.
 	NatGatewayId string `pulumi:"natGatewayId"`
 	// (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
-	RrsaConfigs []GetManagedKubernetesClustersClusterRrsaConfig `pulumi:"rrsaConfigs"`
+	RrsaConfig GetManagedKubernetesClustersClusterRrsaConfig `pulumi:"rrsaConfig"`
 	// (String) The ID of security group where the current cluster worker node is located.
 	SecurityGroupId string `pulumi:"securityGroupId"`
 	// (String, Available since v1.245.0) The state of cluster.
@@ -15734,7 +15287,7 @@ type GetManagedKubernetesClustersClusterArgs struct {
 	// (String) The ID of nat gateway used to launch kubernetes cluster.
 	NatGatewayId pulumi.StringInput `pulumi:"natGatewayId"`
 	// (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
-	RrsaConfigs GetManagedKubernetesClustersClusterRrsaConfigArrayInput `pulumi:"rrsaConfigs"`
+	RrsaConfig GetManagedKubernetesClustersClusterRrsaConfigInput `pulumi:"rrsaConfig"`
 	// (String) The ID of security group where the current cluster worker node is located.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
 	// (String, Available since v1.245.0) The state of cluster.
@@ -15824,10 +15377,10 @@ func (o GetManagedKubernetesClustersClusterOutput) NatGatewayId() pulumi.StringO
 }
 
 // (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
-func (o GetManagedKubernetesClustersClusterOutput) RrsaConfigs() GetManagedKubernetesClustersClusterRrsaConfigArrayOutput {
-	return o.ApplyT(func(v GetManagedKubernetesClustersCluster) []GetManagedKubernetesClustersClusterRrsaConfig {
-		return v.RrsaConfigs
-	}).(GetManagedKubernetesClustersClusterRrsaConfigArrayOutput)
+func (o GetManagedKubernetesClustersClusterOutput) RrsaConfig() GetManagedKubernetesClustersClusterRrsaConfigOutput {
+	return o.ApplyT(func(v GetManagedKubernetesClustersCluster) GetManagedKubernetesClustersClusterRrsaConfig {
+		return v.RrsaConfig
+	}).(GetManagedKubernetesClustersClusterRrsaConfigOutput)
 }
 
 // (String) The ID of security group where the current cluster worker node is located.
@@ -16041,31 +15594,6 @@ func (i GetManagedKubernetesClustersClusterRrsaConfigArgs) ToGetManagedKubernete
 	return pulumi.ToOutputWithContext(ctx, i).(GetManagedKubernetesClustersClusterRrsaConfigOutput)
 }
 
-// GetManagedKubernetesClustersClusterRrsaConfigArrayInput is an input type that accepts GetManagedKubernetesClustersClusterRrsaConfigArray and GetManagedKubernetesClustersClusterRrsaConfigArrayOutput values.
-// You can construct a concrete instance of `GetManagedKubernetesClustersClusterRrsaConfigArrayInput` via:
-//
-//	GetManagedKubernetesClustersClusterRrsaConfigArray{ GetManagedKubernetesClustersClusterRrsaConfigArgs{...} }
-type GetManagedKubernetesClustersClusterRrsaConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutput() GetManagedKubernetesClustersClusterRrsaConfigArrayOutput
-	ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutputWithContext(context.Context) GetManagedKubernetesClustersClusterRrsaConfigArrayOutput
-}
-
-type GetManagedKubernetesClustersClusterRrsaConfigArray []GetManagedKubernetesClustersClusterRrsaConfigInput
-
-func (GetManagedKubernetesClustersClusterRrsaConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetManagedKubernetesClustersClusterRrsaConfig)(nil)).Elem()
-}
-
-func (i GetManagedKubernetesClustersClusterRrsaConfigArray) ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutput() GetManagedKubernetesClustersClusterRrsaConfigArrayOutput {
-	return i.ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetManagedKubernetesClustersClusterRrsaConfigArray) ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutputWithContext(ctx context.Context) GetManagedKubernetesClustersClusterRrsaConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetManagedKubernetesClustersClusterRrsaConfigArrayOutput)
-}
-
 type GetManagedKubernetesClustersClusterRrsaConfigOutput struct{ *pulumi.OutputState }
 
 func (GetManagedKubernetesClustersClusterRrsaConfigOutput) ElementType() reflect.Type {
@@ -16098,26 +15626,6 @@ func (o GetManagedKubernetesClustersClusterRrsaConfigOutput) RamOidcProviderName
 // (String) The issuer URL of RRSA OIDC Token.
 func (o GetManagedKubernetesClustersClusterRrsaConfigOutput) RrsaOidcIssuerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetManagedKubernetesClustersClusterRrsaConfig) string { return v.RrsaOidcIssuerUrl }).(pulumi.StringOutput)
-}
-
-type GetManagedKubernetesClustersClusterRrsaConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetManagedKubernetesClustersClusterRrsaConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetManagedKubernetesClustersClusterRrsaConfig)(nil)).Elem()
-}
-
-func (o GetManagedKubernetesClustersClusterRrsaConfigArrayOutput) ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutput() GetManagedKubernetesClustersClusterRrsaConfigArrayOutput {
-	return o
-}
-
-func (o GetManagedKubernetesClustersClusterRrsaConfigArrayOutput) ToGetManagedKubernetesClustersClusterRrsaConfigArrayOutputWithContext(ctx context.Context) GetManagedKubernetesClustersClusterRrsaConfigArrayOutput {
-	return o
-}
-
-func (o GetManagedKubernetesClustersClusterRrsaConfigArrayOutput) Index(i pulumi.IntInput) GetManagedKubernetesClustersClusterRrsaConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetManagedKubernetesClustersClusterRrsaConfig {
-		return vs[0].([]GetManagedKubernetesClustersClusterRrsaConfig)[vs[1].(int)]
-	}).(GetManagedKubernetesClustersClusterRrsaConfigOutput)
 }
 
 type GetManagedKubernetesClustersClusterWorkerNode struct {
@@ -17470,7 +16978,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesOperationPolicyClusterAutoUpgradeInput)(nil)).Elem(), ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesOperationPolicyClusterAutoUpgradePtrInput)(nil)).Elem(), ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesRrsaMetadataInput)(nil)).Elem(), ManagedKubernetesRrsaMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesRrsaMetadataArrayInput)(nil)).Elem(), ManagedKubernetesRrsaMetadataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesRrsaMetadataPtrInput)(nil)).Elem(), ManagedKubernetesRrsaMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesUpgradePolicyInput)(nil)).Elem(), ManagedKubernetesUpgradePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedKubernetesUpgradePolicyPtrInput)(nil)).Elem(), ManagedKubernetesUpgradePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodePoolAutoModeInput)(nil)).Elem(), NodePoolAutoModeArgs{})
@@ -17528,7 +17036,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessKubernetesOperationPolicyClusterAutoUpgradeInput)(nil)).Elem(), ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessKubernetesOperationPolicyClusterAutoUpgradePtrInput)(nil)).Elem(), ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessKubernetesRrsaMetadataInput)(nil)).Elem(), ServerlessKubernetesRrsaMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessKubernetesRrsaMetadataArrayInput)(nil)).Elem(), ServerlessKubernetesRrsaMetadataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessKubernetesRrsaMetadataPtrInput)(nil)).Elem(), ServerlessKubernetesRrsaMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoRepairPoliciesPolicyInput)(nil)).Elem(), GetAutoRepairPoliciesPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoRepairPoliciesPolicyArrayInput)(nil)).Elem(), GetAutoRepairPoliciesPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterCredentialCertificateAuthorityInput)(nil)).Elem(), GetClusterCredentialCertificateAuthorityArgs{})
@@ -17536,15 +17044,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterInput)(nil)).Elem(), GetClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterArrayInput)(nil)).Elem(), GetClustersClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterAutoModeInput)(nil)).Elem(), GetClustersClusterAutoModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterAutoModeArrayInput)(nil)).Elem(), GetClustersClusterAutoModeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterConnectionInput)(nil)).Elem(), GetClustersClusterConnectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterConnectionArrayInput)(nil)).Elem(), GetClustersClusterConnectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterMaintenanceWindowInput)(nil)).Elem(), GetClustersClusterMaintenanceWindowArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterMaintenanceWindowArrayInput)(nil)).Elem(), GetClustersClusterMaintenanceWindowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOperationPolicyInput)(nil)).Elem(), GetClustersClusterOperationPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOperationPolicyArrayInput)(nil)).Elem(), GetClustersClusterOperationPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOperationPolicyClusterAutoUpgradeInput)(nil)).Elem(), GetClustersClusterOperationPolicyClusterAutoUpgradeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOperationPolicyClusterAutoUpgradeArrayInput)(nil)).Elem(), GetClustersClusterOperationPolicyClusterAutoUpgradeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEdgeKubernetesClustersClusterInput)(nil)).Elem(), GetEdgeKubernetesClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEdgeKubernetesClustersClusterArrayInput)(nil)).Elem(), GetEdgeKubernetesClustersClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEdgeKubernetesClustersClusterConnectionInput)(nil)).Elem(), GetEdgeKubernetesClustersClusterConnectionArgs{})
@@ -17568,31 +17072,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolDataDiskInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolDataDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolDataDiskArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolDataDiskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolLabelInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolLabelArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOptionInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolPrivatePoolOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolPrivatePoolOptionsInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolScalingConfigInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolScalingConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolScalingConfigArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolScalingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolSpotPriceLimitInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolSpotPriceLimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolSpotPriceLimitArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolSpotPriceLimitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolTaintInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolTaintArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolTaintArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolTaintArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolTeeConfigInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolTeeConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolsNodepoolTeeConfigArrayInput)(nil)).Elem(), GetKubernetesNodePoolsNodepoolTeeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesPermissionPermissionInput)(nil)).Elem(), GetKubernetesPermissionPermissionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesPermissionPermissionArrayInput)(nil)).Elem(), GetKubernetesPermissionPermissionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesVersionMetadataInput)(nil)).Elem(), GetKubernetesVersionMetadataArgs{})
@@ -17604,7 +17099,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterConnectionInput)(nil)).Elem(), GetManagedKubernetesClustersClusterConnectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterConnectionArrayInput)(nil)).Elem(), GetManagedKubernetesClustersClusterConnectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterRrsaConfigInput)(nil)).Elem(), GetManagedKubernetesClustersClusterRrsaConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterRrsaConfigArrayInput)(nil)).Elem(), GetManagedKubernetesClustersClusterRrsaConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterWorkerNodeInput)(nil)).Elem(), GetManagedKubernetesClustersClusterWorkerNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedKubernetesClustersClusterWorkerNodeArrayInput)(nil)).Elem(), GetManagedKubernetesClustersClusterWorkerNodeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryEnterpriseInstancesInstanceInput)(nil)).Elem(), GetRegistryEnterpriseInstancesInstanceArgs{})
@@ -17688,7 +17182,7 @@ func init() {
 	pulumi.RegisterOutputType(ManagedKubernetesOperationPolicyClusterAutoUpgradeOutput{})
 	pulumi.RegisterOutputType(ManagedKubernetesOperationPolicyClusterAutoUpgradePtrOutput{})
 	pulumi.RegisterOutputType(ManagedKubernetesRrsaMetadataOutput{})
-	pulumi.RegisterOutputType(ManagedKubernetesRrsaMetadataArrayOutput{})
+	pulumi.RegisterOutputType(ManagedKubernetesRrsaMetadataPtrOutput{})
 	pulumi.RegisterOutputType(ManagedKubernetesUpgradePolicyOutput{})
 	pulumi.RegisterOutputType(ManagedKubernetesUpgradePolicyPtrOutput{})
 	pulumi.RegisterOutputType(NodePoolAutoModeOutput{})
@@ -17746,7 +17240,7 @@ func init() {
 	pulumi.RegisterOutputType(ServerlessKubernetesOperationPolicyClusterAutoUpgradeOutput{})
 	pulumi.RegisterOutputType(ServerlessKubernetesOperationPolicyClusterAutoUpgradePtrOutput{})
 	pulumi.RegisterOutputType(ServerlessKubernetesRrsaMetadataOutput{})
-	pulumi.RegisterOutputType(ServerlessKubernetesRrsaMetadataArrayOutput{})
+	pulumi.RegisterOutputType(ServerlessKubernetesRrsaMetadataPtrOutput{})
 	pulumi.RegisterOutputType(GetAutoRepairPoliciesPolicyOutput{})
 	pulumi.RegisterOutputType(GetAutoRepairPoliciesPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetClusterCredentialCertificateAuthorityOutput{})
@@ -17754,15 +17248,11 @@ func init() {
 	pulumi.RegisterOutputType(GetClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterAutoModeOutput{})
-	pulumi.RegisterOutputType(GetClustersClusterAutoModeArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterConnectionOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterConnectionArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterMaintenanceWindowOutput{})
-	pulumi.RegisterOutputType(GetClustersClusterMaintenanceWindowArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOperationPolicyOutput{})
-	pulumi.RegisterOutputType(GetClustersClusterOperationPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOperationPolicyClusterAutoUpgradeOutput{})
-	pulumi.RegisterOutputType(GetClustersClusterOperationPolicyClusterAutoUpgradeArrayOutput{})
 	pulumi.RegisterOutputType(GetEdgeKubernetesClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetEdgeKubernetesClustersClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetEdgeKubernetesClustersClusterConnectionOutput{})
@@ -17786,31 +17276,22 @@ func init() {
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolDataDiskOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolDataDiskArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemoryArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolLabelOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolLabelArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArrayOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolPrivatePoolOptionOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolPrivatePoolOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolPrivatePoolOptionsOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolScalingConfigOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolScalingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolSpotPriceLimitOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolSpotPriceLimitArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolTaintOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolTaintArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolTeeConfigOutput{})
-	pulumi.RegisterOutputType(GetKubernetesNodePoolsNodepoolTeeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesPermissionPermissionOutput{})
 	pulumi.RegisterOutputType(GetKubernetesPermissionPermissionArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesVersionMetadataOutput{})
@@ -17822,7 +17303,6 @@ func init() {
 	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterConnectionOutput{})
 	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterConnectionArrayOutput{})
 	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterRrsaConfigOutput{})
-	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterRrsaConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterWorkerNodeOutput{})
 	pulumi.RegisterOutputType(GetManagedKubernetesClustersClusterWorkerNodeArrayOutput{})
 	pulumi.RegisterOutputType(GetRegistryEnterpriseInstancesInstanceOutput{})

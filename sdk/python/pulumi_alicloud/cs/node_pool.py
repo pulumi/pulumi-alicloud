@@ -3326,7 +3326,7 @@ class NodePool(pulumi.CustomResource):
             private_pool_options_name=name,
             period=1,
             private_pool_options_match_criteria="Target",
-            instance_types=[cloud_essd.instance_types[0].id],
+            instance_type=cloud_essd.instance_types[0].id,
             period_unit="Month",
             assurance_times="Unlimited")
         # PrivatePoolFirst: prefer the specified private pool, and fall back to the public pool when it is unavailable.
@@ -4138,7 +4138,7 @@ class NodePool(pulumi.CustomResource):
             private_pool_options_name=name,
             period=1,
             private_pool_options_match_criteria="Target",
-            instance_types=[cloud_essd.instance_types[0].id],
+            instance_type=cloud_essd.instance_types[0].id,
             period_unit="Month",
             assurance_times="Unlimited")
         # PrivatePoolFirst: prefer the specified private pool, and fall back to the public pool when it is unavailable.

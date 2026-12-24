@@ -7,7 +7,6 @@ import com.pulumi.alicloud.fc.inputs.V3TriggerHttpTriggerArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -66,15 +65,15 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
      * (Available since v1.234.0) HTTP trigger information
      * 
      */
-    @Import(name="httpTriggers")
-    private @Nullable Output<List<V3TriggerHttpTriggerArgs>> httpTriggers;
+    @Import(name="httpTrigger")
+    private @Nullable Output<V3TriggerHttpTriggerArgs> httpTrigger;
 
     /**
      * @return (Available since v1.234.0) HTTP trigger information
      * 
      */
-    public Optional<Output<List<V3TriggerHttpTriggerArgs>>> httpTriggers() {
-        return Optional.ofNullable(this.httpTriggers);
+    public Optional<Output<V3TriggerHttpTriggerArgs>> httpTrigger() {
+        return Optional.ofNullable(this.httpTrigger);
     }
 
     /**
@@ -233,7 +232,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         this.createTime = $.createTime;
         this.description = $.description;
         this.functionName = $.functionName;
-        this.httpTriggers = $.httpTriggers;
+        this.httpTrigger = $.httpTrigger;
         this.invocationRole = $.invocationRole;
         this.lastModifiedTime = $.lastModifiedTime;
         this.qualifier = $.qualifier;
@@ -328,34 +327,24 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
+         * @param httpTrigger (Available since v1.234.0) HTTP trigger information
          * 
          * @return builder
          * 
          */
-        public Builder httpTriggers(@Nullable Output<List<V3TriggerHttpTriggerArgs>> httpTriggers) {
-            $.httpTriggers = httpTriggers;
+        public Builder httpTrigger(@Nullable Output<V3TriggerHttpTriggerArgs> httpTrigger) {
+            $.httpTrigger = httpTrigger;
             return this;
         }
 
         /**
-         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
+         * @param httpTrigger (Available since v1.234.0) HTTP trigger information
          * 
          * @return builder
          * 
          */
-        public Builder httpTriggers(List<V3TriggerHttpTriggerArgs> httpTriggers) {
-            return httpTriggers(Output.of(httpTriggers));
-        }
-
-        /**
-         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
-         * 
-         * @return builder
-         * 
-         */
-        public Builder httpTriggers(V3TriggerHttpTriggerArgs... httpTriggers) {
-            return httpTriggers(List.of(httpTriggers));
+        public Builder httpTrigger(V3TriggerHttpTriggerArgs httpTrigger) {
+            return httpTrigger(Output.of(httpTrigger));
         }
 
         /**

@@ -9,7 +9,6 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -38,15 +37,15 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
      * Job failure information
      * 
      */
-    @Import(name="failures")
-    private @Nullable Output<List<JobStatusFailureArgs>> failures;
+    @Import(name="failure")
+    private @Nullable Output<JobStatusFailureArgs> failure;
 
     /**
      * @return Job failure information
      * 
      */
-    public Optional<Output<List<JobStatusFailureArgs>>> failures() {
-        return Optional.ofNullable(this.failures);
+    public Optional<Output<JobStatusFailureArgs>> failure() {
+        return Optional.ofNullable(this.failure);
     }
 
     /**
@@ -83,25 +82,25 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
      * job running status, which has value when the job is Running.
      * 
      */
-    @Import(name="runnings")
-    private @Nullable Output<List<JobStatusRunningArgs>> runnings;
+    @Import(name="running")
+    private @Nullable Output<JobStatusRunningArgs> running;
 
     /**
      * @return job running status, which has value when the job is Running.
      * 
      */
-    public Optional<Output<List<JobStatusRunningArgs>>> runnings() {
-        return Optional.ofNullable(this.runnings);
+    public Optional<Output<JobStatusRunningArgs>> running() {
+        return Optional.ofNullable(this.running);
     }
 
     private JobStatusArgs() {}
 
     private JobStatusArgs(JobStatusArgs $) {
         this.currentJobStatus = $.currentJobStatus;
-        this.failures = $.failures;
+        this.failure = $.failure;
         this.healthScore = $.healthScore;
         this.riskLevel = $.riskLevel;
-        this.runnings = $.runnings;
+        this.running = $.running;
     }
 
     public static Builder builder() {
@@ -144,34 +143,24 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param failures Job failure information
+         * @param failure Job failure information
          * 
          * @return builder
          * 
          */
-        public Builder failures(@Nullable Output<List<JobStatusFailureArgs>> failures) {
-            $.failures = failures;
+        public Builder failure(@Nullable Output<JobStatusFailureArgs> failure) {
+            $.failure = failure;
             return this;
         }
 
         /**
-         * @param failures Job failure information
+         * @param failure Job failure information
          * 
          * @return builder
          * 
          */
-        public Builder failures(List<JobStatusFailureArgs> failures) {
-            return failures(Output.of(failures));
-        }
-
-        /**
-         * @param failures Job failure information
-         * 
-         * @return builder
-         * 
-         */
-        public Builder failures(JobStatusFailureArgs... failures) {
-            return failures(List.of(failures));
+        public Builder failure(JobStatusFailureArgs failure) {
+            return failure(Output.of(failure));
         }
 
         /**
@@ -217,34 +206,24 @@ public final class JobStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runnings job running status, which has value when the job is Running.
+         * @param running job running status, which has value when the job is Running.
          * 
          * @return builder
          * 
          */
-        public Builder runnings(@Nullable Output<List<JobStatusRunningArgs>> runnings) {
-            $.runnings = runnings;
+        public Builder running(@Nullable Output<JobStatusRunningArgs> running) {
+            $.running = running;
             return this;
         }
 
         /**
-         * @param runnings job running status, which has value when the job is Running.
+         * @param running job running status, which has value when the job is Running.
          * 
          * @return builder
          * 
          */
-        public Builder runnings(List<JobStatusRunningArgs> runnings) {
-            return runnings(Output.of(runnings));
-        }
-
-        /**
-         * @param runnings job running status, which has value when the job is Running.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder runnings(JobStatusRunningArgs... runnings) {
-            return runnings(List.of(runnings));
+        public Builder running(JobStatusRunningArgs running) {
+            return running(Output.of(running));
         }
 
         public JobStatusArgs build() {

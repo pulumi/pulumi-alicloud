@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// <summary>
         /// A list of one element containing configuration parameters used for storing access log information.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketLoggingResult> Loggings;
+        public readonly Outputs.GetBucketsBucketLoggingResult Logging;
         /// <summary>
         /// (String) Bucket name.
         /// </summary>
@@ -64,11 +64,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// <summary>
         /// A list of one element containing referer configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketRefererConfigResult> RefererConfigs;
+        public readonly Outputs.GetBucketsBucketRefererConfigResult RefererConfig;
         /// <summary>
         /// A configuration of default encryption for a bucket.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketServerSideEncryptionRuleResult> ServerSideEncryptionRules;
+        public readonly Outputs.GetBucketsBucketServerSideEncryptionRuleResult ServerSideEncryptionRule;
         /// <summary>
         /// (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         /// </summary>
@@ -80,11 +80,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// <summary>
         /// If present , the versioning state has been set on the bucket. It contains the following attribute.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketVersioningResult> Versionings;
+        public readonly Outputs.GetBucketsBucketVersioningResult Versioning;
         /// <summary>
         /// A list of one element containing configuration parameters used when the bucket is used as a website.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketWebsiteResult> Websites;
+        public readonly Outputs.GetBucketsBucketWebsiteResult Website;
 
         [OutputConstructor]
         private GetBucketsBucketResult(
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
 
             string location,
 
-            ImmutableArray<Outputs.GetBucketsBucketLoggingResult> loggings,
+            Outputs.GetBucketsBucketLoggingResult logging,
 
             string name,
 
@@ -112,17 +112,17 @@ namespace Pulumi.AliCloud.Oss.Outputs
 
             string redundancyType,
 
-            ImmutableArray<Outputs.GetBucketsBucketRefererConfigResult> refererConfigs,
+            Outputs.GetBucketsBucketRefererConfigResult refererConfig,
 
-            ImmutableArray<Outputs.GetBucketsBucketServerSideEncryptionRuleResult> serverSideEncryptionRules,
+            Outputs.GetBucketsBucketServerSideEncryptionRuleResult serverSideEncryptionRule,
 
             string storageClass,
 
             ImmutableDictionary<string, string> tags,
 
-            ImmutableArray<Outputs.GetBucketsBucketVersioningResult> versionings,
+            Outputs.GetBucketsBucketVersioningResult versioning,
 
-            ImmutableArray<Outputs.GetBucketsBucketWebsiteResult> websites)
+            Outputs.GetBucketsBucketWebsiteResult website)
         {
             Acl = acl;
             CorsRules = corsRules;
@@ -131,17 +131,17 @@ namespace Pulumi.AliCloud.Oss.Outputs
             IntranetEndpoint = intranetEndpoint;
             LifecycleRules = lifecycleRules;
             Location = location;
-            Loggings = loggings;
+            Logging = logging;
             Name = name;
             Owner = owner;
             Policy = policy;
             RedundancyType = redundancyType;
-            RefererConfigs = refererConfigs;
-            ServerSideEncryptionRules = serverSideEncryptionRules;
+            RefererConfig = refererConfig;
+            ServerSideEncryptionRule = serverSideEncryptionRule;
             StorageClass = storageClass;
             Tags = tags;
-            Versionings = versionings;
-            Websites = websites;
+            Versioning = versioning;
+            Website = website;
         }
     }
 }

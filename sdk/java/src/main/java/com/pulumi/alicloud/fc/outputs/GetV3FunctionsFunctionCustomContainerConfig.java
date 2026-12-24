@@ -19,7 +19,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Image Acceleration Information (Obsolete).
      * 
      */
-    private List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
+    private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo;
     /**
      * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
      * 
@@ -44,7 +44,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Function custom health check configuration.
      * 
      */
-    private List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs;
+    private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig;
     /**
      * @return (String) The container Image address.
      * 
@@ -71,8 +71,8 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Image Acceleration Information (Obsolete).
      * 
      */
-    public List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos() {
-        return this.accelerationInfos;
+    public GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo() {
+        return this.accelerationInfo;
     }
     /**
      * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
@@ -106,8 +106,8 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Function custom health check configuration.
      * 
      */
-    public List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs() {
-        return this.healthCheckConfigs;
+    public GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig() {
+        return this.healthCheckConfig;
     }
     /**
      * @return (String) The container Image address.
@@ -147,12 +147,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
+        private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo;
         private String accelerationType;
         private String acrInstanceId;
         private List<String> commands;
         private List<String> entrypoints;
-        private List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs;
+        private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig;
         private String image;
         private Integer port;
         private List<GetV3FunctionsFunctionCustomContainerConfigRegistryConfig> registryConfigs;
@@ -160,12 +160,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         public Builder() {}
         public Builder(GetV3FunctionsFunctionCustomContainerConfig defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.accelerationInfos = defaults.accelerationInfos;
+    	      this.accelerationInfo = defaults.accelerationInfo;
     	      this.accelerationType = defaults.accelerationType;
     	      this.acrInstanceId = defaults.acrInstanceId;
     	      this.commands = defaults.commands;
     	      this.entrypoints = defaults.entrypoints;
-    	      this.healthCheckConfigs = defaults.healthCheckConfigs;
+    	      this.healthCheckConfig = defaults.healthCheckConfig;
     	      this.image = defaults.image;
     	      this.port = defaults.port;
     	      this.registryConfigs = defaults.registryConfigs;
@@ -173,15 +173,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         }
 
         @CustomType.Setter
-        public Builder accelerationInfos(List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos) {
-            if (accelerationInfos == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "accelerationInfos");
+        public Builder accelerationInfo(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo) {
+            if (accelerationInfo == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "accelerationInfo");
             }
-            this.accelerationInfos = accelerationInfos;
+            this.accelerationInfo = accelerationInfo;
             return this;
-        }
-        public Builder accelerationInfos(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo... accelerationInfos) {
-            return accelerationInfos(List.of(accelerationInfos));
         }
         @CustomType.Setter
         public Builder accelerationType(String accelerationType) {
@@ -222,15 +219,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
             return entrypoints(List.of(entrypoints));
         }
         @CustomType.Setter
-        public Builder healthCheckConfigs(List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs) {
-            if (healthCheckConfigs == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "healthCheckConfigs");
+        public Builder healthCheckConfig(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig) {
+            if (healthCheckConfig == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "healthCheckConfig");
             }
-            this.healthCheckConfigs = healthCheckConfigs;
+            this.healthCheckConfig = healthCheckConfig;
             return this;
-        }
-        public Builder healthCheckConfigs(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig... healthCheckConfigs) {
-            return healthCheckConfigs(List.of(healthCheckConfigs));
         }
         @CustomType.Setter
         public Builder image(String image) {
@@ -269,12 +263,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         }
         public GetV3FunctionsFunctionCustomContainerConfig build() {
             final var _resultValue = new GetV3FunctionsFunctionCustomContainerConfig();
-            _resultValue.accelerationInfos = accelerationInfos;
+            _resultValue.accelerationInfo = accelerationInfo;
             _resultValue.accelerationType = accelerationType;
             _resultValue.acrInstanceId = acrInstanceId;
             _resultValue.commands = commands;
             _resultValue.entrypoints = entrypoints;
-            _resultValue.healthCheckConfigs = healthCheckConfigs;
+            _resultValue.healthCheckConfig = healthCheckConfig;
             _resultValue.image = image;
             _resultValue.port = port;
             _resultValue.registryConfigs = registryConfigs;

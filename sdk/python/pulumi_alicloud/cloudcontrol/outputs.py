@@ -21,12 +21,12 @@ __all__ = [
     'GetPricesPricePromotionDetailResult',
     'GetProductsProductResult',
     'GetResourceTypesTypeResult',
-    'GetResourceTypesTypeHandlerResult',
-    'GetResourceTypesTypeHandlerCreateResult',
-    'GetResourceTypesTypeHandlerDeleteResult',
-    'GetResourceTypesTypeHandlerGetResult',
-    'GetResourceTypesTypeHandlerListResult',
-    'GetResourceTypesTypeHandlerUpdateResult',
+    'GetResourceTypesTypeHandlersResult',
+    'GetResourceTypesTypeHandlersCreateResult',
+    'GetResourceTypesTypeHandlersDeleteResult',
+    'GetResourceTypesTypeHandlersGetResult',
+    'GetResourceTypesTypeHandlersListResult',
+    'GetResourceTypesTypeHandlersUpdateResult',
     'GetResourceTypesTypeInfoResult',
 ]
 
@@ -264,7 +264,7 @@ class GetResourceTypesTypeResult(dict):
                  filter_properties: Sequence[_builtins.str],
                  get_only_properties: Sequence[_builtins.str],
                  get_response_properties: Sequence[_builtins.str],
-                 handlers: Sequence['outputs.GetResourceTypesTypeHandlerResult'],
+                 handlers: 'outputs.GetResourceTypesTypeHandlersResult',
                  id: _builtins.str,
                  infos: Sequence['outputs.GetResourceTypesTypeInfoResult'],
                  list_only_properties: Sequence[_builtins.str],
@@ -285,7 +285,7 @@ class GetResourceTypesTypeResult(dict):
         :param Sequence[_builtins.str] filter_properties: (List) A collection of attributes that can be used as the filter parameter during the list operation.
         :param Sequence[_builtins.str] get_only_properties: (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
         :param Sequence[_builtins.str] get_response_properties: (List) The collection of properties returned by the query.
-        :param Sequence['GetResourceTypesTypeHandlerArgs'] handlers: Supported resource operation information (including RAM permissions).
+        :param 'GetResourceTypesTypeHandlersArgs' handlers: Supported resource operation information (including RAM permissions).
         :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetResourceTypesTypeInfoArgs'] infos: Basic information about the resource type.
         :param Sequence[_builtins.str] list_only_properties: (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
@@ -364,7 +364,7 @@ class GetResourceTypesTypeResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def handlers(self) -> Sequence['outputs.GetResourceTypesTypeHandlerResult']:
+    def handlers(self) -> 'outputs.GetResourceTypesTypeHandlersResult':
         """
         Supported resource operation information (including RAM permissions).
         """
@@ -484,19 +484,19 @@ class GetResourceTypesTypeResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerResult(dict):
+class GetResourceTypesTypeHandlersResult(dict):
     def __init__(__self__, *,
-                 creates: Sequence['outputs.GetResourceTypesTypeHandlerCreateResult'],
-                 deletes: Sequence['outputs.GetResourceTypesTypeHandlerDeleteResult'],
-                 gets: Sequence['outputs.GetResourceTypesTypeHandlerGetResult'],
-                 lists: Sequence['outputs.GetResourceTypesTypeHandlerListResult'],
-                 updates: Sequence['outputs.GetResourceTypesTypeHandlerUpdateResult']):
+                 creates: Sequence['outputs.GetResourceTypesTypeHandlersCreateResult'],
+                 deletes: Sequence['outputs.GetResourceTypesTypeHandlersDeleteResult'],
+                 gets: Sequence['outputs.GetResourceTypesTypeHandlersGetResult'],
+                 lists: Sequence['outputs.GetResourceTypesTypeHandlersListResult'],
+                 updates: Sequence['outputs.GetResourceTypesTypeHandlersUpdateResult']):
         """
-        :param Sequence['GetResourceTypesTypeHandlerCreateArgs'] creates: Create operation association information.
-        :param Sequence['GetResourceTypesTypeHandlerDeleteArgs'] deletes: Delete operation association information.
-        :param Sequence['GetResourceTypesTypeHandlerGetArgs'] gets: Query operation association information.
-        :param Sequence['GetResourceTypesTypeHandlerListArgs'] lists: List operation association information.
-        :param Sequence['GetResourceTypesTypeHandlerUpdateArgs'] updates: Update operation association information.
+        :param Sequence['GetResourceTypesTypeHandlersCreateArgs'] creates: Create operation association information.
+        :param Sequence['GetResourceTypesTypeHandlersDeleteArgs'] deletes: Delete operation association information.
+        :param Sequence['GetResourceTypesTypeHandlersGetArgs'] gets: Query operation association information.
+        :param Sequence['GetResourceTypesTypeHandlersListArgs'] lists: List operation association information.
+        :param Sequence['GetResourceTypesTypeHandlersUpdateArgs'] updates: Update operation association information.
         """
         pulumi.set(__self__, "creates", creates)
         pulumi.set(__self__, "deletes", deletes)
@@ -506,7 +506,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def creates(self) -> Sequence['outputs.GetResourceTypesTypeHandlerCreateResult']:
+    def creates(self) -> Sequence['outputs.GetResourceTypesTypeHandlersCreateResult']:
         """
         Create operation association information.
         """
@@ -514,7 +514,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def deletes(self) -> Sequence['outputs.GetResourceTypesTypeHandlerDeleteResult']:
+    def deletes(self) -> Sequence['outputs.GetResourceTypesTypeHandlersDeleteResult']:
         """
         Delete operation association information.
         """
@@ -522,7 +522,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def gets(self) -> Sequence['outputs.GetResourceTypesTypeHandlerGetResult']:
+    def gets(self) -> Sequence['outputs.GetResourceTypesTypeHandlersGetResult']:
         """
         Query operation association information.
         """
@@ -530,7 +530,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def lists(self) -> Sequence['outputs.GetResourceTypesTypeHandlerListResult']:
+    def lists(self) -> Sequence['outputs.GetResourceTypesTypeHandlersListResult']:
         """
         List operation association information.
         """
@@ -538,7 +538,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def updates(self) -> Sequence['outputs.GetResourceTypesTypeHandlerUpdateResult']:
+    def updates(self) -> Sequence['outputs.GetResourceTypesTypeHandlersUpdateResult']:
         """
         Update operation association information.
         """
@@ -546,7 +546,7 @@ class GetResourceTypesTypeHandlerResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerCreateResult(dict):
+class GetResourceTypesTypeHandlersCreateResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
@@ -564,7 +564,7 @@ class GetResourceTypesTypeHandlerCreateResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerDeleteResult(dict):
+class GetResourceTypesTypeHandlersDeleteResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
@@ -582,7 +582,7 @@ class GetResourceTypesTypeHandlerDeleteResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerGetResult(dict):
+class GetResourceTypesTypeHandlersGetResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
@@ -600,7 +600,7 @@ class GetResourceTypesTypeHandlerGetResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerListResult(dict):
+class GetResourceTypesTypeHandlersListResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
@@ -618,7 +618,7 @@ class GetResourceTypesTypeHandlerListResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlerUpdateResult(dict):
+class GetResourceTypesTypeHandlersUpdateResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """

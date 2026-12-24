@@ -929,7 +929,7 @@ class _ManagedKubernetesState:
                  proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]] = None,
+                 rrsa_metadata: pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1006,7 +1006,7 @@ class _ManagedKubernetesState:
         :param pulumi.Input[_builtins.str] proxy_mode: kube-proxy proxy mode. Default: `ipvs`. Options: `iptables`, `ipvs`, `nftables`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]] rrsa_metadatas: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input['ManagedKubernetesRrsaMetadataArgs'] rrsa_metadata: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
                
                > **NOTE:** Please take of note before updating the `security_group_id`:
@@ -1136,8 +1136,8 @@ class _ManagedKubernetesState:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
         if retain_resources is not None:
             pulumi.set(__self__, "retain_resources", retain_resources)
-        if rrsa_metadatas is not None:
-            pulumi.set(__self__, "rrsa_metadatas", rrsa_metadatas)
+        if rrsa_metadata is not None:
+            pulumi.set(__self__, "rrsa_metadata", rrsa_metadata)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
         if service_account_issuer is not None:
@@ -1647,16 +1647,16 @@ class _ManagedKubernetesState:
         pulumi.set(self, "retain_resources", value)
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadatas")
-    def rrsa_metadatas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]]:
+    @pulumi.getter(name="rrsaMetadata")
+    def rrsa_metadata(self) -> pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']]:
         """
         (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadatas")
+        return pulumi.get(self, "rrsa_metadata")
 
-    @rrsa_metadatas.setter
-    def rrsa_metadatas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]]):
-        pulumi.set(self, "rrsa_metadatas", value)
+    @rrsa_metadata.setter
+    def rrsa_metadata(self, value: pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']]):
+        pulumi.set(self, "rrsa_metadata", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
@@ -2940,7 +2940,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             __props__.__dict__["certificate_authorities"] = None
             __props__.__dict__["connections"] = None
             __props__.__dict__["nat_gateway_id"] = None
-            __props__.__dict__["rrsa_metadatas"] = None
+            __props__.__dict__["rrsa_metadata"] = None
             __props__.__dict__["slb_id"] = None
             __props__.__dict__["slb_internet"] = None
             __props__.__dict__["slb_intranet"] = None
@@ -2993,7 +2993,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]]] = None,
+            rrsa_metadata: pulumi.Input[Optional[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3074,7 +3074,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] proxy_mode: kube-proxy proxy mode. Default: `ipvs`. Options: `iptables`, `ipvs`, `nftables`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]] rrsa_metadatas: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']] rrsa_metadata: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
                
                > **NOTE:** Please take of note before updating the `security_group_id`:
@@ -3156,7 +3156,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__.__dict__["proxy_mode"] = proxy_mode
         __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["retain_resources"] = retain_resources
-        __props__.__dict__["rrsa_metadatas"] = rrsa_metadatas
+        __props__.__dict__["rrsa_metadata"] = rrsa_metadata
         __props__.__dict__["security_group_id"] = security_group_id
         __props__.__dict__["service_account_issuer"] = service_account_issuer
         __props__.__dict__["service_cidr"] = service_cidr
@@ -3218,7 +3218,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]]] = None,
+            rrsa_metadata: pulumi.Input[Optional[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3276,7 +3276,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__["proxyMode"] = proxy_mode
         __props__["resourceGroupId"] = resource_group_id
         __props__["retainResources"] = retain_resources
-        __props__["rrsaMetadatas"] = rrsa_metadatas
+        __props__["rrsaMetadata"] = rrsa_metadata
         __props__["securityGroupId"] = security_group_id
         __props__["serviceAccountIssuer"] = service_account_issuer
         __props__["serviceCidr"] = service_cidr
@@ -3617,12 +3617,12 @@ class ManagedKubernetes(pulumi.CustomResource):
         return pulumi.get(self, "retain_resources")
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadatas")
-    def rrsa_metadatas(self) -> pulumi.Output[Sequence['outputs.ManagedKubernetesRrsaMetadata']]:
+    @pulumi.getter(name="rrsaMetadata")
+    def rrsa_metadata(self) -> pulumi.Output['outputs.ManagedKubernetesRrsaMetadata']:
         """
         (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadatas")
+        return pulumi.get(self, "rrsa_metadata")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")

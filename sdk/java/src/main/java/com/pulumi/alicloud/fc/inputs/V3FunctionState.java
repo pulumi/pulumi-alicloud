@@ -646,15 +646,15 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
      * Tracing configuration
      * 
      */
-    @Import(name="tracingConfigs")
-    private @Nullable Output<List<V3FunctionTracingConfigArgs>> tracingConfigs;
+    @Import(name="tracingConfig")
+    private @Nullable Output<V3FunctionTracingConfigArgs> tracingConfig;
 
     /**
      * @return Tracing configuration
      * 
      */
-    public Optional<Output<List<V3FunctionTracingConfigArgs>>> tracingConfigs() {
-        return Optional.ofNullable(this.tracingConfigs);
+    public Optional<Output<V3FunctionTracingConfigArgs>> tracingConfig() {
+        return Optional.ofNullable(this.tracingConfig);
     }
 
     /**
@@ -715,7 +715,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         this.stateReasonCode = $.stateReasonCode;
         this.tags = $.tags;
         this.timeout = $.timeout;
-        this.tracingConfigs = $.tracingConfigs;
+        this.tracingConfig = $.tracingConfig;
         this.vpcConfig = $.vpcConfig;
     }
 
@@ -1598,34 +1598,24 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tracingConfigs Tracing configuration
+         * @param tracingConfig Tracing configuration
          * 
          * @return builder
          * 
          */
-        public Builder tracingConfigs(@Nullable Output<List<V3FunctionTracingConfigArgs>> tracingConfigs) {
-            $.tracingConfigs = tracingConfigs;
+        public Builder tracingConfig(@Nullable Output<V3FunctionTracingConfigArgs> tracingConfig) {
+            $.tracingConfig = tracingConfig;
             return this;
         }
 
         /**
-         * @param tracingConfigs Tracing configuration
+         * @param tracingConfig Tracing configuration
          * 
          * @return builder
          * 
          */
-        public Builder tracingConfigs(List<V3FunctionTracingConfigArgs> tracingConfigs) {
-            return tracingConfigs(Output.of(tracingConfigs));
-        }
-
-        /**
-         * @param tracingConfigs Tracing configuration
-         * 
-         * @return builder
-         * 
-         */
-        public Builder tracingConfigs(V3FunctionTracingConfigArgs... tracingConfigs) {
-            return tracingConfigs(List.of(tracingConfigs));
+        public Builder tracingConfig(V3FunctionTracingConfigArgs tracingConfig) {
+            return tracingConfig(Output.of(tracingConfig));
         }
 
         /**

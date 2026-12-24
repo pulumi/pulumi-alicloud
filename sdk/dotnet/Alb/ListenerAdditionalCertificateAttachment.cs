@@ -217,20 +217,17 @@ namespace Pulumi.AliCloud.Alb
     ///                 },
     ///             },
     ///         },
-    ///         Certificates = new[]
+    ///         Certificates = new AliCloud.Alb.Inputs.ListenerCertificatesArgs
     ///         {
-    ///             new AliCloud.Alb.Inputs.ListenerCertificateArgs
+    ///             CertificateId = Std.Join.Invoke(new()
     ///             {
-    ///                 CertificateId = Std.Join.Invoke(new()
+    ///                 Separator = "",
+    ///                 Input = new[]
     ///                 {
-    ///                     Separator = "",
-    ///                     Input = new[]
-    ///                     {
-    ///                         defaultServiceCertificate[0].Id,
-    ///                         "-cn-hangzhou",
-    ///                     },
-    ///                 }).Apply(invoke =&gt; invoke.Result),
-    ///             },
+    ///                     defaultServiceCertificate[0].Id,
+    ///                     "-cn-hangzhou",
+    ///                 },
+    ///             }).Apply(invoke =&gt; invoke.Result),
     ///         },
     ///     });
     /// 

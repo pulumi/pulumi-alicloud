@@ -66,12 +66,10 @@ import (
 //				PrivatePoolOptionsName:          pulumi.String(name),
 //				Period:                          pulumi.Int(1),
 //				PrivatePoolOptionsMatchCriteria: pulumi.String("Open"),
-//				InstanceTypes: pulumi.StringArray{
-//					pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-//				},
-//				PeriodUnit:      pulumi.String("Month"),
-//				AssuranceTimes:  pulumi.String("Unlimited"),
-//				ResourceGroupId: pulumi.String(_default.Ids[0]),
+//				InstanceType:                    pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				PeriodUnit:                      pulumi.String("Month"),
+//				AssuranceTimes:                  pulumi.String("Unlimited"),
+//				ResourceGroupId:                 pulumi.String(_default.Ids[0]),
 //			})
 //			if err != nil {
 //				return err
@@ -127,7 +125,7 @@ type ElasticityAssurance struct {
 	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceTypes pulumi.StringArrayOutput `pulumi:"instanceTypes"`
+	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -174,8 +172,8 @@ func NewElasticityAssurance(ctx *pulumi.Context,
 	if args.InstanceAmount == nil {
 		return nil, errors.New("invalid value for required argument 'InstanceAmount'")
 	}
-	if args.InstanceTypes == nil {
-		return nil, errors.New("invalid value for required argument 'InstanceTypes'")
+	if args.InstanceType == nil {
+		return nil, errors.New("invalid value for required argument 'InstanceType'")
 	}
 	if args.ZoneIds == nil {
 		return nil, errors.New("invalid value for required argument 'ZoneIds'")
@@ -236,7 +234,7 @@ type elasticityAssuranceState struct {
 	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceTypes []string `pulumi:"instanceTypes"`
+	InstanceType *string `pulumi:"instanceType"`
 	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -307,7 +305,7 @@ type ElasticityAssuranceState struct {
 	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType pulumi.StringPtrInput
 	// Instance type. Currently, only one instance type is supported.
-	InstanceTypes pulumi.StringArrayInput
+	InstanceType pulumi.StringPtrInput
 	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -382,7 +380,7 @@ type elasticityAssuranceArgs struct {
 	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount int `pulumi:"instanceAmount"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceTypes []string `pulumi:"instanceTypes"`
+	InstanceType string `pulumi:"instanceType"`
 	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -438,7 +436,7 @@ type ElasticityAssuranceArgs struct {
 	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount pulumi.IntInput
 	// Instance type. Currently, only one instance type is supported.
-	InstanceTypes pulumi.StringArrayInput
+	InstanceType pulumi.StringInput
 	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -612,8 +610,8 @@ func (o ElasticityAssuranceOutput) InstanceChargeType() pulumi.StringOutput {
 }
 
 // Instance type. Currently, only one instance type is supported.
-func (o ElasticityAssuranceOutput) InstanceTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringArrayOutput { return v.InstanceTypes }).(pulumi.StringArrayOutput)
+func (o ElasticityAssuranceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
 
 // Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.

@@ -606,7 +606,7 @@ import javax.annotation.Nullable;
  *             .vswitchId(exampleSwitch.id())
  *             .dbInstanceStorageType("cloud_essd")
  *             .category("serverless_basic")
- *             .serverlessConfig(InstanceServerlessConfigArgs.builder()
+ *             .serverlessConfigs(InstanceServerlessConfigArgs.builder()
  *                 .maxCapacity(8.0)
  *                 .minCapacity(0.5)
  *                 .autoPause(false)
@@ -690,7 +690,7 @@ import javax.annotation.Nullable;
  *             .vswitchId(defaultGetSwitches.ids()[0])
  *             .dbInstanceStorageType("cloud_essd")
  *             .category("serverless_basic")
- *             .serverlessConfig(InstanceServerlessConfigArgs.builder()
+ *             .serverlessConfigs(InstanceServerlessConfigArgs.builder()
  *                 .maxCapacity(12.0)
  *                 .minCapacity(0.5)
  *                 .build())
@@ -784,7 +784,7 @@ import javax.annotation.Nullable;
  *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .dbInstanceStorageType("cloud_essd")
  *             .category("serverless_ha")
- *             .serverlessConfig(InstanceServerlessConfigArgs.builder()
+ *             .serverlessConfigs(InstanceServerlessConfigArgs.builder()
  *                 .maxCapacity(8.0)
  *                 .minCapacity(2.0)
  *                 .build())
@@ -2188,15 +2188,15 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      * 
      */
-    @Export(name="serverlessConfig", refs={InstanceServerlessConfig.class}, tree="[0]")
-    private Output</* @Nullable */ InstanceServerlessConfig> serverlessConfig;
+    @Export(name="serverlessConfigs", refs={List.class,InstanceServerlessConfig.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<InstanceServerlessConfig>> serverlessConfigs;
 
     /**
      * @return The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      * 
      */
-    public Output<Optional<InstanceServerlessConfig>> serverlessConfig() {
-        return Codegen.optional(this.serverlessConfig);
+    public Output<Optional<List<InstanceServerlessConfig>>> serverlessConfigs() {
+        return Codegen.optional(this.serverlessConfigs);
     }
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.

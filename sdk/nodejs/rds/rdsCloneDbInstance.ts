@@ -357,7 +357,7 @@ export class RdsCloneDbInstance extends pulumi.CustomResource {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      */
-    declare public readonly serverlessConfig: pulumi.Output<outputs.rds.RdsCloneDbInstanceServerlessConfig | undefined>;
+    declare public readonly serverlessConfigs: pulumi.Output<outputs.rds.RdsCloneDbInstanceServerlessConfig[] | undefined>;
     /**
      * The source biz.
      */
@@ -501,7 +501,7 @@ export class RdsCloneDbInstance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = state?.securityIps;
             resourceInputs["serverCert"] = state?.serverCert;
             resourceInputs["serverKey"] = state?.serverKey;
-            resourceInputs["serverlessConfig"] = state?.serverlessConfig;
+            resourceInputs["serverlessConfigs"] = state?.serverlessConfigs;
             resourceInputs["sourceBiz"] = state?.sourceBiz;
             resourceInputs["sourceDbInstanceId"] = state?.sourceDbInstanceId;
             resourceInputs["sslEnabled"] = state?.sslEnabled;
@@ -574,7 +574,7 @@ export class RdsCloneDbInstance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = args?.securityIps;
             resourceInputs["serverCert"] = args?.serverCert;
             resourceInputs["serverKey"] = args?.serverKey;
-            resourceInputs["serverlessConfig"] = args?.serverlessConfig;
+            resourceInputs["serverlessConfigs"] = args?.serverlessConfigs;
             resourceInputs["sourceBiz"] = args?.sourceBiz;
             resourceInputs["sourceDbInstanceId"] = args?.sourceDbInstanceId;
             resourceInputs["sslEnabled"] = args?.sslEnabled;
@@ -841,7 +841,7 @@ export interface RdsCloneDbInstanceState {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      */
-    serverlessConfig?: pulumi.Input<inputs.rds.RdsCloneDbInstanceServerlessConfig | undefined>;
+    serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.RdsCloneDbInstanceServerlessConfig>[] | undefined>;
     /**
      * The source biz.
      */
@@ -1166,7 +1166,7 @@ export interface RdsCloneDbInstanceArgs {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      */
-    serverlessConfig?: pulumi.Input<inputs.rds.RdsCloneDbInstanceServerlessConfig | undefined>;
+    serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.RdsCloneDbInstanceServerlessConfig>[] | undefined>;
     /**
      * The source biz.
      */

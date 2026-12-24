@@ -1254,27 +1254,27 @@ class JobStatus(dict):
 
     def __init__(__self__, *,
                  current_job_status: Optional[_builtins.str] = None,
-                 failures: Optional[Sequence['outputs.JobStatusFailure']] = None,
+                 failure: Optional['outputs.JobStatusFailure'] = None,
                  health_score: Optional[_builtins.int] = None,
                  risk_level: Optional[_builtins.str] = None,
-                 runnings: Optional[Sequence['outputs.JobStatusRunning']] = None):
+                 running: Optional['outputs.JobStatusRunning'] = None):
         """
         :param _builtins.str current_job_status: Job current status
-        :param Sequence['JobStatusFailureArgs'] failures: Job failure information
+        :param 'JobStatusFailureArgs' failure: Job failure information
         :param _builtins.int health_score: (Int) Job Run Health Score
         :param _builtins.str risk_level: (String) Risk level, which indicates the risk level of the operation status of the job.
-        :param Sequence['JobStatusRunningArgs'] runnings: job running status, which has value when the job is Running.
+        :param 'JobStatusRunningArgs' running: job running status, which has value when the job is Running.
         """
         if current_job_status is not None:
             pulumi.set(__self__, "current_job_status", current_job_status)
-        if failures is not None:
-            pulumi.set(__self__, "failures", failures)
+        if failure is not None:
+            pulumi.set(__self__, "failure", failure)
         if health_score is not None:
             pulumi.set(__self__, "health_score", health_score)
         if risk_level is not None:
             pulumi.set(__self__, "risk_level", risk_level)
-        if runnings is not None:
-            pulumi.set(__self__, "runnings", runnings)
+        if running is not None:
+            pulumi.set(__self__, "running", running)
 
     @_builtins.property
     @pulumi.getter(name="currentJobStatus")
@@ -1286,11 +1286,11 @@ class JobStatus(dict):
 
     @_builtins.property
     @pulumi.getter
-    def failures(self) -> Optional[Sequence['outputs.JobStatusFailure']]:
+    def failure(self) -> Optional['outputs.JobStatusFailure']:
         """
         Job failure information
         """
-        return pulumi.get(self, "failures")
+        return pulumi.get(self, "failure")
 
     @_builtins.property
     @pulumi.getter(name="healthScore")
@@ -1310,11 +1310,11 @@ class JobStatus(dict):
 
     @_builtins.property
     @pulumi.getter
-    def runnings(self) -> Optional[Sequence['outputs.JobStatusRunning']]:
+    def running(self) -> Optional['outputs.JobStatusRunning']:
         """
         job running status, which has value when the job is Running.
         """
-        return pulumi.get(self, "runnings")
+        return pulumi.get(self, "running")
 
 
 @pulumi.output_type

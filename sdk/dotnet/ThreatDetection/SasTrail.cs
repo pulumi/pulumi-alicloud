@@ -59,8 +59,8 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// - **on:** Open
         /// - **off:** off.
         /// </summary>
-        [Output("serviceTrails")]
-        public Output<ImmutableArray<Outputs.SasTrailServiceTrail>> ServiceTrails { get; private set; } = null!;
+        [Output("serviceTrail")]
+        public Output<Outputs.SasTrailServiceTrail> ServiceTrail { get; private set; } = null!;
 
 
         /// <summary>
@@ -122,19 +122,13 @@ namespace Pulumi.AliCloud.ThreatDetection
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
 
-        [Input("serviceTrails")]
-        private InputList<Inputs.SasTrailServiceTrailGetArgs>? _serviceTrails;
-
         /// <summary>
         /// Service trace configuration information.
         /// - **on:** Open
         /// - **off:** off.
         /// </summary>
-        public InputList<Inputs.SasTrailServiceTrailGetArgs> ServiceTrails
-        {
-            get => _serviceTrails ?? (_serviceTrails = new InputList<Inputs.SasTrailServiceTrailGetArgs>());
-            set => _serviceTrails = value;
-        }
+        [Input("serviceTrail")]
+        public Input<Inputs.SasTrailServiceTrailGetArgs>? ServiceTrail { get; set; }
 
         public SasTrailState()
         {

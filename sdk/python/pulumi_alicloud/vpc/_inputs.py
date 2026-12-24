@@ -1910,7 +1910,7 @@ class VPCRouteEntryNextHopArgsDict(TypedDict):
     """
     (String) The region of the next instance.
     """
-    next_hop_related_infos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgsDict']]]]]
+    next_hop_related_info: NotRequired[pulumi.Input[Optional['VPCRouteEntryNextHopNextHopRelatedInfoArgsDict']]]
     """
     Next hop information.
     """
@@ -1932,14 +1932,14 @@ class VPCRouteEntryNextHopArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  next_hop_region_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 next_hop_related_infos: pulumi.Input[Optional[Sequence[pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]]] = None,
+                 next_hop_related_info: pulumi.Input[Optional['VPCRouteEntryNextHopNextHopRelatedInfoArgs']] = None,
                  nexthop_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nexthop_type: pulumi.Input[Optional[_builtins.str]] = None,
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] enabled: (Int) Whether the route is available.
         :param pulumi.Input[_builtins.str] next_hop_region_id: (String) The region of the next instance.
-        :param pulumi.Input[Sequence[pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]] next_hop_related_infos: Next hop information.
+        :param pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs'] next_hop_related_info: Next hop information.
         :param pulumi.Input[_builtins.str] nexthop_id: ID of next hop
         :param pulumi.Input[_builtins.str] nexthop_type: type of next hop
         :param pulumi.Input[_builtins.int] weight: The weight of the route entry.
@@ -1948,8 +1948,8 @@ class VPCRouteEntryNextHopArgs:
             pulumi.set(__self__, "enabled", enabled)
         if next_hop_region_id is not None:
             pulumi.set(__self__, "next_hop_region_id", next_hop_region_id)
-        if next_hop_related_infos is not None:
-            pulumi.set(__self__, "next_hop_related_infos", next_hop_related_infos)
+        if next_hop_related_info is not None:
+            pulumi.set(__self__, "next_hop_related_info", next_hop_related_info)
         if nexthop_id is not None:
             pulumi.set(__self__, "nexthop_id", nexthop_id)
         if nexthop_type is not None:
@@ -1982,16 +1982,16 @@ class VPCRouteEntryNextHopArgs:
         pulumi.set(self, "next_hop_region_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="nextHopRelatedInfos")
-    def next_hop_related_infos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]]]:
+    @pulumi.getter(name="nextHopRelatedInfo")
+    def next_hop_related_info(self) -> pulumi.Input[Optional['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]:
         """
         Next hop information.
         """
-        return pulumi.get(self, "next_hop_related_infos")
+        return pulumi.get(self, "next_hop_related_info")
 
-    @next_hop_related_infos.setter
-    def next_hop_related_infos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]]]):
-        pulumi.set(self, "next_hop_related_infos", value)
+    @next_hop_related_info.setter
+    def next_hop_related_info(self, value: pulumi.Input[Optional['VPCRouteEntryNextHopNextHopRelatedInfoArgs']]):
+        pulumi.set(self, "next_hop_related_info", value)
 
     @_builtins.property
     @pulumi.getter(name="nexthopId")

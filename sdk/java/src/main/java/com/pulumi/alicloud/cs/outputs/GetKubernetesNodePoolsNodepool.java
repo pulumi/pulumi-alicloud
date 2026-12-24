@@ -7,7 +7,7 @@ import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolDataDisk;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolKubeletConfiguration;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolLabel;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolManagement;
-import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOption;
+import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptions;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolScalingConfig;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolSpotPriceLimit;
 import com.pulumi.alicloud.cs.outputs.GetKubernetesNodePoolsNodepoolTaint;
@@ -107,7 +107,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolKubeletConfiguration> kubeletConfigurations;
+    private GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration;
     /**
      * @return A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
      * 
@@ -122,7 +122,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Managed node pool configuration.
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolManagement> managements;
+    private GetKubernetesNodePoolsNodepoolManagement management;
     /**
      * @return (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
      * 
@@ -182,7 +182,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Private node pool configuration.
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolPrivatePoolOption> privatePoolOptions;
+    private GetKubernetesNodePoolsNodepoolPrivatePoolOptions privatePoolOptions;
     /**
      * @return (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
      * 
@@ -212,7 +212,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Automatic scaling configuration.
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolScalingConfig> scalingConfigs;
+    private GetKubernetesNodePoolsNodepoolScalingConfig scalingConfig;
     /**
      * @return (String) The ID of the scaling group.
      * 
@@ -327,7 +327,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return The configuration about confidential computing for the cluster.
      * 
      */
-    private List<GetKubernetesNodePoolsNodepoolTeeConfig> teeConfigs;
+    private GetKubernetesNodePoolsNodepoolTeeConfig teeConfig;
     /**
      * @return (Bool) Whether the node after expansion can be scheduled.
      * 
@@ -461,8 +461,8 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolKubeletConfiguration> kubeletConfigurations() {
-        return this.kubeletConfigurations;
+    public GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration() {
+        return this.kubeletConfiguration;
     }
     /**
      * @return A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
@@ -482,8 +482,8 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Managed node pool configuration.
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolManagement> managements() {
-        return this.managements;
+    public GetKubernetesNodePoolsNodepoolManagement management() {
+        return this.management;
     }
     /**
      * @return (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
@@ -566,7 +566,7 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Private node pool configuration.
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolPrivatePoolOption> privatePoolOptions() {
+    public GetKubernetesNodePoolsNodepoolPrivatePoolOptions privatePoolOptions() {
         return this.privatePoolOptions;
     }
     /**
@@ -608,8 +608,8 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return Automatic scaling configuration.
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolScalingConfig> scalingConfigs() {
-        return this.scalingConfigs;
+    public GetKubernetesNodePoolsNodepoolScalingConfig scalingConfig() {
+        return this.scalingConfig;
     }
     /**
      * @return (String) The ID of the scaling group.
@@ -769,8 +769,8 @@ public final class GetKubernetesNodePoolsNodepool {
      * @return The configuration about confidential computing for the cluster.
      * 
      */
-    public List<GetKubernetesNodePoolsNodepoolTeeConfig> teeConfigs() {
-        return this.teeConfigs;
+    public GetKubernetesNodePoolsNodepoolTeeConfig teeConfig() {
+        return this.teeConfig;
     }
     /**
      * @return (Bool) Whether the node after expansion can be scheduled.
@@ -819,10 +819,10 @@ public final class GetKubernetesNodePoolsNodepool {
         private String internetChargeType;
         private Integer internetMaxBandwidthOut;
         private String keyName;
-        private List<GetKubernetesNodePoolsNodepoolKubeletConfiguration> kubeletConfigurations;
+        private GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration;
         private List<GetKubernetesNodePoolsNodepoolLabel> labels;
         private Boolean loginAsNonRoot;
-        private List<GetKubernetesNodePoolsNodepoolManagement> managements;
+        private GetKubernetesNodePoolsNodepoolManagement management;
         private String multiAzPolicy;
         private String nodeNameMode;
         private String nodePoolId;
@@ -834,13 +834,13 @@ public final class GetKubernetesNodePoolsNodepool {
         private String periodUnit;
         private String platform;
         private String preUserData;
-        private List<GetKubernetesNodePoolsNodepoolPrivatePoolOption> privatePoolOptions;
+        private GetKubernetesNodePoolsNodepoolPrivatePoolOptions privatePoolOptions;
         private String ramRoleName;
         private List<String> rdsInstances;
         private String resourceGroupId;
         private String runtimeName;
         private String runtimeVersion;
-        private List<GetKubernetesNodePoolsNodepoolScalingConfig> scalingConfigs;
+        private GetKubernetesNodePoolsNodepoolScalingConfig scalingConfig;
         private String scalingGroupId;
         private String scalingPolicy;
         private String securityGroupId;
@@ -863,7 +863,7 @@ public final class GetKubernetesNodePoolsNodepool {
         private String systemDiskSnapshotPolicyId;
         private Map<String,String> tags;
         private List<GetKubernetesNodePoolsNodepoolTaint> taints;
-        private List<GetKubernetesNodePoolsNodepoolTeeConfig> teeConfigs;
+        private GetKubernetesNodePoolsNodepoolTeeConfig teeConfig;
         private Boolean unschedulable;
         private String userData;
         private List<String> vswitchIds;
@@ -886,10 +886,10 @@ public final class GetKubernetesNodePoolsNodepool {
     	      this.internetChargeType = defaults.internetChargeType;
     	      this.internetMaxBandwidthOut = defaults.internetMaxBandwidthOut;
     	      this.keyName = defaults.keyName;
-    	      this.kubeletConfigurations = defaults.kubeletConfigurations;
+    	      this.kubeletConfiguration = defaults.kubeletConfiguration;
     	      this.labels = defaults.labels;
     	      this.loginAsNonRoot = defaults.loginAsNonRoot;
-    	      this.managements = defaults.managements;
+    	      this.management = defaults.management;
     	      this.multiAzPolicy = defaults.multiAzPolicy;
     	      this.nodeNameMode = defaults.nodeNameMode;
     	      this.nodePoolId = defaults.nodePoolId;
@@ -907,7 +907,7 @@ public final class GetKubernetesNodePoolsNodepool {
     	      this.resourceGroupId = defaults.resourceGroupId;
     	      this.runtimeName = defaults.runtimeName;
     	      this.runtimeVersion = defaults.runtimeVersion;
-    	      this.scalingConfigs = defaults.scalingConfigs;
+    	      this.scalingConfig = defaults.scalingConfig;
     	      this.scalingGroupId = defaults.scalingGroupId;
     	      this.scalingPolicy = defaults.scalingPolicy;
     	      this.securityGroupId = defaults.securityGroupId;
@@ -930,7 +930,7 @@ public final class GetKubernetesNodePoolsNodepool {
     	      this.systemDiskSnapshotPolicyId = defaults.systemDiskSnapshotPolicyId;
     	      this.tags = defaults.tags;
     	      this.taints = defaults.taints;
-    	      this.teeConfigs = defaults.teeConfigs;
+    	      this.teeConfig = defaults.teeConfig;
     	      this.unschedulable = defaults.unschedulable;
     	      this.userData = defaults.userData;
     	      this.vswitchIds = defaults.vswitchIds;
@@ -1071,15 +1071,12 @@ public final class GetKubernetesNodePoolsNodepool {
             return this;
         }
         @CustomType.Setter
-        public Builder kubeletConfigurations(List<GetKubernetesNodePoolsNodepoolKubeletConfiguration> kubeletConfigurations) {
-            if (kubeletConfigurations == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "kubeletConfigurations");
+        public Builder kubeletConfiguration(GetKubernetesNodePoolsNodepoolKubeletConfiguration kubeletConfiguration) {
+            if (kubeletConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "kubeletConfiguration");
             }
-            this.kubeletConfigurations = kubeletConfigurations;
+            this.kubeletConfiguration = kubeletConfiguration;
             return this;
-        }
-        public Builder kubeletConfigurations(GetKubernetesNodePoolsNodepoolKubeletConfiguration... kubeletConfigurations) {
-            return kubeletConfigurations(List.of(kubeletConfigurations));
         }
         @CustomType.Setter
         public Builder labels(List<GetKubernetesNodePoolsNodepoolLabel> labels) {
@@ -1101,15 +1098,12 @@ public final class GetKubernetesNodePoolsNodepool {
             return this;
         }
         @CustomType.Setter
-        public Builder managements(List<GetKubernetesNodePoolsNodepoolManagement> managements) {
-            if (managements == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "managements");
+        public Builder management(GetKubernetesNodePoolsNodepoolManagement management) {
+            if (management == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "management");
             }
-            this.managements = managements;
+            this.management = management;
             return this;
-        }
-        public Builder managements(GetKubernetesNodePoolsNodepoolManagement... managements) {
-            return managements(List.of(managements));
         }
         @CustomType.Setter
         public Builder multiAzPolicy(String multiAzPolicy) {
@@ -1200,15 +1194,12 @@ public final class GetKubernetesNodePoolsNodepool {
             return this;
         }
         @CustomType.Setter
-        public Builder privatePoolOptions(List<GetKubernetesNodePoolsNodepoolPrivatePoolOption> privatePoolOptions) {
+        public Builder privatePoolOptions(GetKubernetesNodePoolsNodepoolPrivatePoolOptions privatePoolOptions) {
             if (privatePoolOptions == null) {
               throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "privatePoolOptions");
             }
             this.privatePoolOptions = privatePoolOptions;
             return this;
-        }
-        public Builder privatePoolOptions(GetKubernetesNodePoolsNodepoolPrivatePoolOption... privatePoolOptions) {
-            return privatePoolOptions(List.of(privatePoolOptions));
         }
         @CustomType.Setter
         public Builder ramRoleName(String ramRoleName) {
@@ -1254,15 +1245,12 @@ public final class GetKubernetesNodePoolsNodepool {
             return this;
         }
         @CustomType.Setter
-        public Builder scalingConfigs(List<GetKubernetesNodePoolsNodepoolScalingConfig> scalingConfigs) {
-            if (scalingConfigs == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "scalingConfigs");
+        public Builder scalingConfig(GetKubernetesNodePoolsNodepoolScalingConfig scalingConfig) {
+            if (scalingConfig == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "scalingConfig");
             }
-            this.scalingConfigs = scalingConfigs;
+            this.scalingConfig = scalingConfig;
             return this;
-        }
-        public Builder scalingConfigs(GetKubernetesNodePoolsNodepoolScalingConfig... scalingConfigs) {
-            return scalingConfigs(List.of(scalingConfigs));
         }
         @CustomType.Setter
         public Builder scalingGroupId(String scalingGroupId) {
@@ -1453,15 +1441,12 @@ public final class GetKubernetesNodePoolsNodepool {
             return taints(List.of(taints));
         }
         @CustomType.Setter
-        public Builder teeConfigs(List<GetKubernetesNodePoolsNodepoolTeeConfig> teeConfigs) {
-            if (teeConfigs == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "teeConfigs");
+        public Builder teeConfig(GetKubernetesNodePoolsNodepoolTeeConfig teeConfig) {
+            if (teeConfig == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepool", "teeConfig");
             }
-            this.teeConfigs = teeConfigs;
+            this.teeConfig = teeConfig;
             return this;
-        }
-        public Builder teeConfigs(GetKubernetesNodePoolsNodepoolTeeConfig... teeConfigs) {
-            return teeConfigs(List.of(teeConfigs));
         }
         @CustomType.Setter
         public Builder unschedulable(Boolean unschedulable) {
@@ -1508,10 +1493,10 @@ public final class GetKubernetesNodePoolsNodepool {
             _resultValue.internetChargeType = internetChargeType;
             _resultValue.internetMaxBandwidthOut = internetMaxBandwidthOut;
             _resultValue.keyName = keyName;
-            _resultValue.kubeletConfigurations = kubeletConfigurations;
+            _resultValue.kubeletConfiguration = kubeletConfiguration;
             _resultValue.labels = labels;
             _resultValue.loginAsNonRoot = loginAsNonRoot;
-            _resultValue.managements = managements;
+            _resultValue.management = management;
             _resultValue.multiAzPolicy = multiAzPolicy;
             _resultValue.nodeNameMode = nodeNameMode;
             _resultValue.nodePoolId = nodePoolId;
@@ -1529,7 +1514,7 @@ public final class GetKubernetesNodePoolsNodepool {
             _resultValue.resourceGroupId = resourceGroupId;
             _resultValue.runtimeName = runtimeName;
             _resultValue.runtimeVersion = runtimeVersion;
-            _resultValue.scalingConfigs = scalingConfigs;
+            _resultValue.scalingConfig = scalingConfig;
             _resultValue.scalingGroupId = scalingGroupId;
             _resultValue.scalingPolicy = scalingPolicy;
             _resultValue.securityGroupId = securityGroupId;
@@ -1552,7 +1537,7 @@ public final class GetKubernetesNodePoolsNodepool {
             _resultValue.systemDiskSnapshotPolicyId = systemDiskSnapshotPolicyId;
             _resultValue.tags = tags;
             _resultValue.taints = taints;
-            _resultValue.teeConfigs = teeConfigs;
+            _resultValue.teeConfig = teeConfig;
             _resultValue.unschedulable = unschedulable;
             _resultValue.userData = userData;
             _resultValue.vswitchIds = vswitchIds;

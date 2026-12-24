@@ -227,7 +227,7 @@ class ServiceMeshMeshConfig(dict):
                  opa: Optional['outputs.ServiceMeshMeshConfigOpa'] = None,
                  outbound_traffic_policy: Optional[_builtins.str] = None,
                  pilot: Optional['outputs.ServiceMeshMeshConfigPilot'] = None,
-                 prometheuses: Optional[Sequence['outputs.ServiceMeshMeshConfigPrometheus']] = None,
+                 prometheus: Optional['outputs.ServiceMeshMeshConfigPrometheus'] = None,
                  proxy: Optional['outputs.ServiceMeshMeshConfigProxy'] = None,
                  sidecar_injector: Optional['outputs.ServiceMeshMeshConfigSidecarInjector'] = None,
                  telemetry: Optional[_builtins.bool] = None,
@@ -243,7 +243,7 @@ class ServiceMeshMeshConfig(dict):
         :param 'ServiceMeshMeshConfigOpaArgs' opa: The open-door policy of agent (OPA) plug-in information See `opa` below.
         :param _builtins.str outbound_traffic_policy: Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         :param 'ServiceMeshMeshConfigPilotArgs' pilot: Link trace sampling information See `pilot` below.
-        :param Sequence['ServiceMeshMeshConfigPrometheusArgs'] prometheuses: Prometheus configuration
+        :param 'ServiceMeshMeshConfigPrometheusArgs' prometheus: Prometheus configuration
         :param 'ServiceMeshMeshConfigProxyArgs' proxy: Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
         :param 'ServiceMeshMeshConfigSidecarInjectorArgs' sidecar_injector: Sidecar injector configuration See `sidecar_injector` below.
         :param _builtins.bool telemetry: Whether to enable acquisition Prometheus metrics (it is recommended that you use [Alibaba Cloud Prometheus monitoring](https://arms.console.aliyun.com/)
@@ -269,8 +269,8 @@ class ServiceMeshMeshConfig(dict):
             pulumi.set(__self__, "outbound_traffic_policy", outbound_traffic_policy)
         if pilot is not None:
             pulumi.set(__self__, "pilot", pilot)
-        if prometheuses is not None:
-            pulumi.set(__self__, "prometheuses", prometheuses)
+        if prometheus is not None:
+            pulumi.set(__self__, "prometheus", prometheus)
         if proxy is not None:
             pulumi.set(__self__, "proxy", proxy)
         if sidecar_injector is not None:
@@ -362,11 +362,11 @@ class ServiceMeshMeshConfig(dict):
 
     @_builtins.property
     @pulumi.getter
-    def prometheuses(self) -> Optional[Sequence['outputs.ServiceMeshMeshConfigPrometheus']]:
+    def prometheus(self) -> Optional['outputs.ServiceMeshMeshConfigPrometheus']:
         """
         Prometheus configuration
         """
-        return pulumi.get(self, "prometheuses")
+        return pulumi.get(self, "prometheus")
 
     @_builtins.property
     @pulumi.getter
@@ -1482,8 +1482,8 @@ class ServiceMeshNetwork(dict):
         suggest = None
         if key == "vpcId":
             suggest = "vpc_id"
-        elif key == "vswitcheLists":
-            suggest = "vswitche_lists"
+        elif key == "vswitcheList":
+            suggest = "vswitche_list"
         elif key == "securityGroupId":
             suggest = "security_group_id"
 
@@ -1500,15 +1500,15 @@ class ServiceMeshNetwork(dict):
 
     def __init__(__self__, *,
                  vpc_id: _builtins.str,
-                 vswitche_lists: Sequence[_builtins.str],
+                 vswitche_list: _builtins.str,
                  security_group_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str vpc_id: VPC ID
-        :param Sequence[_builtins.str] vswitche_lists: Virtual Switch ID
+        :param _builtins.str vswitche_list: Virtual Switch ID
         :param _builtins.str security_group_id: (String) Security group ID
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
-        pulumi.set(__self__, "vswitche_lists", vswitche_lists)
+        pulumi.set(__self__, "vswitche_list", vswitche_list)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
 
@@ -1521,12 +1521,12 @@ class ServiceMeshNetwork(dict):
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
-    @pulumi.getter(name="vswitcheLists")
-    def vswitche_lists(self) -> Sequence[_builtins.str]:
+    @pulumi.getter(name="vswitcheList")
+    def vswitche_list(self) -> _builtins.str:
         """
         Virtual Switch ID
         """
-        return pulumi.get(self, "vswitche_lists")
+        return pulumi.get(self, "vswitche_list")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")

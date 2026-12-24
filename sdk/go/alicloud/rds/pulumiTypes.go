@@ -1678,45 +1678,29 @@ func (i InstanceServerlessConfigArgs) ToInstanceServerlessConfigOutputWithContex
 	return pulumi.ToOutputWithContext(ctx, i).(InstanceServerlessConfigOutput)
 }
 
-func (i InstanceServerlessConfigArgs) ToInstanceServerlessConfigPtrOutput() InstanceServerlessConfigPtrOutput {
-	return i.ToInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (i InstanceServerlessConfigArgs) ToInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) InstanceServerlessConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(InstanceServerlessConfigOutput).ToInstanceServerlessConfigPtrOutputWithContext(ctx)
-}
-
-// InstanceServerlessConfigPtrInput is an input type that accepts InstanceServerlessConfigArgs, InstanceServerlessConfigPtr and InstanceServerlessConfigPtrOutput values.
-// You can construct a concrete instance of `InstanceServerlessConfigPtrInput` via:
+// InstanceServerlessConfigArrayInput is an input type that accepts InstanceServerlessConfigArray and InstanceServerlessConfigArrayOutput values.
+// You can construct a concrete instance of `InstanceServerlessConfigArrayInput` via:
 //
-//	        InstanceServerlessConfigArgs{...}
-//
-//	or:
-//
-//	        nil
-type InstanceServerlessConfigPtrInput interface {
+//	InstanceServerlessConfigArray{ InstanceServerlessConfigArgs{...} }
+type InstanceServerlessConfigArrayInput interface {
 	pulumi.Input
 
-	ToInstanceServerlessConfigPtrOutput() InstanceServerlessConfigPtrOutput
-	ToInstanceServerlessConfigPtrOutputWithContext(context.Context) InstanceServerlessConfigPtrOutput
+	ToInstanceServerlessConfigArrayOutput() InstanceServerlessConfigArrayOutput
+	ToInstanceServerlessConfigArrayOutputWithContext(context.Context) InstanceServerlessConfigArrayOutput
 }
 
-type instanceServerlessConfigPtrType InstanceServerlessConfigArgs
+type InstanceServerlessConfigArray []InstanceServerlessConfigInput
 
-func InstanceServerlessConfigPtr(v *InstanceServerlessConfigArgs) InstanceServerlessConfigPtrInput {
-	return (*instanceServerlessConfigPtrType)(v)
+func (InstanceServerlessConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceServerlessConfig)(nil)).Elem()
 }
 
-func (*instanceServerlessConfigPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**InstanceServerlessConfig)(nil)).Elem()
+func (i InstanceServerlessConfigArray) ToInstanceServerlessConfigArrayOutput() InstanceServerlessConfigArrayOutput {
+	return i.ToInstanceServerlessConfigArrayOutputWithContext(context.Background())
 }
 
-func (i *instanceServerlessConfigPtrType) ToInstanceServerlessConfigPtrOutput() InstanceServerlessConfigPtrOutput {
-	return i.ToInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (i *instanceServerlessConfigPtrType) ToInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) InstanceServerlessConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(InstanceServerlessConfigPtrOutput)
+func (i InstanceServerlessConfigArray) ToInstanceServerlessConfigArrayOutputWithContext(ctx context.Context) InstanceServerlessConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceServerlessConfigArrayOutput)
 }
 
 type InstanceServerlessConfigOutput struct{ *pulumi.OutputState }
@@ -1731,16 +1715,6 @@ func (o InstanceServerlessConfigOutput) ToInstanceServerlessConfigOutput() Insta
 
 func (o InstanceServerlessConfigOutput) ToInstanceServerlessConfigOutputWithContext(ctx context.Context) InstanceServerlessConfigOutput {
 	return o
-}
-
-func (o InstanceServerlessConfigOutput) ToInstanceServerlessConfigPtrOutput() InstanceServerlessConfigPtrOutput {
-	return o.ToInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (o InstanceServerlessConfigOutput) ToInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) InstanceServerlessConfigPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceServerlessConfig) *InstanceServerlessConfig {
-		return &v
-	}).(InstanceServerlessConfigPtrOutput)
 }
 
 // Specifies whether to enable the smart startup and stop feature for the serverless instance. Valid values:
@@ -1777,82 +1751,24 @@ func (o InstanceServerlessConfigOutput) SwitchForce() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceServerlessConfig) *bool { return v.SwitchForce }).(pulumi.BoolPtrOutput)
 }
 
-type InstanceServerlessConfigPtrOutput struct{ *pulumi.OutputState }
+type InstanceServerlessConfigArrayOutput struct{ *pulumi.OutputState }
 
-func (InstanceServerlessConfigPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**InstanceServerlessConfig)(nil)).Elem()
+func (InstanceServerlessConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceServerlessConfig)(nil)).Elem()
 }
 
-func (o InstanceServerlessConfigPtrOutput) ToInstanceServerlessConfigPtrOutput() InstanceServerlessConfigPtrOutput {
+func (o InstanceServerlessConfigArrayOutput) ToInstanceServerlessConfigArrayOutput() InstanceServerlessConfigArrayOutput {
 	return o
 }
 
-func (o InstanceServerlessConfigPtrOutput) ToInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) InstanceServerlessConfigPtrOutput {
+func (o InstanceServerlessConfigArrayOutput) ToInstanceServerlessConfigArrayOutputWithContext(ctx context.Context) InstanceServerlessConfigArrayOutput {
 	return o
 }
 
-func (o InstanceServerlessConfigPtrOutput) Elem() InstanceServerlessConfigOutput {
-	return o.ApplyT(func(v *InstanceServerlessConfig) InstanceServerlessConfig {
-		if v != nil {
-			return *v
-		}
-		var ret InstanceServerlessConfig
-		return ret
+func (o InstanceServerlessConfigArrayOutput) Index(i pulumi.IntInput) InstanceServerlessConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceServerlessConfig {
+		return vs[0].([]InstanceServerlessConfig)[vs[1].(int)]
 	}).(InstanceServerlessConfigOutput)
-}
-
-// Specifies whether to enable the smart startup and stop feature for the serverless instance. Valid values:
-// - true: enables the feature.
-// - false: disables the feature. This is the default value.
-// > - Only MySQL Serverless instances need to set this parameter. If there is no connection within 10 minutes, it will enter a paused state and automatically wake up when the connection enters.
-// > - Terraform does not support automatic start and stop when creating serverless instances, because the instances will automatically become STOPPED after 10 minutes. As a result, the state of the instances will be checked when the apply and other operations are executed. So pass FALSE for the current argument.
-func (o InstanceServerlessConfigPtrOutput) AutoPause() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *InstanceServerlessConfig) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.AutoPause
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The maximum number of RDS Capacity Units (RCUs). The value of this parameter must be greater than or equal to `minCapacity` and only supports passing integers. Valid values:
-// - MySQL: 1~8
-// - SQLServer: 2~8
-// - PostgreSQL: 1~12
-func (o InstanceServerlessConfigPtrOutput) MaxCapacity() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *InstanceServerlessConfig) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.MaxCapacity
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum number of RCUs. The value of this parameter must be less than or equal to `maxCapacity`. Valid values:
-// - MySQL: 0.5~8
-// - SQLServer: 2~8 \(Supports integers only\).
-// - PostgreSQL: 0.5~12
-func (o InstanceServerlessConfigPtrOutput) MinCapacity() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *InstanceServerlessConfig) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.MinCapacity
-	}).(pulumi.Float64PtrOutput)
-}
-
-// Specifies whether to enable the forced scaling feature for the serverless instance. Valid values:
-// - true: enables the feature.
-// - false: disables the feature. This is the default value.
-// > - Only MySQL Serverless instances need to set this parameter. After enabling this parameter, there will be a flash break within 1 minute when the instance is forced to expand or shrink. Please use it with caution according to the actual situation.
-// > - The elastic scaling of an instance RCU usually takes effect immediately, but in some special circumstances (such as during large transaction execution), it is not possible to complete scaling immediately. In this case, this parameter can be enabled to force scaling.
-func (o InstanceServerlessConfigPtrOutput) SwitchForce() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *InstanceServerlessConfig) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.SwitchForce
-	}).(pulumi.BoolPtrOutput)
 }
 
 type PostgresExtensionsTimeouts struct {
@@ -2401,45 +2317,29 @@ func (i RdsCloneDbInstanceServerlessConfigArgs) ToRdsCloneDbInstanceServerlessCo
 	return pulumi.ToOutputWithContext(ctx, i).(RdsCloneDbInstanceServerlessConfigOutput)
 }
 
-func (i RdsCloneDbInstanceServerlessConfigArgs) ToRdsCloneDbInstanceServerlessConfigPtrOutput() RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return i.ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (i RdsCloneDbInstanceServerlessConfigArgs) ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(RdsCloneDbInstanceServerlessConfigOutput).ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(ctx)
-}
-
-// RdsCloneDbInstanceServerlessConfigPtrInput is an input type that accepts RdsCloneDbInstanceServerlessConfigArgs, RdsCloneDbInstanceServerlessConfigPtr and RdsCloneDbInstanceServerlessConfigPtrOutput values.
-// You can construct a concrete instance of `RdsCloneDbInstanceServerlessConfigPtrInput` via:
+// RdsCloneDbInstanceServerlessConfigArrayInput is an input type that accepts RdsCloneDbInstanceServerlessConfigArray and RdsCloneDbInstanceServerlessConfigArrayOutput values.
+// You can construct a concrete instance of `RdsCloneDbInstanceServerlessConfigArrayInput` via:
 //
-//	        RdsCloneDbInstanceServerlessConfigArgs{...}
-//
-//	or:
-//
-//	        nil
-type RdsCloneDbInstanceServerlessConfigPtrInput interface {
+//	RdsCloneDbInstanceServerlessConfigArray{ RdsCloneDbInstanceServerlessConfigArgs{...} }
+type RdsCloneDbInstanceServerlessConfigArrayInput interface {
 	pulumi.Input
 
-	ToRdsCloneDbInstanceServerlessConfigPtrOutput() RdsCloneDbInstanceServerlessConfigPtrOutput
-	ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(context.Context) RdsCloneDbInstanceServerlessConfigPtrOutput
+	ToRdsCloneDbInstanceServerlessConfigArrayOutput() RdsCloneDbInstanceServerlessConfigArrayOutput
+	ToRdsCloneDbInstanceServerlessConfigArrayOutputWithContext(context.Context) RdsCloneDbInstanceServerlessConfigArrayOutput
 }
 
-type rdsCloneDbInstanceServerlessConfigPtrType RdsCloneDbInstanceServerlessConfigArgs
+type RdsCloneDbInstanceServerlessConfigArray []RdsCloneDbInstanceServerlessConfigInput
 
-func RdsCloneDbInstanceServerlessConfigPtr(v *RdsCloneDbInstanceServerlessConfigArgs) RdsCloneDbInstanceServerlessConfigPtrInput {
-	return (*rdsCloneDbInstanceServerlessConfigPtrType)(v)
+func (RdsCloneDbInstanceServerlessConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RdsCloneDbInstanceServerlessConfig)(nil)).Elem()
 }
 
-func (*rdsCloneDbInstanceServerlessConfigPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**RdsCloneDbInstanceServerlessConfig)(nil)).Elem()
+func (i RdsCloneDbInstanceServerlessConfigArray) ToRdsCloneDbInstanceServerlessConfigArrayOutput() RdsCloneDbInstanceServerlessConfigArrayOutput {
+	return i.ToRdsCloneDbInstanceServerlessConfigArrayOutputWithContext(context.Background())
 }
 
-func (i *rdsCloneDbInstanceServerlessConfigPtrType) ToRdsCloneDbInstanceServerlessConfigPtrOutput() RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return i.ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (i *rdsCloneDbInstanceServerlessConfigPtrType) ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(RdsCloneDbInstanceServerlessConfigPtrOutput)
+func (i RdsCloneDbInstanceServerlessConfigArray) ToRdsCloneDbInstanceServerlessConfigArrayOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RdsCloneDbInstanceServerlessConfigArrayOutput)
 }
 
 type RdsCloneDbInstanceServerlessConfigOutput struct{ *pulumi.OutputState }
@@ -2454,16 +2354,6 @@ func (o RdsCloneDbInstanceServerlessConfigOutput) ToRdsCloneDbInstanceServerless
 
 func (o RdsCloneDbInstanceServerlessConfigOutput) ToRdsCloneDbInstanceServerlessConfigOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigOutput {
 	return o
-}
-
-func (o RdsCloneDbInstanceServerlessConfigOutput) ToRdsCloneDbInstanceServerlessConfigPtrOutput() RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return o.ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(context.Background())
-}
-
-func (o RdsCloneDbInstanceServerlessConfigOutput) ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v RdsCloneDbInstanceServerlessConfig) *RdsCloneDbInstanceServerlessConfig {
-		return &v
-	}).(RdsCloneDbInstanceServerlessConfigPtrOutput)
 }
 
 // Specifies whether to enable the smart startup and stop feature for the serverless instance. Valid values:
@@ -2499,81 +2389,24 @@ func (o RdsCloneDbInstanceServerlessConfigOutput) SwitchForce() pulumi.BoolPtrOu
 	return o.ApplyT(func(v RdsCloneDbInstanceServerlessConfig) *bool { return v.SwitchForce }).(pulumi.BoolPtrOutput)
 }
 
-type RdsCloneDbInstanceServerlessConfigPtrOutput struct{ *pulumi.OutputState }
+type RdsCloneDbInstanceServerlessConfigArrayOutput struct{ *pulumi.OutputState }
 
-func (RdsCloneDbInstanceServerlessConfigPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RdsCloneDbInstanceServerlessConfig)(nil)).Elem()
+func (RdsCloneDbInstanceServerlessConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RdsCloneDbInstanceServerlessConfig)(nil)).Elem()
 }
 
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) ToRdsCloneDbInstanceServerlessConfigPtrOutput() RdsCloneDbInstanceServerlessConfigPtrOutput {
+func (o RdsCloneDbInstanceServerlessConfigArrayOutput) ToRdsCloneDbInstanceServerlessConfigArrayOutput() RdsCloneDbInstanceServerlessConfigArrayOutput {
 	return o
 }
 
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) ToRdsCloneDbInstanceServerlessConfigPtrOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigPtrOutput {
+func (o RdsCloneDbInstanceServerlessConfigArrayOutput) ToRdsCloneDbInstanceServerlessConfigArrayOutputWithContext(ctx context.Context) RdsCloneDbInstanceServerlessConfigArrayOutput {
 	return o
 }
 
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) Elem() RdsCloneDbInstanceServerlessConfigOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstanceServerlessConfig) RdsCloneDbInstanceServerlessConfig {
-		if v != nil {
-			return *v
-		}
-		var ret RdsCloneDbInstanceServerlessConfig
-		return ret
+func (o RdsCloneDbInstanceServerlessConfigArrayOutput) Index(i pulumi.IntInput) RdsCloneDbInstanceServerlessConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RdsCloneDbInstanceServerlessConfig {
+		return vs[0].([]RdsCloneDbInstanceServerlessConfig)[vs[1].(int)]
 	}).(RdsCloneDbInstanceServerlessConfigOutput)
-}
-
-// Specifies whether to enable the smart startup and stop feature for the serverless instance. Valid values:
-// - true: enables the feature.
-// - false: disables the feature. This is the default value.
-// > - Only MySQL Serverless instances need to set this parameter. If there is no connection within 10 minutes, it will enter a paused state and automatically wake up when the connection enters.
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) AutoPause() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstanceServerlessConfig) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.AutoPause
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The maximum number of RDS Capacity Units (RCUs). The value of this parameter must be greater than or equal to `minCapacity` and only supports passing integers. Valid values:
-// - MySQL: 1~8
-// - SQLServer: 2~8
-// - PostgreSQL: 1~12
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) MaxCapacity() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstanceServerlessConfig) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.MaxCapacity
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum number of RCUs. The value of this parameter must be less than or equal to `maxCapacity`. Valid values:
-// - MySQL: 0.5~8
-// - SQLServer: 2~8 \(Supports integers only\).
-// - PostgreSQL: 0.5~12
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) MinCapacity() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstanceServerlessConfig) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.MinCapacity
-	}).(pulumi.Float64PtrOutput)
-}
-
-// Specifies whether to enable the forced scaling feature for the serverless instance. Valid values:
-// - true: enables the feature.
-// - false: disables the feature. This is the default value.
-// > - Only MySQL Serverless instances need to set this parameter. After enabling this parameter, there will be a flash break within 1 minute when the instance is forced to expand or shrink. Please use it with caution according to the actual situation.
-// > - The elastic scaling of an instance RCU usually takes effect immediately, but in some special circumstances (such as during large transaction execution), it is not possible to complete scaling immediately. In this case, this parameter can be enabled to force scaling.
-func (o RdsCloneDbInstanceServerlessConfigPtrOutput) SwitchForce() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *RdsCloneDbInstanceServerlessConfig) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.SwitchForce
-	}).(pulumi.BoolPtrOutput)
 }
 
 type RdsDbProxyReadOnlyInstanceWeight struct {
@@ -7693,7 +7526,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePgHbaConfInput)(nil)).Elem(), InstancePgHbaConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePgHbaConfArrayInput)(nil)).Elem(), InstancePgHbaConfArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceServerlessConfigInput)(nil)).Elem(), InstanceServerlessConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*InstanceServerlessConfigPtrInput)(nil)).Elem(), InstanceServerlessConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceServerlessConfigArrayInput)(nil)).Elem(), InstanceServerlessConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresExtensionsTimeoutsInput)(nil)).Elem(), PostgresExtensionsTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresExtensionsTimeoutsPtrInput)(nil)).Elem(), PostgresExtensionsTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceParameterInput)(nil)).Elem(), RdsCloneDbInstanceParameterArgs{})
@@ -7701,7 +7534,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstancePgHbaConfInput)(nil)).Elem(), RdsCloneDbInstancePgHbaConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstancePgHbaConfArrayInput)(nil)).Elem(), RdsCloneDbInstancePgHbaConfArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceServerlessConfigInput)(nil)).Elem(), RdsCloneDbInstanceServerlessConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceServerlessConfigPtrInput)(nil)).Elem(), RdsCloneDbInstanceServerlessConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RdsCloneDbInstanceServerlessConfigArrayInput)(nil)).Elem(), RdsCloneDbInstanceServerlessConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsDbProxyReadOnlyInstanceWeightInput)(nil)).Elem(), RdsDbProxyReadOnlyInstanceWeightArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsDbProxyReadOnlyInstanceWeightArrayInput)(nil)).Elem(), RdsDbProxyReadOnlyInstanceWeightArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RdsParameterGroupParamDetailInput)(nil)).Elem(), RdsParameterGroupParamDetailArgs{})
@@ -7791,7 +7624,7 @@ func init() {
 	pulumi.RegisterOutputType(InstancePgHbaConfOutput{})
 	pulumi.RegisterOutputType(InstancePgHbaConfArrayOutput{})
 	pulumi.RegisterOutputType(InstanceServerlessConfigOutput{})
-	pulumi.RegisterOutputType(InstanceServerlessConfigPtrOutput{})
+	pulumi.RegisterOutputType(InstanceServerlessConfigArrayOutput{})
 	pulumi.RegisterOutputType(PostgresExtensionsTimeoutsOutput{})
 	pulumi.RegisterOutputType(PostgresExtensionsTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstanceParameterOutput{})
@@ -7799,7 +7632,7 @@ func init() {
 	pulumi.RegisterOutputType(RdsCloneDbInstancePgHbaConfOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstancePgHbaConfArrayOutput{})
 	pulumi.RegisterOutputType(RdsCloneDbInstanceServerlessConfigOutput{})
-	pulumi.RegisterOutputType(RdsCloneDbInstanceServerlessConfigPtrOutput{})
+	pulumi.RegisterOutputType(RdsCloneDbInstanceServerlessConfigArrayOutput{})
 	pulumi.RegisterOutputType(RdsDbProxyReadOnlyInstanceWeightOutput{})
 	pulumi.RegisterOutputType(RdsDbProxyReadOnlyInstanceWeightArrayOutput{})
 	pulumi.RegisterOutputType(RdsParameterGroupParamDetailOutput{})

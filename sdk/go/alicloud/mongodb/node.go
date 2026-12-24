@@ -79,9 +79,11 @@ import (
 //				Name:            pulumi.String(name),
 //				StorageType:     pulumi.String("cloud_auto"),
 //				ProvisionedIops: pulumi.Int(60),
-//				ConfigServerList: &mongodb.ShardingInstanceConfigServerListArgs{
-//					NodeClass:   pulumi.String("mdb.shard.2x.xlarge.d"),
-//					NodeStorage: pulumi.Int(40),
+//				ConfigServerLists: mongodb.ShardingInstanceConfigServerListArray{
+//					&mongodb.ShardingInstanceConfigServerListArgs{
+//						NodeClass:   pulumi.String("mdb.shard.2x.xlarge.d"),
+//						NodeStorage: pulumi.Int(40),
+//					},
 //				},
 //				MongoLists: mongodb.ShardingInstanceMongoListArray{
 //					&mongodb.ShardingInstanceMongoListArgs{

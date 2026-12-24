@@ -210,7 +210,7 @@ export class Listener extends pulumi.CustomResource {
     /**
      * The list of certificates. See `certificates` below.
      */
-    declare public readonly certificates: pulumi.Output<outputs.alb.ListenerCertificate[] | undefined>;
+    declare public readonly certificates: pulumi.Output<outputs.alb.ListenerCertificates | undefined>;
     /**
      * The Default Rule Action List See `defaultActions` below.
      */
@@ -386,7 +386,7 @@ export interface ListenerState {
     /**
      * The list of certificates. See `certificates` below.
      */
-    certificates?: pulumi.Input<pulumi.Input<inputs.alb.ListenerCertificate>[] | undefined>;
+    certificates?: pulumi.Input<inputs.alb.ListenerCertificates | undefined>;
     /**
      * The Default Rule Action List See `defaultActions` below.
      */
@@ -488,7 +488,7 @@ export interface ListenerArgs {
     /**
      * The list of certificates. See `certificates` below.
      */
-    certificates?: pulumi.Input<pulumi.Input<inputs.alb.ListenerCertificate>[] | undefined>;
+    certificates?: pulumi.Input<inputs.alb.ListenerCertificates | undefined>;
     /**
      * The Default Rule Action List See `defaultActions` below.
      */

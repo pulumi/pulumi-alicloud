@@ -241,16 +241,14 @@ import (
 //						},
 //					},
 //				},
-//				Certificates: alb.ListenerCertificateArray{
-//					&alb.ListenerCertificateArgs{
-//						CertificateId: std.JoinOutput(ctx, std.JoinOutputArgs{
-//							Separator: pulumi.String(""),
-//							Input: pulumi.StringArray{
-//								defaultServiceCertificate[0].ID(),
-//								pulumi.String("-cn-hangzhou"),
-//							},
-//						}, nil).Result(),
-//					},
+//				Certificates: &alb.ListenerCertificatesArgs{
+//					CertificateId: std.JoinOutput(ctx, std.JoinOutputArgs{
+//						Separator: pulumi.String(""),
+//						Input: pulumi.StringArray{
+//							defaultServiceCertificate[0].ID(),
+//							pulumi.String("-cn-hangzhou"),
+//						},
+//					}, nil).Result(),
 //				},
 //			})
 //			if err != nil {

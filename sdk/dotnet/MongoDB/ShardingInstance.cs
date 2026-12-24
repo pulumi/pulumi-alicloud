@@ -179,8 +179,8 @@ namespace Pulumi.AliCloud.MongoDB
         /// <summary>
         /// The ConfigServer nodes of the instance. See `ConfigServerList` below.
         /// </summary>
-        [Output("configServerList")]
-        public Output<Outputs.ShardingInstanceConfigServerList> ConfigServerList { get; private set; } = null!;
+        [Output("configServerLists")]
+        public Output<ImmutableArray<Outputs.ShardingInstanceConfigServerList>> ConfigServerLists { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether release protection is enabled for the instance. Valid values: `True`, `False`.
@@ -628,11 +628,17 @@ namespace Pulumi.AliCloud.MongoDB
         [Input("cloudDiskEncryptionKey")]
         public Input<string>? CloudDiskEncryptionKey { get; set; }
 
+        [Input("configServerLists")]
+        private InputList<Inputs.ShardingInstanceConfigServerListArgs>? _configServerLists;
+
         /// <summary>
         /// The ConfigServer nodes of the instance. See `ConfigServerList` below.
         /// </summary>
-        [Input("configServerList")]
-        public Input<Inputs.ShardingInstanceConfigServerListArgs>? ConfigServerList { get; set; }
+        public InputList<Inputs.ShardingInstanceConfigServerListArgs> ConfigServerLists
+        {
+            get => _configServerLists ?? (_configServerLists = new InputList<Inputs.ShardingInstanceConfigServerListArgs>());
+            set => _configServerLists = value;
+        }
 
         /// <summary>
         /// Indicates whether release protection is enabled for the instance. Valid values: `True`, `False`.
@@ -1061,11 +1067,17 @@ namespace Pulumi.AliCloud.MongoDB
         [Input("cloudDiskEncryptionKey")]
         public Input<string>? CloudDiskEncryptionKey { get; set; }
 
+        [Input("configServerLists")]
+        private InputList<Inputs.ShardingInstanceConfigServerListGetArgs>? _configServerLists;
+
         /// <summary>
         /// The ConfigServer nodes of the instance. See `ConfigServerList` below.
         /// </summary>
-        [Input("configServerList")]
-        public Input<Inputs.ShardingInstanceConfigServerListGetArgs>? ConfigServerList { get; set; }
+        public InputList<Inputs.ShardingInstanceConfigServerListGetArgs> ConfigServerLists
+        {
+            get => _configServerLists ?? (_configServerLists = new InputList<Inputs.ShardingInstanceConfigServerListGetArgs>());
+            set => _configServerLists = value;
+        }
 
         /// <summary>
         /// Indicates whether release protection is enabled for the instance. Valid values: `True`, `False`.

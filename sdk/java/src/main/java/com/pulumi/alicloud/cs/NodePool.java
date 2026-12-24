@@ -468,7 +468,7 @@ import javax.annotation.Nullable;
  *             .privatePoolOptionsName(name)
  *             .period(1)
  *             .privatePoolOptionsMatchCriteria("Target")
- *             .instanceTypes(cloudEssd.instanceTypes()[0].id())
+ *             .instanceType(cloudEssd.instanceTypes()[0].id())
  *             .periodUnit("Month")
  *             .assuranceTimes("Unlimited")
  *             .build());

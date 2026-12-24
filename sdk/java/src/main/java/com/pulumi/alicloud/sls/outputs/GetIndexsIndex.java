@@ -27,7 +27,7 @@ public final class GetIndexsIndex {
      * @return Full-text index
      * 
      */
-    private List<GetIndexsIndexLine> lines;
+    private GetIndexsIndexLine line;
     /**
      * @return (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
      * 
@@ -68,8 +68,8 @@ public final class GetIndexsIndex {
      * @return Full-text index
      * 
      */
-    public List<GetIndexsIndexLine> lines() {
-        return this.lines;
+    public GetIndexsIndexLine line() {
+        return this.line;
     }
     /**
      * @return (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -111,7 +111,7 @@ public final class GetIndexsIndex {
     public static final class Builder {
         private String id;
         private String keys;
-        private List<GetIndexsIndexLine> lines;
+        private GetIndexsIndexLine line;
         private List<String> logReduceBlackLists;
         private List<String> logReduceWhiteLists;
         private Integer maxTextLen;
@@ -121,7 +121,7 @@ public final class GetIndexsIndex {
     	      Objects.requireNonNull(defaults);
     	      this.id = defaults.id;
     	      this.keys = defaults.keys;
-    	      this.lines = defaults.lines;
+    	      this.line = defaults.line;
     	      this.logReduceBlackLists = defaults.logReduceBlackLists;
     	      this.logReduceWhiteLists = defaults.logReduceWhiteLists;
     	      this.maxTextLen = defaults.maxTextLen;
@@ -145,15 +145,12 @@ public final class GetIndexsIndex {
             return this;
         }
         @CustomType.Setter
-        public Builder lines(List<GetIndexsIndexLine> lines) {
-            if (lines == null) {
-              throw new MissingRequiredPropertyException("GetIndexsIndex", "lines");
+        public Builder line(GetIndexsIndexLine line) {
+            if (line == null) {
+              throw new MissingRequiredPropertyException("GetIndexsIndex", "line");
             }
-            this.lines = lines;
+            this.line = line;
             return this;
-        }
-        public Builder lines(GetIndexsIndexLine... lines) {
-            return lines(List.of(lines));
         }
         @CustomType.Setter
         public Builder logReduceBlackLists(List<String> logReduceBlackLists) {
@@ -197,7 +194,7 @@ public final class GetIndexsIndex {
             final var _resultValue = new GetIndexsIndex();
             _resultValue.id = id;
             _resultValue.keys = keys;
-            _resultValue.lines = lines;
+            _resultValue.line = line;
             _resultValue.logReduceBlackLists = logReduceBlackLists;
             _resultValue.logReduceWhiteLists = logReduceWhiteLists;
             _resultValue.maxTextLen = maxTextLen;

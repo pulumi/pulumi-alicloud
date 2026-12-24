@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// HTTP trigger information
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetV3TriggersTriggerHttpTriggerResult> HttpTriggers;
+        public readonly Outputs.GetV3TriggersTriggerHttpTriggerResult HttpTrigger;
         /// <summary>
         /// (String) The ID of the resource supplied above.
         /// </summary>
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string description,
 
-            ImmutableArray<Outputs.GetV3TriggersTriggerHttpTriggerResult> httpTriggers,
+            Outputs.GetV3TriggersTriggerHttpTriggerResult httpTrigger,
 
             string id,
 
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         {
             CreateTime = createTime;
             Description = description;
-            HttpTriggers = httpTriggers;
+            HttpTrigger = httpTrigger;
             Id = id;
             InvocationRole = invocationRole;
             LastModifiedTime = lastModifiedTime;

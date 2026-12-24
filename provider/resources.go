@@ -382,7 +382,6 @@ func Provider() tfbridge.ProviderInfo {
 	p := pftfbridge.MuxShimWithPF(context.Background(), shimv2.NewProvider(tfProvider), framework.NewProvider(tfProvider))
 
 	prov := tfbridge.ProviderInfo{
-		Version:      version.Version,
 		P:            p,
 		Name:         "alicloud",
 		DisplayName:  "Alibaba Cloud",
@@ -537,7 +536,8 @@ func Provider() tfbridge.ProviderInfo {
 				Tok:                resource(casMod, "Certificate"),
 				DeprecationMessage: "This resource has been deprecated in favour of ServiceCertificate",
 			},
-			"alicloud_ssl_certificates_service_certificate": {Tok: resource(casMod, "ServiceCertificate")},
+			"alicloud_ssl_certificates_service_pca_certificate": {Tok: resource("sslcertificatesservice", "PcaCertificate")},
+			"alicloud_ssl_certificates_service_certificate":     {Tok: resource(casMod, "ServiceCertificate")},
 
 			// Cassandra
 			"alicloud_cassandra_cluster":     {Tok: resource(cassandraMod, "Cluster")},
@@ -2719,7 +2719,9 @@ func Provider() tfbridge.ProviderInfo {
 
 	prov.SetAutonaming(255, "-")
 
+	// Keep the existing unversioned alias history; the mux entry points require Version.
 	prov.MustApplyAutoAliases()
+	prov.Version = version.Version
 
 	return prov
 }

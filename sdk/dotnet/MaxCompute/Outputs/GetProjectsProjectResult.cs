@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
         /// <summary>
         /// IP whitelist
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetProjectsProjectIpWhiteListResult> IpWhiteLists;
+        public readonly Outputs.GetProjectsProjectIpWhiteListResult IpWhiteList;
         /// <summary>
         /// (String) Project owner
         /// </summary>
@@ -44,11 +44,11 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
         /// <summary>
         /// Project base attributes
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetProjectsProjectPropertyResult> Properties;
+        public readonly Outputs.GetProjectsProjectPropertiesResult Properties;
         /// <summary>
         /// Security-related attributes
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetProjectsProjectSecurityPropertyResult> SecurityProperties;
+        public readonly Outputs.GetProjectsProjectSecurityPropertiesResult SecurityProperties;
         /// <summary>
         /// (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
         /// </summary>
@@ -68,15 +68,15 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
 
             string defaultQuota,
 
-            ImmutableArray<Outputs.GetProjectsProjectIpWhiteListResult> ipWhiteLists,
+            Outputs.GetProjectsProjectIpWhiteListResult ipWhiteList,
 
             string owner,
 
             string projectName,
 
-            ImmutableArray<Outputs.GetProjectsProjectPropertyResult> properties,
+            Outputs.GetProjectsProjectPropertiesResult properties,
 
-            ImmutableArray<Outputs.GetProjectsProjectSecurityPropertyResult> securityProperties,
+            Outputs.GetProjectsProjectSecurityPropertiesResult securityProperties,
 
             string status,
 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
             CostStorage = costStorage;
             CreateTime = createTime;
             DefaultQuota = defaultQuota;
-            IpWhiteLists = ipWhiteLists;
+            IpWhiteList = ipWhiteList;
             Owner = owner;
             ProjectName = projectName;
             Properties = properties;

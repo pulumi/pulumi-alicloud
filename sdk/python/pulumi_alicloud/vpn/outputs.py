@@ -2379,10 +2379,10 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
                  role: _builtins.str,
                  state: _builtins.str,
                  status: _builtins.str,
-                 tunnel_bgp_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult'],
+                 tunnel_bgp_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult',
                  tunnel_id: _builtins.str,
-                 tunnel_ike_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult'],
-                 tunnel_ipsec_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult'],
+                 tunnel_ike_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult',
+                 tunnel_ipsec_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult',
                  zone_no: _builtins.str):
         """
         :param _builtins.str customer_gateway_id: Use the VPN customer gateway ID as the search key.
@@ -2392,10 +2392,10 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
         :param _builtins.str role: (String) The role of Tunnel.
         :param _builtins.str state: (String) The state of the tunnel.
         :param _builtins.str status: (String) The status of the tunnel.
-        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_configs: The bgp config of Tunnel.
+        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: The bgp config of Tunnel.
         :param _builtins.str tunnel_id: (String) The ID of the tunnel.
-        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_configs: The configuration of Phase 1 negotiations in Tunnel.
-        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_configs: IPsec configuration in Tunnel.
+        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: The configuration of Phase 1 negotiations in Tunnel.
+        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: IPsec configuration in Tunnel.
         :param _builtins.str zone_no: (String) The zone of the tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
@@ -2405,10 +2405,10 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "status", status)
-        pulumi.set(__self__, "tunnel_bgp_configs", tunnel_bgp_configs)
+        pulumi.set(__self__, "tunnel_bgp_config", tunnel_bgp_config)
         pulumi.set(__self__, "tunnel_id", tunnel_id)
-        pulumi.set(__self__, "tunnel_ike_configs", tunnel_ike_configs)
-        pulumi.set(__self__, "tunnel_ipsec_configs", tunnel_ipsec_configs)
+        pulumi.set(__self__, "tunnel_ike_config", tunnel_ike_config)
+        pulumi.set(__self__, "tunnel_ipsec_config", tunnel_ipsec_config)
         pulumi.set(__self__, "zone_no", zone_no)
 
     @_builtins.property
@@ -2468,12 +2468,12 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelBgpConfigs")
-    def tunnel_bgp_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult']:
+    @pulumi.getter(name="tunnelBgpConfig")
+    def tunnel_bgp_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult':
         """
         The bgp config of Tunnel.
         """
-        return pulumi.get(self, "tunnel_bgp_configs")
+        return pulumi.get(self, "tunnel_bgp_config")
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
@@ -2484,20 +2484,20 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "tunnel_id")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIkeConfigs")
-    def tunnel_ike_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult']:
+    @pulumi.getter(name="tunnelIkeConfig")
+    def tunnel_ike_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult':
         """
         The configuration of Phase 1 negotiations in Tunnel.
         """
-        return pulumi.get(self, "tunnel_ike_configs")
+        return pulumi.get(self, "tunnel_ike_config")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIpsecConfigs")
-    def tunnel_ipsec_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult']:
+    @pulumi.getter(name="tunnelIpsecConfig")
+    def tunnel_ipsec_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult':
         """
         IPsec configuration in Tunnel.
         """
-        return pulumi.get(self, "tunnel_ipsec_configs")
+        return pulumi.get(self, "tunnel_ipsec_config")
 
     @_builtins.property
     @pulumi.getter(name="zoneNo")
@@ -3843,11 +3843,11 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
                  role: _builtins.str,
                  state: _builtins.str,
                  status: _builtins.str,
-                 tunnel_bgp_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult'],
+                 tunnel_bgp_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult',
                  tunnel_id: _builtins.str,
-                 tunnel_ike_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult'],
+                 tunnel_ike_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult',
                  tunnel_index: _builtins.int,
-                 tunnel_ipsec_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult'],
+                 tunnel_ipsec_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult',
                  zone_no: _builtins.str):
         """
         :param _builtins.str customer_gateway_id: (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
@@ -3857,11 +3857,11 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         :param _builtins.str role: (String) The role of Tunnel.
         :param _builtins.str state: (String) The state of Tunnel.
         :param _builtins.str status: The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
-        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_configs: Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
+        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
         :param _builtins.str tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
-        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_configs: Configuration information for the first phase negotiation.
+        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: Configuration information for the first phase negotiation.
         :param _builtins.int tunnel_index: (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
-        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_configs: Configuration information for the second-stage negotiation.
+        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: Configuration information for the second-stage negotiation.
         :param _builtins.str zone_no: (String) The zoneNo of tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
@@ -3871,11 +3871,11 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "status", status)
-        pulumi.set(__self__, "tunnel_bgp_configs", tunnel_bgp_configs)
+        pulumi.set(__self__, "tunnel_bgp_config", tunnel_bgp_config)
         pulumi.set(__self__, "tunnel_id", tunnel_id)
-        pulumi.set(__self__, "tunnel_ike_configs", tunnel_ike_configs)
+        pulumi.set(__self__, "tunnel_ike_config", tunnel_ike_config)
         pulumi.set(__self__, "tunnel_index", tunnel_index)
-        pulumi.set(__self__, "tunnel_ipsec_configs", tunnel_ipsec_configs)
+        pulumi.set(__self__, "tunnel_ipsec_config", tunnel_ipsec_config)
         pulumi.set(__self__, "zone_no", zone_no)
 
     @_builtins.property
@@ -3935,12 +3935,12 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelBgpConfigs")
-    def tunnel_bgp_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult']:
+    @pulumi.getter(name="tunnelBgpConfig")
+    def tunnel_bgp_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult':
         """
         Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
         """
-        return pulumi.get(self, "tunnel_bgp_configs")
+        return pulumi.get(self, "tunnel_bgp_config")
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
@@ -3951,12 +3951,12 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "tunnel_id")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIkeConfigs")
-    def tunnel_ike_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult']:
+    @pulumi.getter(name="tunnelIkeConfig")
+    def tunnel_ike_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult':
         """
         Configuration information for the first phase negotiation.
         """
-        return pulumi.get(self, "tunnel_ike_configs")
+        return pulumi.get(self, "tunnel_ike_config")
 
     @_builtins.property
     @pulumi.getter(name="tunnelIndex")
@@ -3967,12 +3967,12 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "tunnel_index")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIpsecConfigs")
-    def tunnel_ipsec_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult']:
+    @pulumi.getter(name="tunnelIpsecConfig")
+    def tunnel_ipsec_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult':
         """
         Configuration information for the second-stage negotiation.
         """
-        return pulumi.get(self, "tunnel_ipsec_configs")
+        return pulumi.get(self, "tunnel_ipsec_config")
 
     @_builtins.property
     @pulumi.getter(name="zoneNo")

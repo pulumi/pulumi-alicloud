@@ -238,7 +238,7 @@ class ServiceMeshMeshConfigArgsDict(TypedDict):
     """
     Link trace sampling information See `pilot` below.
     """
-    prometheuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgsDict']]]]]
+    prometheus: NotRequired[pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgsDict']]]
     """
     Prometheus configuration
     """
@@ -272,7 +272,7 @@ class ServiceMeshMeshConfigArgs:
                  opa: pulumi.Input[Optional['ServiceMeshMeshConfigOpaArgs']] = None,
                  outbound_traffic_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  pilot: pulumi.Input[Optional['ServiceMeshMeshConfigPilotArgs']] = None,
-                 prometheuses: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]] = None,
+                 prometheus: pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']] = None,
                  proxy: pulumi.Input[Optional['ServiceMeshMeshConfigProxyArgs']] = None,
                  sidecar_injector: pulumi.Input[Optional['ServiceMeshMeshConfigSidecarInjectorArgs']] = None,
                  telemetry: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -288,7 +288,7 @@ class ServiceMeshMeshConfigArgs:
         :param pulumi.Input['ServiceMeshMeshConfigOpaArgs'] opa: The open-door policy of agent (OPA) plug-in information See `opa` below.
         :param pulumi.Input[_builtins.str] outbound_traffic_policy: Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         :param pulumi.Input['ServiceMeshMeshConfigPilotArgs'] pilot: Link trace sampling information See `pilot` below.
-        :param pulumi.Input[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]] prometheuses: Prometheus configuration
+        :param pulumi.Input['ServiceMeshMeshConfigPrometheusArgs'] prometheus: Prometheus configuration
         :param pulumi.Input['ServiceMeshMeshConfigProxyArgs'] proxy: Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
         :param pulumi.Input['ServiceMeshMeshConfigSidecarInjectorArgs'] sidecar_injector: Sidecar injector configuration See `sidecar_injector` below.
         :param pulumi.Input[_builtins.bool] telemetry: Whether to enable acquisition Prometheus metrics (it is recommended that you use [Alibaba Cloud Prometheus monitoring](https://arms.console.aliyun.com/)
@@ -314,8 +314,8 @@ class ServiceMeshMeshConfigArgs:
             pulumi.set(__self__, "outbound_traffic_policy", outbound_traffic_policy)
         if pilot is not None:
             pulumi.set(__self__, "pilot", pilot)
-        if prometheuses is not None:
-            pulumi.set(__self__, "prometheuses", prometheuses)
+        if prometheus is not None:
+            pulumi.set(__self__, "prometheus", prometheus)
         if proxy is not None:
             pulumi.set(__self__, "proxy", proxy)
         if sidecar_injector is not None:
@@ -447,15 +447,15 @@ class ServiceMeshMeshConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def prometheuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]]:
+    def prometheus(self) -> pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']]:
         """
         Prometheus configuration
         """
-        return pulumi.get(self, "prometheuses")
+        return pulumi.get(self, "prometheus")
 
-    @prometheuses.setter
-    def prometheuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]]):
-        pulumi.set(self, "prometheuses", value)
+    @prometheus.setter
+    def prometheus(self, value: pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']]):
+        pulumi.set(self, "prometheus", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1807,7 +1807,7 @@ class ServiceMeshNetworkArgsDict(TypedDict):
     """
     VPC ID
     """
-    vswitche_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    vswitche_list: pulumi.Input[_builtins.str]
     """
     Virtual Switch ID
     """
@@ -1820,15 +1820,15 @@ class ServiceMeshNetworkArgsDict(TypedDict):
 class ServiceMeshNetworkArgs:
     def __init__(__self__, *,
                  vpc_id: pulumi.Input[_builtins.str],
-                 vswitche_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 vswitche_list: pulumi.Input[_builtins.str],
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitche_lists: Virtual Switch ID
+        :param pulumi.Input[_builtins.str] vswitche_list: Virtual Switch ID
         :param pulumi.Input[_builtins.str] security_group_id: (String) Security group ID
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
-        pulumi.set(__self__, "vswitche_lists", vswitche_lists)
+        pulumi.set(__self__, "vswitche_list", vswitche_list)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
 
@@ -1845,16 +1845,16 @@ class ServiceMeshNetworkArgs:
         pulumi.set(self, "vpc_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="vswitcheLists")
-    def vswitche_lists(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+    @pulumi.getter(name="vswitcheList")
+    def vswitche_list(self) -> pulumi.Input[_builtins.str]:
         """
         Virtual Switch ID
         """
-        return pulumi.get(self, "vswitche_lists")
+        return pulumi.get(self, "vswitche_list")
 
-    @vswitche_lists.setter
-    def vswitche_lists(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "vswitche_lists", value)
+    @vswitche_list.setter
+    def vswitche_list(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vswitche_list", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")

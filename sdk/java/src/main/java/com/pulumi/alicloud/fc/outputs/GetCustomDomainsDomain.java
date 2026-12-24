@@ -27,7 +27,7 @@ public final class GetCustomDomainsDomain {
      * @return The configuration of HTTPS certificate.
      * 
      */
-    private List<GetCustomDomainsDomainCertConfig> certConfigs;
+    private GetCustomDomainsDomainCertConfig certConfig;
     /**
      * @return (String) The created time of the custom domain.
      * 
@@ -78,8 +78,8 @@ public final class GetCustomDomainsDomain {
      * @return The configuration of HTTPS certificate.
      * 
      */
-    public List<GetCustomDomainsDomainCertConfig> certConfigs() {
-        return this.certConfigs;
+    public GetCustomDomainsDomainCertConfig certConfig() {
+        return this.certConfig;
     }
     /**
      * @return (String) The created time of the custom domain.
@@ -135,7 +135,7 @@ public final class GetCustomDomainsDomain {
     public static final class Builder {
         private String accountId;
         private String apiVersion;
-        private List<GetCustomDomainsDomainCertConfig> certConfigs;
+        private GetCustomDomainsDomainCertConfig certConfig;
         private String createdTime;
         private String domainName;
         private String id;
@@ -147,7 +147,7 @@ public final class GetCustomDomainsDomain {
     	      Objects.requireNonNull(defaults);
     	      this.accountId = defaults.accountId;
     	      this.apiVersion = defaults.apiVersion;
-    	      this.certConfigs = defaults.certConfigs;
+    	      this.certConfig = defaults.certConfig;
     	      this.createdTime = defaults.createdTime;
     	      this.domainName = defaults.domainName;
     	      this.id = defaults.id;
@@ -173,15 +173,12 @@ public final class GetCustomDomainsDomain {
             return this;
         }
         @CustomType.Setter
-        public Builder certConfigs(List<GetCustomDomainsDomainCertConfig> certConfigs) {
-            if (certConfigs == null) {
-              throw new MissingRequiredPropertyException("GetCustomDomainsDomain", "certConfigs");
+        public Builder certConfig(GetCustomDomainsDomainCertConfig certConfig) {
+            if (certConfig == null) {
+              throw new MissingRequiredPropertyException("GetCustomDomainsDomain", "certConfig");
             }
-            this.certConfigs = certConfigs;
+            this.certConfig = certConfig;
             return this;
-        }
-        public Builder certConfigs(GetCustomDomainsDomainCertConfig... certConfigs) {
-            return certConfigs(List.of(certConfigs));
         }
         @CustomType.Setter
         public Builder createdTime(String createdTime) {
@@ -238,7 +235,7 @@ public final class GetCustomDomainsDomain {
             final var _resultValue = new GetCustomDomainsDomain();
             _resultValue.accountId = accountId;
             _resultValue.apiVersion = apiVersion;
-            _resultValue.certConfigs = certConfigs;
+            _resultValue.certConfig = certConfig;
             _resultValue.createdTime = createdTime;
             _resultValue.domainName = domainName;
             _resultValue.id = id;

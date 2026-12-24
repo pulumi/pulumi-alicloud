@@ -7082,7 +7082,7 @@ type GetAlertsAlert struct {
 	// (String) Alert rule ID, unique under Project
 	AlertName string `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules
-	Configurations []GetAlertsAlertConfiguration `pulumi:"configurations"`
+	Configuration GetAlertsAlertConfiguration `pulumi:"configuration"`
 	// (String) Compatible fields, set to empty strings.
 	Description string `pulumi:"description"`
 	// (String) Display name of the alarm rule
@@ -7090,7 +7090,7 @@ type GetAlertsAlert struct {
 	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Check the frequency-dependent configuration
-	Schedules []GetAlertsAlertSchedule `pulumi:"schedules"`
+	Schedule GetAlertsAlertSchedule `pulumi:"schedule"`
 }
 
 // GetAlertsAlertInput is an input type that accepts GetAlertsAlertArgs and GetAlertsAlertOutput values.
@@ -7108,7 +7108,7 @@ type GetAlertsAlertArgs struct {
 	// (String) Alert rule ID, unique under Project
 	AlertName pulumi.StringInput `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules
-	Configurations GetAlertsAlertConfigurationArrayInput `pulumi:"configurations"`
+	Configuration GetAlertsAlertConfigurationInput `pulumi:"configuration"`
 	// (String) Compatible fields, set to empty strings.
 	Description pulumi.StringInput `pulumi:"description"`
 	// (String) Display name of the alarm rule
@@ -7116,7 +7116,7 @@ type GetAlertsAlertArgs struct {
 	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Check the frequency-dependent configuration
-	Schedules GetAlertsAlertScheduleArrayInput `pulumi:"schedules"`
+	Schedule GetAlertsAlertScheduleInput `pulumi:"schedule"`
 }
 
 func (GetAlertsAlertArgs) ElementType() reflect.Type {
@@ -7176,8 +7176,8 @@ func (o GetAlertsAlertOutput) AlertName() pulumi.StringOutput {
 }
 
 // Detailed configuration of alarm monitoring rules
-func (o GetAlertsAlertOutput) Configurations() GetAlertsAlertConfigurationArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlert) []GetAlertsAlertConfiguration { return v.Configurations }).(GetAlertsAlertConfigurationArrayOutput)
+func (o GetAlertsAlertOutput) Configuration() GetAlertsAlertConfigurationOutput {
+	return o.ApplyT(func(v GetAlertsAlert) GetAlertsAlertConfiguration { return v.Configuration }).(GetAlertsAlertConfigurationOutput)
 }
 
 // (String) Compatible fields, set to empty strings.
@@ -7196,8 +7196,8 @@ func (o GetAlertsAlertOutput) Id() pulumi.StringOutput {
 }
 
 // Check the frequency-dependent configuration
-func (o GetAlertsAlertOutput) Schedules() GetAlertsAlertScheduleArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlert) []GetAlertsAlertSchedule { return v.Schedules }).(GetAlertsAlertScheduleArrayOutput)
+func (o GetAlertsAlertOutput) Schedule() GetAlertsAlertScheduleOutput {
+	return o.ApplyT(func(v GetAlertsAlert) GetAlertsAlertSchedule { return v.Schedule }).(GetAlertsAlertScheduleOutput)
 }
 
 type GetAlertsAlertArrayOutput struct{ *pulumi.OutputState }
@@ -7226,11 +7226,11 @@ type GetAlertsAlertConfiguration struct {
 	// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
 	AutoAnnotation bool `pulumi:"autoAnnotation"`
 	// Alarm trigger condition.
-	ConditionConfigurations []GetAlertsAlertConfigurationConditionConfiguration `pulumi:"conditionConfigurations"`
+	ConditionConfiguration GetAlertsAlertConfigurationConditionConfiguration `pulumi:"conditionConfiguration"`
 	// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
 	Dashboard string `pulumi:"dashboard"`
 	// Group evaluation configuration.
-	GroupConfigurations []GetAlertsAlertConfigurationGroupConfiguration `pulumi:"groupConfigurations"`
+	GroupConfiguration GetAlertsAlertConfigurationGroupConfiguration `pulumi:"groupConfiguration"`
 	// Set operation configuration.
 	JoinConfigurations []GetAlertsAlertConfigurationJoinConfiguration `pulumi:"joinConfigurations"`
 	// Label.
@@ -7242,7 +7242,7 @@ type GetAlertsAlertConfiguration struct {
 	// (Int) Alarm severity when no data triggers an alarm.
 	NoDataSeverity int `pulumi:"noDataSeverity"`
 	// Alert policy configuration.
-	PolicyConfigurations []GetAlertsAlertConfigurationPolicyConfiguration `pulumi:"policyConfigurations"`
+	PolicyConfiguration GetAlertsAlertConfigurationPolicyConfiguration `pulumi:"policyConfiguration"`
 	// Query the statistical list.
 	QueryLists []GetAlertsAlertConfigurationQueryList `pulumi:"queryLists"`
 	// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
@@ -7250,15 +7250,15 @@ type GetAlertsAlertConfiguration struct {
 	// Trigger condition, set at least one trigger condition.
 	SeverityConfigurations []GetAlertsAlertConfigurationSeverityConfiguration `pulumi:"severityConfigurations"`
 	// Configuration of Alerts Sent to Alerthub.
-	SinkAlerthubs []GetAlertsAlertConfigurationSinkAlerthub `pulumi:"sinkAlerthubs"`
+	SinkAlerthub GetAlertsAlertConfigurationSinkAlerthub `pulumi:"sinkAlerthub"`
 	// Configure alerts sent to CloudMonitor.
-	SinkCms []GetAlertsAlertConfigurationSinkCm `pulumi:"sinkCms"`
+	SinkCms GetAlertsAlertConfigurationSinkCms `pulumi:"sinkCms"`
 	// Configuration of sending alarms to EventStore.
-	SinkEventStores []GetAlertsAlertConfigurationSinkEventStore `pulumi:"sinkEventStores"`
+	SinkEventStore GetAlertsAlertConfigurationSinkEventStore `pulumi:"sinkEventStore"`
 	// (List) Customize the category of alarm monitoring rules.
 	Tags []string `pulumi:"tags"`
 	// Alarm rule template configuration.
-	TemplateConfigurations []GetAlertsAlertConfigurationTemplateConfiguration `pulumi:"templateConfigurations"`
+	TemplateConfiguration GetAlertsAlertConfigurationTemplateConfiguration `pulumi:"templateConfiguration"`
 	// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
 	Threshold int `pulumi:"threshold"`
 	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
@@ -7284,11 +7284,11 @@ type GetAlertsAlertConfigurationArgs struct {
 	// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
 	AutoAnnotation pulumi.BoolInput `pulumi:"autoAnnotation"`
 	// Alarm trigger condition.
-	ConditionConfigurations GetAlertsAlertConfigurationConditionConfigurationArrayInput `pulumi:"conditionConfigurations"`
+	ConditionConfiguration GetAlertsAlertConfigurationConditionConfigurationInput `pulumi:"conditionConfiguration"`
 	// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
 	Dashboard pulumi.StringInput `pulumi:"dashboard"`
 	// Group evaluation configuration.
-	GroupConfigurations GetAlertsAlertConfigurationGroupConfigurationArrayInput `pulumi:"groupConfigurations"`
+	GroupConfiguration GetAlertsAlertConfigurationGroupConfigurationInput `pulumi:"groupConfiguration"`
 	// Set operation configuration.
 	JoinConfigurations GetAlertsAlertConfigurationJoinConfigurationArrayInput `pulumi:"joinConfigurations"`
 	// Label.
@@ -7300,7 +7300,7 @@ type GetAlertsAlertConfigurationArgs struct {
 	// (Int) Alarm severity when no data triggers an alarm.
 	NoDataSeverity pulumi.IntInput `pulumi:"noDataSeverity"`
 	// Alert policy configuration.
-	PolicyConfigurations GetAlertsAlertConfigurationPolicyConfigurationArrayInput `pulumi:"policyConfigurations"`
+	PolicyConfiguration GetAlertsAlertConfigurationPolicyConfigurationInput `pulumi:"policyConfiguration"`
 	// Query the statistical list.
 	QueryLists GetAlertsAlertConfigurationQueryListArrayInput `pulumi:"queryLists"`
 	// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
@@ -7308,15 +7308,15 @@ type GetAlertsAlertConfigurationArgs struct {
 	// Trigger condition, set at least one trigger condition.
 	SeverityConfigurations GetAlertsAlertConfigurationSeverityConfigurationArrayInput `pulumi:"severityConfigurations"`
 	// Configuration of Alerts Sent to Alerthub.
-	SinkAlerthubs GetAlertsAlertConfigurationSinkAlerthubArrayInput `pulumi:"sinkAlerthubs"`
+	SinkAlerthub GetAlertsAlertConfigurationSinkAlerthubInput `pulumi:"sinkAlerthub"`
 	// Configure alerts sent to CloudMonitor.
-	SinkCms GetAlertsAlertConfigurationSinkCmArrayInput `pulumi:"sinkCms"`
+	SinkCms GetAlertsAlertConfigurationSinkCmsInput `pulumi:"sinkCms"`
 	// Configuration of sending alarms to EventStore.
-	SinkEventStores GetAlertsAlertConfigurationSinkEventStoreArrayInput `pulumi:"sinkEventStores"`
+	SinkEventStore GetAlertsAlertConfigurationSinkEventStoreInput `pulumi:"sinkEventStore"`
 	// (List) Customize the category of alarm monitoring rules.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// Alarm rule template configuration.
-	TemplateConfigurations GetAlertsAlertConfigurationTemplateConfigurationArrayInput `pulumi:"templateConfigurations"`
+	TemplateConfiguration GetAlertsAlertConfigurationTemplateConfigurationInput `pulumi:"templateConfiguration"`
 	// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
 	Threshold pulumi.IntInput `pulumi:"threshold"`
 	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
@@ -7335,31 +7335,6 @@ func (i GetAlertsAlertConfigurationArgs) ToGetAlertsAlertConfigurationOutput() G
 
 func (i GetAlertsAlertConfigurationArgs) ToGetAlertsAlertConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationOutput)
-}
-
-// GetAlertsAlertConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationArray and GetAlertsAlertConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationArrayInput` via:
-//
-//	GetAlertsAlertConfigurationArray{ GetAlertsAlertConfigurationArgs{...} }
-type GetAlertsAlertConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput
-	ToGetAlertsAlertConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationArrayOutput
-}
-
-type GetAlertsAlertConfigurationArray []GetAlertsAlertConfigurationInput
-
-func (GetAlertsAlertConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfiguration)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationArray) ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput {
-	return i.ToGetAlertsAlertConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationArray) ToGetAlertsAlertConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationOutput struct{ *pulumi.OutputState }
@@ -7387,10 +7362,10 @@ func (o GetAlertsAlertConfigurationOutput) AutoAnnotation() pulumi.BoolOutput {
 }
 
 // Alarm trigger condition.
-func (o GetAlertsAlertConfigurationOutput) ConditionConfigurations() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationConditionConfiguration {
-		return v.ConditionConfigurations
-	}).(GetAlertsAlertConfigurationConditionConfigurationArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) ConditionConfiguration() GetAlertsAlertConfigurationConditionConfigurationOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationConditionConfiguration {
+		return v.ConditionConfiguration
+	}).(GetAlertsAlertConfigurationConditionConfigurationOutput)
 }
 
 // (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
@@ -7399,10 +7374,10 @@ func (o GetAlertsAlertConfigurationOutput) Dashboard() pulumi.StringOutput {
 }
 
 // Group evaluation configuration.
-func (o GetAlertsAlertConfigurationOutput) GroupConfigurations() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationGroupConfiguration {
-		return v.GroupConfigurations
-	}).(GetAlertsAlertConfigurationGroupConfigurationArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) GroupConfiguration() GetAlertsAlertConfigurationGroupConfigurationOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationGroupConfiguration {
+		return v.GroupConfiguration
+	}).(GetAlertsAlertConfigurationGroupConfigurationOutput)
 }
 
 // Set operation configuration.
@@ -7433,10 +7408,10 @@ func (o GetAlertsAlertConfigurationOutput) NoDataSeverity() pulumi.IntOutput {
 }
 
 // Alert policy configuration.
-func (o GetAlertsAlertConfigurationOutput) PolicyConfigurations() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationPolicyConfiguration {
-		return v.PolicyConfigurations
-	}).(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) PolicyConfiguration() GetAlertsAlertConfigurationPolicyConfigurationOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationPolicyConfiguration {
+		return v.PolicyConfiguration
+	}).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
 }
 
 // Query the statistical list.
@@ -7457,20 +7432,18 @@ func (o GetAlertsAlertConfigurationOutput) SeverityConfigurations() GetAlertsAle
 }
 
 // Configuration of Alerts Sent to Alerthub.
-func (o GetAlertsAlertConfigurationOutput) SinkAlerthubs() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkAlerthub { return v.SinkAlerthubs }).(GetAlertsAlertConfigurationSinkAlerthubArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkAlerthub() GetAlertsAlertConfigurationSinkAlerthubOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkAlerthub { return v.SinkAlerthub }).(GetAlertsAlertConfigurationSinkAlerthubOutput)
 }
 
 // Configure alerts sent to CloudMonitor.
-func (o GetAlertsAlertConfigurationOutput) SinkCms() GetAlertsAlertConfigurationSinkCmArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkCm { return v.SinkCms }).(GetAlertsAlertConfigurationSinkCmArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkCms() GetAlertsAlertConfigurationSinkCmsOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkCms { return v.SinkCms }).(GetAlertsAlertConfigurationSinkCmsOutput)
 }
 
 // Configuration of sending alarms to EventStore.
-func (o GetAlertsAlertConfigurationOutput) SinkEventStores() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkEventStore {
-		return v.SinkEventStores
-	}).(GetAlertsAlertConfigurationSinkEventStoreArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkEventStore() GetAlertsAlertConfigurationSinkEventStoreOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkEventStore { return v.SinkEventStore }).(GetAlertsAlertConfigurationSinkEventStoreOutput)
 }
 
 // (List) Customize the category of alarm monitoring rules.
@@ -7479,10 +7452,10 @@ func (o GetAlertsAlertConfigurationOutput) Tags() pulumi.StringArrayOutput {
 }
 
 // Alarm rule template configuration.
-func (o GetAlertsAlertConfigurationOutput) TemplateConfigurations() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationTemplateConfiguration {
-		return v.TemplateConfigurations
-	}).(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput)
+func (o GetAlertsAlertConfigurationOutput) TemplateConfiguration() GetAlertsAlertConfigurationTemplateConfigurationOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationTemplateConfiguration {
+		return v.TemplateConfiguration
+	}).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
 }
 
 // (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
@@ -7498,26 +7471,6 @@ func (o GetAlertsAlertConfigurationOutput) Type() pulumi.StringOutput {
 // (String) Template Version.
 func (o GetAlertsAlertConfigurationOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) string { return v.Version }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfiguration)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationArrayOutput) ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationArrayOutput) ToGetAlertsAlertConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfiguration {
-		return vs[0].([]GetAlertsAlertConfiguration)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationOutput)
 }
 
 type GetAlertsAlertConfigurationAnnotation struct {
@@ -7663,31 +7616,6 @@ func (i GetAlertsAlertConfigurationConditionConfigurationArgs) ToGetAlertsAlertC
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationConditionConfigurationOutput)
 }
 
-// GetAlertsAlertConfigurationConditionConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationConditionConfigurationArray and GetAlertsAlertConfigurationConditionConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationConditionConfigurationArrayInput` via:
-//
-//	GetAlertsAlertConfigurationConditionConfigurationArray{ GetAlertsAlertConfigurationConditionConfigurationArgs{...} }
-type GetAlertsAlertConfigurationConditionConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput
-	ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput
-}
-
-type GetAlertsAlertConfigurationConditionConfigurationArray []GetAlertsAlertConfigurationConditionConfigurationInput
-
-func (GetAlertsAlertConfigurationConditionConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationConditionConfiguration)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationConditionConfigurationArray) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
-	return i.ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationConditionConfigurationArray) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationConditionConfigurationArrayOutput)
-}
-
 type GetAlertsAlertConfigurationConditionConfigurationOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationConditionConfigurationOutput) ElementType() reflect.Type {
@@ -7710,26 +7638,6 @@ func (o GetAlertsAlertConfigurationConditionConfigurationOutput) Condition() pul
 // (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o GetAlertsAlertConfigurationConditionConfigurationOutput) CountCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationConditionConfiguration) string { return v.CountCondition }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationConditionConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationConditionConfiguration)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationConditionConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationConditionConfiguration {
-		return vs[0].([]GetAlertsAlertConfigurationConditionConfiguration)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationConditionConfigurationOutput)
 }
 
 type GetAlertsAlertConfigurationGroupConfiguration struct {
@@ -7769,31 +7677,6 @@ func (i GetAlertsAlertConfigurationGroupConfigurationArgs) ToGetAlertsAlertConfi
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationGroupConfigurationOutput)
 }
 
-// GetAlertsAlertConfigurationGroupConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationGroupConfigurationArray and GetAlertsAlertConfigurationGroupConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationGroupConfigurationArrayInput` via:
-//
-//	GetAlertsAlertConfigurationGroupConfigurationArray{ GetAlertsAlertConfigurationGroupConfigurationArgs{...} }
-type GetAlertsAlertConfigurationGroupConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput
-	ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput
-}
-
-type GetAlertsAlertConfigurationGroupConfigurationArray []GetAlertsAlertConfigurationGroupConfigurationInput
-
-func (GetAlertsAlertConfigurationGroupConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationGroupConfiguration)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationGroupConfigurationArray) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
-	return i.ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationGroupConfigurationArray) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationGroupConfigurationArrayOutput)
-}
-
 type GetAlertsAlertConfigurationGroupConfigurationOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationGroupConfigurationOutput) ElementType() reflect.Type {
@@ -7816,26 +7699,6 @@ func (o GetAlertsAlertConfigurationGroupConfigurationOutput) Fields() pulumi.Str
 // (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertConfigurationGroupConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationGroupConfiguration) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationGroupConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationGroupConfiguration)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationGroupConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationGroupConfiguration {
-		return vs[0].([]GetAlertsAlertConfigurationGroupConfiguration)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationGroupConfigurationOutput)
 }
 
 type GetAlertsAlertConfigurationJoinConfiguration struct {
@@ -8091,31 +7954,6 @@ func (i GetAlertsAlertConfigurationPolicyConfigurationArgs) ToGetAlertsAlertConf
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
 }
 
-// GetAlertsAlertConfigurationPolicyConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationPolicyConfigurationArray and GetAlertsAlertConfigurationPolicyConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationPolicyConfigurationArrayInput` via:
-//
-//	GetAlertsAlertConfigurationPolicyConfigurationArray{ GetAlertsAlertConfigurationPolicyConfigurationArgs{...} }
-type GetAlertsAlertConfigurationPolicyConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput
-	ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput
-}
-
-type GetAlertsAlertConfigurationPolicyConfigurationArray []GetAlertsAlertConfigurationPolicyConfigurationInput
-
-func (GetAlertsAlertConfigurationPolicyConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationPolicyConfiguration)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationPolicyConfigurationArray) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
-	return i.ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationPolicyConfigurationArray) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput)
-}
-
 type GetAlertsAlertConfigurationPolicyConfigurationOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationPolicyConfigurationOutput) ElementType() reflect.Type {
@@ -8143,26 +7981,6 @@ func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) AlertPolicyId() pu
 // (String) Repeat the waiting time. For example, 5m, 1H, etc.
 func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) RepeatInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationPolicyConfiguration) string { return v.RepeatInterval }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationPolicyConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationPolicyConfiguration)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationPolicyConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationPolicyConfiguration {
-		return vs[0].([]GetAlertsAlertConfigurationPolicyConfiguration)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
 }
 
 type GetAlertsAlertConfigurationQueryList struct {
@@ -8372,7 +8190,7 @@ func (o GetAlertsAlertConfigurationQueryListArrayOutput) Index(i pulumi.IntInput
 
 type GetAlertsAlertConfigurationSeverityConfiguration struct {
 	// Trigger condition.
-	EvalConditions []GetAlertsAlertConfigurationSeverityConfigurationEvalCondition `pulumi:"evalConditions"`
+	EvalCondition GetAlertsAlertConfigurationSeverityConfigurationEvalCondition `pulumi:"evalCondition"`
 	// (Int) Alarm severity.
 	Severity int `pulumi:"severity"`
 }
@@ -8390,7 +8208,7 @@ type GetAlertsAlertConfigurationSeverityConfigurationInput interface {
 
 type GetAlertsAlertConfigurationSeverityConfigurationArgs struct {
 	// Trigger condition.
-	EvalConditions GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput `pulumi:"evalConditions"`
+	EvalCondition GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput `pulumi:"evalCondition"`
 	// (Int) Alarm severity.
 	Severity pulumi.IntInput `pulumi:"severity"`
 }
@@ -8447,10 +8265,10 @@ func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) ToGetAlertsAlert
 }
 
 // Trigger condition.
-func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) EvalConditions() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfiguration) []GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
-		return v.EvalConditions
-	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput)
+func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) EvalCondition() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfiguration) GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
+		return v.EvalCondition
+	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
 }
 
 // (Int) Alarm severity.
@@ -8515,31 +8333,6 @@ func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs) ToGet
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
 }
 
-// GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput is an input type that accepts GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray and GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput` via:
-//
-//	GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray{ GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs{...} }
-type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput
-	ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput
-}
-
-type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray []GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput
-
-func (GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
-	return i.ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput)
-}
-
 type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) ElementType() reflect.Type {
@@ -8562,26 +8355,6 @@ func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) Con
 // (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) CountCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfigurationEvalCondition) string { return v.CountCondition }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
-		return vs[0].([]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
 }
 
 type GetAlertsAlertConfigurationSinkAlerthub struct {
@@ -8617,31 +8390,6 @@ func (i GetAlertsAlertConfigurationSinkAlerthubArgs) ToGetAlertsAlertConfigurati
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkAlerthubOutput)
 }
 
-// GetAlertsAlertConfigurationSinkAlerthubArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkAlerthubArray and GetAlertsAlertConfigurationSinkAlerthubArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkAlerthubArrayInput` via:
-//
-//	GetAlertsAlertConfigurationSinkAlerthubArray{ GetAlertsAlertConfigurationSinkAlerthubArgs{...} }
-type GetAlertsAlertConfigurationSinkAlerthubArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput
-	ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput
-}
-
-type GetAlertsAlertConfigurationSinkAlerthubArray []GetAlertsAlertConfigurationSinkAlerthubInput
-
-func (GetAlertsAlertConfigurationSinkAlerthubArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkAlerthub)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationSinkAlerthubArray) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
-	return i.ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationSinkAlerthubArray) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkAlerthubArrayOutput)
-}
-
 type GetAlertsAlertConfigurationSinkAlerthubOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationSinkAlerthubOutput) ElementType() reflect.Type {
@@ -8661,121 +8409,56 @@ func (o GetAlertsAlertConfigurationSinkAlerthubOutput) Enabled() pulumi.BoolOutp
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkAlerthub) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-type GetAlertsAlertConfigurationSinkAlerthubArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkAlerthub)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkAlerthubOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkAlerthub {
-		return vs[0].([]GetAlertsAlertConfigurationSinkAlerthub)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationSinkAlerthubOutput)
-}
-
-type GetAlertsAlertConfigurationSinkCm struct {
+type GetAlertsAlertConfigurationSinkCms struct {
 	// (Bool) Open.
 	Enabled bool `pulumi:"enabled"`
 }
 
-// GetAlertsAlertConfigurationSinkCmInput is an input type that accepts GetAlertsAlertConfigurationSinkCmArgs and GetAlertsAlertConfigurationSinkCmOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmInput` via:
+// GetAlertsAlertConfigurationSinkCmsInput is an input type that accepts GetAlertsAlertConfigurationSinkCmsArgs and GetAlertsAlertConfigurationSinkCmsOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmsInput` via:
 //
-//	GetAlertsAlertConfigurationSinkCmArgs{...}
-type GetAlertsAlertConfigurationSinkCmInput interface {
+//	GetAlertsAlertConfigurationSinkCmsArgs{...}
+type GetAlertsAlertConfigurationSinkCmsInput interface {
 	pulumi.Input
 
-	ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput
-	ToGetAlertsAlertConfigurationSinkCmOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmOutput
+	ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput
+	ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmsOutput
 }
 
-type GetAlertsAlertConfigurationSinkCmArgs struct {
+type GetAlertsAlertConfigurationSinkCmsArgs struct {
 	// (Bool) Open.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
-func (GetAlertsAlertConfigurationSinkCmArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
+func (GetAlertsAlertConfigurationSinkCmsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCms)(nil)).Elem()
 }
 
-func (i GetAlertsAlertConfigurationSinkCmArgs) ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput {
-	return i.ToGetAlertsAlertConfigurationSinkCmOutputWithContext(context.Background())
+func (i GetAlertsAlertConfigurationSinkCmsArgs) ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput {
+	return i.ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(context.Background())
 }
 
-func (i GetAlertsAlertConfigurationSinkCmArgs) ToGetAlertsAlertConfigurationSinkCmOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmOutput)
+func (i GetAlertsAlertConfigurationSinkCmsArgs) ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmsOutput)
 }
 
-// GetAlertsAlertConfigurationSinkCmArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkCmArray and GetAlertsAlertConfigurationSinkCmArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmArrayInput` via:
-//
-//	GetAlertsAlertConfigurationSinkCmArray{ GetAlertsAlertConfigurationSinkCmArgs{...} }
-type GetAlertsAlertConfigurationSinkCmArrayInput interface {
-	pulumi.Input
+type GetAlertsAlertConfigurationSinkCmsOutput struct{ *pulumi.OutputState }
 
-	ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput
-	ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput
+func (GetAlertsAlertConfigurationSinkCmsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCms)(nil)).Elem()
 }
 
-type GetAlertsAlertConfigurationSinkCmArray []GetAlertsAlertConfigurationSinkCmInput
-
-func (GetAlertsAlertConfigurationSinkCmArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationSinkCmArray) ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput {
-	return i.ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationSinkCmArray) ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmArrayOutput)
-}
-
-type GetAlertsAlertConfigurationSinkCmOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationSinkCmOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationSinkCmOutput) ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput {
+func (o GetAlertsAlertConfigurationSinkCmsOutput) ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput {
 	return o
 }
 
-func (o GetAlertsAlertConfigurationSinkCmOutput) ToGetAlertsAlertConfigurationSinkCmOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmOutput {
+func (o GetAlertsAlertConfigurationSinkCmsOutput) ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmsOutput {
 	return o
 }
 
 // (Bool) Open.
-func (o GetAlertsAlertConfigurationSinkCmOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkCm) bool { return v.Enabled }).(pulumi.BoolOutput)
-}
-
-type GetAlertsAlertConfigurationSinkCmArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationSinkCmArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationSinkCmArrayOutput) ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkCmArrayOutput) ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkCmArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkCmOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkCm {
-		return vs[0].([]GetAlertsAlertConfigurationSinkCm)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationSinkCmOutput)
+func (o GetAlertsAlertConfigurationSinkCmsOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkCms) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 type GetAlertsAlertConfigurationSinkEventStore struct {
@@ -8827,31 +8510,6 @@ func (i GetAlertsAlertConfigurationSinkEventStoreArgs) ToGetAlertsAlertConfigura
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkEventStoreOutput)
 }
 
-// GetAlertsAlertConfigurationSinkEventStoreArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkEventStoreArray and GetAlertsAlertConfigurationSinkEventStoreArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkEventStoreArrayInput` via:
-//
-//	GetAlertsAlertConfigurationSinkEventStoreArray{ GetAlertsAlertConfigurationSinkEventStoreArgs{...} }
-type GetAlertsAlertConfigurationSinkEventStoreArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput
-	ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput
-}
-
-type GetAlertsAlertConfigurationSinkEventStoreArray []GetAlertsAlertConfigurationSinkEventStoreInput
-
-func (GetAlertsAlertConfigurationSinkEventStoreArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkEventStore)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationSinkEventStoreArray) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
-	return i.ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationSinkEventStoreArray) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkEventStoreArrayOutput)
-}
-
 type GetAlertsAlertConfigurationSinkEventStoreOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationSinkEventStoreOutput) ElementType() reflect.Type {
@@ -8889,26 +8547,6 @@ func (o GetAlertsAlertConfigurationSinkEventStoreOutput) Project() pulumi.String
 // (String) Roles used to write alarm data to the event Library.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) string { return v.RoleArn }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationSinkEventStoreArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkEventStore)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkEventStoreOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkEventStore {
-		return vs[0].([]GetAlertsAlertConfigurationSinkEventStore)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationSinkEventStoreOutput)
 }
 
 type GetAlertsAlertConfigurationTemplateConfiguration struct {
@@ -8964,31 +8602,6 @@ func (i GetAlertsAlertConfigurationTemplateConfigurationArgs) ToGetAlertsAlertCo
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
 }
 
-// GetAlertsAlertConfigurationTemplateConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationTemplateConfigurationArray and GetAlertsAlertConfigurationTemplateConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationTemplateConfigurationArrayInput` via:
-//
-//	GetAlertsAlertConfigurationTemplateConfigurationArray{ GetAlertsAlertConfigurationTemplateConfigurationArgs{...} }
-type GetAlertsAlertConfigurationTemplateConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput
-	ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput
-}
-
-type GetAlertsAlertConfigurationTemplateConfigurationArray []GetAlertsAlertConfigurationTemplateConfigurationInput
-
-func (GetAlertsAlertConfigurationTemplateConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationTemplateConfiguration)(nil)).Elem()
-}
-
-func (i GetAlertsAlertConfigurationTemplateConfigurationArray) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
-	return i.ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertConfigurationTemplateConfigurationArray) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput)
-}
-
 type GetAlertsAlertConfigurationTemplateConfigurationOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertConfigurationTemplateConfigurationOutput) ElementType() reflect.Type {
@@ -9031,26 +8644,6 @@ func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Type() pulumi.St
 // (String) Template Version.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) string { return v.Version }).(pulumi.StringOutput)
-}
-
-type GetAlertsAlertConfigurationTemplateConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertConfigurationTemplateConfiguration)(nil)).Elem()
-}
-
-func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationTemplateConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationTemplateConfiguration {
-		return vs[0].([]GetAlertsAlertConfigurationTemplateConfiguration)[vs[1].(int)]
-	}).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
 }
 
 type GetAlertsAlertSchedule struct {
@@ -9106,31 +8699,6 @@ func (i GetAlertsAlertScheduleArgs) ToGetAlertsAlertScheduleOutputWithContext(ct
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertScheduleOutput)
 }
 
-// GetAlertsAlertScheduleArrayInput is an input type that accepts GetAlertsAlertScheduleArray and GetAlertsAlertScheduleArrayOutput values.
-// You can construct a concrete instance of `GetAlertsAlertScheduleArrayInput` via:
-//
-//	GetAlertsAlertScheduleArray{ GetAlertsAlertScheduleArgs{...} }
-type GetAlertsAlertScheduleArrayInput interface {
-	pulumi.Input
-
-	ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput
-	ToGetAlertsAlertScheduleArrayOutputWithContext(context.Context) GetAlertsAlertScheduleArrayOutput
-}
-
-type GetAlertsAlertScheduleArray []GetAlertsAlertScheduleInput
-
-func (GetAlertsAlertScheduleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertSchedule)(nil)).Elem()
-}
-
-func (i GetAlertsAlertScheduleArray) ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput {
-	return i.ToGetAlertsAlertScheduleArrayOutputWithContext(context.Background())
-}
-
-func (i GetAlertsAlertScheduleArray) ToGetAlertsAlertScheduleArrayOutputWithContext(ctx context.Context) GetAlertsAlertScheduleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertScheduleArrayOutput)
-}
-
 type GetAlertsAlertScheduleOutput struct{ *pulumi.OutputState }
 
 func (GetAlertsAlertScheduleOutput) ElementType() reflect.Type {
@@ -9175,29 +8743,9 @@ func (o GetAlertsAlertScheduleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) string { return v.Type }).(pulumi.StringOutput)
 }
 
-type GetAlertsAlertScheduleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAlertsAlertScheduleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAlertsAlertSchedule)(nil)).Elem()
-}
-
-func (o GetAlertsAlertScheduleArrayOutput) ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertScheduleArrayOutput) ToGetAlertsAlertScheduleArrayOutputWithContext(ctx context.Context) GetAlertsAlertScheduleArrayOutput {
-	return o
-}
-
-func (o GetAlertsAlertScheduleArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertScheduleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertSchedule {
-		return vs[0].([]GetAlertsAlertSchedule)[vs[1].(int)]
-	}).(GetAlertsAlertScheduleOutput)
-}
-
 type GetEtlsEtl struct {
 	// Detailed configuration of data processing tasks
-	Configurations []GetEtlsEtlConfiguration `pulumi:"configurations"`
+	Configuration GetEtlsEtlConfiguration `pulumi:"configuration"`
 	// (Int) Task creation time. Example value: 1718787534
 	CreateTime int `pulumi:"createTime"`
 	// (String) Data Processing Task Description
@@ -9229,7 +8777,7 @@ type GetEtlsEtlInput interface {
 
 type GetEtlsEtlArgs struct {
 	// Detailed configuration of data processing tasks
-	Configurations GetEtlsEtlConfigurationArrayInput `pulumi:"configurations"`
+	Configuration GetEtlsEtlConfigurationInput `pulumi:"configuration"`
 	// (Int) Task creation time. Example value: 1718787534
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
 	// (String) Data Processing Task Description
@@ -9300,8 +8848,8 @@ func (o GetEtlsEtlOutput) ToGetEtlsEtlOutputWithContext(ctx context.Context) Get
 }
 
 // Detailed configuration of data processing tasks
-func (o GetEtlsEtlOutput) Configurations() GetEtlsEtlConfigurationArrayOutput {
-	return o.ApplyT(func(v GetEtlsEtl) []GetEtlsEtlConfiguration { return v.Configurations }).(GetEtlsEtlConfigurationArrayOutput)
+func (o GetEtlsEtlOutput) Configuration() GetEtlsEtlConfigurationOutput {
+	return o.ApplyT(func(v GetEtlsEtl) GetEtlsEtlConfiguration { return v.Configuration }).(GetEtlsEtlConfigurationOutput)
 }
 
 // (Int) Task creation time. Example value: 1718787534
@@ -9425,31 +8973,6 @@ func (i GetEtlsEtlConfigurationArgs) ToGetEtlsEtlConfigurationOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(GetEtlsEtlConfigurationOutput)
 }
 
-// GetEtlsEtlConfigurationArrayInput is an input type that accepts GetEtlsEtlConfigurationArray and GetEtlsEtlConfigurationArrayOutput values.
-// You can construct a concrete instance of `GetEtlsEtlConfigurationArrayInput` via:
-//
-//	GetEtlsEtlConfigurationArray{ GetEtlsEtlConfigurationArgs{...} }
-type GetEtlsEtlConfigurationArrayInput interface {
-	pulumi.Input
-
-	ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput
-	ToGetEtlsEtlConfigurationArrayOutputWithContext(context.Context) GetEtlsEtlConfigurationArrayOutput
-}
-
-type GetEtlsEtlConfigurationArray []GetEtlsEtlConfigurationInput
-
-func (GetEtlsEtlConfigurationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetEtlsEtlConfiguration)(nil)).Elem()
-}
-
-func (i GetEtlsEtlConfigurationArray) ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput {
-	return i.ToGetEtlsEtlConfigurationArrayOutputWithContext(context.Background())
-}
-
-func (i GetEtlsEtlConfigurationArray) ToGetEtlsEtlConfigurationArrayOutputWithContext(ctx context.Context) GetEtlsEtlConfigurationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetEtlsEtlConfigurationArrayOutput)
-}
-
 type GetEtlsEtlConfigurationOutput struct{ *pulumi.OutputState }
 
 func (GetEtlsEtlConfigurationOutput) ElementType() reflect.Type {
@@ -9502,26 +9025,6 @@ func (o GetEtlsEtlConfigurationOutput) Sinks() GetEtlsEtlConfigurationSinkArrayO
 // (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
 func (o GetEtlsEtlConfigurationOutput) ToTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) int { return v.ToTime }).(pulumi.IntOutput)
-}
-
-type GetEtlsEtlConfigurationArrayOutput struct{ *pulumi.OutputState }
-
-func (GetEtlsEtlConfigurationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetEtlsEtlConfiguration)(nil)).Elem()
-}
-
-func (o GetEtlsEtlConfigurationArrayOutput) ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput {
-	return o
-}
-
-func (o GetEtlsEtlConfigurationArrayOutput) ToGetEtlsEtlConfigurationArrayOutputWithContext(ctx context.Context) GetEtlsEtlConfigurationArrayOutput {
-	return o
-}
-
-func (o GetEtlsEtlConfigurationArrayOutput) Index(i pulumi.IntInput) GetEtlsEtlConfigurationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetEtlsEtlConfiguration {
-		return vs[0].([]GetEtlsEtlConfiguration)[vs[1].(int)]
-	}).(GetEtlsEtlConfigurationOutput)
 }
 
 type GetEtlsEtlConfigurationSink struct {
@@ -9672,7 +9175,7 @@ type GetIndexsIndex struct {
 	// (String) Field index
 	Keys string `pulumi:"keys"`
 	// Full-text index
-	Lines []GetIndexsIndexLine `pulumi:"lines"`
+	Line GetIndexsIndexLine `pulumi:"line"`
 	// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
 	LogReduceBlackLists []string `pulumi:"logReduceBlackLists"`
 	// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
@@ -9700,7 +9203,7 @@ type GetIndexsIndexArgs struct {
 	// (String) Field index
 	Keys pulumi.StringInput `pulumi:"keys"`
 	// Full-text index
-	Lines GetIndexsIndexLineArrayInput `pulumi:"lines"`
+	Line GetIndexsIndexLineInput `pulumi:"line"`
 	// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
 	LogReduceBlackLists pulumi.StringArrayInput `pulumi:"logReduceBlackLists"`
 	// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
@@ -9773,8 +9276,8 @@ func (o GetIndexsIndexOutput) Keys() pulumi.StringOutput {
 }
 
 // Full-text index
-func (o GetIndexsIndexOutput) Lines() GetIndexsIndexLineArrayOutput {
-	return o.ApplyT(func(v GetIndexsIndex) []GetIndexsIndexLine { return v.Lines }).(GetIndexsIndexLineArrayOutput)
+func (o GetIndexsIndexOutput) Line() GetIndexsIndexLineOutput {
+	return o.ApplyT(func(v GetIndexsIndex) GetIndexsIndexLine { return v.Line }).(GetIndexsIndexLineOutput)
 }
 
 // (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
@@ -9866,31 +9369,6 @@ func (i GetIndexsIndexLineArgs) ToGetIndexsIndexLineOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, i).(GetIndexsIndexLineOutput)
 }
 
-// GetIndexsIndexLineArrayInput is an input type that accepts GetIndexsIndexLineArray and GetIndexsIndexLineArrayOutput values.
-// You can construct a concrete instance of `GetIndexsIndexLineArrayInput` via:
-//
-//	GetIndexsIndexLineArray{ GetIndexsIndexLineArgs{...} }
-type GetIndexsIndexLineArrayInput interface {
-	pulumi.Input
-
-	ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput
-	ToGetIndexsIndexLineArrayOutputWithContext(context.Context) GetIndexsIndexLineArrayOutput
-}
-
-type GetIndexsIndexLineArray []GetIndexsIndexLineInput
-
-func (GetIndexsIndexLineArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetIndexsIndexLine)(nil)).Elem()
-}
-
-func (i GetIndexsIndexLineArray) ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput {
-	return i.ToGetIndexsIndexLineArrayOutputWithContext(context.Background())
-}
-
-func (i GetIndexsIndexLineArray) ToGetIndexsIndexLineArrayOutputWithContext(ctx context.Context) GetIndexsIndexLineArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetIndexsIndexLineArrayOutput)
-}
-
 type GetIndexsIndexLineOutput struct{ *pulumi.OutputState }
 
 func (GetIndexsIndexLineOutput) ElementType() reflect.Type {
@@ -9928,26 +9406,6 @@ func (o GetIndexsIndexLineOutput) IncludeKeys() pulumi.StringArrayOutput {
 // (List) Delimiter.
 func (o GetIndexsIndexLineOutput) Tokens() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) []string { return v.Tokens }).(pulumi.StringArrayOutput)
-}
-
-type GetIndexsIndexLineArrayOutput struct{ *pulumi.OutputState }
-
-func (GetIndexsIndexLineArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetIndexsIndexLine)(nil)).Elem()
-}
-
-func (o GetIndexsIndexLineArrayOutput) ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput {
-	return o
-}
-
-func (o GetIndexsIndexLineArrayOutput) ToGetIndexsIndexLineArrayOutputWithContext(ctx context.Context) GetIndexsIndexLineArrayOutput {
-	return o
-}
-
-func (o GetIndexsIndexLineArrayOutput) Index(i pulumi.IntInput) GetIndexsIndexLineOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIndexsIndexLine {
-		return vs[0].([]GetIndexsIndexLine)[vs[1].(int)]
-	}).(GetIndexsIndexLineOutput)
 }
 
 type GetLogtailConfigsConfig struct {
@@ -10425,45 +9883,33 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertInput)(nil)).Elem(), GetAlertsAlertArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertArrayInput)(nil)).Elem(), GetAlertsAlertArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationAnnotationInput)(nil)).Elem(), GetAlertsAlertConfigurationAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationAnnotationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationConditionConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationConditionConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationConditionConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationConditionConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationGroupConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationGroupConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationGroupConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationGroupConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationJoinConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationJoinConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationJoinConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationJoinConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationLabelInput)(nil)).Elem(), GetAlertsAlertConfigurationLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationLabelArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationPolicyConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationPolicyConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationPolicyConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationPolicyConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationQueryListInput)(nil)).Elem(), GetAlertsAlertConfigurationQueryListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationQueryListArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationQueryListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkAlerthubInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkAlerthubArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkAlerthubArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkAlerthubArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmsInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkEventStoreInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkEventStoreArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkEventStoreArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkEventStoreArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationTemplateConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationTemplateConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationTemplateConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationTemplateConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertScheduleInput)(nil)).Elem(), GetAlertsAlertScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertScheduleArrayInput)(nil)).Elem(), GetAlertsAlertScheduleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlInput)(nil)).Elem(), GetEtlsEtlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlArrayInput)(nil)).Elem(), GetEtlsEtlArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationInput)(nil)).Elem(), GetEtlsEtlConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationArrayInput)(nil)).Elem(), GetEtlsEtlConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationSinkInput)(nil)).Elem(), GetEtlsEtlConfigurationSinkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationSinkArrayInput)(nil)).Elem(), GetEtlsEtlConfigurationSinkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexInput)(nil)).Elem(), GetIndexsIndexArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexArrayInput)(nil)).Elem(), GetIndexsIndexArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexLineInput)(nil)).Elem(), GetIndexsIndexLineArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexLineArrayInput)(nil)).Elem(), GetIndexsIndexLineArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogtailConfigsConfigInput)(nil)).Elem(), GetLogtailConfigsConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogtailConfigsConfigArrayInput)(nil)).Elem(), GetLogtailConfigsConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachineGroupsGroupInput)(nil)).Elem(), GetMachineGroupsGroupArgs{})
@@ -10545,45 +9991,33 @@ func init() {
 	pulumi.RegisterOutputType(GetAlertsAlertOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationAnnotationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationConditionConfigurationOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationConditionConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationGroupConfigurationOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationGroupConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationJoinConfigurationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationJoinConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationLabelOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationLabelArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationPolicyConfigurationOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationQueryListOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationQueryListArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkAlerthubOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkAlerthubArrayOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmsOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkEventStoreOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkEventStoreArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationTemplateConfigurationOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertScheduleOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertScheduleArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationOutput{})
-	pulumi.RegisterOutputType(GetEtlsEtlConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationSinkOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationSinkArrayOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexArrayOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexLineOutput{})
-	pulumi.RegisterOutputType(GetIndexsIndexLineArrayOutput{})
 	pulumi.RegisterOutputType(GetLogtailConfigsConfigOutput{})
 	pulumi.RegisterOutputType(GetLogtailConfigsConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetMachineGroupsGroupOutput{})

@@ -939,6 +939,142 @@ export interface ProviderSignVersion {
      */
     vpc?: pulumi.Input<string | undefined>;
 }
+
+export interface StarRocksInstanceBackendNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: pulumi.Input<number | undefined>;
+    /**
+     * The number of disks.
+     */
+    diskNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: pulumi.Input<string | undefined>;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     * - localSSD
+     * - bigData
+     * - ramEnhanced
+     * - networkEnhanced
+     */
+    specType?: pulumi.Input<string | undefined>;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: pulumi.Input<string | undefined>;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: pulumi.Input<number | undefined>;
+    /**
+     * Zone ID.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
+}
+
+export interface StarRocksInstanceFrontendNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: pulumi.Input<number | undefined>;
+    /**
+     * DiskNumber
+     */
+    diskNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: pulumi.Input<string | undefined>;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     * - ramEnhanced
+     */
+    specType?: pulumi.Input<string | undefined>;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: pulumi.Input<string | undefined>;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: pulumi.Input<number | undefined>;
+    /**
+     * Zone ID.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
+}
+
+export interface StarRocksInstanceObserverNodeGroup {
+    /**
+     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     */
+    cu?: pulumi.Input<number | undefined>;
+    /**
+     * DiskNumber
+     */
+    diskNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Local SSD instance specifications.
+     */
+    localStorageInstanceType?: pulumi.Input<string | undefined>;
+    /**
+     * Resident node number of node group.
+     */
+    residentNodeNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Compute group specification types include the following:
+     * - standard
+     */
+    specType?: pulumi.Input<string | undefined>;
+    /**
+     * Performance levels of cloud disks include the following values:
+     * - pl0: Maximum random read/write IOPS per disk is 10,000.
+     * - pl1: Maximum random read/write IOPS per disk is 50,000.
+     * - pl2: Maximum random read/write IOPS per disk is 100,000.
+     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+     */
+    storagePerformanceLevel?: pulumi.Input<string | undefined>;
+    /**
+     * Storage size, measured in GiB.
+     */
+    storageSize?: pulumi.Input<number | undefined>;
+    /**
+     * Zone ID.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
+}
+
+export interface StarRocksInstanceVswitch {
+    /**
+     * ID of VSwitch.
+     */
+    vswitchId: pulumi.Input<string>;
+    /**
+     * Zone ID of VSwitch.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
+}
 export namespace ackone {
     export interface ClusterNetwork {
         /**
@@ -1423,7 +1559,7 @@ export namespace alb {
         certificateId?: pulumi.Input<string | undefined>;
     }
 
-    export interface ListenerCertificate {
+    export interface ListenerCertificates {
         /**
          * The ID of the certificate. Currently, only server certificates are supported.
          */
@@ -5997,7 +6133,7 @@ export namespace cms {
         /**
          * The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          */
-        compositeEscalation?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompositeEscalation | undefined>;
+        compositeEscalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompositeEscalation>[] | undefined>;
         /**
          * Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
          */
@@ -6093,7 +6229,7 @@ export namespace cms {
         /**
          * Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          */
-        simpleEscalation?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigSimpleEscalation | undefined>;
+        simpleEscalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigSimpleEscalation>[] | undefined>;
         /**
          * Threshold.
          */
@@ -8020,6 +8156,24 @@ export namespace compute {
 }
 
 export namespace config {
+    export interface ReportTemplateReportScope {
+        /**
+         * Key for reporting scope, currently supported:
+         * - AggregatorId
+         * - CompliancePackId
+         * - RuleId
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * The matching logic. Currently, only In is supported. Valid values: `In`.
+         */
+        matchType?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace cr {
@@ -12674,7 +12828,7 @@ export namespace ecs {
         startTime?: pulumi.Input<string | undefined>;
     }
 
-    export interface InstanceNetworkInterface {
+    export interface InstanceNetworkInterfaces {
         /**
          * The index of the network card for Secondary ENI.
          */
@@ -18431,7 +18585,7 @@ export namespace fc {
          *
          * @deprecated Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
          */
-        accelerationInfos?: pulumi.Input<pulumi.Input<inputs.fc.V3FunctionCustomContainerConfigAccelerationInfo>[] | undefined>;
+        accelerationInfo?: pulumi.Input<inputs.fc.V3FunctionCustomContainerConfigAccelerationInfo | undefined>;
         /**
          * Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          *
@@ -23891,7 +24045,7 @@ export namespace quotas {
         /**
          * Quota calculation period. See `period` below.
          */
-        periods?: pulumi.Input<pulumi.Input<inputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod>[] | undefined>;
+        period?: pulumi.Input<inputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod | undefined>;
         /**
          * (String) Quota ARN.
          */
@@ -24933,7 +25087,7 @@ export namespace realtimecompute {
         /**
          * Job failure information
          */
-        failures?: pulumi.Input<pulumi.Input<inputs.realtimecompute.JobStatusFailure>[] | undefined>;
+        failure?: pulumi.Input<inputs.realtimecompute.JobStatusFailure | undefined>;
         /**
          * (Int) Job Run Health Score
          */
@@ -24945,7 +25099,7 @@ export namespace realtimecompute {
         /**
          * job running status, which has value when the job is Running.
          */
-        runnings?: pulumi.Input<pulumi.Input<inputs.realtimecompute.JobStatusRunning>[] | undefined>;
+        running?: pulumi.Input<inputs.realtimecompute.JobStatusRunning | undefined>;
     }
 
     export interface JobStatusFailure {
@@ -26802,7 +26956,7 @@ export namespace servicemesh {
         /**
          * Prometheus configuration
          */
-        prometheuses?: pulumi.Input<pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigPrometheus>[] | undefined>;
+        prometheus?: pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigPrometheus | undefined>;
         /**
          * Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
          */
@@ -27108,7 +27262,7 @@ export namespace servicemesh {
         /**
          * Virtual Switch ID
          */
-        vswitcheLists: pulumi.Input<pulumi.Input<string>[]>;
+        vswitcheList: pulumi.Input<string>;
     }
 
     export interface UserPermissionPermission {
@@ -29304,7 +29458,7 @@ export namespace vpc {
         /**
          * Next hop information.
          */
-        nextHopRelatedInfos?: pulumi.Input<pulumi.Input<inputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo>[] | undefined>;
+        nextHopRelatedInfo?: pulumi.Input<inputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo | undefined>;
         /**
          * ID of next hop
          */

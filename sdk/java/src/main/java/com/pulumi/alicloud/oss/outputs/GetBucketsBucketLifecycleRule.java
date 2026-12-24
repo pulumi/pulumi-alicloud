@@ -8,7 +8,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -22,7 +21,7 @@ public final class GetBucketsBucketLifecycleRule {
      * @return A list of one element containing expiration attributes of an object.
      * 
      */
-    private List<GetBucketsBucketLifecycleRuleExpiration> expirations;
+    private GetBucketsBucketLifecycleRuleExpiration expiration;
     /**
      * @return (String) Unique ID of the rule.
      * 
@@ -46,8 +45,8 @@ public final class GetBucketsBucketLifecycleRule {
      * @return A list of one element containing expiration attributes of an object.
      * 
      */
-    public List<GetBucketsBucketLifecycleRuleExpiration> expirations() {
-        return this.expirations;
+    public GetBucketsBucketLifecycleRuleExpiration expiration() {
+        return this.expiration;
     }
     /**
      * @return (String) Unique ID of the rule.
@@ -74,14 +73,14 @@ public final class GetBucketsBucketLifecycleRule {
     @CustomType.Builder
     public static final class Builder {
         private Boolean enabled;
-        private List<GetBucketsBucketLifecycleRuleExpiration> expirations;
+        private GetBucketsBucketLifecycleRuleExpiration expiration;
         private String id;
         private String prefix;
         public Builder() {}
         public Builder(GetBucketsBucketLifecycleRule defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
-    	      this.expirations = defaults.expirations;
+    	      this.expiration = defaults.expiration;
     	      this.id = defaults.id;
     	      this.prefix = defaults.prefix;
         }
@@ -95,15 +94,12 @@ public final class GetBucketsBucketLifecycleRule {
             return this;
         }
         @CustomType.Setter
-        public Builder expirations(List<GetBucketsBucketLifecycleRuleExpiration> expirations) {
-            if (expirations == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucketLifecycleRule", "expirations");
+        public Builder expiration(GetBucketsBucketLifecycleRuleExpiration expiration) {
+            if (expiration == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucketLifecycleRule", "expiration");
             }
-            this.expirations = expirations;
+            this.expiration = expiration;
             return this;
-        }
-        public Builder expirations(GetBucketsBucketLifecycleRuleExpiration... expirations) {
-            return expirations(List.of(expirations));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -124,7 +120,7 @@ public final class GetBucketsBucketLifecycleRule {
         public GetBucketsBucketLifecycleRule build() {
             final var _resultValue = new GetBucketsBucketLifecycleRule();
             _resultValue.enabled = enabled;
-            _resultValue.expirations = expirations;
+            _resultValue.expiration = expiration;
             _resultValue.id = id;
             _resultValue.prefix = prefix;
             return _resultValue;

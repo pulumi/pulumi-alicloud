@@ -24,17 +24,11 @@ namespace Pulumi.AliCloud.Vpc.Inputs
         [Input("nextHopRegionId")]
         public Input<string>? NextHopRegionId { get; set; }
 
-        [Input("nextHopRelatedInfos")]
-        private InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoArgs>? _nextHopRelatedInfos;
-
         /// <summary>
         /// Next hop information.
         /// </summary>
-        public InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoArgs> NextHopRelatedInfos
-        {
-            get => _nextHopRelatedInfos ?? (_nextHopRelatedInfos = new InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoArgs>());
-            set => _nextHopRelatedInfos = value;
-        }
+        [Input("nextHopRelatedInfo")]
+        public Input<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoArgs>? NextHopRelatedInfo { get; set; }
 
         /// <summary>
         /// ID of next hop

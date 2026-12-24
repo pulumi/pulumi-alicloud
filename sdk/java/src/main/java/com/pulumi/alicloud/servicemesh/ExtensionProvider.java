@@ -98,12 +98,12 @@ import javax.annotation.Nullable;
  *             .edition("Default")
  *             .network(ServiceMeshNetworkArgs.builder()
  *                 .vpcId(defaultNetwork.get(0).id().applyValue(_id -> defaultGetNetworks.ids().size() > 0 ? defaultGetNetworks.ids()[0] : _id))
- *                 .vswitcheLists(Output.tuple(defaultGetSwitches.applyValue(_defaultGetSwitches -> _defaultGetSwitches.ids().size()), defaultGetSwitches, defaultSwitch.get(0).id()).applyValue(values -> }{{@code
+ *                 .vswitcheLists(Arrays.asList(Output.tuple(defaultGetSwitches.applyValue(_defaultGetSwitches -> _defaultGetSwitches.ids().size()), defaultGetSwitches, defaultSwitch.get(0).id()).applyValue(values -> }{{@code
  *                     var length = values.t1;
  *                     var defaultGetSwitches = values.t2;
  *                     var id = values.t3;
  *                     return length > 0 ? defaultGetSwitches.ids().get(0) : id;
- *                 }}{@code ))
+ *                 }}{@code )))
  *                 .build())
  *             .build());
  * 

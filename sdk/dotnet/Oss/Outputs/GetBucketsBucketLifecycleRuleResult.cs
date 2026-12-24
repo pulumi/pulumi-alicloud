@@ -20,7 +20,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// <summary>
         /// A list of one element containing expiration attributes of an object.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetBucketsBucketLifecycleRuleExpirationResult> Expirations;
+        public readonly Outputs.GetBucketsBucketLifecycleRuleExpirationResult Expiration;
         /// <summary>
         /// (String) Unique ID of the rule.
         /// </summary>
@@ -34,14 +34,14 @@ namespace Pulumi.AliCloud.Oss.Outputs
         private GetBucketsBucketLifecycleRuleResult(
             bool enabled,
 
-            ImmutableArray<Outputs.GetBucketsBucketLifecycleRuleExpirationResult> expirations,
+            Outputs.GetBucketsBucketLifecycleRuleExpirationResult expiration,
 
             string id,
 
             string prefix)
         {
             Enabled = enabled;
-            Expirations = expirations;
+            Expiration = expiration;
             Id = id;
             Prefix = prefix;
         }

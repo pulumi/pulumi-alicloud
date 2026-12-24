@@ -23,7 +23,7 @@ public final class V3FunctionCustomContainerConfig {
      * 
      */
     @Deprecated
-    private @Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
+    private @Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo;
     /**
      * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
@@ -84,8 +84,8 @@ public final class V3FunctionCustomContainerConfig {
      * 
      */
     @Deprecated
-    public List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos() {
-        return this.accelerationInfos == null ? List.of() : this.accelerationInfos;
+    public Optional<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfo() {
+        return Optional.ofNullable(this.accelerationInfo);
     }
     /**
      * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
@@ -166,7 +166,7 @@ public final class V3FunctionCustomContainerConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
+        private @Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo;
         private @Nullable String accelerationType;
         private @Nullable String acrInstanceId;
         private @Nullable List<String> commands;
@@ -179,7 +179,7 @@ public final class V3FunctionCustomContainerConfig {
         public Builder() {}
         public Builder(V3FunctionCustomContainerConfig defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.accelerationInfos = defaults.accelerationInfos;
+    	      this.accelerationInfo = defaults.accelerationInfo;
     	      this.accelerationType = defaults.accelerationType;
     	      this.acrInstanceId = defaults.acrInstanceId;
     	      this.commands = defaults.commands;
@@ -192,13 +192,10 @@ public final class V3FunctionCustomContainerConfig {
         }
 
         @CustomType.Setter
-        public Builder accelerationInfos(@Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos) {
+        public Builder accelerationInfo(@Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo) {
 
-            this.accelerationInfos = accelerationInfos;
+            this.accelerationInfo = accelerationInfo;
             return this;
-        }
-        public Builder accelerationInfos(V3FunctionCustomContainerConfigAccelerationInfo... accelerationInfos) {
-            return accelerationInfos(List.of(accelerationInfos));
         }
         @CustomType.Setter
         public Builder accelerationType(@Nullable String accelerationType) {
@@ -262,7 +259,7 @@ public final class V3FunctionCustomContainerConfig {
         }
         public V3FunctionCustomContainerConfig build() {
             final var _resultValue = new V3FunctionCustomContainerConfig();
-            _resultValue.accelerationInfos = accelerationInfos;
+            _resultValue.accelerationInfo = accelerationInfo;
             _resultValue.accelerationType = accelerationType;
             _resultValue.acrInstanceId = acrInstanceId;
             _resultValue.commands = commands;

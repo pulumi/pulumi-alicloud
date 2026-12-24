@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate;
- * import com.pulumi.alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs;
+ * import com.pulumi.alicloud.sslcertificatesservice.PcaCertificate;
+ * import com.pulumi.alicloud.sslcertificatesservice.PcaCertificateArgs;
  * import com.pulumi.alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert;
  * import com.pulumi.alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCertArgs;
  * import java.util.ArrayList;
@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var root = new SslCertificatesServicePcaCertificate("root", SslCertificatesServicePcaCertificateArgs.builder()
+ *         var root = new PcaCertificate("root", PcaCertificateArgs.builder()
  *             .organization("a")
  *             .years(1)
  *             .locality("a")
@@ -62,7 +62,7 @@ import javax.annotation.Nullable;
  *             .commonName("cbc.certqa.cn")
  *             .build());
  * 
- *         var sub = new SslCertificatesServicePcaCertificate("sub", SslCertificatesServicePcaCertificateArgs.builder()
+ *         var sub = new PcaCertificate("sub", PcaCertificateArgs.builder()
  *             .parentIdentifier(root.id())
  *             .organization("a")
  *             .years(1)

@@ -496,7 +496,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `NetworkInterfaces` below.
         /// </summary>
         [Output("networkInterfaces")]
-        public Output<ImmutableArray<Outputs.InstanceNetworkInterface>> NetworkInterfaces { get; private set; } = null!;
+        public Output<Outputs.InstanceNetworkInterfaces> NetworkInterfaces { get; private set; } = null!;
 
         /// <summary>
         /// The operation type. It is valid when `InstanceChargeType` is `PrePaid`. Default value: `Upgrade`. Valid values: `Upgrade`, `Downgrade`.
@@ -1250,17 +1250,11 @@ namespace Pulumi.AliCloud.Ecs
         [Input("networkInterfaceTrafficMode")]
         public Input<string>? NetworkInterfaceTrafficMode { get; set; }
 
-        [Input("networkInterfaces")]
-        private InputList<Inputs.InstanceNetworkInterfaceArgs>? _networkInterfaces;
-
         /// <summary>
         /// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `NetworkInterfaces` below.
         /// </summary>
-        public InputList<Inputs.InstanceNetworkInterfaceArgs> NetworkInterfaces
-        {
-            get => _networkInterfaces ?? (_networkInterfaces = new InputList<Inputs.InstanceNetworkInterfaceArgs>());
-            set => _networkInterfaces = value;
-        }
+        [Input("networkInterfaces")]
+        public Input<Inputs.InstanceNetworkInterfacesArgs>? NetworkInterfaces { get; set; }
 
         /// <summary>
         /// The operation type. It is valid when `InstanceChargeType` is `PrePaid`. Default value: `Upgrade`. Valid values: `Upgrade`, `Downgrade`.
@@ -2000,17 +1994,11 @@ namespace Pulumi.AliCloud.Ecs
         [Input("networkInterfaceTrafficMode")]
         public Input<string>? NetworkInterfaceTrafficMode { get; set; }
 
-        [Input("networkInterfaces")]
-        private InputList<Inputs.InstanceNetworkInterfaceGetArgs>? _networkInterfaces;
-
         /// <summary>
         /// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `NetworkInterfaces` below.
         /// </summary>
-        public InputList<Inputs.InstanceNetworkInterfaceGetArgs> NetworkInterfaces
-        {
-            get => _networkInterfaces ?? (_networkInterfaces = new InputList<Inputs.InstanceNetworkInterfaceGetArgs>());
-            set => _networkInterfaces = value;
-        }
+        [Input("networkInterfaces")]
+        public Input<Inputs.InstanceNetworkInterfacesGetArgs>? NetworkInterfaces { get; set; }
 
         /// <summary>
         /// The operation type. It is valid when `InstanceChargeType` is `PrePaid`. Default value: `Upgrade`. Valid values: `Upgrade`, `Downgrade`.

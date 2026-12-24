@@ -3,7 +3,7 @@
 
 package com.pulumi.alicloud.cloudcontrol.outputs;
 
-import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeHandler;
+import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeHandlers;
 import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeInfo;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -42,7 +42,7 @@ public final class GetResourceTypesType {
      * @return Supported resource operation information (including RAM permissions).
      * 
      */
-    private List<GetResourceTypesTypeHandler> handlers;
+    private GetResourceTypesTypeHandlers handlers;
     /**
      * @return (String) The ID of the resource supplied above.
      * 
@@ -154,7 +154,7 @@ public final class GetResourceTypesType {
      * @return Supported resource operation information (including RAM permissions).
      * 
      */
-    public List<GetResourceTypesTypeHandler> handlers() {
+    public GetResourceTypesTypeHandlers handlers() {
         return this.handlers;
     }
     /**
@@ -270,7 +270,7 @@ public final class GetResourceTypesType {
         private List<String> filterProperties;
         private List<String> getOnlyProperties;
         private List<String> getResponseProperties;
-        private List<GetResourceTypesTypeHandler> handlers;
+        private GetResourceTypesTypeHandlers handlers;
         private String id;
         private List<GetResourceTypesTypeInfo> infos;
         private List<String> listOnlyProperties;
@@ -366,15 +366,12 @@ public final class GetResourceTypesType {
             return getResponseProperties(List.of(getResponseProperties));
         }
         @CustomType.Setter
-        public Builder handlers(List<GetResourceTypesTypeHandler> handlers) {
+        public Builder handlers(GetResourceTypesTypeHandlers handlers) {
             if (handlers == null) {
               throw new MissingRequiredPropertyException("GetResourceTypesType", "handlers");
             }
             this.handlers = handlers;
             return this;
-        }
-        public Builder handlers(GetResourceTypesTypeHandler... handlers) {
-            return handlers(List.of(handlers));
         }
         @CustomType.Setter
         public Builder id(String id) {

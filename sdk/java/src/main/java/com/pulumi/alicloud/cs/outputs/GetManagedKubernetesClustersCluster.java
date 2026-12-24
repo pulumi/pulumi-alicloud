@@ -43,7 +43,7 @@ public final class GetManagedKubernetesClustersCluster {
      * @return (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    private List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs;
+    private GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig;
     /**
      * @return (String) The ID of security group where the current cluster worker node is located.
      * 
@@ -105,8 +105,8 @@ public final class GetManagedKubernetesClustersCluster {
      * @return (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs() {
-        return this.rrsaConfigs;
+    public GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig() {
+        return this.rrsaConfig;
     }
     /**
      * @return (String) The ID of security group where the current cluster worker node is located.
@@ -151,7 +151,7 @@ public final class GetManagedKubernetesClustersCluster {
         private String id;
         private String name;
         private String natGatewayId;
-        private List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs;
+        private GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig;
         private String securityGroupId;
         private String state;
         private String vpcId;
@@ -164,7 +164,7 @@ public final class GetManagedKubernetesClustersCluster {
     	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.natGatewayId = defaults.natGatewayId;
-    	      this.rrsaConfigs = defaults.rrsaConfigs;
+    	      this.rrsaConfig = defaults.rrsaConfig;
     	      this.securityGroupId = defaults.securityGroupId;
     	      this.state = defaults.state;
     	      this.vpcId = defaults.vpcId;
@@ -215,15 +215,12 @@ public final class GetManagedKubernetesClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder rrsaConfigs(List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs) {
-            if (rrsaConfigs == null) {
-              throw new MissingRequiredPropertyException("GetManagedKubernetesClustersCluster", "rrsaConfigs");
+        public Builder rrsaConfig(GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig) {
+            if (rrsaConfig == null) {
+              throw new MissingRequiredPropertyException("GetManagedKubernetesClustersCluster", "rrsaConfig");
             }
-            this.rrsaConfigs = rrsaConfigs;
+            this.rrsaConfig = rrsaConfig;
             return this;
-        }
-        public Builder rrsaConfigs(GetManagedKubernetesClustersClusterRrsaConfig... rrsaConfigs) {
-            return rrsaConfigs(List.of(rrsaConfigs));
         }
         @CustomType.Setter
         public Builder securityGroupId(String securityGroupId) {
@@ -267,7 +264,7 @@ public final class GetManagedKubernetesClustersCluster {
             _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.natGatewayId = natGatewayId;
-            _resultValue.rrsaConfigs = rrsaConfigs;
+            _resultValue.rrsaConfig = rrsaConfig;
             _resultValue.securityGroupId = securityGroupId;
             _resultValue.state = state;
             _resultValue.vpcId = vpcId;

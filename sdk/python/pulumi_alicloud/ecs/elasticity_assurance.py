@@ -22,7 +22,7 @@ __all__ = ['ElasticityAssuranceArgs', 'ElasticityAssurance']
 class ElasticityAssuranceArgs:
     def __init__(__self__, *,
                  instance_amount: pulumi.Input[_builtins.int],
-                 instance_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 instance_type: pulumi.Input[_builtins.str],
                  zone_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  assurance_times: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -43,7 +43,7 @@ class ElasticityAssuranceArgs:
         :param pulumi.Input[_builtins.int] instance_amount: The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
                
                > **NOTE:** From version 1.261.0, `instance_amount` can be modified.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Instance type. Currently, only one instance type is supported.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, only one instance type is supported.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The zone ID of the region to which the elastic Protection Service belongs. Currently, only the creation of flexible protection services in one available area is supported.
         :param pulumi.Input[_builtins.str] assurance_times: The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
@@ -78,7 +78,7 @@ class ElasticityAssuranceArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag key-value pair information bound by the elastic guarantee service.
         """
         pulumi.set(__self__, "instance_amount", instance_amount)
-        pulumi.set(__self__, "instance_types", instance_types)
+        pulumi.set(__self__, "instance_type", instance_type)
         pulumi.set(__self__, "zone_ids", zone_ids)
         if assurance_times is not None:
             pulumi.set(__self__, "assurance_times", assurance_times)
@@ -122,16 +122,16 @@ class ElasticityAssuranceArgs:
         pulumi.set(self, "instance_amount", value)
 
     @_builtins.property
-    @pulumi.getter(name="instanceTypes")
-    def instance_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[_builtins.str]:
         """
         Instance type. Currently, only one instance type is supported.
         """
-        return pulumi.get(self, "instance_types")
+        return pulumi.get(self, "instance_type")
 
-    @instance_types.setter
-    def instance_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "instance_types", value)
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "instance_type", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneIds")
@@ -332,7 +332,7 @@ class _ElasticityAssuranceState:
                  end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_amount: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  period_derived: pulumi.Input[Optional[_builtins.bool]] = None,
                  period_unit: pulumi.Input[Optional[_builtins.str]] = None,
@@ -373,7 +373,7 @@ class _ElasticityAssuranceState:
                
                > **NOTE:** From version 1.261.0, `instance_amount` can be modified.
         :param pulumi.Input[_builtins.str] instance_charge_type: (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Instance type. Currently, only one instance type is supported.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, only one instance type is supported.
         :param pulumi.Input[_builtins.int] period: Length of purchase. The unit of duration is determined by the `period_unit` parameter. Default value: `1`.
                - When the `period_unit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                - When the `period_unit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -413,8 +413,8 @@ class _ElasticityAssuranceState:
             pulumi.set(__self__, "instance_amount", instance_amount)
         if instance_charge_type is not None:
             pulumi.set(__self__, "instance_charge_type", instance_charge_type)
-        if instance_types is not None:
-            pulumi.set(__self__, "instance_types", instance_types)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
         if period is not None:
             pulumi.set(__self__, "period", period)
         if period_derived is not None:
@@ -567,16 +567,16 @@ class _ElasticityAssuranceState:
         pulumi.set(self, "instance_charge_type", value)
 
     @_builtins.property
-    @pulumi.getter(name="instanceTypes")
-    def instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance type. Currently, only one instance type is supported.
         """
-        return pulumi.get(self, "instance_types")
+        return pulumi.get(self, "instance_type")
 
-    @instance_types.setter
-    def instance_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "instance_types", value)
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -765,7 +765,7 @@ class ElasticityAssurance(pulumi.CustomResource):
                  auto_renew_period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_amount: pulumi.Input[Optional[_builtins.int]] = None,
-                 instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  private_pool_options_match_criteria: pulumi.Input[Optional[_builtins.str]] = None,
@@ -808,7 +808,7 @@ class ElasticityAssurance(pulumi.CustomResource):
             private_pool_options_name=name,
             period=1,
             private_pool_options_match_criteria="Open",
-            instance_types=[default_get_instance_types.instance_types[0].id],
+            instance_type=default_get_instance_types.instance_types[0].id,
             period_unit="Month",
             assurance_times="Unlimited",
             resource_group_id=default.ids[0])
@@ -847,7 +847,7 @@ class ElasticityAssurance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] instance_amount: The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
                
                > **NOTE:** From version 1.261.0, `instance_amount` can be modified.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Instance type. Currently, only one instance type is supported.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, only one instance type is supported.
         :param pulumi.Input[_builtins.int] period: Length of purchase. The unit of duration is determined by the `period_unit` parameter. Default value: `1`.
                - When the `period_unit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                - When the `period_unit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -902,7 +902,7 @@ class ElasticityAssurance(pulumi.CustomResource):
             private_pool_options_name=name,
             period=1,
             private_pool_options_match_criteria="Open",
-            instance_types=[default_get_instance_types.instance_types[0].id],
+            instance_type=default_get_instance_types.instance_types[0].id,
             period_unit="Month",
             assurance_times="Unlimited",
             resource_group_id=default.ids[0])
@@ -940,7 +940,7 @@ class ElasticityAssurance(pulumi.CustomResource):
                  auto_renew_period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_amount: pulumi.Input[Optional[_builtins.int]] = None,
-                 instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  period: pulumi.Input[Optional[_builtins.int]] = None,
                  period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  private_pool_options_match_criteria: pulumi.Input[Optional[_builtins.str]] = None,
@@ -967,9 +967,9 @@ class ElasticityAssurance(pulumi.CustomResource):
             if instance_amount is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_amount'")
             __props__.__dict__["instance_amount"] = instance_amount
-            if instance_types is None and not opts.urn:
-                raise TypeError("Missing required property 'instance_types'")
-            __props__.__dict__["instance_types"] = instance_types
+            if instance_type is None and not opts.urn:
+                raise TypeError("Missing required property 'instance_type'")
+            __props__.__dict__["instance_type"] = instance_type
             __props__.__dict__["period"] = period
             __props__.__dict__["period_unit"] = period_unit
             __props__.__dict__["private_pool_options_match_criteria"] = private_pool_options_match_criteria
@@ -1008,7 +1008,7 @@ class ElasticityAssurance(pulumi.CustomResource):
             end_time: pulumi.Input[Optional[_builtins.str]] = None,
             instance_amount: pulumi.Input[Optional[_builtins.int]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
-            instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
             period_derived: pulumi.Input[Optional[_builtins.bool]] = None,
             period_unit: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1053,7 +1053,7 @@ class ElasticityAssurance(pulumi.CustomResource):
                
                > **NOTE:** From version 1.261.0, `instance_amount` can be modified.
         :param pulumi.Input[_builtins.str] instance_charge_type: (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_types: Instance type. Currently, only one instance type is supported.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. Currently, only one instance type is supported.
         :param pulumi.Input[_builtins.int] period: Length of purchase. The unit of duration is determined by the `period_unit` parameter. Default value: `1`.
                - When the `period_unit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
                - When the `period_unit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
@@ -1088,7 +1088,7 @@ class ElasticityAssurance(pulumi.CustomResource):
         __props__.__dict__["end_time"] = end_time
         __props__.__dict__["instance_amount"] = instance_amount
         __props__.__dict__["instance_charge_type"] = instance_charge_type
-        __props__.__dict__["instance_types"] = instance_types
+        __props__.__dict__["instance_type"] = instance_type
         __props__.__dict__["period"] = period
         __props__.__dict__["period_derived"] = period_derived
         __props__.__dict__["period_unit"] = period_unit
@@ -1117,7 +1117,7 @@ class ElasticityAssurance(pulumi.CustomResource):
             end_time: pulumi.Input[Optional[_builtins.str]] = None,
             instance_amount: pulumi.Input[Optional[_builtins.int]] = None,
             instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
-            instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             period: pulumi.Input[Optional[_builtins.int]] = None,
             period_derived: pulumi.Input[Optional[_builtins.bool]] = None,
             period_unit: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1142,7 +1142,7 @@ class ElasticityAssurance(pulumi.CustomResource):
         __props__["endTime"] = end_time
         __props__["instanceAmount"] = instance_amount
         __props__["instanceChargeType"] = instance_charge_type
-        __props__["instanceTypes"] = instance_types
+        __props__["instanceType"] = instance_type
         __props__["period"] = period
         __props__["periodDerived"] = period_derived
         __props__["periodUnit"] = period_unit
@@ -1246,12 +1246,12 @@ class ElasticityAssurance(pulumi.CustomResource):
         return pulumi.get(self, "instance_charge_type")
 
     @_builtins.property
-    @pulumi.getter(name="instanceTypes")
-    def instance_types(self) -> pulumi.Output[Sequence[_builtins.str]]:
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
         Instance type. Currently, only one instance type is supported.
         """
-        return pulumi.get(self, "instance_types")
+        return pulumi.get(self, "instance_type")
 
     @_builtins.property
     @pulumi.getter

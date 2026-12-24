@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// <summary>
         /// Quota calculation period. See `Period` below.
         /// </summary>
-        public readonly ImmutableArray<Outputs.TemplateApplicationsQuotaApplicationDetailPeriod> Periods;
+        public readonly Outputs.TemplateApplicationsQuotaApplicationDetailPeriod? Period;
         /// <summary>
         /// (String) Quota ARN.
         /// </summary>
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Quotas.Outputs
 
             int? noticeType,
 
-            ImmutableArray<Outputs.TemplateApplicationsQuotaApplicationDetailPeriod> periods,
+            Outputs.TemplateApplicationsQuotaApplicationDetailPeriod? period,
 
             string? quotaArn,
 
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Quotas.Outputs
             Dimensions = dimensions;
             EnvLanguage = envLanguage;
             NoticeType = noticeType;
-            Periods = periods;
+            Period = period;
             QuotaArn = quotaArn;
             QuotaDescription = quotaDescription;
             QuotaName = quotaName;

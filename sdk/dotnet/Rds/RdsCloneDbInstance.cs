@@ -437,8 +437,8 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `ServerlessConfig` below.
         /// </summary>
-        [Output("serverlessConfig")]
-        public Output<Outputs.RdsCloneDbInstanceServerlessConfig?> ServerlessConfig { get; private set; } = null!;
+        [Output("serverlessConfigs")]
+        public Output<ImmutableArray<Outputs.RdsCloneDbInstanceServerlessConfig>> ServerlessConfigs { get; private set; } = null!;
 
         /// <summary>
         /// The source biz.
@@ -941,11 +941,17 @@ namespace Pulumi.AliCloud.Rds
         [Input("serverKey")]
         public Input<string>? ServerKey { get; set; }
 
+        [Input("serverlessConfigs")]
+        private InputList<Inputs.RdsCloneDbInstanceServerlessConfigArgs>? _serverlessConfigs;
+
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `ServerlessConfig` below.
         /// </summary>
-        [Input("serverlessConfig")]
-        public Input<Inputs.RdsCloneDbInstanceServerlessConfigArgs>? ServerlessConfig { get; set; }
+        public InputList<Inputs.RdsCloneDbInstanceServerlessConfigArgs> ServerlessConfigs
+        {
+            get => _serverlessConfigs ?? (_serverlessConfigs = new InputList<Inputs.RdsCloneDbInstanceServerlessConfigArgs>());
+            set => _serverlessConfigs = value;
+        }
 
         /// <summary>
         /// The source biz.
@@ -1422,11 +1428,17 @@ namespace Pulumi.AliCloud.Rds
         [Input("serverKey")]
         public Input<string>? ServerKey { get; set; }
 
+        [Input("serverlessConfigs")]
+        private InputList<Inputs.RdsCloneDbInstanceServerlessConfigGetArgs>? _serverlessConfigs;
+
         /// <summary>
         /// The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `ServerlessConfig` below.
         /// </summary>
-        [Input("serverlessConfig")]
-        public Input<Inputs.RdsCloneDbInstanceServerlessConfigGetArgs>? ServerlessConfig { get; set; }
+        public InputList<Inputs.RdsCloneDbInstanceServerlessConfigGetArgs> ServerlessConfigs
+        {
+            get => _serverlessConfigs ?? (_serverlessConfigs = new InputList<Inputs.RdsCloneDbInstanceServerlessConfigGetArgs>());
+            set => _serverlessConfigs = value;
+        }
 
         /// <summary>
         /// The source biz.

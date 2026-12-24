@@ -653,15 +653,15 @@ public final class ManagedKubernetesState extends com.pulumi.resources.ResourceA
      * (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    @Import(name="rrsaMetadatas")
-    private @Nullable Output<List<ManagedKubernetesRrsaMetadataArgs>> rrsaMetadatas;
+    @Import(name="rrsaMetadata")
+    private @Nullable Output<ManagedKubernetesRrsaMetadataArgs> rrsaMetadata;
 
     /**
      * @return (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public Optional<Output<List<ManagedKubernetesRrsaMetadataArgs>>> rrsaMetadatas() {
-        return Optional.ofNullable(this.rrsaMetadatas);
+    public Optional<Output<ManagedKubernetesRrsaMetadataArgs>> rrsaMetadata() {
+        return Optional.ofNullable(this.rrsaMetadata);
     }
 
     /**
@@ -1035,7 +1035,7 @@ public final class ManagedKubernetesState extends com.pulumi.resources.ResourceA
         this.proxyMode = $.proxyMode;
         this.resourceGroupId = $.resourceGroupId;
         this.retainResources = $.retainResources;
-        this.rrsaMetadatas = $.rrsaMetadatas;
+        this.rrsaMetadata = $.rrsaMetadata;
         this.securityGroupId = $.securityGroupId;
         this.serviceAccountIssuer = $.serviceAccountIssuer;
         this.serviceCidr = $.serviceCidr;
@@ -2000,34 +2000,24 @@ public final class ManagedKubernetesState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rrsaMetadatas (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+         * @param rrsaMetadata (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
          * 
          * @return builder
          * 
          */
-        public Builder rrsaMetadatas(@Nullable Output<List<ManagedKubernetesRrsaMetadataArgs>> rrsaMetadatas) {
-            $.rrsaMetadatas = rrsaMetadatas;
+        public Builder rrsaMetadata(@Nullable Output<ManagedKubernetesRrsaMetadataArgs> rrsaMetadata) {
+            $.rrsaMetadata = rrsaMetadata;
             return this;
         }
 
         /**
-         * @param rrsaMetadatas (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+         * @param rrsaMetadata (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
          * 
          * @return builder
          * 
          */
-        public Builder rrsaMetadatas(List<ManagedKubernetesRrsaMetadataArgs> rrsaMetadatas) {
-            return rrsaMetadatas(Output.of(rrsaMetadatas));
-        }
-
-        /**
-         * @param rrsaMetadatas (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder rrsaMetadatas(ManagedKubernetesRrsaMetadataArgs... rrsaMetadatas) {
-            return rrsaMetadatas(List.of(rrsaMetadatas));
+        public Builder rrsaMetadata(ManagedKubernetesRrsaMetadataArgs rrsaMetadata) {
+            return rrsaMetadata(Output.of(rrsaMetadata));
         }
 
         /**

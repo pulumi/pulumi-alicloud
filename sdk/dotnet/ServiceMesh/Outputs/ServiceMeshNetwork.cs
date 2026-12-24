@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// <summary>
         /// Virtual Switch ID
         /// </summary>
-        public readonly ImmutableArray<string> VswitcheLists;
+        public readonly string VswitcheList;
 
         [OutputConstructor]
         private ServiceMeshNetwork(
@@ -32,11 +32,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
 
             string vpcId,
 
-            ImmutableArray<string> vswitcheLists)
+            string vswitcheList)
         {
             SecurityGroupId = securityGroupId;
             VpcId = vpcId;
-            VswitcheLists = vswitcheLists;
+            VswitcheList = vswitcheList;
         }
     }
 }

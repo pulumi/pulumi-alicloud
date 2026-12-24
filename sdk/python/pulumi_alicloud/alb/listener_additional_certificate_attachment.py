@@ -286,13 +286,13 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
                     }],
                 },
             }],
-            certificates=[{
+            certificates={
                 "certificate_id": std.join_output(separator="",
                     input=[
                         default_service_certificate[0].id,
                         "-cn-hangzhou",
                     ]).result,
-            }])
+            })
         default_listener_additional_certificate_attachment = alicloud.alb.ListenerAdditionalCertificateAttachment("default",
             certificate_id=std.join_output(separator="",
                 input=[
@@ -473,13 +473,13 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
                     }],
                 },
             }],
-            certificates=[{
+            certificates={
                 "certificate_id": std.join_output(separator="",
                     input=[
                         default_service_certificate[0].id,
                         "-cn-hangzhou",
                     ]).result,
-            }])
+            })
         default_listener_additional_certificate_attachment = alicloud.alb.ListenerAdditionalCertificateAttachment("default",
             certificate_id=std.join_output(separator="",
                 input=[

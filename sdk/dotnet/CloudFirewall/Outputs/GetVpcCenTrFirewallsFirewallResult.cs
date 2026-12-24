@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
         /// <summary>
         /// IPS configuration information.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult> IpsConfigs;
+        public readonly Outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult IpsConfig;
         /// <summary>
         /// (String) Whether the wall can be opened automatically. Value:-**passed**: can automatically open the wall-**failed**: The wall cannot be opened automatically-**unknown**: unknown status
         /// </summary>
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
 
             string id,
 
-            ImmutableArray<Outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult> ipsConfigs,
+            Outputs.GetVpcCenTrFirewallsFirewallIpsConfigResult ipsConfig,
 
             string precheckStatus,
 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
             FirewallName = firewallName;
             FirewallSwitchStatus = firewallSwitchStatus;
             Id = id;
-            IpsConfigs = ipsConfigs;
+            IpsConfig = ipsConfig;
             PrecheckStatus = precheckStatus;
             RegionNo = regionNo;
             RegionStatus = regionStatus;

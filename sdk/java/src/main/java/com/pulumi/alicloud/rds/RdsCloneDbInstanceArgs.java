@@ -815,15 +815,15 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      * 
      */
-    @Import(name="serverlessConfig")
-    private @Nullable Output<RdsCloneDbInstanceServerlessConfigArgs> serverlessConfig;
+    @Import(name="serverlessConfigs")
+    private @Nullable Output<List<RdsCloneDbInstanceServerlessConfigArgs>> serverlessConfigs;
 
     /**
      * @return The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
      * 
      */
-    public Optional<Output<RdsCloneDbInstanceServerlessConfigArgs>> serverlessConfig() {
-        return Optional.ofNullable(this.serverlessConfig);
+    public Optional<Output<List<RdsCloneDbInstanceServerlessConfigArgs>>> serverlessConfigs() {
+        return Optional.ofNullable(this.serverlessConfigs);
     }
 
     /**
@@ -1144,7 +1144,7 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         this.securityIps = $.securityIps;
         this.serverCert = $.serverCert;
         this.serverKey = $.serverKey;
-        this.serverlessConfig = $.serverlessConfig;
+        this.serverlessConfigs = $.serverlessConfigs;
         this.sourceBiz = $.sourceBiz;
         this.sourceDbInstanceId = $.sourceDbInstanceId;
         this.sslEnabled = $.sslEnabled;
@@ -2279,24 +2279,34 @@ public final class RdsCloneDbInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param serverlessConfig The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
          * 
          * @return builder
          * 
          */
-        public Builder serverlessConfig(@Nullable Output<RdsCloneDbInstanceServerlessConfigArgs> serverlessConfig) {
-            $.serverlessConfig = serverlessConfig;
+        public Builder serverlessConfigs(@Nullable Output<List<RdsCloneDbInstanceServerlessConfigArgs>> serverlessConfigs) {
+            $.serverlessConfigs = serverlessConfigs;
             return this;
         }
 
         /**
-         * @param serverlessConfig The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
          * 
          * @return builder
          * 
          */
-        public Builder serverlessConfig(RdsCloneDbInstanceServerlessConfigArgs serverlessConfig) {
-            return serverlessConfig(Output.of(serverlessConfig));
+        public Builder serverlessConfigs(List<RdsCloneDbInstanceServerlessConfigArgs> serverlessConfigs) {
+            return serverlessConfigs(Output.of(serverlessConfigs));
+        }
+
+        /**
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for MySQL instance.See `serverlessConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serverlessConfigs(RdsCloneDbInstanceServerlessConfigArgs... serverlessConfigs) {
+            return serverlessConfigs(List.of(serverlessConfigs));
         }
 
         /**

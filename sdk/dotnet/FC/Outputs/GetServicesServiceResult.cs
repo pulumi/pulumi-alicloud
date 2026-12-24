@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// A list of one element containing information about the associated log store.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServicesServiceLogConfigResult> LogConfigs;
+        public readonly Outputs.GetServicesServiceLogConfigResult LogConfig;
         /// <summary>
         /// (String) FC service name.
         /// </summary>
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// A list of one element about the nas configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServicesServiceNasConfigResult> NasConfigs;
+        public readonly Outputs.GetServicesServiceNasConfigResult NasConfig;
         /// <summary>
         /// (String) FC service role ARN.
         /// </summary>
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// A list of one element containing information about accessible VPC resources.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetServicesServiceVpcConfigResult> VpcConfigs;
+        public readonly Outputs.GetServicesServiceVpcConfigResult VpcConfig;
 
         [OutputConstructor]
         private GetServicesServiceResult(
@@ -66,26 +66,26 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string lastModificationTime,
 
-            ImmutableArray<Outputs.GetServicesServiceLogConfigResult> logConfigs,
+            Outputs.GetServicesServiceLogConfigResult logConfig,
 
             string name,
 
-            ImmutableArray<Outputs.GetServicesServiceNasConfigResult> nasConfigs,
+            Outputs.GetServicesServiceNasConfigResult nasConfig,
 
             string role,
 
-            ImmutableArray<Outputs.GetServicesServiceVpcConfigResult> vpcConfigs)
+            Outputs.GetServicesServiceVpcConfigResult vpcConfig)
         {
             CreationTime = creationTime;
             Description = description;
             Id = id;
             InternetAccess = internetAccess;
             LastModificationTime = lastModificationTime;
-            LogConfigs = logConfigs;
+            LogConfig = logConfig;
             Name = name;
-            NasConfigs = nasConfigs;
+            NasConfig = nasConfig;
             Role = role;
-            VpcConfigs = vpcConfigs;
+            VpcConfig = vpcConfig;
         }
     }
 }

@@ -106,7 +106,7 @@ __all__ = [
     'GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult',
     'GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult',
     'GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult',
-    'GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult',
+    'GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult',
     'GetKubernetesNodePoolsNodepoolScalingConfigResult',
     'GetKubernetesNodePoolsNodepoolSpotPriceLimitResult',
     'GetKubernetesNodePoolsNodepoolTaintResult',
@@ -5003,7 +5003,7 @@ class GetClusterCredentialCertificateAuthorityResult(dict):
 @pulumi.output_type
 class GetClustersClusterResult(dict):
     def __init__(__self__, *,
-                 auto_modes: Sequence['outputs.GetClustersClusterAutoModeResult'],
+                 auto_mode: 'outputs.GetClustersClusterAutoModeResult',
                  cluster_domain: _builtins.str,
                  cluster_id: _builtins.str,
                  cluster_name: _builtins.str,
@@ -5014,9 +5014,9 @@ class GetClustersClusterResult(dict):
                  deletion_protection: _builtins.bool,
                  id: _builtins.str,
                  ip_stack: _builtins.str,
-                 maintenance_windows: Sequence['outputs.GetClustersClusterMaintenanceWindowResult'],
+                 maintenance_window: 'outputs.GetClustersClusterMaintenanceWindowResult',
                  node_cidr_mask: _builtins.str,
-                 operation_policies: Sequence['outputs.GetClustersClusterOperationPolicyResult'],
+                 operation_policy: 'outputs.GetClustersClusterOperationPolicyResult',
                  pod_cidr: _builtins.str,
                  profile: _builtins.str,
                  proxy_mode: _builtins.str,
@@ -5030,7 +5030,7 @@ class GetClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param Sequence['GetClustersClusterAutoModeArgs'] auto_modes: Intelligent managed mode configuration.
+        :param 'GetClustersClusterAutoModeArgs' auto_mode: Intelligent managed mode configuration.
         :param _builtins.str cluster_domain: (String) The local domain name of the cluster.
         :param _builtins.str cluster_id: The cluster ID.
         :param _builtins.str cluster_name: Custom cluster name.
@@ -5051,9 +5051,9 @@ class GetClustersClusterResult(dict):
         :param _builtins.bool deletion_protection: (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
         :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str ip_stack: (String) The IP protocol stack of the cluster.
-        :param Sequence['GetClustersClusterMaintenanceWindowArgs'] maintenance_windows: Cluster maintenance window.
+        :param 'GetClustersClusterMaintenanceWindowArgs' maintenance_window: Cluster maintenance window.
         :param _builtins.str node_cidr_mask: (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
-        :param Sequence['GetClustersClusterOperationPolicyArgs'] operation_policies: The automatic operations and maintenance policy for the cluster.
+        :param 'GetClustersClusterOperationPolicyArgs' operation_policy: The automatic operations and maintenance policy for the cluster.
         :param _builtins.str pod_cidr: (String) The CIDR block for the pod network.
         :param _builtins.str profile: The subtype of the clusters to query. Valid values:
                - `Default`: ACK managed clusters. ACK managed clusters include ACK Basic clusters and ACK Pro clusters.
@@ -5071,7 +5071,7 @@ class GetClustersClusterResult(dict):
         :param _builtins.str vpc_id: (String) The Virtual Private Cloud (VPC) used by the cluster.
         :param Sequence[_builtins.str] vswitch_ids: (List) Virtual switches for the cluster control plane.
         """
-        pulumi.set(__self__, "auto_modes", auto_modes)
+        pulumi.set(__self__, "auto_mode", auto_mode)
         pulumi.set(__self__, "cluster_domain", cluster_domain)
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_name", cluster_name)
@@ -5082,9 +5082,9 @@ class GetClustersClusterResult(dict):
         pulumi.set(__self__, "deletion_protection", deletion_protection)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ip_stack", ip_stack)
-        pulumi.set(__self__, "maintenance_windows", maintenance_windows)
+        pulumi.set(__self__, "maintenance_window", maintenance_window)
         pulumi.set(__self__, "node_cidr_mask", node_cidr_mask)
-        pulumi.set(__self__, "operation_policies", operation_policies)
+        pulumi.set(__self__, "operation_policy", operation_policy)
         pulumi.set(__self__, "pod_cidr", pod_cidr)
         pulumi.set(__self__, "profile", profile)
         pulumi.set(__self__, "proxy_mode", proxy_mode)
@@ -5099,12 +5099,12 @@ class GetClustersClusterResult(dict):
         pulumi.set(__self__, "vswitch_ids", vswitch_ids)
 
     @_builtins.property
-    @pulumi.getter(name="autoModes")
-    def auto_modes(self) -> Sequence['outputs.GetClustersClusterAutoModeResult']:
+    @pulumi.getter(name="autoMode")
+    def auto_mode(self) -> 'outputs.GetClustersClusterAutoModeResult':
         """
         Intelligent managed mode configuration.
         """
-        return pulumi.get(self, "auto_modes")
+        return pulumi.get(self, "auto_mode")
 
     @_builtins.property
     @pulumi.getter(name="clusterDomain")
@@ -5197,12 +5197,12 @@ class GetClustersClusterResult(dict):
         return pulumi.get(self, "ip_stack")
 
     @_builtins.property
-    @pulumi.getter(name="maintenanceWindows")
-    def maintenance_windows(self) -> Sequence['outputs.GetClustersClusterMaintenanceWindowResult']:
+    @pulumi.getter(name="maintenanceWindow")
+    def maintenance_window(self) -> 'outputs.GetClustersClusterMaintenanceWindowResult':
         """
         Cluster maintenance window.
         """
-        return pulumi.get(self, "maintenance_windows")
+        return pulumi.get(self, "maintenance_window")
 
     @_builtins.property
     @pulumi.getter(name="nodeCidrMask")
@@ -5213,12 +5213,12 @@ class GetClustersClusterResult(dict):
         return pulumi.get(self, "node_cidr_mask")
 
     @_builtins.property
-    @pulumi.getter(name="operationPolicies")
-    def operation_policies(self) -> Sequence['outputs.GetClustersClusterOperationPolicyResult']:
+    @pulumi.getter(name="operationPolicy")
+    def operation_policy(self) -> 'outputs.GetClustersClusterOperationPolicyResult':
         """
         The automatic operations and maintenance policy for the cluster.
         """
-        return pulumi.get(self, "operation_policies")
+        return pulumi.get(self, "operation_policy")
 
     @_builtins.property
     @pulumi.getter(name="podCidr")
@@ -5455,19 +5455,19 @@ class GetClustersClusterMaintenanceWindowResult(dict):
 @pulumi.output_type
 class GetClustersClusterOperationPolicyResult(dict):
     def __init__(__self__, *,
-                 cluster_auto_upgrades: Sequence['outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult']):
+                 cluster_auto_upgrade: 'outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult'):
         """
-        :param Sequence['GetClustersClusterOperationPolicyClusterAutoUpgradeArgs'] cluster_auto_upgrades: Cluster automatic upgrade.
+        :param 'GetClustersClusterOperationPolicyClusterAutoUpgradeArgs' cluster_auto_upgrade: Cluster automatic upgrade.
         """
-        pulumi.set(__self__, "cluster_auto_upgrades", cluster_auto_upgrades)
+        pulumi.set(__self__, "cluster_auto_upgrade", cluster_auto_upgrade)
 
     @_builtins.property
-    @pulumi.getter(name="clusterAutoUpgrades")
-    def cluster_auto_upgrades(self) -> Sequence['outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult']:
+    @pulumi.getter(name="clusterAutoUpgrade")
+    def cluster_auto_upgrade(self) -> 'outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult':
         """
         Cluster automatic upgrade.
         """
-        return pulumi.get(self, "cluster_auto_upgrades")
+        return pulumi.get(self, "cluster_auto_upgrade")
 
 
 @pulumi.output_type
@@ -6329,10 +6329,10 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
                  internet_charge_type: _builtins.str,
                  internet_max_bandwidth_out: _builtins.int,
                  key_name: _builtins.str,
-                 kubelet_configurations: Sequence['outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult'],
+                 kubelet_configuration: 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult',
                  labels: Sequence['outputs.GetKubernetesNodePoolsNodepoolLabelResult'],
                  login_as_non_root: _builtins.bool,
-                 managements: Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementResult'],
+                 management: 'outputs.GetKubernetesNodePoolsNodepoolManagementResult',
                  multi_az_policy: _builtins.str,
                  node_name_mode: _builtins.str,
                  node_pool_id: _builtins.str,
@@ -6344,13 +6344,13 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
                  period_unit: _builtins.str,
                  platform: _builtins.str,
                  pre_user_data: _builtins.str,
-                 private_pool_options: Sequence['outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult'],
+                 private_pool_options: 'outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult',
                  ram_role_name: _builtins.str,
                  rds_instances: Sequence[_builtins.str],
                  resource_group_id: _builtins.str,
                  runtime_name: _builtins.str,
                  runtime_version: _builtins.str,
-                 scaling_configs: Sequence['outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult'],
+                 scaling_config: 'outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult',
                  scaling_group_id: _builtins.str,
                  scaling_policy: _builtins.str,
                  security_group_id: _builtins.str,
@@ -6373,7 +6373,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
                  system_disk_snapshot_policy_id: _builtins.str,
                  tags: Mapping[str, _builtins.str],
                  taints: Sequence['outputs.GetKubernetesNodePoolsNodepoolTaintResult'],
-                 tee_configs: Sequence['outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult'],
+                 tee_config: 'outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult',
                  unschedulable: _builtins.bool,
                  user_data: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
@@ -6394,10 +6394,10 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         :param _builtins.str internet_charge_type: (String) The billing method for network usage. Valid values `PayByBandwidth` and `PayByTraffic`. Conflict with `eip_internet_charge_type`, EIP and public network IP can only choose one.
         :param _builtins.int internet_max_bandwidth_out: (Int) The maximum bandwidth of the public IP address of the node. The unit is Mbps(Mega bit per second). The value range is:\\[1,100\\]
         :param _builtins.str key_name: (String) The name of the key pair. When the node pool is a managed node pool, only `key_name` is supported.
-        :param Sequence['GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs'] kubelet_configurations: Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
+        :param 'GetKubernetesNodePoolsNodepoolKubeletConfigurationArgs' kubelet_configuration: Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         :param Sequence['GetKubernetesNodePoolsNodepoolLabelArgs'] labels: A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
         :param _builtins.bool login_as_non_root: (Bool) Whether the ECS instance is logged on as a ecs-user user. Valid value: `true` and `false`.
-        :param Sequence['GetKubernetesNodePoolsNodepoolManagementArgs'] managements: Managed node pool configuration.
+        :param 'GetKubernetesNodePoolsNodepoolManagementArgs' management: Managed node pool configuration.
         :param _builtins.str multi_az_policy: (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
         :param _builtins.str node_name_mode: (String) Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.- The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.- The node IP address is the complete private IP address of the node.- For example, if the string `customized,aliyun,ip,com` is passed in (where `customized` and `ip` are fixed strings, `aliyun` is the prefix, and `com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         :param _builtins.str node_pool_id: (String) The first ID of the resource.
@@ -6409,13 +6409,13 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         :param _builtins.str period_unit: (String) Node payment period unit, valid value: `Month`. Default is `Month`.
         :param _builtins.str platform: (String) Operating system release, using `image_type` instead.
         :param _builtins.str pre_user_data: (String) Node pre custom data, base64-encoded, the script executed before the node is initialized.
-        :param Sequence['GetKubernetesNodePoolsNodepoolPrivatePoolOptionArgs'] private_pool_options: Private node pool configuration.
+        :param 'GetKubernetesNodePoolsNodepoolPrivatePoolOptionsArgs' private_pool_options: Private node pool configuration.
         :param _builtins.str ram_role_name: (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         :param Sequence[_builtins.str] rds_instances: (List) The list of RDS instances.
         :param _builtins.str resource_group_id: (String) The ID of the resource group
         :param _builtins.str runtime_name: (String) The runtime name of containers. If not set, the cluster runtime will be used as the node pool runtime. If you select another container runtime, see [Comparison of Docker, containerd, and Sandboxed-Container](https://www.alibabacloud.com/help/doc-detail/160313.htm).
         :param _builtins.str runtime_version: (String) The runtime version of containers. If not set, the cluster runtime will be used as the node pool runtime.
-        :param Sequence['GetKubernetesNodePoolsNodepoolScalingConfigArgs'] scaling_configs: Automatic scaling configuration.
+        :param 'GetKubernetesNodePoolsNodepoolScalingConfigArgs' scaling_config: Automatic scaling configuration.
         :param _builtins.str scaling_group_id: (String) The ID of the scaling group.
         :param _builtins.str scaling_policy: (String) Scaling group mode, default value: `release`. Valid values: `release` (standard mode, where scaling is performed by creating and releasing ECS instances based on the application resource usage) and `recycle` (speed mode, where scaling is performed through creating, shutting down and starting instances to speed scaling up; computing resources are not charged while an instance is shut down, only storage fees are charged, except for local disk models).
         :param _builtins.str security_group_id: (String) The security group ID of the node pool. This field has been replaced by `security_group_ids`, please use the `security_group_ids` field instead.
@@ -6438,7 +6438,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         :param _builtins.str system_disk_snapshot_policy_id: (String) The ID of the automatic snapshot policy used by the system disk.
         :param Mapping[str, _builtins.str] tags: (Map) Add tags only for ECS instances. The maximum length of the tag key is 128 characters. The tag key and value cannot start with aliyun or acs:, or contain https:// or http://.
         :param Sequence['GetKubernetesNodePoolsNodepoolTaintArgs'] taints: A List of Kubernetes taints to assign to the nodes. Detailed below. More information in [Taints and Toleration](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
-        :param Sequence['GetKubernetesNodePoolsNodepoolTeeConfigArgs'] tee_configs: The configuration about confidential computing for the cluster.
+        :param 'GetKubernetesNodePoolsNodepoolTeeConfigArgs' tee_config: The configuration about confidential computing for the cluster.
         :param _builtins.bool unschedulable: (Bool) Whether the node after expansion can be scheduled.
         :param _builtins.str user_data: (String) Node custom data, base64-encoded.
         :param Sequence[_builtins.str] vswitch_ids: (List) The vswitches used by node pool workers.
@@ -6459,10 +6459,10 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         pulumi.set(__self__, "internet_charge_type", internet_charge_type)
         pulumi.set(__self__, "internet_max_bandwidth_out", internet_max_bandwidth_out)
         pulumi.set(__self__, "key_name", key_name)
-        pulumi.set(__self__, "kubelet_configurations", kubelet_configurations)
+        pulumi.set(__self__, "kubelet_configuration", kubelet_configuration)
         pulumi.set(__self__, "labels", labels)
         pulumi.set(__self__, "login_as_non_root", login_as_non_root)
-        pulumi.set(__self__, "managements", managements)
+        pulumi.set(__self__, "management", management)
         pulumi.set(__self__, "multi_az_policy", multi_az_policy)
         pulumi.set(__self__, "node_name_mode", node_name_mode)
         pulumi.set(__self__, "node_pool_id", node_pool_id)
@@ -6480,7 +6480,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         pulumi.set(__self__, "resource_group_id", resource_group_id)
         pulumi.set(__self__, "runtime_name", runtime_name)
         pulumi.set(__self__, "runtime_version", runtime_version)
-        pulumi.set(__self__, "scaling_configs", scaling_configs)
+        pulumi.set(__self__, "scaling_config", scaling_config)
         pulumi.set(__self__, "scaling_group_id", scaling_group_id)
         pulumi.set(__self__, "scaling_policy", scaling_policy)
         pulumi.set(__self__, "security_group_id", security_group_id)
@@ -6503,7 +6503,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         pulumi.set(__self__, "system_disk_snapshot_policy_id", system_disk_snapshot_policy_id)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "taints", taints)
-        pulumi.set(__self__, "tee_configs", tee_configs)
+        pulumi.set(__self__, "tee_config", tee_config)
         pulumi.set(__self__, "unschedulable", unschedulable)
         pulumi.set(__self__, "user_data", user_data)
         pulumi.set(__self__, "vswitch_ids", vswitch_ids)
@@ -6637,12 +6637,12 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         return pulumi.get(self, "key_name")
 
     @_builtins.property
-    @pulumi.getter(name="kubeletConfigurations")
-    def kubelet_configurations(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult']:
+    @pulumi.getter(name="kubeletConfiguration")
+    def kubelet_configuration(self) -> 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult':
         """
         Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         """
-        return pulumi.get(self, "kubelet_configurations")
+        return pulumi.get(self, "kubelet_configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -6662,11 +6662,11 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def managements(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementResult']:
+    def management(self) -> 'outputs.GetKubernetesNodePoolsNodepoolManagementResult':
         """
         Managed node pool configuration.
         """
-        return pulumi.get(self, "managements")
+        return pulumi.get(self, "management")
 
     @_builtins.property
     @pulumi.getter(name="multiAzPolicy")
@@ -6758,7 +6758,7 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="privatePoolOptions")
-    def private_pool_options(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult']:
+    def private_pool_options(self) -> 'outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult':
         """
         Private node pool configuration.
         """
@@ -6805,12 +6805,12 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         return pulumi.get(self, "runtime_version")
 
     @_builtins.property
-    @pulumi.getter(name="scalingConfigs")
-    def scaling_configs(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult']:
+    @pulumi.getter(name="scalingConfig")
+    def scaling_config(self) -> 'outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult':
         """
         Automatic scaling configuration.
         """
-        return pulumi.get(self, "scaling_configs")
+        return pulumi.get(self, "scaling_config")
 
     @_builtins.property
     @pulumi.getter(name="scalingGroupId")
@@ -6989,12 +6989,12 @@ class GetKubernetesNodePoolsNodepoolResult(dict):
         return pulumi.get(self, "taints")
 
     @_builtins.property
-    @pulumi.getter(name="teeConfigs")
-    def tee_configs(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult']:
+    @pulumi.getter(name="teeConfig")
+    def tee_config(self) -> 'outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult':
         """
         The configuration about confidential computing for the cluster.
         """
-        return pulumi.get(self, "tee_configs")
+        return pulumi.get(self, "tee_config")
 
     @_builtins.property
     @pulumi.getter
@@ -7215,7 +7215,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
                  serialize_image_pulls: _builtins.str,
                  system_reserved: Mapping[str, _builtins.str],
                  topology_manager_policy: _builtins.str,
-                 tracings: Sequence['outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult']):
+                 tracing: 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult'):
         """
         :param Sequence[_builtins.str] allowed_unsafe_sysctls: (List) Allowed sysctl mode whitelist.
         :param Sequence[_builtins.str] cluster_dns: (List) The list of IP addresses of the cluster DNS servers.
@@ -7247,7 +7247,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
         :param _builtins.str serialize_image_pulls: (String) Same as serializeImagePulls. When enabled, it tells the Kubelet to pull images one at a time. We recommend not changing the default value on nodes that run docker daemon with version < 1.9 or an Aufs storage backend. Valid value is `true` or `false`.
         :param Mapping[str, _builtins.str] system_reserved: (Map) Same as systemReserved. The set of ResourceName=ResourceQuantity (e.g. cpu=200m,memory=150G) pairs that describe resources reserved for non-kubernetes components. Currently, only cpu and memory are supported. See [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) for more details.
         :param _builtins.str topology_manager_policy: (String) Name of the Topology Manager policy used.
-        :param Sequence['GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs'] tracings: OpenTelemetry tracks the configuration information for client settings versioning.
+        :param 'GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingArgs' tracing: OpenTelemetry tracks the configuration information for client settings versioning.
         """
         pulumi.set(__self__, "allowed_unsafe_sysctls", allowed_unsafe_sysctls)
         pulumi.set(__self__, "cluster_dns", cluster_dns)
@@ -7279,7 +7279,7 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
         pulumi.set(__self__, "serialize_image_pulls", serialize_image_pulls)
         pulumi.set(__self__, "system_reserved", system_reserved)
         pulumi.set(__self__, "topology_manager_policy", topology_manager_policy)
-        pulumi.set(__self__, "tracings", tracings)
+        pulumi.set(__self__, "tracing", tracing)
 
     @_builtins.property
     @pulumi.getter(name="allowedUnsafeSysctls")
@@ -7523,11 +7523,11 @@ class GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def tracings(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult']:
+    def tracing(self) -> 'outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult':
         """
         OpenTelemetry tracks the configuration information for client settings versioning.
         """
-        return pulumi.get(self, "tracings")
+        return pulumi.get(self, "tracing")
 
 
 @pulumi.output_type
@@ -7621,33 +7621,33 @@ class GetKubernetesNodePoolsNodepoolLabelResult(dict):
 class GetKubernetesNodePoolsNodepoolManagementResult(dict):
     def __init__(__self__, *,
                  auto_repair: _builtins.bool,
-                 auto_repair_policies: Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult'],
+                 auto_repair_policy: 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult',
                  auto_upgrade: _builtins.bool,
-                 auto_upgrade_policies: Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult'],
+                 auto_upgrade_policy: 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult',
                  auto_vul_fix: _builtins.bool,
-                 auto_vul_fix_policies: Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult'],
+                 auto_vul_fix_policy: 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult',
                  enable: _builtins.bool,
                  max_unavailable: _builtins.int,
                  surge: _builtins.int,
                  surge_percentage: _builtins.int):
         """
         :param _builtins.bool auto_repair: (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
-        :param Sequence['GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs'] auto_repair_policies: Automatic repair node policy.
+        :param 'GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyArgs' auto_repair_policy: Automatic repair node policy.
         :param _builtins.bool auto_upgrade: (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
-        :param Sequence['GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs'] auto_upgrade_policies: The auto update policy.
+        :param 'GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyArgs' auto_upgrade_policy: The auto update policy.
         :param _builtins.bool auto_vul_fix: (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
-        :param Sequence['GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs'] auto_vul_fix_policies: The auto CVE patching policy.
+        :param 'GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyArgs' auto_vul_fix_policy: The auto CVE patching policy.
         :param _builtins.bool enable: (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `auto_scaling` configuration parameters do not take effect.
         :param _builtins.int max_unavailable: (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
         :param _builtins.int surge: (Int) Number of additional nodes. You have to specify one of surge, `surge_percentage`.
         :param _builtins.int surge_percentage: (Int) Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         pulumi.set(__self__, "auto_repair", auto_repair)
-        pulumi.set(__self__, "auto_repair_policies", auto_repair_policies)
+        pulumi.set(__self__, "auto_repair_policy", auto_repair_policy)
         pulumi.set(__self__, "auto_upgrade", auto_upgrade)
-        pulumi.set(__self__, "auto_upgrade_policies", auto_upgrade_policies)
+        pulumi.set(__self__, "auto_upgrade_policy", auto_upgrade_policy)
         pulumi.set(__self__, "auto_vul_fix", auto_vul_fix)
-        pulumi.set(__self__, "auto_vul_fix_policies", auto_vul_fix_policies)
+        pulumi.set(__self__, "auto_vul_fix_policy", auto_vul_fix_policy)
         pulumi.set(__self__, "enable", enable)
         pulumi.set(__self__, "max_unavailable", max_unavailable)
         pulumi.set(__self__, "surge", surge)
@@ -7662,12 +7662,12 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
         return pulumi.get(self, "auto_repair")
 
     @_builtins.property
-    @pulumi.getter(name="autoRepairPolicies")
-    def auto_repair_policies(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult']:
+    @pulumi.getter(name="autoRepairPolicy")
+    def auto_repair_policy(self) -> 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult':
         """
         Automatic repair node policy.
         """
-        return pulumi.get(self, "auto_repair_policies")
+        return pulumi.get(self, "auto_repair_policy")
 
     @_builtins.property
     @pulumi.getter(name="autoUpgrade")
@@ -7678,12 +7678,12 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
         return pulumi.get(self, "auto_upgrade")
 
     @_builtins.property
-    @pulumi.getter(name="autoUpgradePolicies")
-    def auto_upgrade_policies(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult']:
+    @pulumi.getter(name="autoUpgradePolicy")
+    def auto_upgrade_policy(self) -> 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult':
         """
         The auto update policy.
         """
-        return pulumi.get(self, "auto_upgrade_policies")
+        return pulumi.get(self, "auto_upgrade_policy")
 
     @_builtins.property
     @pulumi.getter(name="autoVulFix")
@@ -7694,12 +7694,12 @@ class GetKubernetesNodePoolsNodepoolManagementResult(dict):
         return pulumi.get(self, "auto_vul_fix")
 
     @_builtins.property
-    @pulumi.getter(name="autoVulFixPolicies")
-    def auto_vul_fix_policies(self) -> Sequence['outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult']:
+    @pulumi.getter(name="autoVulFixPolicy")
+    def auto_vul_fix_policy(self) -> 'outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult':
         """
         The auto CVE patching policy.
         """
-        return pulumi.get(self, "auto_vul_fix_policies")
+        return pulumi.get(self, "auto_vul_fix_policy")
 
     @_builtins.property
     @pulumi.getter
@@ -7800,7 +7800,7 @@ class GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult(dict):
 
 
 @pulumi.output_type
-class GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult(dict):
+class GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult(dict):
     def __init__(__self__, *,
                  private_pool_options_id: _builtins.str,
                  private_pool_options_match_criteria: _builtins.str):
@@ -8149,7 +8149,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
                  id: _builtins.str,
                  name: _builtins.str,
                  nat_gateway_id: _builtins.str,
-                 rrsa_configs: Sequence['outputs.GetManagedKubernetesClustersClusterRrsaConfigResult'],
+                 rrsa_config: 'outputs.GetManagedKubernetesClustersClusterRrsaConfigResult',
                  security_group_id: _builtins.str,
                  state: _builtins.str,
                  vpc_id: _builtins.str,
@@ -8160,7 +8160,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
         :param _builtins.str id: (String) ID of the node.
         :param _builtins.str name: (String) Node name.
         :param _builtins.str nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
-        :param Sequence['GetManagedKubernetesClustersClusterRrsaConfigArgs'] rrsa_configs: (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
+        :param 'GetManagedKubernetesClustersClusterRrsaConfigArgs' rrsa_config: (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
         :param _builtins.str security_group_id: (String) The ID of security group where the current cluster worker node is located.
         :param _builtins.str state: (String, Available since v1.245.0) The state of cluster.
         :param _builtins.str vpc_id: (String) The ID of VPC where the current cluster is located.
@@ -8171,7 +8171,7 @@ class GetManagedKubernetesClustersClusterResult(dict):
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "nat_gateway_id", nat_gateway_id)
-        pulumi.set(__self__, "rrsa_configs", rrsa_configs)
+        pulumi.set(__self__, "rrsa_config", rrsa_config)
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -8218,12 +8218,12 @@ class GetManagedKubernetesClustersClusterResult(dict):
         return pulumi.get(self, "nat_gateway_id")
 
     @_builtins.property
-    @pulumi.getter(name="rrsaConfigs")
-    def rrsa_configs(self) -> Sequence['outputs.GetManagedKubernetesClustersClusterRrsaConfigResult']:
+    @pulumi.getter(name="rrsaConfig")
+    def rrsa_config(self) -> 'outputs.GetManagedKubernetesClustersClusterRrsaConfigResult':
         """
         (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_configs")
+        return pulumi.get(self, "rrsa_config")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")

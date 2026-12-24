@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// <summary>
         /// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "COMPOSITE"`. If this is the only configured escalation block and `EscalationType` is omitted, `COMPOSITE` is inferred. See `CompositeEscalation` below.
         /// </summary>
-        public readonly Outputs.AlertRuleV2ConditionConfigCompositeEscalation? CompositeEscalation;
+        public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompositeEscalation> CompositeEscalations;
         /// <summary>
         /// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `CountCondition` instead.
         /// </summary>
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// <summary>
         /// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `EscalationType = "SIMPLE"`. If this is the only configured escalation block and `EscalationType` is omitted, `SIMPLE` is inferred. See `SimpleEscalation` below.
         /// </summary>
-        public readonly Outputs.AlertRuleV2ConditionConfigSimpleEscalation? SimpleEscalation;
+        public readonly ImmutableArray<Outputs.AlertRuleV2ConditionConfigSimpleEscalation> SimpleEscalations;
         /// <summary>
         /// Threshold.
         /// </summary>
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompareList> compareLists,
 
-            Outputs.AlertRuleV2ConditionConfigCompositeEscalation? compositeEscalation,
+            ImmutableArray<Outputs.AlertRuleV2ConditionConfigCompositeEscalation> compositeEscalations,
 
             string? countOperator,
 
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
 
             string? severity,
 
-            Outputs.AlertRuleV2ConditionConfigSimpleEscalation? simpleEscalation,
+            ImmutableArray<Outputs.AlertRuleV2ConditionConfigSimpleEscalation> simpleEscalations,
 
             double? threshold,
 
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
             AlertCount = alertCount;
             BaselinePeriod = baselinePeriod;
             CompareLists = compareLists;
-            CompositeEscalation = compositeEscalation;
+            CompositeEscalations = compositeEscalations;
             CountOperator = countOperator;
             CountThreshold = countThreshold;
             DurationSecs = durationSecs;
@@ -261,7 +261,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
             Relation = relation;
             Sensitivity = sensitivity;
             Severity = severity;
-            SimpleEscalation = simpleEscalation;
+            SimpleEscalations = simpleEscalations;
             Threshold = threshold;
             ThresholdLists = thresholdLists;
             Triggers = triggers;

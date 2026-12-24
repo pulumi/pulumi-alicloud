@@ -4491,13 +4491,13 @@ type GetConnectionsConnectionTunnelOptionsSpecification struct {
 	// (String) The status of the tunnel.
 	Status string `pulumi:"status"`
 	// The bgp config of Tunnel.
-	TunnelBgpConfigs []GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfigs"`
+	TunnelBgpConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
 	// (String) The ID of the tunnel.
 	TunnelId string `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel.
-	TunnelIkeConfigs []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfigs"`
+	TunnelIkeConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel.
-	TunnelIpsecConfigs []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfigs"`
+	TunnelIpsecConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
 	// (String) The zone of the tunnel.
 	ZoneNo string `pulumi:"zoneNo"`
 }
@@ -4529,13 +4529,13 @@ type GetConnectionsConnectionTunnelOptionsSpecificationArgs struct {
 	// (String) The status of the tunnel.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The bgp config of Tunnel.
-	TunnelBgpConfigs GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayInput `pulumi:"tunnelBgpConfigs"`
+	TunnelBgpConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigInput `pulumi:"tunnelBgpConfig"`
 	// (String) The ID of the tunnel.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// The configuration of Phase 1 negotiations in Tunnel.
-	TunnelIkeConfigs GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayInput `pulumi:"tunnelIkeConfigs"`
+	TunnelIkeConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigInput `pulumi:"tunnelIkeConfig"`
 	// IPsec configuration in Tunnel.
-	TunnelIpsecConfigs GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayInput `pulumi:"tunnelIpsecConfigs"`
+	TunnelIpsecConfig GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigInput `pulumi:"tunnelIpsecConfig"`
 	// (String) The zone of the tunnel.
 	ZoneNo pulumi.StringInput `pulumi:"zoneNo"`
 }
@@ -4627,10 +4627,10 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) Status() pulum
 }
 
 // The bgp config of Tunnel.
-func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelBgpConfigs() GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) []GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig {
-		return v.TunnelBgpConfigs
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput)
+func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelBgpConfig() GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput {
+	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig {
+		return v.TunnelBgpConfig
+	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
 // (String) The ID of the tunnel.
@@ -4639,17 +4639,17 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelId() pul
 }
 
 // The configuration of Phase 1 negotiations in Tunnel.
-func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelIkeConfigs() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig {
-		return v.TunnelIkeConfigs
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput)
+func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelIkeConfig() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput {
+	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig {
+		return v.TunnelIkeConfig
+	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput)
 }
 
 // IPsec configuration in Tunnel.
-func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelIpsecConfigs() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig {
-		return v.TunnelIpsecConfigs
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput)
+func (o GetConnectionsConnectionTunnelOptionsSpecificationOutput) TunnelIpsecConfig() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput {
+	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecification) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig {
+		return v.TunnelIpsecConfig
+	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
 // (String) The zone of the tunnel.
@@ -4730,31 +4730,6 @@ func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs) T
 	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
-// GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayInput is an input type that accepts GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray and GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput values.
-// You can construct a concrete instance of `GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayInput` via:
-//
-//	GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray{ GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs{...} }
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput
-}
-
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray []GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigInput
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig)(nil)).Elem()
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return i.ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput)
-}
-
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput struct{ *pulumi.OutputState }
 
 func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) ElementType() reflect.Type {
@@ -4797,26 +4772,6 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 // (String) BGP Tunnel CIDR.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput) TunnelCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig) string { return v.TunnelCidr }).(pulumi.StringOutput)
-}
-
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig)(nil)).Elem()
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) Index(i pulumi.IntInput) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig {
-		return vs[0].([]GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig)[vs[1].(int)]
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig struct {
@@ -4884,31 +4839,6 @@ func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs) T
 	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput)
 }
 
-// GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayInput is an input type that accepts GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray and GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput values.
-// You can construct a concrete instance of `GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayInput` via:
-//
-//	GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray{ GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs{...} }
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput
-}
-
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigInput
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig)(nil)).Elem()
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return i.ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput)
-}
-
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput struct{ *pulumi.OutputState }
 
 func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput) ElementType() reflect.Type {
@@ -4968,26 +4898,6 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput)
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig) string { return v.RemoteId }).(pulumi.StringOutput)
 }
 
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig)(nil)).Elem()
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) Index(i pulumi.IntInput) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig {
-		return vs[0].([]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig)[vs[1].(int)]
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput)
-}
-
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig struct {
 	// (String) IPsec Auth algorithm.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
@@ -5033,31 +4943,6 @@ func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs)
 	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
-// GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayInput is an input type that accepts GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray and GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput values.
-// You can construct a concrete instance of `GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayInput` via:
-//
-//	GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray{ GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs{...} }
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput
-	ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput
-}
-
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray []GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigInput
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig)(nil)).Elem()
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return i.ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput)
-}
-
 type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput struct{ *pulumi.OutputState }
 
 func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) ElementType() reflect.Type {
@@ -5096,26 +4981,6 @@ func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutpu
 // (String) DH Group.
 func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput) IpsecPfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig) string { return v.IpsecPfs }).(pulumi.StringOutput)
-}
-
-type GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig)(nil)).Elem()
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ToGetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(ctx context.Context) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o
-}
-
-func (o GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) Index(i pulumi.IntInput) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig {
-		return vs[0].([]GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig)[vs[1].(int)]
-	}).(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
 type GetConnectionsConnectionVcoHealthCheck struct {
@@ -6852,15 +6717,15 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification struct {
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status string `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
-	TunnelBgpConfigs []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfigs"`
+	TunnelBgpConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig `pulumi:"tunnelBgpConfig"`
 	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId string `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation.
-	TunnelIkeConfigs []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfigs"`
+	TunnelIkeConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig `pulumi:"tunnelIkeConfig"`
 	// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
 	TunnelIndex int `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation.
-	TunnelIpsecConfigs []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfigs"`
+	TunnelIpsecConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig `pulumi:"tunnelIpsecConfig"`
 	// (String) The zoneNo of tunnel.
 	ZoneNo string `pulumi:"zoneNo"`
 }
@@ -6892,15 +6757,15 @@ type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArgs struct {
 	// The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
-	TunnelBgpConfigs GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayInput `pulumi:"tunnelBgpConfigs"`
+	TunnelBgpConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigInput `pulumi:"tunnelBgpConfig"`
 	// (String) The tunnel ID of IPsec-VPN connection.
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
 	// Configuration information for the first phase negotiation.
-	TunnelIkeConfigs GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayInput `pulumi:"tunnelIkeConfigs"`
+	TunnelIkeConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigInput `pulumi:"tunnelIkeConfig"`
 	// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
 	TunnelIndex pulumi.IntInput `pulumi:"tunnelIndex"`
 	// Configuration information for the second-stage negotiation.
-	TunnelIpsecConfigs GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayInput `pulumi:"tunnelIpsecConfigs"`
+	TunnelIpsecConfig GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigInput `pulumi:"tunnelIpsecConfig"`
 	// (String) The zoneNo of tunnel.
 	ZoneNo pulumi.StringInput `pulumi:"zoneNo"`
 }
@@ -6994,10 +6859,10 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Stat
 }
 
 // Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelBgpConfigs() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig {
-		return v.TunnelBgpConfigs
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput)
+func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelBgpConfig() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput {
+	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig {
+		return v.TunnelBgpConfig
+	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
 // (String) The tunnel ID of IPsec-VPN connection.
@@ -7006,10 +6871,10 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Tunn
 }
 
 // Configuration information for the first phase negotiation.
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelIkeConfigs() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig {
-		return v.TunnelIkeConfigs
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput)
+func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelIkeConfig() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput {
+	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig {
+		return v.TunnelIkeConfig
+	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput)
 }
 
 // (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
@@ -7018,10 +6883,10 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) Tunn
 }
 
 // Configuration information for the second-stage negotiation.
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelIpsecConfigs() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig {
-		return v.TunnelIpsecConfigs
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput)
+func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput) TunnelIpsecConfig() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput {
+	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig {
+		return v.TunnelIpsecConfig
+	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
 // (String) The zoneNo of tunnel.
@@ -7102,31 +6967,6 @@ func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpCon
 	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
-// GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayInput is an input type that accepts GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray and GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput values.
-// You can construct a concrete instance of `GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayInput` via:
-//
-//	GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray{ GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs{...} }
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput
-}
-
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigInput
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig)(nil)).Elem()
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return i.ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput)
-}
-
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput struct{ *pulumi.OutputState }
 
 func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput) ElementType() reflect.Type {
@@ -7181,26 +7021,6 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpCon
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig) string {
 		return v.TunnelCidr
 	}).(pulumi.StringOutput)
-}
-
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig)(nil)).Elem()
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput) Index(i pulumi.IntInput) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig {
-		return vs[0].([]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig)[vs[1].(int)]
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput)
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig struct {
@@ -7266,31 +7086,6 @@ func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeCon
 
 func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput)
-}
-
-// GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayInput is an input type that accepts GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray and GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput values.
-// You can construct a concrete instance of `GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayInput` via:
-//
-//	GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray{ GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs{...} }
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput
-}
-
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigInput
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig)(nil)).Elem()
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return i.ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput)
 }
 
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput struct{ *pulumi.OutputState }
@@ -7370,26 +7165,6 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeCon
 	}).(pulumi.StringOutput)
 }
 
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig)(nil)).Elem()
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput) Index(i pulumi.IntInput) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig {
-		return vs[0].([]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig)[vs[1].(int)]
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput)
-}
-
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig struct {
 	// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
@@ -7435,31 +7210,6 @@ func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecC
 	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
-// GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayInput is an input type that accepts GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray and GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput values.
-// You can construct a concrete instance of `GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayInput` via:
-//
-//	GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray{ GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs{...} }
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayInput interface {
-	pulumi.Input
-
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput
-	ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput
-}
-
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray []GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigInput
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig)(nil)).Elem()
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return i.ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(context.Background())
-}
-
-func (i GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput)
-}
-
 type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput struct{ *pulumi.OutputState }
 
 func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput) ElementType() reflect.Type {
@@ -7500,26 +7250,6 @@ func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecC
 	return o.ApplyT(func(v GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig) string {
 		return v.IpsecPfs
 	}).(pulumi.StringOutput)
-}
-
-type GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput struct{ *pulumi.OutputState }
-
-func (GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig)(nil)).Elem()
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput() GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) ToGetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutputWithContext(ctx context.Context) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput {
-	return o
-}
-
-func (o GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput) Index(i pulumi.IntInput) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig {
-		return vs[0].([]GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig)[vs[1].(int)]
-	}).(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput)
 }
 
 type GetGatewayZonesZone struct {
@@ -7978,11 +7708,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationArrayInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayInput)(nil)).Elem(), GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionVcoHealthCheckInput)(nil)).Elem(), GetConnectionsConnectionVcoHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionVcoHealthCheckArrayInput)(nil)).Elem(), GetConnectionsConnectionVcoHealthCheckArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConnectionsConnectionVpnBgpConfigInput)(nil)).Elem(), GetConnectionsConnectionVpnBgpConfigArgs{})
@@ -8006,11 +7733,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayInput)(nil)).Elem(), GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayZonesZoneInput)(nil)).Elem(), GetGatewayZonesZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayZonesZoneArrayInput)(nil)).Elem(), GetGatewayZonesZoneArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewaysGatewayInput)(nil)).Elem(), GetGatewaysGatewayArgs{})
@@ -8060,11 +7784,8 @@ func init() {
 	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigOutput{})
-	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigOutput{})
-	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigOutput{})
-	pulumi.RegisterOutputType(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionVcoHealthCheckOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionVcoHealthCheckArrayOutput{})
 	pulumi.RegisterOutputType(GetConnectionsConnectionVpnBgpConfigOutput{})
@@ -8088,11 +7809,8 @@ func init() {
 	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationOutput{})
 	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigOutput{})
-	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigOutput{})
-	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigOutput{})
-	pulumi.RegisterOutputType(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewayZonesZoneOutput{})
 	pulumi.RegisterOutputType(GetGatewayZonesZoneArrayOutput{})
 	pulumi.RegisterOutputType(GetGatewaysGatewayOutput{})

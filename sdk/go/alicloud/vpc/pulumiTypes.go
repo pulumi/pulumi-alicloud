@@ -2327,7 +2327,7 @@ type VPCRouteEntryNextHop struct {
 	// (String) The region of the next instance.
 	NextHopRegionId *string `pulumi:"nextHopRegionId"`
 	// Next hop information.
-	NextHopRelatedInfos []VPCRouteEntryNextHopNextHopRelatedInfo `pulumi:"nextHopRelatedInfos"`
+	NextHopRelatedInfo *VPCRouteEntryNextHopNextHopRelatedInfo `pulumi:"nextHopRelatedInfo"`
 	// ID of next hop
 	NexthopId *string `pulumi:"nexthopId"`
 	// type of next hop
@@ -2353,7 +2353,7 @@ type VPCRouteEntryNextHopArgs struct {
 	// (String) The region of the next instance.
 	NextHopRegionId pulumi.StringPtrInput `pulumi:"nextHopRegionId"`
 	// Next hop information.
-	NextHopRelatedInfos VPCRouteEntryNextHopNextHopRelatedInfoArrayInput `pulumi:"nextHopRelatedInfos"`
+	NextHopRelatedInfo VPCRouteEntryNextHopNextHopRelatedInfoPtrInput `pulumi:"nextHopRelatedInfo"`
 	// ID of next hop
 	NexthopId pulumi.StringPtrInput `pulumi:"nexthopId"`
 	// type of next hop
@@ -2424,8 +2424,8 @@ func (o VPCRouteEntryNextHopOutput) NextHopRegionId() pulumi.StringPtrOutput {
 }
 
 // Next hop information.
-func (o VPCRouteEntryNextHopOutput) NextHopRelatedInfos() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
-	return o.ApplyT(func(v VPCRouteEntryNextHop) []VPCRouteEntryNextHopNextHopRelatedInfo { return v.NextHopRelatedInfos }).(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput)
+func (o VPCRouteEntryNextHopOutput) NextHopRelatedInfo() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return o.ApplyT(func(v VPCRouteEntryNextHop) *VPCRouteEntryNextHopNextHopRelatedInfo { return v.NextHopRelatedInfo }).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
 }
 
 // ID of next hop
@@ -2504,29 +2504,45 @@ func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHo
 	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoOutput)
 }
 
-// VPCRouteEntryNextHopNextHopRelatedInfoArrayInput is an input type that accepts VPCRouteEntryNextHopNextHopRelatedInfoArray and VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput values.
-// You can construct a concrete instance of `VPCRouteEntryNextHopNextHopRelatedInfoArrayInput` via:
+func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
+}
+
+func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoOutput).ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx)
+}
+
+// VPCRouteEntryNextHopNextHopRelatedInfoPtrInput is an input type that accepts VPCRouteEntryNextHopNextHopRelatedInfoArgs, VPCRouteEntryNextHopNextHopRelatedInfoPtr and VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput values.
+// You can construct a concrete instance of `VPCRouteEntryNextHopNextHopRelatedInfoPtrInput` via:
 //
-//	VPCRouteEntryNextHopNextHopRelatedInfoArray{ VPCRouteEntryNextHopNextHopRelatedInfoArgs{...} }
-type VPCRouteEntryNextHopNextHopRelatedInfoArrayInput interface {
+//	        VPCRouteEntryNextHopNextHopRelatedInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type VPCRouteEntryNextHopNextHopRelatedInfoPtrInput interface {
 	pulumi.Input
 
-	ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput
-	ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput
+	ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput
+	ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput
 }
 
-type VPCRouteEntryNextHopNextHopRelatedInfoArray []VPCRouteEntryNextHopNextHopRelatedInfoInput
+type vpcrouteEntryNextHopNextHopRelatedInfoPtrType VPCRouteEntryNextHopNextHopRelatedInfoArgs
 
-func (VPCRouteEntryNextHopNextHopRelatedInfoArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
+func VPCRouteEntryNextHopNextHopRelatedInfoPtr(v *VPCRouteEntryNextHopNextHopRelatedInfoArgs) VPCRouteEntryNextHopNextHopRelatedInfoPtrInput {
+	return (*vpcrouteEntryNextHopNextHopRelatedInfoPtrType)(v)
 }
 
-func (i VPCRouteEntryNextHopNextHopRelatedInfoArray) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
-	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(context.Background())
+func (*vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
 }
 
-func (i VPCRouteEntryNextHopNextHopRelatedInfoArray) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput)
+func (i *vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
 }
 
 type VPCRouteEntryNextHopNextHopRelatedInfoOutput struct{ *pulumi.OutputState }
@@ -2541,6 +2557,16 @@ func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNext
 
 func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoOutput {
 	return o
+}
+
+func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return o.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
+}
+
+func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VPCRouteEntryNextHopNextHopRelatedInfo) *VPCRouteEntryNextHopNextHopRelatedInfo {
+		return &v
+	}).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
 }
 
 // (String) InstanceId
@@ -2558,24 +2584,58 @@ func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) RegionId() pulumi.StringPt
 	return o.ApplyT(func(v VPCRouteEntryNextHopNextHopRelatedInfo) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-type VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput struct{ *pulumi.OutputState }
+type VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput struct{ *pulumi.OutputState }
 
-func (VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
+func (VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
 	return o
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
 	return o
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) Index(i pulumi.IntInput) VPCRouteEntryNextHopNextHopRelatedInfoOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VPCRouteEntryNextHopNextHopRelatedInfo {
-		return vs[0].([]VPCRouteEntryNextHopNextHopRelatedInfo)[vs[1].(int)]
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) Elem() VPCRouteEntryNextHopNextHopRelatedInfoOutput {
+	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) VPCRouteEntryNextHopNextHopRelatedInfo {
+		if v != nil {
+			return *v
+		}
+		var ret VPCRouteEntryNextHopNextHopRelatedInfo
+		return ret
 	}).(VPCRouteEntryNextHopNextHopRelatedInfoOutput)
+}
+
+// (String) InstanceId
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) InstanceType
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The region of the instance associated with the next hop.
+func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) RegionId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegionId
+	}).(pulumi.StringPtrOutput)
 }
 
 type VPCRouteEntryRoutePublishTarget struct {
@@ -12070,7 +12130,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopInput)(nil)).Elem(), VPCRouteEntryNextHopArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopArrayInput)(nil)).Elem(), VPCRouteEntryNextHopArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoArrayInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoPtrInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryRoutePublishTargetInput)(nil)).Elem(), VPCRouteEntryRoutePublishTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryRoutePublishTargetArrayInput)(nil)).Elem(), VPCRouteEntryRoutePublishTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBgpGroupsGroupInput)(nil)).Elem(), GetBgpGroupsGroupArgs{})
@@ -12210,7 +12270,7 @@ func init() {
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopArrayOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoOutput{})
-	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput{})
+	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryRoutePublishTargetOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryRoutePublishTargetArrayOutput{})
 	pulumi.RegisterOutputType(GetBgpGroupsGroupOutput{})

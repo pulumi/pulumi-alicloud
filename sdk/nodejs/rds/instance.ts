@@ -372,12 +372,12 @@ import * as utilities from "../utilities";
  *     vswitchId: exampleSwitch.id,
  *     dbInstanceStorageType: "cloud_essd",
  *     category: "serverless_basic",
- *     serverlessConfig: {
+ *     serverlessConfigs: [{
  *         maxCapacity: 8,
  *         minCapacity: 0.5,
  *         autoPause: false,
  *         switchForce: false,
- *     },
+ *     }],
  * });
  * ```
  *
@@ -423,10 +423,10 @@ import * as utilities from "../utilities";
  *     vswitchId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids?.[0]),
  *     dbInstanceStorageType: "cloud_essd",
  *     category: "serverless_basic",
- *     serverlessConfig: {
+ *     serverlessConfigs: [{
  *         maxCapacity: 12,
  *         minCapacity: 0.5,
- *     },
+ *     }],
  * });
  * ```
  *
@@ -483,10 +483,10 @@ import * as utilities from "../utilities";
  *     }).result,
  *     dbInstanceStorageType: "cloud_essd",
  *     category: "serverless_ha",
- *     serverlessConfig: {
+ *     serverlessConfigs: [{
  *         maxCapacity: 8,
  *         minCapacity: 2,
- *     },
+ *     }],
  * });
  * ```
  *
@@ -1051,7 +1051,7 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      */
-    declare public readonly serverlessConfig: pulumi.Output<outputs.rds.InstanceServerlessConfig | undefined>;
+    declare public readonly serverlessConfigs: pulumi.Output<outputs.rds.InstanceServerlessConfig[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
      *
@@ -1325,7 +1325,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = state?.securityIps;
             resourceInputs["serverCert"] = state?.serverCert;
             resourceInputs["serverKey"] = state?.serverKey;
-            resourceInputs["serverlessConfig"] = state?.serverlessConfig;
+            resourceInputs["serverlessConfigs"] = state?.serverlessConfigs;
             resourceInputs["sqlCollectorConfigValue"] = state?.sqlCollectorConfigValue;
             resourceInputs["sqlCollectorStatus"] = state?.sqlCollectorStatus;
             resourceInputs["sslAction"] = state?.sslAction;
@@ -1436,7 +1436,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["securityIps"] = args?.securityIps;
             resourceInputs["serverCert"] = args?.serverCert ? pulumi.secret(args.serverCert) : undefined;
             resourceInputs["serverKey"] = args?.serverKey ? pulumi.secret(args.serverKey) : undefined;
-            resourceInputs["serverlessConfig"] = args?.serverlessConfig;
+            resourceInputs["serverlessConfigs"] = args?.serverlessConfigs;
             resourceInputs["sqlCollectorConfigValue"] = args?.sqlCollectorConfigValue;
             resourceInputs["sqlCollectorStatus"] = args?.sqlCollectorStatus;
             resourceInputs["sslAction"] = args?.sslAction;
@@ -1913,7 +1913,7 @@ export interface InstanceState {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      */
-    serverlessConfig?: pulumi.Input<inputs.rds.InstanceServerlessConfig | undefined>;
+    serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.InstanceServerlessConfig>[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
      *
@@ -2523,7 +2523,7 @@ export interface InstanceArgs {
     /**
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      */
-    serverlessConfig?: pulumi.Input<inputs.rds.InstanceServerlessConfig | undefined>;
+    serverlessConfigs?: pulumi.Input<pulumi.Input<inputs.rds.InstanceServerlessConfig>[] | undefined>;
     /**
      * The sql collector keep time of the instance. Valid values are `30`, `180`, `365`, `1095`, `1825`, Default to `30`.
      *

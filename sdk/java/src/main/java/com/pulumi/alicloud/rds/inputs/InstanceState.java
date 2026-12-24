@@ -1356,15 +1356,15 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      * 
      */
-    @Import(name="serverlessConfig")
-    private @Nullable Output<InstanceServerlessConfigArgs> serverlessConfig;
+    @Import(name="serverlessConfigs")
+    private @Nullable Output<List<InstanceServerlessConfigArgs>> serverlessConfigs;
 
     /**
      * @return The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
      * 
      */
-    public Optional<Output<InstanceServerlessConfigArgs>> serverlessConfig() {
-        return Optional.ofNullable(this.serverlessConfig);
+    public Optional<Output<List<InstanceServerlessConfigArgs>>> serverlessConfigs() {
+        return Optional.ofNullable(this.serverlessConfigs);
     }
 
     /**
@@ -2046,7 +2046,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.securityIps = $.securityIps;
         this.serverCert = $.serverCert;
         this.serverKey = $.serverKey;
-        this.serverlessConfig = $.serverlessConfig;
+        this.serverlessConfigs = $.serverlessConfigs;
         this.sqlCollectorConfigValue = $.sqlCollectorConfigValue;
         this.sqlCollectorStatus = $.sqlCollectorStatus;
         this.sslAction = $.sslAction;
@@ -3912,24 +3912,34 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessConfig The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
          * 
          * @return builder
          * 
          */
-        public Builder serverlessConfig(@Nullable Output<InstanceServerlessConfigArgs> serverlessConfig) {
-            $.serverlessConfig = serverlessConfig;
+        public Builder serverlessConfigs(@Nullable Output<List<InstanceServerlessConfigArgs>> serverlessConfigs) {
+            $.serverlessConfigs = serverlessConfigs;
             return this;
         }
 
         /**
-         * @param serverlessConfig The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
          * 
          * @return builder
          * 
          */
-        public Builder serverlessConfig(InstanceServerlessConfigArgs serverlessConfig) {
-            return serverlessConfig(Output.of(serverlessConfig));
+        public Builder serverlessConfigs(List<InstanceServerlessConfigArgs> serverlessConfigs) {
+            return serverlessConfigs(Output.of(serverlessConfigs));
+        }
+
+        /**
+         * @param serverlessConfigs The settings of the serverless instance. This parameter is required when you create a serverless instance. This parameter takes effect only when you create an ApsaraDB RDS for Serverless instance. See `serverlessConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serverlessConfigs(InstanceServerlessConfigArgs... serverlessConfigs) {
+            return serverlessConfigs(List.of(serverlessConfigs));
         }
 
         /**

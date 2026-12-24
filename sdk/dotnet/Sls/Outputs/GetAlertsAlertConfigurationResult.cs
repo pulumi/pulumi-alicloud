@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Alarm trigger condition.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationConditionConfigurationResult> ConditionConfigurations;
+        public readonly Outputs.GetAlertsAlertConfigurationConditionConfigurationResult ConditionConfiguration;
         /// <summary>
         /// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         /// </summary>
@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Group evaluation configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationGroupConfigurationResult> GroupConfigurations;
+        public readonly Outputs.GetAlertsAlertConfigurationGroupConfigurationResult GroupConfiguration;
         /// <summary>
         /// Set operation configuration.
         /// </summary>
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Alert policy configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult> PolicyConfigurations;
+        public readonly Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult PolicyConfiguration;
         /// <summary>
         /// Query the statistical list.
         /// </summary>
@@ -72,15 +72,15 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Configuration of Alerts Sent to Alerthub.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkAlerthubResult> SinkAlerthubs;
+        public readonly Outputs.GetAlertsAlertConfigurationSinkAlerthubResult SinkAlerthub;
         /// <summary>
         /// Configure alerts sent to CloudMonitor.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkCmResult> SinkCms;
+        public readonly Outputs.GetAlertsAlertConfigurationSinkCmsResult SinkCms;
         /// <summary>
         /// Configuration of sending alarms to EventStore.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkEventStoreResult> SinkEventStores;
+        public readonly Outputs.GetAlertsAlertConfigurationSinkEventStoreResult SinkEventStore;
         /// <summary>
         /// (List) Customize the category of alarm monitoring rules.
         /// </summary>
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Alarm rule template configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult> TemplateConfigurations;
+        public readonly Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult TemplateConfiguration;
         /// <summary>
         /// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
         /// </summary>
@@ -108,11 +108,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             bool autoAnnotation,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationConditionConfigurationResult> conditionConfigurations,
+            Outputs.GetAlertsAlertConfigurationConditionConfigurationResult conditionConfiguration,
 
             string dashboard,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationGroupConfigurationResult> groupConfigurations,
+            Outputs.GetAlertsAlertConfigurationGroupConfigurationResult groupConfiguration,
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationJoinConfigurationResult> joinConfigurations,
 
@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             int noDataSeverity,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult> policyConfigurations,
+            Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult policyConfiguration,
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationQueryListResult> queryLists,
 
@@ -132,15 +132,15 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationSeverityConfigurationResult> severityConfigurations,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkAlerthubResult> sinkAlerthubs,
+            Outputs.GetAlertsAlertConfigurationSinkAlerthubResult sinkAlerthub,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkCmResult> sinkCms,
+            Outputs.GetAlertsAlertConfigurationSinkCmsResult sinkCms,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkEventStoreResult> sinkEventStores,
+            Outputs.GetAlertsAlertConfigurationSinkEventStoreResult sinkEventStore,
 
             ImmutableArray<string> tags,
 
-            ImmutableArray<Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult> templateConfigurations,
+            Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult templateConfiguration,
 
             int threshold,
 
@@ -150,23 +150,23 @@ namespace Pulumi.AliCloud.Sls.Outputs
         {
             Annotations = annotations;
             AutoAnnotation = autoAnnotation;
-            ConditionConfigurations = conditionConfigurations;
+            ConditionConfiguration = conditionConfiguration;
             Dashboard = dashboard;
-            GroupConfigurations = groupConfigurations;
+            GroupConfiguration = groupConfiguration;
             JoinConfigurations = joinConfigurations;
             Labels = labels;
             MuteUntil = muteUntil;
             NoDataFire = noDataFire;
             NoDataSeverity = noDataSeverity;
-            PolicyConfigurations = policyConfigurations;
+            PolicyConfiguration = policyConfiguration;
             QueryLists = queryLists;
             SendResolved = sendResolved;
             SeverityConfigurations = severityConfigurations;
-            SinkAlerthubs = sinkAlerthubs;
+            SinkAlerthub = sinkAlerthub;
             SinkCms = sinkCms;
-            SinkEventStores = sinkEventStores;
+            SinkEventStore = sinkEventStore;
             Tags = tags;
-            TemplateConfigurations = templateConfigurations;
+            TemplateConfiguration = templateConfiguration;
             Threshold = threshold;
             Type = type;
             Version = version;

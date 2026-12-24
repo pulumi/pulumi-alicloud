@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// The configuration of HTTPS certificate.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetCustomDomainsDomainCertConfigResult> CertConfigs;
+        public readonly Outputs.GetCustomDomainsDomainCertConfigResult CertConfig;
         /// <summary>
         /// (String) The created time of the custom domain.
         /// </summary>
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string apiVersion,
 
-            ImmutableArray<Outputs.GetCustomDomainsDomainCertConfigResult> certConfigs,
+            Outputs.GetCustomDomainsDomainCertConfigResult certConfig,
 
             string createdTime,
 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         {
             AccountId = accountId;
             ApiVersion = apiVersion;
-            CertConfigs = certConfigs;
+            CertConfig = certConfig;
             CreatedTime = createdTime;
             DomainName = domainName;
             Id = id;

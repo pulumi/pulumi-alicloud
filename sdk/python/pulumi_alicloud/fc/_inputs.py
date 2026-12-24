@@ -2348,7 +2348,7 @@ class V3FunctionCodeArgs:
 
 
 class V3FunctionCustomContainerConfigArgsDict(TypedDict):
-    acceleration_infos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgsDict']]]]]
+    acceleration_info: NotRequired[pulumi.Input[Optional['V3FunctionCustomContainerConfigAccelerationInfoArgsDict']]]
     """
     (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
     """
@@ -2392,7 +2392,7 @@ class V3FunctionCustomContainerConfigArgsDict(TypedDict):
 @pulumi.input_type
 class V3FunctionCustomContainerConfigArgs:
     def __init__(__self__, *,
-                 acceleration_infos: pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs']]]] = None,
+                 acceleration_info: pulumi.Input[Optional['V3FunctionCustomContainerConfigAccelerationInfoArgs']] = None,
                  acceleration_type: pulumi.Input[Optional[_builtins.str]] = None,
                  acr_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -2403,7 +2403,7 @@ class V3FunctionCustomContainerConfigArgs:
                  registry_config: pulumi.Input[Optional['V3FunctionCustomContainerConfigRegistryConfigArgs']] = None,
                  resolved_image_uri: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs']]] acceleration_infos: (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+        :param pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs'] acceleration_info: (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         :param pulumi.Input[_builtins.str] acceleration_type: Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         :param pulumi.Input[_builtins.str] acr_instance_id: ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Container startup parameters.
@@ -2414,11 +2414,11 @@ class V3FunctionCustomContainerConfigArgs:
         :param pulumi.Input['V3FunctionCustomContainerConfigRegistryConfigArgs'] registry_config: The configuration of the custom image registry. See `registry_config` below.
         :param pulumi.Input[_builtins.str] resolved_image_uri: (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         """
-        if acceleration_infos is not None:
+        if acceleration_info is not None:
             warnings.warn("""Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)""", DeprecationWarning)
-            pulumi.log.warn("""acceleration_infos is deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)""")
-        if acceleration_infos is not None:
-            pulumi.set(__self__, "acceleration_infos", acceleration_infos)
+            pulumi.log.warn("""acceleration_info is deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)""")
+        if acceleration_info is not None:
+            pulumi.set(__self__, "acceleration_info", acceleration_info)
         if acceleration_type is not None:
             warnings.warn("""Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)""", DeprecationWarning)
             pulumi.log.warn("""acceleration_type is deprecated: Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)""")
@@ -2445,17 +2445,17 @@ class V3FunctionCustomContainerConfigArgs:
             pulumi.set(__self__, "resolved_image_uri", resolved_image_uri)
 
     @_builtins.property
-    @pulumi.getter(name="accelerationInfos")
+    @pulumi.getter(name="accelerationInfo")
     @_utilities.deprecated("""Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)""")
-    def acceleration_infos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs']]]]:
+    def acceleration_info(self) -> pulumi.Input[Optional['V3FunctionCustomContainerConfigAccelerationInfoArgs']]:
         """
         (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         """
-        return pulumi.get(self, "acceleration_infos")
+        return pulumi.get(self, "acceleration_info")
 
-    @acceleration_infos.setter
-    def acceleration_infos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionCustomContainerConfigAccelerationInfoArgs']]]]):
-        pulumi.set(self, "acceleration_infos", value)
+    @acceleration_info.setter
+    def acceleration_info(self, value: pulumi.Input[Optional['V3FunctionCustomContainerConfigAccelerationInfoArgs']]):
+        pulumi.set(self, "acceleration_info", value)
 
     @_builtins.property
     @pulumi.getter(name="accelerationType")

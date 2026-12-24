@@ -8,7 +8,6 @@ import com.pulumi.alicloud.sls.outputs.GetAlertsAlertSchedule;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -22,7 +21,7 @@ public final class GetAlertsAlert {
      * @return Detailed configuration of alarm monitoring rules
      * 
      */
-    private List<GetAlertsAlertConfiguration> configurations;
+    private GetAlertsAlertConfiguration configuration;
     /**
      * @return (String) Compatible fields, set to empty strings.
      * 
@@ -42,7 +41,7 @@ public final class GetAlertsAlert {
      * @return Check the frequency-dependent configuration
      * 
      */
-    private List<GetAlertsAlertSchedule> schedules;
+    private GetAlertsAlertSchedule schedule;
 
     private GetAlertsAlert() {}
     /**
@@ -56,8 +55,8 @@ public final class GetAlertsAlert {
      * @return Detailed configuration of alarm monitoring rules
      * 
      */
-    public List<GetAlertsAlertConfiguration> configurations() {
-        return this.configurations;
+    public GetAlertsAlertConfiguration configuration() {
+        return this.configuration;
     }
     /**
      * @return (String) Compatible fields, set to empty strings.
@@ -84,8 +83,8 @@ public final class GetAlertsAlert {
      * @return Check the frequency-dependent configuration
      * 
      */
-    public List<GetAlertsAlertSchedule> schedules() {
-        return this.schedules;
+    public GetAlertsAlertSchedule schedule() {
+        return this.schedule;
     }
 
     public static Builder builder() {
@@ -98,20 +97,20 @@ public final class GetAlertsAlert {
     @CustomType.Builder
     public static final class Builder {
         private String alertName;
-        private List<GetAlertsAlertConfiguration> configurations;
+        private GetAlertsAlertConfiguration configuration;
         private String description;
         private String displayName;
         private String id;
-        private List<GetAlertsAlertSchedule> schedules;
+        private GetAlertsAlertSchedule schedule;
         public Builder() {}
         public Builder(GetAlertsAlert defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.alertName = defaults.alertName;
-    	      this.configurations = defaults.configurations;
+    	      this.configuration = defaults.configuration;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
     	      this.id = defaults.id;
-    	      this.schedules = defaults.schedules;
+    	      this.schedule = defaults.schedule;
         }
 
         @CustomType.Setter
@@ -123,15 +122,12 @@ public final class GetAlertsAlert {
             return this;
         }
         @CustomType.Setter
-        public Builder configurations(List<GetAlertsAlertConfiguration> configurations) {
-            if (configurations == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlert", "configurations");
+        public Builder configuration(GetAlertsAlertConfiguration configuration) {
+            if (configuration == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlert", "configuration");
             }
-            this.configurations = configurations;
+            this.configuration = configuration;
             return this;
-        }
-        public Builder configurations(GetAlertsAlertConfiguration... configurations) {
-            return configurations(List.of(configurations));
         }
         @CustomType.Setter
         public Builder description(String description) {
@@ -158,24 +154,21 @@ public final class GetAlertsAlert {
             return this;
         }
         @CustomType.Setter
-        public Builder schedules(List<GetAlertsAlertSchedule> schedules) {
-            if (schedules == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlert", "schedules");
+        public Builder schedule(GetAlertsAlertSchedule schedule) {
+            if (schedule == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlert", "schedule");
             }
-            this.schedules = schedules;
+            this.schedule = schedule;
             return this;
-        }
-        public Builder schedules(GetAlertsAlertSchedule... schedules) {
-            return schedules(List.of(schedules));
         }
         public GetAlertsAlert build() {
             final var _resultValue = new GetAlertsAlert();
             _resultValue.alertName = alertName;
-            _resultValue.configurations = configurations;
+            _resultValue.configuration = configuration;
             _resultValue.description = description;
             _resultValue.displayName = displayName;
             _resultValue.id = id;
-            _resultValue.schedules = schedules;
+            _resultValue.schedule = schedule;
             return _resultValue;
         }
     }

@@ -12,7 +12,6 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
-import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -235,15 +234,15 @@ public class V3Trigger extends com.pulumi.resources.CustomResource {
      * (Available since v1.234.0) HTTP trigger information
      * 
      */
-    @Export(name="httpTriggers", refs={List.class,V3TriggerHttpTrigger.class}, tree="[0,1]")
-    private Output<List<V3TriggerHttpTrigger>> httpTriggers;
+    @Export(name="httpTrigger", refs={V3TriggerHttpTrigger.class}, tree="[0]")
+    private Output<V3TriggerHttpTrigger> httpTrigger;
 
     /**
      * @return (Available since v1.234.0) HTTP trigger information
      * 
      */
-    public Output<List<V3TriggerHttpTrigger>> httpTriggers() {
-        return this.httpTriggers;
+    public Output<V3TriggerHttpTrigger> httpTrigger() {
+        return this.httpTrigger;
     }
     /**
      * The role required by the event source (such as OSS) to call the function.

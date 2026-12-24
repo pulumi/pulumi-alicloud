@@ -7,7 +7,6 @@ import com.pulumi.alicloud.vpc.outputs.VPCRouteEntryNextHopNextHopRelatedInfo;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -28,7 +27,7 @@ public final class VPCRouteEntryNextHop {
      * @return Next hop information.
      * 
      */
-    private @Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos;
+    private @Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo;
     /**
      * @return ID of next hop
      * 
@@ -64,8 +63,8 @@ public final class VPCRouteEntryNextHop {
      * @return Next hop information.
      * 
      */
-    public List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos() {
-        return this.nextHopRelatedInfos == null ? List.of() : this.nextHopRelatedInfos;
+    public Optional<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfo() {
+        return Optional.ofNullable(this.nextHopRelatedInfo);
     }
     /**
      * @return ID of next hop
@@ -100,7 +99,7 @@ public final class VPCRouteEntryNextHop {
     public static final class Builder {
         private @Nullable Integer enabled;
         private @Nullable String nextHopRegionId;
-        private @Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos;
+        private @Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo;
         private @Nullable String nexthopId;
         private @Nullable String nexthopType;
         private @Nullable Integer weight;
@@ -109,7 +108,7 @@ public final class VPCRouteEntryNextHop {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
     	      this.nextHopRegionId = defaults.nextHopRegionId;
-    	      this.nextHopRelatedInfos = defaults.nextHopRelatedInfos;
+    	      this.nextHopRelatedInfo = defaults.nextHopRelatedInfo;
     	      this.nexthopId = defaults.nexthopId;
     	      this.nexthopType = defaults.nexthopType;
     	      this.weight = defaults.weight;
@@ -128,13 +127,10 @@ public final class VPCRouteEntryNextHop {
             return this;
         }
         @CustomType.Setter
-        public Builder nextHopRelatedInfos(@Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos) {
+        public Builder nextHopRelatedInfo(@Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo) {
 
-            this.nextHopRelatedInfos = nextHopRelatedInfos;
+            this.nextHopRelatedInfo = nextHopRelatedInfo;
             return this;
-        }
-        public Builder nextHopRelatedInfos(VPCRouteEntryNextHopNextHopRelatedInfo... nextHopRelatedInfos) {
-            return nextHopRelatedInfos(List.of(nextHopRelatedInfos));
         }
         @CustomType.Setter
         public Builder nexthopId(@Nullable String nexthopId) {
@@ -158,7 +154,7 @@ public final class VPCRouteEntryNextHop {
             final var _resultValue = new VPCRouteEntryNextHop();
             _resultValue.enabled = enabled;
             _resultValue.nextHopRegionId = nextHopRegionId;
-            _resultValue.nextHopRelatedInfos = nextHopRelatedInfos;
+            _resultValue.nextHopRelatedInfo = nextHopRelatedInfo;
             _resultValue.nexthopId = nexthopId;
             _resultValue.nexthopType = nexthopType;
             _resultValue.weight = weight;

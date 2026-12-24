@@ -208,7 +208,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
                  dimensions: Optional[Mapping[str, _builtins.str]] = None,
                  env_language: Optional[_builtins.str] = None,
                  notice_type: Optional[_builtins.int] = None,
-                 periods: Optional[Sequence['outputs.TemplateApplicationsQuotaApplicationDetailPeriod']] = None,
+                 period: Optional['outputs.TemplateApplicationsQuotaApplicationDetailPeriod'] = None,
                  quota_arn: Optional[_builtins.str] = None,
                  quota_description: Optional[_builtins.str] = None,
                  quota_name: Optional[_builtins.str] = None,
@@ -225,7 +225,7 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
                - zh (default): Chinese.
                - en: English.
         :param _builtins.int notice_type: Whether to send notification of the quota application result. Supported values:
-        :param Sequence['TemplateApplicationsQuotaApplicationDetailPeriodArgs'] periods: Quota calculation period. See `period` below.
+        :param 'TemplateApplicationsQuotaApplicationDetailPeriodArgs' period: Quota calculation period. See `period` below.
         :param _builtins.str quota_arn: (String) Quota ARN.
         :param _builtins.str quota_description: (String) The quota description.
         :param _builtins.str quota_name: (String) The quota name.
@@ -253,8 +253,8 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
             pulumi.set(__self__, "env_language", env_language)
         if notice_type is not None:
             pulumi.set(__self__, "notice_type", notice_type)
-        if periods is not None:
-            pulumi.set(__self__, "periods", periods)
+        if period is not None:
+            pulumi.set(__self__, "period", period)
         if quota_arn is not None:
             pulumi.set(__self__, "quota_arn", quota_arn)
         if quota_description is not None:
@@ -328,11 +328,11 @@ class TemplateApplicationsQuotaApplicationDetail(dict):
 
     @_builtins.property
     @pulumi.getter
-    def periods(self) -> Optional[Sequence['outputs.TemplateApplicationsQuotaApplicationDetailPeriod']]:
+    def period(self) -> Optional['outputs.TemplateApplicationsQuotaApplicationDetailPeriod']:
         """
         Quota calculation period. See `period` below.
         """
-        return pulumi.get(self, "periods")
+        return pulumi.get(self, "period")
 
     @_builtins.property
     @pulumi.getter(name="quotaArn")

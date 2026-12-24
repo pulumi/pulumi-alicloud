@@ -401,7 +401,7 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    declare public readonly networkInterfaces: pulumi.Output<outputs.ecs.InstanceNetworkInterface[]>;
+    declare public readonly networkInterfaces: pulumi.Output<outputs.ecs.InstanceNetworkInterfaces>;
     /**
      * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
      *
@@ -1146,7 +1146,7 @@ export interface InstanceState {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceNetworkInterface>[] | undefined>;
+    networkInterfaces?: pulumi.Input<inputs.ecs.InstanceNetworkInterfaces | undefined>;
     /**
      * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
      *
@@ -1649,7 +1649,7 @@ export interface InstanceArgs {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceNetworkInterface>[] | undefined>;
+    networkInterfaces?: pulumi.Input<inputs.ecs.InstanceNetworkInterfaces | undefined>;
     /**
      * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
      *

@@ -172,7 +172,7 @@ export class ShardingInstance extends pulumi.CustomResource {
     /**
      * The ConfigServer nodes of the instance. See `configServerList` below.
      */
-    declare public readonly configServerList: pulumi.Output<outputs.mongodb.ShardingInstanceConfigServerList>;
+    declare public readonly configServerLists: pulumi.Output<outputs.mongodb.ShardingInstanceConfigServerList[]>;
     /**
      * Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
      */
@@ -408,7 +408,7 @@ export class ShardingInstance extends pulumi.CustomResource {
             resourceInputs["backupRetentionPolicyOnClusterDeletion"] = state?.backupRetentionPolicyOnClusterDeletion;
             resourceInputs["backupTime"] = state?.backupTime;
             resourceInputs["cloudDiskEncryptionKey"] = state?.cloudDiskEncryptionKey;
-            resourceInputs["configServerList"] = state?.configServerList;
+            resourceInputs["configServerLists"] = state?.configServerLists;
             resourceInputs["dbInstanceReleaseProtection"] = state?.dbInstanceReleaseProtection;
             resourceInputs["enableBackupLog"] = state?.enableBackupLog;
             resourceInputs["encrypted"] = state?.encrypted;
@@ -476,7 +476,7 @@ export class ShardingInstance extends pulumi.CustomResource {
             resourceInputs["backupRetentionPolicyOnClusterDeletion"] = args?.backupRetentionPolicyOnClusterDeletion;
             resourceInputs["backupTime"] = args?.backupTime;
             resourceInputs["cloudDiskEncryptionKey"] = args?.cloudDiskEncryptionKey;
-            resourceInputs["configServerList"] = args?.configServerList;
+            resourceInputs["configServerLists"] = args?.configServerLists;
             resourceInputs["dbInstanceReleaseProtection"] = args?.dbInstanceReleaseProtection;
             resourceInputs["enableBackupLog"] = args?.enableBackupLog;
             resourceInputs["encrypted"] = args?.encrypted;
@@ -584,7 +584,7 @@ export interface ShardingInstanceState {
     /**
      * The ConfigServer nodes of the instance. See `configServerList` below.
      */
-    configServerList?: pulumi.Input<inputs.mongodb.ShardingInstanceConfigServerList | undefined>;
+    configServerLists?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingInstanceConfigServerList>[] | undefined>;
     /**
      * Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
      */
@@ -851,7 +851,7 @@ export interface ShardingInstanceArgs {
     /**
      * The ConfigServer nodes of the instance. See `configServerList` below.
      */
-    configServerList?: pulumi.Input<inputs.mongodb.ShardingInstanceConfigServerList | undefined>;
+    configServerLists?: pulumi.Input<pulumi.Input<inputs.mongodb.ShardingInstanceConfigServerList>[] | undefined>;
     /**
      * Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
      */

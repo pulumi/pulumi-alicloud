@@ -1469,7 +1469,7 @@ class JobStatusArgsDict(TypedDict):
     """
     Job current status
     """
-    failures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusFailureArgsDict']]]]]
+    failure: NotRequired[pulumi.Input[Optional['JobStatusFailureArgsDict']]]
     """
     Job failure information
     """
@@ -1481,7 +1481,7 @@ class JobStatusArgsDict(TypedDict):
     """
     (String) Risk level, which indicates the risk level of the operation status of the job.
     """
-    runnings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusRunningArgsDict']]]]]
+    running: NotRequired[pulumi.Input[Optional['JobStatusRunningArgsDict']]]
     """
     job running status, which has value when the job is Running.
     """
@@ -1490,27 +1490,27 @@ class JobStatusArgsDict(TypedDict):
 class JobStatusArgs:
     def __init__(__self__, *,
                  current_job_status: pulumi.Input[Optional[_builtins.str]] = None,
-                 failures: pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusFailureArgs']]]] = None,
+                 failure: pulumi.Input[Optional['JobStatusFailureArgs']] = None,
                  health_score: pulumi.Input[Optional[_builtins.int]] = None,
                  risk_level: pulumi.Input[Optional[_builtins.str]] = None,
-                 runnings: pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusRunningArgs']]]] = None):
+                 running: pulumi.Input[Optional['JobStatusRunningArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] current_job_status: Job current status
-        :param pulumi.Input[Sequence[pulumi.Input['JobStatusFailureArgs']]] failures: Job failure information
+        :param pulumi.Input['JobStatusFailureArgs'] failure: Job failure information
         :param pulumi.Input[_builtins.int] health_score: (Int) Job Run Health Score
         :param pulumi.Input[_builtins.str] risk_level: (String) Risk level, which indicates the risk level of the operation status of the job.
-        :param pulumi.Input[Sequence[pulumi.Input['JobStatusRunningArgs']]] runnings: job running status, which has value when the job is Running.
+        :param pulumi.Input['JobStatusRunningArgs'] running: job running status, which has value when the job is Running.
         """
         if current_job_status is not None:
             pulumi.set(__self__, "current_job_status", current_job_status)
-        if failures is not None:
-            pulumi.set(__self__, "failures", failures)
+        if failure is not None:
+            pulumi.set(__self__, "failure", failure)
         if health_score is not None:
             pulumi.set(__self__, "health_score", health_score)
         if risk_level is not None:
             pulumi.set(__self__, "risk_level", risk_level)
-        if runnings is not None:
-            pulumi.set(__self__, "runnings", runnings)
+        if running is not None:
+            pulumi.set(__self__, "running", running)
 
     @_builtins.property
     @pulumi.getter(name="currentJobStatus")
@@ -1526,15 +1526,15 @@ class JobStatusArgs:
 
     @_builtins.property
     @pulumi.getter
-    def failures(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusFailureArgs']]]]:
+    def failure(self) -> pulumi.Input[Optional['JobStatusFailureArgs']]:
         """
         Job failure information
         """
-        return pulumi.get(self, "failures")
+        return pulumi.get(self, "failure")
 
-    @failures.setter
-    def failures(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusFailureArgs']]]]):
-        pulumi.set(self, "failures", value)
+    @failure.setter
+    def failure(self, value: pulumi.Input[Optional['JobStatusFailureArgs']]):
+        pulumi.set(self, "failure", value)
 
     @_builtins.property
     @pulumi.getter(name="healthScore")
@@ -1562,15 +1562,15 @@ class JobStatusArgs:
 
     @_builtins.property
     @pulumi.getter
-    def runnings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusRunningArgs']]]]:
+    def running(self) -> pulumi.Input[Optional['JobStatusRunningArgs']]:
         """
         job running status, which has value when the job is Running.
         """
-        return pulumi.get(self, "runnings")
+        return pulumi.get(self, "running")
 
-    @runnings.setter
-    def runnings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['JobStatusRunningArgs']]]]):
-        pulumi.set(self, "runnings", value)
+    @running.setter
+    def running(self, value: pulumi.Input[Optional['JobStatusRunningArgs']]):
+        pulumi.set(self, "running", value)
 
 
 class JobStatusFailureArgsDict(TypedDict):

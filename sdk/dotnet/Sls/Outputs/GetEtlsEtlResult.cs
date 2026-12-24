@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Detailed configuration of data processing tasks
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetEtlsEtlConfigurationResult> Configurations;
+        public readonly Outputs.GetEtlsEtlConfigurationResult Configuration;
         /// <summary>
         /// (Int) Task creation time. Example value: 1718787534
         /// </summary>
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
         [OutputConstructor]
         private GetEtlsEtlResult(
-            ImmutableArray<Outputs.GetEtlsEtlConfigurationResult> configurations,
+            Outputs.GetEtlsEtlConfigurationResult configuration,
 
             int createTime,
 
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string status)
         {
-            Configurations = configurations;
+            Configuration = configuration;
             CreateTime = createTime;
             Description = description;
             DisplayName = displayName;

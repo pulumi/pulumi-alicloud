@@ -223,9 +223,9 @@ class Validation(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        default = alicloud.alb.Listener("default", certificates=[{
+        default = alicloud.alb.Listener("default", certificates={
             "certificate_id": default_alicloud_ssl_certificates_service_certificate_validation["certIdentifier"],
-        }])
+        })
         ```
 
         ### Deleting `sslcertificatesservicecertificate.Validation` or removing it from your configuration
@@ -323,9 +323,9 @@ class Validation(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        default = alicloud.alb.Listener("default", certificates=[{
+        default = alicloud.alb.Listener("default", certificates={
             "certificate_id": default_alicloud_ssl_certificates_service_certificate_validation["certIdentifier"],
-        }])
+        })
         ```
 
         ### Deleting `sslcertificatesservicecertificate.Validation` or removing it from your configuration

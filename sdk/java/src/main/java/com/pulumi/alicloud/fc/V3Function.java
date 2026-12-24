@@ -736,15 +736,15 @@ public class V3Function extends com.pulumi.resources.CustomResource {
      * Tracing configuration
      * 
      */
-    @Export(name="tracingConfigs", refs={List.class,V3FunctionTracingConfig.class}, tree="[0,1]")
-    private Output<List<V3FunctionTracingConfig>> tracingConfigs;
+    @Export(name="tracingConfig", refs={V3FunctionTracingConfig.class}, tree="[0]")
+    private Output<V3FunctionTracingConfig> tracingConfig;
 
     /**
      * @return Tracing configuration
      * 
      */
-    public Output<List<V3FunctionTracingConfig>> tracingConfigs() {
-        return this.tracingConfigs;
+    public Output<V3FunctionTracingConfig> tracingConfig() {
+        return this.tracingConfig;
     }
     /**
      * VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.

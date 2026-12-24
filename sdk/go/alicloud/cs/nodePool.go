@@ -491,11 +491,9 @@ import (
 //				PrivatePoolOptionsName:          pulumi.String(name),
 //				Period:                          pulumi.Int(1),
 //				PrivatePoolOptionsMatchCriteria: pulumi.String("Target"),
-//				InstanceTypes: pulumi.StringArray{
-//					pulumi.String(cloudEssd.InstanceTypes[0].Id),
-//				},
-//				PeriodUnit:     pulumi.String("Month"),
-//				AssuranceTimes: pulumi.String("Unlimited"),
+//				InstanceType:                    pulumi.String(cloudEssd.InstanceTypes[0].Id),
+//				PeriodUnit:                      pulumi.String("Month"),
+//				AssuranceTimes:                  pulumi.String("Unlimited"),
 //			})
 //			if err != nil {
 //				return err

@@ -106,15 +106,15 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
      * The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    @Import(name="compositeEscalation")
-    private @Nullable Output<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalation;
+    @Import(name="compositeEscalations")
+    private @Nullable Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalations;
 
     /**
      * @return The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    public Optional<Output<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalation() {
-        return Optional.ofNullable(this.compositeEscalation);
+    public Optional<Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>>> compositeEscalations() {
+        return Optional.ofNullable(this.compositeEscalations);
     }
 
     /**
@@ -466,15 +466,15 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
      * Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    @Import(name="simpleEscalation")
-    private @Nullable Output<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalation;
+    @Import(name="simpleEscalations")
+    private @Nullable Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalations;
 
     /**
      * @return Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    public Optional<Output<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalation() {
-        return Optional.ofNullable(this.simpleEscalation);
+    public Optional<Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>>> simpleEscalations() {
+        return Optional.ofNullable(this.simpleEscalations);
     }
 
     /**
@@ -575,7 +575,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         this.alertCount = $.alertCount;
         this.baselinePeriod = $.baselinePeriod;
         this.compareLists = $.compareLists;
-        this.compositeEscalation = $.compositeEscalation;
+        this.compositeEscalations = $.compositeEscalations;
         this.countOperator = $.countOperator;
         this.countThreshold = $.countThreshold;
         this.durationSecs = $.durationSecs;
@@ -599,7 +599,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         this.relation = $.relation;
         this.sensitivity = $.sensitivity;
         this.severity = $.severity;
-        this.simpleEscalation = $.simpleEscalation;
+        this.simpleEscalations = $.simpleEscalations;
         this.threshold = $.threshold;
         this.thresholdLists = $.thresholdLists;
         this.triggers = $.triggers;
@@ -742,24 +742,34 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param compositeEscalation The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
+         * @param compositeEscalations The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder compositeEscalation(@Nullable Output<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalation) {
-            $.compositeEscalation = compositeEscalation;
+        public Builder compositeEscalations(@Nullable Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalations) {
+            $.compositeEscalations = compositeEscalations;
             return this;
         }
 
         /**
-         * @param compositeEscalation The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
+         * @param compositeEscalations The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder compositeEscalation(AlertRuleV2ConditionConfigCompositeEscalationArgs compositeEscalation) {
-            return compositeEscalation(Output.of(compositeEscalation));
+        public Builder compositeEscalations(List<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalations) {
+            return compositeEscalations(Output.of(compositeEscalations));
+        }
+
+        /**
+         * @param compositeEscalations The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compositeEscalations(AlertRuleV2ConditionConfigCompositeEscalationArgs... compositeEscalations) {
+            return compositeEscalations(List.of(compositeEscalations));
         }
 
         /**
@@ -1266,24 +1276,34 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param simpleEscalation Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
+         * @param simpleEscalations Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder simpleEscalation(@Nullable Output<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalation) {
-            $.simpleEscalation = simpleEscalation;
+        public Builder simpleEscalations(@Nullable Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalations) {
+            $.simpleEscalations = simpleEscalations;
             return this;
         }
 
         /**
-         * @param simpleEscalation Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
+         * @param simpleEscalations Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder simpleEscalation(AlertRuleV2ConditionConfigSimpleEscalationArgs simpleEscalation) {
-            return simpleEscalation(Output.of(simpleEscalation));
+        public Builder simpleEscalations(List<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalations) {
+            return simpleEscalations(Output.of(simpleEscalations));
+        }
+
+        /**
+         * @param simpleEscalations Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder simpleEscalations(AlertRuleV2ConditionConfigSimpleEscalationArgs... simpleEscalations) {
+            return simpleEscalations(List.of(simpleEscalations));
         }
 
         /**

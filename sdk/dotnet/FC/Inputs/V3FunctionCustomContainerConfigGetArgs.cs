@@ -12,18 +12,12 @@ namespace Pulumi.AliCloud.FC.Inputs
 
     public sealed class V3FunctionCustomContainerConfigGetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("accelerationInfos")]
-        private InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoGetArgs>? _accelerationInfos;
-
         /// <summary>
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
+        [Input("accelerationInfo")]
         [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
-        public InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoGetArgs> AccelerationInfos
-        {
-            get => _accelerationInfos ?? (_accelerationInfos = new InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoGetArgs>());
-            set => _accelerationInfos = value;
-        }
+        public Input<Inputs.V3FunctionCustomContainerConfigAccelerationInfoGetArgs>? AccelerationInfo { get; set; }
 
         /// <summary>
         /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)

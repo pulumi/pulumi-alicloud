@@ -35,7 +35,7 @@ class ShardingInstanceArgs:
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_list: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']] = None,
+                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -96,7 +96,7 @@ class ShardingInstanceArgs:
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input['ShardingInstanceConfigServerListArgs'] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
@@ -189,8 +189,8 @@ class ShardingInstanceArgs:
             pulumi.set(__self__, "backup_time", backup_time)
         if cloud_disk_encryption_key is not None:
             pulumi.set(__self__, "cloud_disk_encryption_key", cloud_disk_encryption_key)
-        if config_server_list is not None:
-            pulumi.set(__self__, "config_server_list", config_server_list)
+        if config_server_lists is not None:
+            pulumi.set(__self__, "config_server_lists", config_server_lists)
         if db_instance_release_protection is not None:
             pulumi.set(__self__, "db_instance_release_protection", db_instance_release_protection)
         if enable_backup_log is not None:
@@ -442,16 +442,16 @@ class ShardingInstanceArgs:
         pulumi.set(self, "cloud_disk_encryption_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="configServerList")
-    def config_server_list(self) -> pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]:
+    @pulumi.getter(name="configServerLists")
+    def config_server_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_list")
+        return pulumi.get(self, "config_server_lists")
 
-    @config_server_list.setter
-    def config_server_list(self, value: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]):
-        pulumi.set(self, "config_server_list", value)
+    @config_server_lists.setter
+    def config_server_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]):
+        pulumi.set(self, "config_server_lists", value)
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")
@@ -952,7 +952,7 @@ class _ShardingInstanceState:
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_list: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']] = None,
+                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1015,7 +1015,7 @@ class _ShardingInstanceState:
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input['ShardingInstanceConfigServerListArgs'] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
@@ -1114,8 +1114,8 @@ class _ShardingInstanceState:
             pulumi.set(__self__, "backup_time", backup_time)
         if cloud_disk_encryption_key is not None:
             pulumi.set(__self__, "cloud_disk_encryption_key", cloud_disk_encryption_key)
-        if config_server_list is not None:
-            pulumi.set(__self__, "config_server_list", config_server_list)
+        if config_server_lists is not None:
+            pulumi.set(__self__, "config_server_lists", config_server_lists)
         if db_instance_release_protection is not None:
             pulumi.set(__self__, "db_instance_release_protection", db_instance_release_protection)
         if enable_backup_log is not None:
@@ -1343,16 +1343,16 @@ class _ShardingInstanceState:
         pulumi.set(self, "cloud_disk_encryption_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="configServerList")
-    def config_server_list(self) -> pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]:
+    @pulumi.getter(name="configServerLists")
+    def config_server_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_list")
+        return pulumi.get(self, "config_server_lists")
 
-    @config_server_list.setter
-    def config_server_list(self, value: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]):
-        pulumi.set(self, "config_server_list", value)
+    @config_server_lists.setter
+    def config_server_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]):
+        pulumi.set(self, "config_server_lists", value)
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")
@@ -1942,7 +1942,7 @@ class ShardingInstance(pulumi.CustomResource):
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
+                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2078,7 +2078,7 @@ class ShardingInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
@@ -2260,7 +2260,7 @@ class ShardingInstance(pulumi.CustomResource):
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
+                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2322,7 +2322,7 @@ class ShardingInstance(pulumi.CustomResource):
             __props__.__dict__["backup_retention_policy_on_cluster_deletion"] = backup_retention_policy_on_cluster_deletion
             __props__.__dict__["backup_time"] = backup_time
             __props__.__dict__["cloud_disk_encryption_key"] = cloud_disk_encryption_key
-            __props__.__dict__["config_server_list"] = config_server_list
+            __props__.__dict__["config_server_lists"] = config_server_lists
             __props__.__dict__["db_instance_release_protection"] = db_instance_release_protection
             __props__.__dict__["enable_backup_log"] = enable_backup_log
             __props__.__dict__["encrypted"] = encrypted
@@ -2397,7 +2397,7 @@ class ShardingInstance(pulumi.CustomResource):
             backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-            config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
+            config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
             db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
             encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2464,7 +2464,7 @@ class ShardingInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
@@ -2556,7 +2556,7 @@ class ShardingInstance(pulumi.CustomResource):
         __props__.__dict__["backup_retention_policy_on_cluster_deletion"] = backup_retention_policy_on_cluster_deletion
         __props__.__dict__["backup_time"] = backup_time
         __props__.__dict__["cloud_disk_encryption_key"] = cloud_disk_encryption_key
-        __props__.__dict__["config_server_list"] = config_server_list
+        __props__.__dict__["config_server_lists"] = config_server_lists
         __props__.__dict__["db_instance_release_protection"] = db_instance_release_protection
         __props__.__dict__["enable_backup_log"] = enable_backup_log
         __props__.__dict__["encrypted"] = encrypted
@@ -2618,7 +2618,7 @@ class ShardingInstance(pulumi.CustomResource):
             backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-            config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
+            config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
             db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
             encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2676,7 +2676,7 @@ class ShardingInstance(pulumi.CustomResource):
         __props__["backupRetentionPolicyOnClusterDeletion"] = backup_retention_policy_on_cluster_deletion
         __props__["backupTime"] = backup_time
         __props__["cloudDiskEncryptionKey"] = cloud_disk_encryption_key
-        __props__["configServerList"] = config_server_list
+        __props__["configServerLists"] = config_server_lists
         __props__["dbInstanceReleaseProtection"] = db_instance_release_protection
         __props__["enableBackupLog"] = enable_backup_log
         __props__["encrypted"] = encrypted
@@ -2816,12 +2816,12 @@ class ShardingInstance(pulumi.CustomResource):
         return pulumi.get(self, "cloud_disk_encryption_key")
 
     @_builtins.property
-    @pulumi.getter(name="configServerList")
-    def config_server_list(self) -> pulumi.Output['outputs.ShardingInstanceConfigServerList']:
+    @pulumi.getter(name="configServerLists")
+    def config_server_lists(self) -> pulumi.Output[Sequence['outputs.ShardingInstanceConfigServerList']]:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_list")
+        return pulumi.get(self, "config_server_lists")
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")

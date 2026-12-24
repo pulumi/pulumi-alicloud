@@ -1114,15 +1114,15 @@ public class ManagedKubernetes extends com.pulumi.resources.CustomResource {
      * (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    @Export(name="rrsaMetadatas", refs={List.class,ManagedKubernetesRrsaMetadata.class}, tree="[0,1]")
-    private Output<List<ManagedKubernetesRrsaMetadata>> rrsaMetadatas;
+    @Export(name="rrsaMetadata", refs={ManagedKubernetesRrsaMetadata.class}, tree="[0]")
+    private Output<ManagedKubernetesRrsaMetadata> rrsaMetadata;
 
     /**
      * @return (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public Output<List<ManagedKubernetesRrsaMetadata>> rrsaMetadatas() {
-        return this.rrsaMetadatas;
+    public Output<ManagedKubernetesRrsaMetadata> rrsaMetadata() {
+        return this.rrsaMetadata;
     }
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.

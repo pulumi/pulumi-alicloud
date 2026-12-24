@@ -10,7 +10,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -54,7 +53,7 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * @return The bgp config of Tunnel.
      * 
      */
-    private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
+    private GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
     /**
      * @return (String) The ID of the tunnel.
      * 
@@ -64,12 +63,12 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * @return The configuration of Phase 1 negotiations in Tunnel.
      * 
      */
-    private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
+    private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
     /**
      * @return IPsec configuration in Tunnel.
      * 
      */
-    private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
+    private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
     /**
      * @return (String) The zone of the tunnel.
      * 
@@ -130,8 +129,8 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * @return The bgp config of Tunnel.
      * 
      */
-    public List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs() {
-        return this.tunnelBgpConfigs;
+    public GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig() {
+        return this.tunnelBgpConfig;
     }
     /**
      * @return (String) The ID of the tunnel.
@@ -144,15 +143,15 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
      * @return The configuration of Phase 1 negotiations in Tunnel.
      * 
      */
-    public List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs() {
-        return this.tunnelIkeConfigs;
+    public GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig() {
+        return this.tunnelIkeConfig;
     }
     /**
      * @return IPsec configuration in Tunnel.
      * 
      */
-    public List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs() {
-        return this.tunnelIpsecConfigs;
+    public GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig() {
+        return this.tunnelIpsecConfig;
     }
     /**
      * @return (String) The zone of the tunnel.
@@ -178,10 +177,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
         private String role;
         private String state;
         private String status;
-        private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
+        private GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
         private String tunnelId;
-        private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
-        private List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
+        private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
+        private GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
         private String zoneNo;
         public Builder() {}
         public Builder(GetConnectionsConnectionTunnelOptionsSpecification defaults) {
@@ -193,10 +192,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
     	      this.role = defaults.role;
     	      this.state = defaults.state;
     	      this.status = defaults.status;
-    	      this.tunnelBgpConfigs = defaults.tunnelBgpConfigs;
+    	      this.tunnelBgpConfig = defaults.tunnelBgpConfig;
     	      this.tunnelId = defaults.tunnelId;
-    	      this.tunnelIkeConfigs = defaults.tunnelIkeConfigs;
-    	      this.tunnelIpsecConfigs = defaults.tunnelIpsecConfigs;
+    	      this.tunnelIkeConfig = defaults.tunnelIkeConfig;
+    	      this.tunnelIpsecConfig = defaults.tunnelIpsecConfig;
     	      this.zoneNo = defaults.zoneNo;
         }
 
@@ -257,15 +256,12 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelBgpConfigs(List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs) {
-            if (tunnelBgpConfigs == null) {
-              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelBgpConfigs");
+        public Builder tunnelBgpConfig(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig) {
+            if (tunnelBgpConfig == null) {
+              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelBgpConfig");
             }
-            this.tunnelBgpConfigs = tunnelBgpConfigs;
+            this.tunnelBgpConfig = tunnelBgpConfig;
             return this;
-        }
-        public Builder tunnelBgpConfigs(GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfig... tunnelBgpConfigs) {
-            return tunnelBgpConfigs(List.of(tunnelBgpConfigs));
         }
         @CustomType.Setter
         public Builder tunnelId(String tunnelId) {
@@ -276,26 +272,20 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelIkeConfigs(List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs) {
-            if (tunnelIkeConfigs == null) {
-              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelIkeConfigs");
+        public Builder tunnelIkeConfig(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig) {
+            if (tunnelIkeConfig == null) {
+              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelIkeConfig");
             }
-            this.tunnelIkeConfigs = tunnelIkeConfigs;
+            this.tunnelIkeConfig = tunnelIkeConfig;
             return this;
-        }
-        public Builder tunnelIkeConfigs(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfig... tunnelIkeConfigs) {
-            return tunnelIkeConfigs(List.of(tunnelIkeConfigs));
         }
         @CustomType.Setter
-        public Builder tunnelIpsecConfigs(List<GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs) {
-            if (tunnelIpsecConfigs == null) {
-              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelIpsecConfigs");
+        public Builder tunnelIpsecConfig(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig) {
+            if (tunnelIpsecConfig == null) {
+              throw new MissingRequiredPropertyException("GetConnectionsConnectionTunnelOptionsSpecification", "tunnelIpsecConfig");
             }
-            this.tunnelIpsecConfigs = tunnelIpsecConfigs;
+            this.tunnelIpsecConfig = tunnelIpsecConfig;
             return this;
-        }
-        public Builder tunnelIpsecConfigs(GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfig... tunnelIpsecConfigs) {
-            return tunnelIpsecConfigs(List.of(tunnelIpsecConfigs));
         }
         @CustomType.Setter
         public Builder zoneNo(String zoneNo) {
@@ -314,10 +304,10 @@ public final class GetConnectionsConnectionTunnelOptionsSpecification {
             _resultValue.role = role;
             _resultValue.state = state;
             _resultValue.status = status;
-            _resultValue.tunnelBgpConfigs = tunnelBgpConfigs;
+            _resultValue.tunnelBgpConfig = tunnelBgpConfig;
             _resultValue.tunnelId = tunnelId;
-            _resultValue.tunnelIkeConfigs = tunnelIkeConfigs;
-            _resultValue.tunnelIpsecConfigs = tunnelIpsecConfigs;
+            _resultValue.tunnelIkeConfig = tunnelIkeConfig;
+            _resultValue.tunnelIpsecConfig = tunnelIpsecConfig;
             _resultValue.zoneNo = zoneNo;
             return _resultValue;
         }

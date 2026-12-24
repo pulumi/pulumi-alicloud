@@ -10,7 +10,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -44,7 +43,7 @@ public final class GetServicesService {
      * @return A list of one element containing information about the associated log store.
      * 
      */
-    private List<GetServicesServiceLogConfig> logConfigs;
+    private GetServicesServiceLogConfig logConfig;
     /**
      * @return (String) FC service name.
      * 
@@ -54,7 +53,7 @@ public final class GetServicesService {
      * @return A list of one element about the nas configuration.
      * 
      */
-    private List<GetServicesServiceNasConfig> nasConfigs;
+    private GetServicesServiceNasConfig nasConfig;
     /**
      * @return (String) FC service role ARN.
      * 
@@ -64,7 +63,7 @@ public final class GetServicesService {
      * @return A list of one element containing information about accessible VPC resources.
      * 
      */
-    private List<GetServicesServiceVpcConfig> vpcConfigs;
+    private GetServicesServiceVpcConfig vpcConfig;
 
     private GetServicesService() {}
     /**
@@ -106,8 +105,8 @@ public final class GetServicesService {
      * @return A list of one element containing information about the associated log store.
      * 
      */
-    public List<GetServicesServiceLogConfig> logConfigs() {
-        return this.logConfigs;
+    public GetServicesServiceLogConfig logConfig() {
+        return this.logConfig;
     }
     /**
      * @return (String) FC service name.
@@ -120,8 +119,8 @@ public final class GetServicesService {
      * @return A list of one element about the nas configuration.
      * 
      */
-    public List<GetServicesServiceNasConfig> nasConfigs() {
-        return this.nasConfigs;
+    public GetServicesServiceNasConfig nasConfig() {
+        return this.nasConfig;
     }
     /**
      * @return (String) FC service role ARN.
@@ -134,8 +133,8 @@ public final class GetServicesService {
      * @return A list of one element containing information about accessible VPC resources.
      * 
      */
-    public List<GetServicesServiceVpcConfig> vpcConfigs() {
-        return this.vpcConfigs;
+    public GetServicesServiceVpcConfig vpcConfig() {
+        return this.vpcConfig;
     }
 
     public static Builder builder() {
@@ -152,11 +151,11 @@ public final class GetServicesService {
         private String id;
         private Boolean internetAccess;
         private String lastModificationTime;
-        private List<GetServicesServiceLogConfig> logConfigs;
+        private GetServicesServiceLogConfig logConfig;
         private String name;
-        private List<GetServicesServiceNasConfig> nasConfigs;
+        private GetServicesServiceNasConfig nasConfig;
         private String role;
-        private List<GetServicesServiceVpcConfig> vpcConfigs;
+        private GetServicesServiceVpcConfig vpcConfig;
         public Builder() {}
         public Builder(GetServicesService defaults) {
     	      Objects.requireNonNull(defaults);
@@ -165,11 +164,11 @@ public final class GetServicesService {
     	      this.id = defaults.id;
     	      this.internetAccess = defaults.internetAccess;
     	      this.lastModificationTime = defaults.lastModificationTime;
-    	      this.logConfigs = defaults.logConfigs;
+    	      this.logConfig = defaults.logConfig;
     	      this.name = defaults.name;
-    	      this.nasConfigs = defaults.nasConfigs;
+    	      this.nasConfig = defaults.nasConfig;
     	      this.role = defaults.role;
-    	      this.vpcConfigs = defaults.vpcConfigs;
+    	      this.vpcConfig = defaults.vpcConfig;
         }
 
         @CustomType.Setter
@@ -213,15 +212,12 @@ public final class GetServicesService {
             return this;
         }
         @CustomType.Setter
-        public Builder logConfigs(List<GetServicesServiceLogConfig> logConfigs) {
-            if (logConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServicesService", "logConfigs");
+        public Builder logConfig(GetServicesServiceLogConfig logConfig) {
+            if (logConfig == null) {
+              throw new MissingRequiredPropertyException("GetServicesService", "logConfig");
             }
-            this.logConfigs = logConfigs;
+            this.logConfig = logConfig;
             return this;
-        }
-        public Builder logConfigs(GetServicesServiceLogConfig... logConfigs) {
-            return logConfigs(List.of(logConfigs));
         }
         @CustomType.Setter
         public Builder name(String name) {
@@ -232,15 +228,12 @@ public final class GetServicesService {
             return this;
         }
         @CustomType.Setter
-        public Builder nasConfigs(List<GetServicesServiceNasConfig> nasConfigs) {
-            if (nasConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServicesService", "nasConfigs");
+        public Builder nasConfig(GetServicesServiceNasConfig nasConfig) {
+            if (nasConfig == null) {
+              throw new MissingRequiredPropertyException("GetServicesService", "nasConfig");
             }
-            this.nasConfigs = nasConfigs;
+            this.nasConfig = nasConfig;
             return this;
-        }
-        public Builder nasConfigs(GetServicesServiceNasConfig... nasConfigs) {
-            return nasConfigs(List.of(nasConfigs));
         }
         @CustomType.Setter
         public Builder role(String role) {
@@ -251,15 +244,12 @@ public final class GetServicesService {
             return this;
         }
         @CustomType.Setter
-        public Builder vpcConfigs(List<GetServicesServiceVpcConfig> vpcConfigs) {
-            if (vpcConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServicesService", "vpcConfigs");
+        public Builder vpcConfig(GetServicesServiceVpcConfig vpcConfig) {
+            if (vpcConfig == null) {
+              throw new MissingRequiredPropertyException("GetServicesService", "vpcConfig");
             }
-            this.vpcConfigs = vpcConfigs;
+            this.vpcConfig = vpcConfig;
             return this;
-        }
-        public Builder vpcConfigs(GetServicesServiceVpcConfig... vpcConfigs) {
-            return vpcConfigs(List.of(vpcConfigs));
         }
         public GetServicesService build() {
             final var _resultValue = new GetServicesService();
@@ -268,11 +258,11 @@ public final class GetServicesService {
             _resultValue.id = id;
             _resultValue.internetAccess = internetAccess;
             _resultValue.lastModificationTime = lastModificationTime;
-            _resultValue.logConfigs = logConfigs;
+            _resultValue.logConfig = logConfig;
             _resultValue.name = name;
-            _resultValue.nasConfigs = nasConfigs;
+            _resultValue.nasConfig = nasConfig;
             _resultValue.role = role;
-            _resultValue.vpcConfigs = vpcConfigs;
+            _resultValue.vpcConfig = vpcConfig;
             return _resultValue;
         }
     }

@@ -145,7 +145,7 @@ type ShardingInstance struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrOutput `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerList ShardingInstanceConfigServerListOutput `pulumi:"configServerList"`
+	ConfigServerLists ShardingInstanceConfigServerListArrayOutput `pulumi:"configServerLists"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrOutput `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
@@ -344,7 +344,7 @@ type shardingInstanceState struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey *string `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerList *ShardingInstanceConfigServerList `pulumi:"configServerList"`
+	ConfigServerLists []ShardingInstanceConfigServerList `pulumi:"configServerLists"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection *bool `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
@@ -494,7 +494,7 @@ type ShardingInstanceState struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrInput
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerList ShardingInstanceConfigServerListPtrInput
+	ConfigServerLists ShardingInstanceConfigServerListArrayInput
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrInput
 	// Specifies whether to enable the log backup feature. Valid values:
@@ -654,7 +654,7 @@ type shardingInstanceArgs struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey *string `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerList *ShardingInstanceConfigServerList `pulumi:"configServerList"`
+	ConfigServerLists []ShardingInstanceConfigServerList `pulumi:"configServerLists"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection *bool `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
@@ -797,7 +797,7 @@ type ShardingInstanceArgs struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrInput
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerList ShardingInstanceConfigServerListPtrInput
+	ConfigServerLists ShardingInstanceConfigServerListArrayInput
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrInput
 	// Specifies whether to enable the log backup feature. Valid values:
@@ -1058,8 +1058,8 @@ func (o ShardingInstanceOutput) CloudDiskEncryptionKey() pulumi.StringPtrOutput 
 }
 
 // The ConfigServer nodes of the instance. See `configServerList` below.
-func (o ShardingInstanceOutput) ConfigServerList() ShardingInstanceConfigServerListOutput {
-	return o.ApplyT(func(v *ShardingInstance) ShardingInstanceConfigServerListOutput { return v.ConfigServerList }).(ShardingInstanceConfigServerListOutput)
+func (o ShardingInstanceOutput) ConfigServerLists() ShardingInstanceConfigServerListArrayOutput {
+	return o.ApplyT(func(v *ShardingInstance) ShardingInstanceConfigServerListArrayOutput { return v.ConfigServerLists }).(ShardingInstanceConfigServerListArrayOutput)
 }
 
 // Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.

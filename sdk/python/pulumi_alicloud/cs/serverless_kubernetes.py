@@ -633,7 +633,7 @@ class _ServerlessKubernetesState:
                  private_zone: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input['ServerlessKubernetesRrsaMetadataArgs']]]] = None,
+                 rrsa_metadata: pulumi.Input[Optional['ServerlessKubernetesRrsaMetadataArgs']] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  service_discovery_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -680,7 +680,7 @@ class _ServerlessKubernetesState:
         :param pulumi.Input[_builtins.bool] private_zone: Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `service_discovery_types`. This parameter conflicts with `service_discovery_types`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input[Sequence[pulumi.Input['ServerlessKubernetesRrsaMetadataArgs']]] rrsa_metadatas: Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input['ServerlessKubernetesRrsaMetadataArgs'] rrsa_metadata: Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_cidr: CIDR block of the service network. The specified CIDR block cannot overlap with that of the VPC or those of the ACK clusters that are deployed in the VPC. The CIDR block cannot be modified after the cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_discovery_types: Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `private_zone`.
@@ -759,8 +759,8 @@ class _ServerlessKubernetesState:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
         if retain_resources is not None:
             pulumi.set(__self__, "retain_resources", retain_resources)
-        if rrsa_metadatas is not None:
-            pulumi.set(__self__, "rrsa_metadatas", rrsa_metadatas)
+        if rrsa_metadata is not None:
+            pulumi.set(__self__, "rrsa_metadata", rrsa_metadata)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
         if service_cidr is not None:
@@ -1079,16 +1079,16 @@ class _ServerlessKubernetesState:
         pulumi.set(self, "retain_resources", value)
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadatas")
-    def rrsa_metadatas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServerlessKubernetesRrsaMetadataArgs']]]]:
+    @pulumi.getter(name="rrsaMetadata")
+    def rrsa_metadata(self) -> pulumi.Input[Optional['ServerlessKubernetesRrsaMetadataArgs']]:
         """
         Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadatas")
+        return pulumi.get(self, "rrsa_metadata")
 
-    @rrsa_metadatas.setter
-    def rrsa_metadatas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ServerlessKubernetesRrsaMetadataArgs']]]]):
-        pulumi.set(self, "rrsa_metadatas", value)
+    @rrsa_metadata.setter
+    def rrsa_metadata(self, value: pulumi.Input[Optional['ServerlessKubernetesRrsaMetadataArgs']]):
+        pulumi.set(self, "rrsa_metadata", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
@@ -1540,7 +1540,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["vswitch_ids"] = vswitch_ids
             __props__.__dict__["zone_id"] = zone_id
-            __props__.__dict__["rrsa_metadatas"] = None
+            __props__.__dict__["rrsa_metadata"] = None
         super(ServerlessKubernetes, __self__).__init__(
             'alicloud:cs/serverlessKubernetes:ServerlessKubernetes',
             resource_name,
@@ -1574,7 +1574,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
             private_zone: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']]]]] = None,
+            rrsa_metadata: pulumi.Input[Optional[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
             service_discovery_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1625,7 +1625,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] private_zone: Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `service_discovery_types`. This parameter conflicts with `service_discovery_types`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']]]] rrsa_metadatas: Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']] rrsa_metadata: Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
         :param pulumi.Input[_builtins.str] service_cidr: CIDR block of the service network. The specified CIDR block cannot overlap with that of the VPC or those of the ACK clusters that are deployed in the VPC. The CIDR block cannot be modified after the cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_discovery_types: Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `private_zone`.
@@ -1664,7 +1664,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
         __props__.__dict__["private_zone"] = private_zone
         __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["retain_resources"] = retain_resources
-        __props__.__dict__["rrsa_metadatas"] = rrsa_metadatas
+        __props__.__dict__["rrsa_metadata"] = rrsa_metadata
         __props__.__dict__["security_group_id"] = security_group_id
         __props__.__dict__["service_cidr"] = service_cidr
         __props__.__dict__["service_discovery_types"] = service_discovery_types
@@ -1703,7 +1703,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
             private_zone: pulumi.Input[Optional[_builtins.bool]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']]]]] = None,
+            rrsa_metadata: pulumi.Input[Optional[Union['ServerlessKubernetesRrsaMetadataArgs', 'ServerlessKubernetesRrsaMetadataArgsDict', 'outputs.ServerlessKubernetesRrsaMetadata']]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
             service_discovery_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1738,7 +1738,7 @@ class ServerlessKubernetes(pulumi.CustomResource):
         __props__["privateZone"] = private_zone
         __props__["resourceGroupId"] = resource_group_id
         __props__["retainResources"] = retain_resources
-        __props__["rrsaMetadatas"] = rrsa_metadatas
+        __props__["rrsaMetadata"] = rrsa_metadata
         __props__["securityGroupId"] = security_group_id
         __props__["serviceCidr"] = service_cidr
         __props__["serviceDiscoveryTypes"] = service_discovery_types
@@ -1953,12 +1953,12 @@ class ServerlessKubernetes(pulumi.CustomResource):
         return pulumi.get(self, "retain_resources")
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadatas")
-    def rrsa_metadatas(self) -> pulumi.Output[Sequence['outputs.ServerlessKubernetesRrsaMetadata']]:
+    @pulumi.getter(name="rrsaMetadata")
+    def rrsa_metadata(self) -> pulumi.Output['outputs.ServerlessKubernetesRrsaMetadata']:
         """
         Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadatas")
+        return pulumi.get(self, "rrsa_metadata")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")

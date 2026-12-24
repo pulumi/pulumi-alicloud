@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Kubelet configuration parameters for worker nodes. More information in [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/).
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult> KubeletConfigurations;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult KubeletConfiguration;
         /// <summary>
         /// A List of Kubernetes labels to assign to the nodes . Only labels that are applied with the ACK API are managed by this argument. Detailed below. More information in [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/).
         /// </summary>
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Managed node pool configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementResult> Managements;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolManagementResult Management;
         /// <summary>
         /// (String) The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
         /// </summary>
@@ -140,7 +140,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Private node pool configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult> PrivatePoolOptions;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult PrivatePoolOptions;
         /// <summary>
         /// (String) The name of the Worker RAM role.*If it is empty, the default Worker RAM role created in the cluster will be used.* If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         /// </summary>
@@ -164,7 +164,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Automatic scaling configuration.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult> ScalingConfigs;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult ScalingConfig;
         /// <summary>
         /// (String) The ID of the scaling group.
         /// </summary>
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// The configuration about confidential computing for the cluster.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult> TeeConfigs;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult TeeConfig;
         /// <summary>
         /// (Bool) Whether the node after expansion can be scheduled.
         /// </summary>
@@ -304,13 +304,13 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string keyName,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult> kubeletConfigurations,
+            Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationResult kubeletConfiguration,
 
             ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolLabelResult> labels,
 
             bool loginAsNonRoot,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementResult> managements,
+            Outputs.GetKubernetesNodePoolsNodepoolManagementResult management,
 
             string multiAzPolicy,
 
@@ -334,7 +334,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string preUserData,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionResult> privatePoolOptions,
+            Outputs.GetKubernetesNodePoolsNodepoolPrivatePoolOptionsResult privatePoolOptions,
 
             string ramRoleName,
 
@@ -346,7 +346,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string runtimeVersion,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult> scalingConfigs,
+            Outputs.GetKubernetesNodePoolsNodepoolScalingConfigResult scalingConfig,
 
             string scalingGroupId,
 
@@ -392,7 +392,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolTaintResult> taints,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult> teeConfigs,
+            Outputs.GetKubernetesNodePoolsNodepoolTeeConfigResult teeConfig,
 
             bool unschedulable,
 
@@ -416,10 +416,10 @@ namespace Pulumi.AliCloud.CS.Outputs
             InternetChargeType = internetChargeType;
             InternetMaxBandwidthOut = internetMaxBandwidthOut;
             KeyName = keyName;
-            KubeletConfigurations = kubeletConfigurations;
+            KubeletConfiguration = kubeletConfiguration;
             Labels = labels;
             LoginAsNonRoot = loginAsNonRoot;
-            Managements = managements;
+            Management = management;
             MultiAzPolicy = multiAzPolicy;
             NodeNameMode = nodeNameMode;
             NodePoolId = nodePoolId;
@@ -437,7 +437,7 @@ namespace Pulumi.AliCloud.CS.Outputs
             ResourceGroupId = resourceGroupId;
             RuntimeName = runtimeName;
             RuntimeVersion = runtimeVersion;
-            ScalingConfigs = scalingConfigs;
+            ScalingConfig = scalingConfig;
             ScalingGroupId = scalingGroupId;
             ScalingPolicy = scalingPolicy;
             SecurityGroupId = securityGroupId;
@@ -460,7 +460,7 @@ namespace Pulumi.AliCloud.CS.Outputs
             SystemDiskSnapshotPolicyId = systemDiskSnapshotPolicyId;
             Tags = tags;
             Taints = taints;
-            TeeConfigs = teeConfigs;
+            TeeConfig = teeConfig;
             Unschedulable = unschedulable;
             UserData = userData;
             VswitchIds = vswitchIds;

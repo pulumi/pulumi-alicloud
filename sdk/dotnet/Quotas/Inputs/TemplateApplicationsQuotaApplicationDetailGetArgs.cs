@@ -62,17 +62,11 @@ namespace Pulumi.AliCloud.Quotas.Inputs
         [Input("noticeType")]
         public Input<int>? NoticeType { get; set; }
 
-        [Input("periods")]
-        private InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodGetArgs>? _periods;
-
         /// <summary>
         /// Quota calculation period. See `Period` below.
         /// </summary>
-        public InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodGetArgs> Periods
-        {
-            get => _periods ?? (_periods = new InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodGetArgs>());
-            set => _periods = value;
-        }
+        [Input("period")]
+        public Input<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodGetArgs>? Period { get; set; }
 
         /// <summary>
         /// (String) Quota ARN.

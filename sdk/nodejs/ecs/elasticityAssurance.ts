@@ -40,7 +40,7 @@ import * as utilities from "../utilities";
  *     privatePoolOptionsName: name,
  *     period: 1,
  *     privatePoolOptionsMatchCriteria: "Open",
- *     instanceTypes: [defaultGetInstanceTypes.then(defaultGetInstanceTypes => defaultGetInstanceTypes.instanceTypes?.[0]?.id)],
+ *     instanceType: defaultGetInstanceTypes.then(defaultGetInstanceTypes => defaultGetInstanceTypes.instanceTypes?.[0]?.id),
  *     periodUnit: "Month",
  *     assuranceTimes: "Unlimited",
  *     resourceGroupId: _default.then(_default => _default.ids?.[0]),
@@ -149,7 +149,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
     /**
      * Instance type. Currently, only one instance type is supported.
      */
-    declare public readonly instanceTypes: pulumi.Output<string[]>;
+    declare public readonly instanceType: pulumi.Output<string>;
     /**
      * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
@@ -235,7 +235,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
             resourceInputs["endTime"] = state?.endTime;
             resourceInputs["instanceAmount"] = state?.instanceAmount;
             resourceInputs["instanceChargeType"] = state?.instanceChargeType;
-            resourceInputs["instanceTypes"] = state?.instanceTypes;
+            resourceInputs["instanceType"] = state?.instanceType;
             resourceInputs["period"] = state?.period;
             resourceInputs["periodDerived"] = state?.periodDerived;
             resourceInputs["periodUnit"] = state?.periodUnit;
@@ -255,8 +255,8 @@ export class ElasticityAssurance extends pulumi.CustomResource {
             if (args?.instanceAmount === undefined && !opts.urn) {
                 throw new Error("Missing required property 'instanceAmount'");
             }
-            if (args?.instanceTypes === undefined && !opts.urn) {
-                throw new Error("Missing required property 'instanceTypes'");
+            if (args?.instanceType === undefined && !opts.urn) {
+                throw new Error("Missing required property 'instanceType'");
             }
             if (args?.zoneIds === undefined && !opts.urn) {
                 throw new Error("Missing required property 'zoneIds'");
@@ -267,7 +267,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
             resourceInputs["autoRenewPeriodUnit"] = args?.autoRenewPeriodUnit;
             resourceInputs["description"] = args?.description;
             resourceInputs["instanceAmount"] = args?.instanceAmount;
-            resourceInputs["instanceTypes"] = args?.instanceTypes;
+            resourceInputs["instanceType"] = args?.instanceType;
             resourceInputs["period"] = args?.period;
             resourceInputs["periodUnit"] = args?.periodUnit;
             resourceInputs["privatePoolOptionsMatchCriteria"] = args?.privatePoolOptionsMatchCriteria;
@@ -348,7 +348,7 @@ export interface ElasticityAssuranceState {
     /**
      * Instance type. Currently, only one instance type is supported.
      */
-    instanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    instanceType?: pulumi.Input<string | undefined>;
     /**
      * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
@@ -458,7 +458,7 @@ export interface ElasticityAssuranceArgs {
     /**
      * Instance type. Currently, only one instance type is supported.
      */
-    instanceTypes: pulumi.Input<pulumi.Input<string>[]>;
+    instanceType: pulumi.Input<string>;
     /**
      * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.

@@ -393,7 +393,7 @@ type ServiceMeshMeshConfig struct {
 	// Link trace sampling information See `pilot` below.
 	Pilot *ServiceMeshMeshConfigPilot `pulumi:"pilot"`
 	// Prometheus configuration
-	Prometheuses []ServiceMeshMeshConfigPrometheus `pulumi:"prometheuses"`
+	Prometheus *ServiceMeshMeshConfigPrometheus `pulumi:"prometheus"`
 	// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
 	Proxy *ServiceMeshMeshConfigProxy `pulumi:"proxy"`
 	// Sidecar injector configuration See `sidecarInjector` below.
@@ -437,7 +437,7 @@ type ServiceMeshMeshConfigArgs struct {
 	// Link trace sampling information See `pilot` below.
 	Pilot ServiceMeshMeshConfigPilotPtrInput `pulumi:"pilot"`
 	// Prometheus configuration
-	Prometheuses ServiceMeshMeshConfigPrometheusArrayInput `pulumi:"prometheuses"`
+	Prometheus ServiceMeshMeshConfigPrometheusPtrInput `pulumi:"prometheus"`
 	// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
 	Proxy ServiceMeshMeshConfigProxyPtrInput `pulumi:"proxy"`
 	// Sidecar injector configuration See `sidecarInjector` below.
@@ -576,8 +576,8 @@ func (o ServiceMeshMeshConfigOutput) Pilot() ServiceMeshMeshConfigPilotPtrOutput
 }
 
 // Prometheus configuration
-func (o ServiceMeshMeshConfigOutput) Prometheuses() ServiceMeshMeshConfigPrometheusArrayOutput {
-	return o.ApplyT(func(v ServiceMeshMeshConfig) []ServiceMeshMeshConfigPrometheus { return v.Prometheuses }).(ServiceMeshMeshConfigPrometheusArrayOutput)
+func (o ServiceMeshMeshConfigOutput) Prometheus() ServiceMeshMeshConfigPrometheusPtrOutput {
+	return o.ApplyT(func(v ServiceMeshMeshConfig) *ServiceMeshMeshConfigPrometheus { return v.Prometheus }).(ServiceMeshMeshConfigPrometheusPtrOutput)
 }
 
 // Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
@@ -725,13 +725,13 @@ func (o ServiceMeshMeshConfigPtrOutput) Pilot() ServiceMeshMeshConfigPilotPtrOut
 }
 
 // Prometheus configuration
-func (o ServiceMeshMeshConfigPtrOutput) Prometheuses() ServiceMeshMeshConfigPrometheusArrayOutput {
-	return o.ApplyT(func(v *ServiceMeshMeshConfig) []ServiceMeshMeshConfigPrometheus {
+func (o ServiceMeshMeshConfigPtrOutput) Prometheus() ServiceMeshMeshConfigPrometheusPtrOutput {
+	return o.ApplyT(func(v *ServiceMeshMeshConfig) *ServiceMeshMeshConfigPrometheus {
 		if v == nil {
 			return nil
 		}
-		return v.Prometheuses
-	}).(ServiceMeshMeshConfigPrometheusArrayOutput)
+		return v.Prometheus
+	}).(ServiceMeshMeshConfigPrometheusPtrOutput)
 }
 
 // Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
@@ -2671,29 +2671,45 @@ func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusOu
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusOutput)
 }
 
-// ServiceMeshMeshConfigPrometheusArrayInput is an input type that accepts ServiceMeshMeshConfigPrometheusArray and ServiceMeshMeshConfigPrometheusArrayOutput values.
-// You can construct a concrete instance of `ServiceMeshMeshConfigPrometheusArrayInput` via:
+func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
+	return i.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
+}
+
+func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusOutput).ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx)
+}
+
+// ServiceMeshMeshConfigPrometheusPtrInput is an input type that accepts ServiceMeshMeshConfigPrometheusArgs, ServiceMeshMeshConfigPrometheusPtr and ServiceMeshMeshConfigPrometheusPtrOutput values.
+// You can construct a concrete instance of `ServiceMeshMeshConfigPrometheusPtrInput` via:
 //
-//	ServiceMeshMeshConfigPrometheusArray{ ServiceMeshMeshConfigPrometheusArgs{...} }
-type ServiceMeshMeshConfigPrometheusArrayInput interface {
+//	        ServiceMeshMeshConfigPrometheusArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServiceMeshMeshConfigPrometheusPtrInput interface {
 	pulumi.Input
 
-	ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput
-	ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(context.Context) ServiceMeshMeshConfigPrometheusArrayOutput
+	ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput
+	ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Context) ServiceMeshMeshConfigPrometheusPtrOutput
 }
 
-type ServiceMeshMeshConfigPrometheusArray []ServiceMeshMeshConfigPrometheusInput
+type serviceMeshMeshConfigPrometheusPtrType ServiceMeshMeshConfigPrometheusArgs
 
-func (ServiceMeshMeshConfigPrometheusArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ServiceMeshMeshConfigPrometheus)(nil)).Elem()
+func ServiceMeshMeshConfigPrometheusPtr(v *ServiceMeshMeshConfigPrometheusArgs) ServiceMeshMeshConfigPrometheusPtrInput {
+	return (*serviceMeshMeshConfigPrometheusPtrType)(v)
 }
 
-func (i ServiceMeshMeshConfigPrometheusArray) ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput {
-	return i.ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(context.Background())
+func (*serviceMeshMeshConfigPrometheusPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceMeshMeshConfigPrometheus)(nil)).Elem()
 }
 
-func (i ServiceMeshMeshConfigPrometheusArray) ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusArrayOutput)
+func (i *serviceMeshMeshConfigPrometheusPtrType) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
+	return i.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
+}
+
+func (i *serviceMeshMeshConfigPrometheusPtrType) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusPtrOutput)
 }
 
 type ServiceMeshMeshConfigPrometheusOutput struct{ *pulumi.OutputState }
@@ -2710,6 +2726,16 @@ func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheus
 	return o
 }
 
+func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
+	return o.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
+}
+
+func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceMeshMeshConfigPrometheus) *ServiceMeshMeshConfigPrometheus {
+		return &v
+	}).(ServiceMeshMeshConfigPrometheusPtrOutput)
+}
+
 // (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
 func (o ServiceMeshMeshConfigPrometheusOutput) ExternalUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigPrometheus) *string { return v.ExternalUrl }).(pulumi.StringPtrOutput)
@@ -2720,24 +2746,48 @@ func (o ServiceMeshMeshConfigPrometheusOutput) UseExternal() pulumi.BoolPtrOutpu
 	return o.ApplyT(func(v ServiceMeshMeshConfigPrometheus) *bool { return v.UseExternal }).(pulumi.BoolPtrOutput)
 }
 
-type ServiceMeshMeshConfigPrometheusArrayOutput struct{ *pulumi.OutputState }
+type ServiceMeshMeshConfigPrometheusPtrOutput struct{ *pulumi.OutputState }
 
-func (ServiceMeshMeshConfigPrometheusArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ServiceMeshMeshConfigPrometheus)(nil)).Elem()
+func (ServiceMeshMeshConfigPrometheusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceMeshMeshConfigPrometheus)(nil)).Elem()
 }
 
-func (o ServiceMeshMeshConfigPrometheusArrayOutput) ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput {
+func (o ServiceMeshMeshConfigPrometheusPtrOutput) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
 	return o
 }
 
-func (o ServiceMeshMeshConfigPrometheusArrayOutput) ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusArrayOutput {
+func (o ServiceMeshMeshConfigPrometheusPtrOutput) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
 	return o
 }
 
-func (o ServiceMeshMeshConfigPrometheusArrayOutput) Index(i pulumi.IntInput) ServiceMeshMeshConfigPrometheusOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServiceMeshMeshConfigPrometheus {
-		return vs[0].([]ServiceMeshMeshConfigPrometheus)[vs[1].(int)]
+func (o ServiceMeshMeshConfigPrometheusPtrOutput) Elem() ServiceMeshMeshConfigPrometheusOutput {
+	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) ServiceMeshMeshConfigPrometheus {
+		if v != nil {
+			return *v
+		}
+		var ret ServiceMeshMeshConfigPrometheus
+		return ret
 	}).(ServiceMeshMeshConfigPrometheusOutput)
+}
+
+// (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+func (o ServiceMeshMeshConfigPrometheusPtrOutput) ExternalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Bool) Whether to enable external Prometheus
+func (o ServiceMeshMeshConfigPrometheusPtrOutput) UseExternal() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseExternal
+	}).(pulumi.BoolPtrOutput)
 }
 
 type ServiceMeshMeshConfigProxy struct {
@@ -3387,7 +3437,7 @@ type ServiceMeshNetwork struct {
 	// VPC ID
 	VpcId string `pulumi:"vpcId"`
 	// Virtual Switch ID
-	VswitcheLists []string `pulumi:"vswitcheLists"`
+	VswitcheList string `pulumi:"vswitcheList"`
 }
 
 // ServiceMeshNetworkInput is an input type that accepts ServiceMeshNetworkArgs and ServiceMeshNetworkOutput values.
@@ -3407,7 +3457,7 @@ type ServiceMeshNetworkArgs struct {
 	// VPC ID
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// Virtual Switch ID
-	VswitcheLists pulumi.StringArrayInput `pulumi:"vswitcheLists"`
+	VswitcheList pulumi.StringInput `pulumi:"vswitcheList"`
 }
 
 func (ServiceMeshNetworkArgs) ElementType() reflect.Type {
@@ -3498,8 +3548,8 @@ func (o ServiceMeshNetworkOutput) VpcId() pulumi.StringOutput {
 }
 
 // Virtual Switch ID
-func (o ServiceMeshNetworkOutput) VswitcheLists() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v ServiceMeshNetwork) []string { return v.VswitcheLists }).(pulumi.StringArrayOutput)
+func (o ServiceMeshNetworkOutput) VswitcheList() pulumi.StringOutput {
+	return o.ApplyT(func(v ServiceMeshNetwork) string { return v.VswitcheList }).(pulumi.StringOutput)
 }
 
 type ServiceMeshNetworkPtrOutput struct{ *pulumi.OutputState }
@@ -3547,13 +3597,13 @@ func (o ServiceMeshNetworkPtrOutput) VpcId() pulumi.StringPtrOutput {
 }
 
 // Virtual Switch ID
-func (o ServiceMeshNetworkPtrOutput) VswitcheLists() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *ServiceMeshNetwork) []string {
+func (o ServiceMeshNetworkPtrOutput) VswitcheList() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceMeshNetwork) *string {
 		if v == nil {
 			return nil
 		}
-		return v.VswitcheLists
-	}).(pulumi.StringArrayOutput)
+		return &v.VswitcheList
+	}).(pulumi.StringPtrOutput)
 }
 
 type UserPermissionPermission struct {
@@ -5983,7 +6033,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPilotInput)(nil)).Elem(), ServiceMeshMeshConfigPilotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPilotPtrInput)(nil)).Elem(), ServiceMeshMeshConfigPilotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusArrayInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusPtrInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigProxyInput)(nil)).Elem(), ServiceMeshMeshConfigProxyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigProxyPtrInput)(nil)).Elem(), ServiceMeshMeshConfigProxyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigSidecarInjectorInput)(nil)).Elem(), ServiceMeshMeshConfigSidecarInjectorArgs{})
@@ -6053,7 +6103,7 @@ func init() {
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPilotOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPilotPtrOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusOutput{})
-	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusArrayOutput{})
+	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusPtrOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigProxyOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigProxyPtrOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigSidecarInjectorOutput{})

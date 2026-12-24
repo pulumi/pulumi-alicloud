@@ -29,8 +29,8 @@ __all__ = [
     'ListenerAclConfigAclRelationArgsDict',
     'ListenerCaCertificateArgs',
     'ListenerCaCertificateArgsDict',
-    'ListenerCertificateArgs',
-    'ListenerCertificateArgsDict',
+    'ListenerCertificatesArgs',
+    'ListenerCertificatesArgsDict',
     'ListenerDefaultActionArgs',
     'ListenerDefaultActionArgsDict',
     'ListenerDefaultActionForwardGroupConfigArgs',
@@ -541,14 +541,14 @@ class ListenerCaCertificateArgs:
         pulumi.set(self, "certificate_id", value)
 
 
-class ListenerCertificateArgsDict(TypedDict):
+class ListenerCertificatesArgsDict(TypedDict):
     certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ID of the certificate. Currently, only server certificates are supported.
     """
 
 @pulumi.input_type
-class ListenerCertificateArgs:
+class ListenerCertificatesArgs:
     def __init__(__self__, *,
                  certificate_id: pulumi.Input[Optional[_builtins.str]] = None):
         """

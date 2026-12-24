@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// OpenTelemetry tracks the configuration information for client settings versioning.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult> Tracings;
+        public readonly Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult Tracing;
 
         [OutputConstructor]
         private GetKubernetesNodePoolsNodepoolKubeletConfigurationResult(
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string topologyManagerPolicy,
 
-            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult> tracings)
+            Outputs.GetKubernetesNodePoolsNodepoolKubeletConfigurationTracingResult tracing)
         {
             AllowedUnsafeSysctls = allowedUnsafeSysctls;
             ClusterDns = clusterDns;
@@ -232,7 +232,7 @@ namespace Pulumi.AliCloud.CS.Outputs
             SerializeImagePulls = serializeImagePulls;
             SystemReserved = systemReserved;
             TopologyManagerPolicy = topologyManagerPolicy;
-            Tracings = tracings;
+            Tracing = tracing;
         }
     }
 }

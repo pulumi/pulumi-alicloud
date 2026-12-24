@@ -239,7 +239,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
     /**
      * Nested attribute containing RRSA related data for your cluster.
      */
-    declare public /*out*/ readonly rrsaMetadatas: pulumi.Output<outputs.cs.ServerlessKubernetesRrsaMetadata[]>;
+    declare public /*out*/ readonly rrsaMetadata: pulumi.Output<outputs.cs.ServerlessKubernetesRrsaMetadata>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      */
@@ -319,7 +319,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
             resourceInputs["privateZone"] = state?.privateZone;
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["retainResources"] = state?.retainResources;
-            resourceInputs["rrsaMetadatas"] = state?.rrsaMetadatas;
+            resourceInputs["rrsaMetadata"] = state?.rrsaMetadata;
             resourceInputs["securityGroupId"] = state?.securityGroupId;
             resourceInputs["serviceCidr"] = state?.serviceCidr;
             resourceInputs["serviceDiscoveryTypes"] = state?.serviceDiscoveryTypes;
@@ -365,7 +365,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["vswitchIds"] = args?.vswitchIds;
             resourceInputs["zoneId"] = args?.zoneId;
-            resourceInputs["rrsaMetadatas"] = undefined /*out*/;
+            resourceInputs["rrsaMetadata"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServerlessKubernetes.__pulumiType, name, resourceInputs, opts);
@@ -495,7 +495,7 @@ export interface ServerlessKubernetesState {
     /**
      * Nested attribute containing RRSA related data for your cluster.
      */
-    rrsaMetadatas?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesRrsaMetadata>[] | undefined>;
+    rrsaMetadata?: pulumi.Input<inputs.cs.ServerlessKubernetesRrsaMetadata | undefined>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      */

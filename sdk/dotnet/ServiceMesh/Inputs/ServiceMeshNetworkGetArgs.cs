@@ -24,17 +24,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         [Input("vpcId", required: true)]
         public Input<string> VpcId { get; set; } = null!;
 
-        [Input("vswitcheLists", required: true)]
-        private InputList<string>? _vswitcheLists;
-
         /// <summary>
         /// Virtual Switch ID
         /// </summary>
-        public InputList<string> VswitcheLists
-        {
-            get => _vswitcheLists ?? (_vswitcheLists = new InputList<string>());
-            set => _vswitcheLists = value;
-        }
+        [Input("vswitcheList", required: true)]
+        public Input<string> VswitcheList { get; set; } = null!;
 
         public ServiceMeshNetworkGetArgs()
         {

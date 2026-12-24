@@ -863,45 +863,29 @@ func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerList
 	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListOutput)
 }
 
-func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
-	return i.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
-}
-
-func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListOutput).ToShardingInstanceConfigServerListPtrOutputWithContext(ctx)
-}
-
-// ShardingInstanceConfigServerListPtrInput is an input type that accepts ShardingInstanceConfigServerListArgs, ShardingInstanceConfigServerListPtr and ShardingInstanceConfigServerListPtrOutput values.
-// You can construct a concrete instance of `ShardingInstanceConfigServerListPtrInput` via:
+// ShardingInstanceConfigServerListArrayInput is an input type that accepts ShardingInstanceConfigServerListArray and ShardingInstanceConfigServerListArrayOutput values.
+// You can construct a concrete instance of `ShardingInstanceConfigServerListArrayInput` via:
 //
-//	        ShardingInstanceConfigServerListArgs{...}
-//
-//	or:
-//
-//	        nil
-type ShardingInstanceConfigServerListPtrInput interface {
+//	ShardingInstanceConfigServerListArray{ ShardingInstanceConfigServerListArgs{...} }
+type ShardingInstanceConfigServerListArrayInput interface {
 	pulumi.Input
 
-	ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput
-	ToShardingInstanceConfigServerListPtrOutputWithContext(context.Context) ShardingInstanceConfigServerListPtrOutput
+	ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput
+	ToShardingInstanceConfigServerListArrayOutputWithContext(context.Context) ShardingInstanceConfigServerListArrayOutput
 }
 
-type shardingInstanceConfigServerListPtrType ShardingInstanceConfigServerListArgs
+type ShardingInstanceConfigServerListArray []ShardingInstanceConfigServerListInput
 
-func ShardingInstanceConfigServerListPtr(v *ShardingInstanceConfigServerListArgs) ShardingInstanceConfigServerListPtrInput {
-	return (*shardingInstanceConfigServerListPtrType)(v)
+func (ShardingInstanceConfigServerListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ShardingInstanceConfigServerList)(nil)).Elem()
 }
 
-func (*shardingInstanceConfigServerListPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ShardingInstanceConfigServerList)(nil)).Elem()
+func (i ShardingInstanceConfigServerListArray) ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput {
+	return i.ToShardingInstanceConfigServerListArrayOutputWithContext(context.Background())
 }
 
-func (i *shardingInstanceConfigServerListPtrType) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
-	return i.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
-}
-
-func (i *shardingInstanceConfigServerListPtrType) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListPtrOutput)
+func (i ShardingInstanceConfigServerListArray) ToShardingInstanceConfigServerListArrayOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListArrayOutput)
 }
 
 type ShardingInstanceConfigServerListOutput struct{ *pulumi.OutputState }
@@ -916,16 +900,6 @@ func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerLi
 
 func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerListOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListOutput {
 	return o
-}
-
-func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
-	return o.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
-}
-
-func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ShardingInstanceConfigServerList) *ShardingInstanceConfigServerList {
-		return &v
-	}).(ShardingInstanceConfigServerListPtrOutput)
 }
 
 // (String) The connection address of the Config Server node.
@@ -968,108 +942,24 @@ func (o ShardingInstanceConfigServerListOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-type ShardingInstanceConfigServerListPtrOutput struct{ *pulumi.OutputState }
+type ShardingInstanceConfigServerListArrayOutput struct{ *pulumi.OutputState }
 
-func (ShardingInstanceConfigServerListPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ShardingInstanceConfigServerList)(nil)).Elem()
+func (ShardingInstanceConfigServerListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ShardingInstanceConfigServerList)(nil)).Elem()
 }
 
-func (o ShardingInstanceConfigServerListPtrOutput) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
+func (o ShardingInstanceConfigServerListArrayOutput) ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput {
 	return o
 }
 
-func (o ShardingInstanceConfigServerListPtrOutput) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
+func (o ShardingInstanceConfigServerListArrayOutput) ToShardingInstanceConfigServerListArrayOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListArrayOutput {
 	return o
 }
 
-func (o ShardingInstanceConfigServerListPtrOutput) Elem() ShardingInstanceConfigServerListOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) ShardingInstanceConfigServerList {
-		if v != nil {
-			return *v
-		}
-		var ret ShardingInstanceConfigServerList
-		return ret
+func (o ShardingInstanceConfigServerListArrayOutput) Index(i pulumi.IntInput) ShardingInstanceConfigServerListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ShardingInstanceConfigServerList {
+		return vs[0].([]ShardingInstanceConfigServerList)[vs[1].(int)]
 	}).(ShardingInstanceConfigServerListOutput)
-}
-
-// (String) The connection address of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) ConnectString() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ConnectString
-	}).(pulumi.StringPtrOutput)
-}
-
-// (Int) The max connections of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) MaxConnections() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MaxConnections
-	}).(pulumi.IntPtrOutput)
-}
-
-// (Int) The maximum IOPS of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) MaxIops() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MaxIops
-	}).(pulumi.IntPtrOutput)
-}
-
-// The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
-func (o ShardingInstanceConfigServerListPtrOutput) NodeClass() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
-		if v == nil {
-			return nil
-		}
-		return v.NodeClass
-	}).(pulumi.StringPtrOutput)
-}
-
-// (String) The description of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) NodeDescription() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
-		if v == nil {
-			return nil
-		}
-		return v.NodeDescription
-	}).(pulumi.StringPtrOutput)
-}
-
-// (String) The ID of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) NodeId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
-		if v == nil {
-			return nil
-		}
-		return v.NodeId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The storage space of the ConfigServer node.
-func (o ShardingInstanceConfigServerListPtrOutput) NodeStorage() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
-		if v == nil {
-			return nil
-		}
-		return v.NodeStorage
-	}).(pulumi.IntPtrOutput)
-}
-
-// (Int) The connection port of the Config Server node.
-func (o ShardingInstanceConfigServerListPtrOutput) Port() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Port
-	}).(pulumi.IntPtrOutput)
 }
 
 type ShardingInstanceMongoList struct {
@@ -4270,7 +4160,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessInstanceSecurityIpGroupInput)(nil)).Elem(), ServerlessInstanceSecurityIpGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessInstanceSecurityIpGroupArrayInput)(nil)).Elem(), ServerlessInstanceSecurityIpGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListInput)(nil)).Elem(), ShardingInstanceConfigServerListArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListPtrInput)(nil)).Elem(), ShardingInstanceConfigServerListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListArrayInput)(nil)).Elem(), ShardingInstanceConfigServerListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceMongoListInput)(nil)).Elem(), ShardingInstanceMongoListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceMongoListArrayInput)(nil)).Elem(), ShardingInstanceMongoListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceParameterInput)(nil)).Elem(), ShardingInstanceParameterArgs{})
@@ -4324,7 +4214,7 @@ func init() {
 	pulumi.RegisterOutputType(ServerlessInstanceSecurityIpGroupOutput{})
 	pulumi.RegisterOutputType(ServerlessInstanceSecurityIpGroupArrayOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceConfigServerListOutput{})
-	pulumi.RegisterOutputType(ShardingInstanceConfigServerListPtrOutput{})
+	pulumi.RegisterOutputType(ShardingInstanceConfigServerListArrayOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceMongoListOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceMongoListArrayOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceParameterOutput{})

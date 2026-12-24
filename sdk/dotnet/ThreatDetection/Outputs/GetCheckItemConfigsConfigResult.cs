@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// <summary>
         /// The description of the check item.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetCheckItemConfigsConfigDescriptionResult> Descriptions;
+        public readonly Outputs.GetCheckItemConfigsConfigDescriptionResult Description;
         /// <summary>
         /// (Int) The estimated quota that will be consumed by this check item.
         /// </summary>
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
 
             ImmutableArray<Outputs.GetCheckItemConfigsConfigCustomConfigResult> customConfigs,
 
-            ImmutableArray<Outputs.GetCheckItemConfigsConfigDescriptionResult> descriptions,
+            Outputs.GetCheckItemConfigsConfigDescriptionResult description,
 
             int estimatedCount,
 
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
             CheckShowName = checkShowName;
             CheckType = checkType;
             CustomConfigs = customConfigs;
-            Descriptions = descriptions;
+            Description = description;
             EstimatedCount = estimatedCount;
             InstanceSubType = instanceSubType;
             InstanceType = instanceType;

@@ -55,10 +55,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         PrivatePoolOptionsName = name,
     ///         Period = 1,
     ///         PrivatePoolOptionsMatchCriteria = "Open",
-    ///         InstanceTypes = new[]
-    ///         {
-    ///             defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-    ///         },
+    ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         PeriodUnit = "Month",
     ///         AssuranceTimes = "Unlimited",
     ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[0])),
@@ -151,8 +148,8 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Instance type. Currently, only one instance type is supported.
         /// </summary>
-        [Output("instanceTypes")]
-        public Output<ImmutableArray<string>> InstanceTypes { get; private set; } = null!;
+        [Output("instanceType")]
+        public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
         /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.
@@ -340,17 +337,11 @@ namespace Pulumi.AliCloud.Ecs
         [Input("instanceAmount", required: true)]
         public Input<int> InstanceAmount { get; set; } = null!;
 
-        [Input("instanceTypes", required: true)]
-        private InputList<string>? _instanceTypes;
-
         /// <summary>
         /// Instance type. Currently, only one instance type is supported.
         /// </summary>
-        public InputList<string> InstanceTypes
-        {
-            get => _instanceTypes ?? (_instanceTypes = new InputList<string>());
-            set => _instanceTypes = value;
-        }
+        [Input("instanceType", required: true)]
+        public Input<string> InstanceType { get; set; } = null!;
 
         /// <summary>
         /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.
@@ -506,17 +497,11 @@ namespace Pulumi.AliCloud.Ecs
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
 
-        [Input("instanceTypes")]
-        private InputList<string>? _instanceTypes;
-
         /// <summary>
         /// Instance type. Currently, only one instance type is supported.
         /// </summary>
-        public InputList<string> InstanceTypes
-        {
-            get => _instanceTypes ?? (_instanceTypes = new InputList<string>());
-            set => _instanceTypes = value;
-        }
+        [Input("instanceType")]
+        public Input<string>? InstanceType { get; set; }
 
         /// <summary>
         /// Length of purchase. The unit of duration is determined by the `PeriodUnit` parameter. Default value: `1`.

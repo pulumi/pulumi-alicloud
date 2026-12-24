@@ -726,10 +726,10 @@ class Node(pulumi.CustomResource):
             name=name,
             storage_type="cloud_auto",
             provisioned_iops=60,
-            config_server_list={
+            config_server_lists=[{
                 "node_class": "mdb.shard.2x.xlarge.d",
                 "node_storage": 40,
-            },
+            }],
             mongo_lists=[
                 {
                     "node_class": "mdb.shard.2x.xlarge.d",
@@ -878,10 +878,10 @@ class Node(pulumi.CustomResource):
             name=name,
             storage_type="cloud_auto",
             provisioned_iops=60,
-            config_server_list={
+            config_server_lists=[{
                 "node_class": "mdb.shard.2x.xlarge.d",
                 "node_storage": 40,
-            },
+            }],
             mongo_lists=[
                 {
                     "node_class": "mdb.shard.2x.xlarge.d",

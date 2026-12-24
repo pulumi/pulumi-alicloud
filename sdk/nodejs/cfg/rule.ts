@@ -92,13 +92,13 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly accountId: pulumi.Output<number>;
     /**
+     * compliance information.
+     */
+    declare public /*out*/ readonly compliance: pulumi.Output<outputs.cfg.RuleCompliance>;
+    /**
      * (String) Compliance Package ID.
      */
     declare public /*out*/ readonly compliancePackId: pulumi.Output<string>;
-    /**
-     * compliance information.
-     */
-    declare public /*out*/ readonly compliances: pulumi.Output<outputs.cfg.RuleCompliance[]>;
     /**
      * (String) config rule arn.
      */
@@ -214,8 +214,8 @@ export class Rule extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as RuleState | undefined;
             resourceInputs["accountId"] = state?.accountId;
+            resourceInputs["compliance"] = state?.compliance;
             resourceInputs["compliancePackId"] = state?.compliancePackId;
-            resourceInputs["compliances"] = state?.compliances;
             resourceInputs["configRuleArn"] = state?.configRuleArn;
             resourceInputs["configRuleId"] = state?.configRuleId;
             resourceInputs["configRuleTriggerTypes"] = state?.configRuleTriggerTypes;
@@ -272,8 +272,8 @@ export class Rule extends pulumi.CustomResource {
             resourceInputs["tagKeyScope"] = args?.tagKeyScope;
             resourceInputs["tagValueScope"] = args?.tagValueScope;
             resourceInputs["accountId"] = undefined /*out*/;
+            resourceInputs["compliance"] = undefined /*out*/;
             resourceInputs["compliancePackId"] = undefined /*out*/;
-            resourceInputs["compliances"] = undefined /*out*/;
             resourceInputs["configRuleArn"] = undefined /*out*/;
             resourceInputs["configRuleId"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
@@ -294,13 +294,13 @@ export interface RuleState {
      */
     accountId?: pulumi.Input<number | undefined>;
     /**
+     * compliance information.
+     */
+    compliance?: pulumi.Input<inputs.cfg.RuleCompliance | undefined>;
+    /**
      * (String) Compliance Package ID.
      */
     compliancePackId?: pulumi.Input<string | undefined>;
-    /**
-     * compliance information.
-     */
-    compliances?: pulumi.Input<pulumi.Input<inputs.cfg.RuleCompliance>[] | undefined>;
     /**
      * (String) config rule arn.
      */

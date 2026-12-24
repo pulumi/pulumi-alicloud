@@ -72,17 +72,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         [Input("pilot")]
         public Input<Inputs.ServiceMeshMeshConfigPilotGetArgs>? Pilot { get; set; }
 
-        [Input("prometheuses")]
-        private InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>? _prometheuses;
-
         /// <summary>
         /// Prometheus configuration
         /// </summary>
-        public InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs> Prometheuses
-        {
-            get => _prometheuses ?? (_prometheuses = new InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>());
-            set => _prometheuses = value;
-        }
+        [Input("prometheus")]
+        public Input<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>? Prometheus { get; set; }
 
         /// <summary>
         /// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `Proxy` below.

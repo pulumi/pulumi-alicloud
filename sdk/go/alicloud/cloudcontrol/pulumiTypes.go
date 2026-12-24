@@ -539,7 +539,7 @@ type GetResourceTypesType struct {
 	// (List) The collection of properties returned by the query.
 	GetResponseProperties []string `pulumi:"getResponseProperties"`
 	// Supported resource operation information (including RAM permissions).
-	Handlers []GetResourceTypesTypeHandler `pulumi:"handlers"`
+	Handlers GetResourceTypesTypeHandlers `pulumi:"handlers"`
 	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Basic information about the resource type.
@@ -593,7 +593,7 @@ type GetResourceTypesTypeArgs struct {
 	// (List) The collection of properties returned by the query.
 	GetResponseProperties pulumi.StringArrayInput `pulumi:"getResponseProperties"`
 	// Supported resource operation information (including RAM permissions).
-	Handlers GetResourceTypesTypeHandlerArrayInput `pulumi:"handlers"`
+	Handlers GetResourceTypesTypeHandlersInput `pulumi:"handlers"`
 	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Basic information about the resource type.
@@ -701,8 +701,8 @@ func (o GetResourceTypesTypeOutput) GetResponseProperties() pulumi.StringArrayOu
 }
 
 // Supported resource operation information (including RAM permissions).
-func (o GetResourceTypesTypeOutput) Handlers() GetResourceTypesTypeHandlerArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesType) []GetResourceTypesTypeHandler { return v.Handlers }).(GetResourceTypesTypeHandlerArrayOutput)
+func (o GetResourceTypesTypeOutput) Handlers() GetResourceTypesTypeHandlersOutput {
+	return o.ApplyT(func(v GetResourceTypesType) GetResourceTypesTypeHandlers { return v.Handlers }).(GetResourceTypesTypeHandlersOutput)
 }
 
 // (String) The ID of the resource supplied above.
@@ -795,622 +795,577 @@ func (o GetResourceTypesTypeArrayOutput) Index(i pulumi.IntInput) GetResourceTyp
 	}).(GetResourceTypesTypeOutput)
 }
 
-type GetResourceTypesTypeHandler struct {
+type GetResourceTypesTypeHandlers struct {
 	// Create operation association information.
-	Creates []GetResourceTypesTypeHandlerCreate `pulumi:"creates"`
+	Creates []GetResourceTypesTypeHandlersCreate `pulumi:"creates"`
 	// Delete operation association information.
-	Deletes []GetResourceTypesTypeHandlerDelete `pulumi:"deletes"`
+	Deletes []GetResourceTypesTypeHandlersDelete `pulumi:"deletes"`
 	// Query operation association information.
-	Gets []GetResourceTypesTypeHandlerGet `pulumi:"gets"`
+	Gets []GetResourceTypesTypeHandlersGet `pulumi:"gets"`
 	// List operation association information.
-	Lists []GetResourceTypesTypeHandlerList `pulumi:"lists"`
+	Lists []GetResourceTypesTypeHandlersList `pulumi:"lists"`
 	// Update operation association information.
-	Updates []GetResourceTypesTypeHandlerUpdate `pulumi:"updates"`
+	Updates []GetResourceTypesTypeHandlersUpdate `pulumi:"updates"`
 }
 
-// GetResourceTypesTypeHandlerInput is an input type that accepts GetResourceTypesTypeHandlerArgs and GetResourceTypesTypeHandlerOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerInput` via:
+// GetResourceTypesTypeHandlersInput is an input type that accepts GetResourceTypesTypeHandlersArgs and GetResourceTypesTypeHandlersOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersInput` via:
 //
-//	GetResourceTypesTypeHandlerArgs{...}
-type GetResourceTypesTypeHandlerInput interface {
+//	GetResourceTypesTypeHandlersArgs{...}
+type GetResourceTypesTypeHandlersInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerOutput() GetResourceTypesTypeHandlerOutput
-	ToGetResourceTypesTypeHandlerOutputWithContext(context.Context) GetResourceTypesTypeHandlerOutput
+	ToGetResourceTypesTypeHandlersOutput() GetResourceTypesTypeHandlersOutput
+	ToGetResourceTypesTypeHandlersOutputWithContext(context.Context) GetResourceTypesTypeHandlersOutput
 }
 
-type GetResourceTypesTypeHandlerArgs struct {
+type GetResourceTypesTypeHandlersArgs struct {
 	// Create operation association information.
-	Creates GetResourceTypesTypeHandlerCreateArrayInput `pulumi:"creates"`
+	Creates GetResourceTypesTypeHandlersCreateArrayInput `pulumi:"creates"`
 	// Delete operation association information.
-	Deletes GetResourceTypesTypeHandlerDeleteArrayInput `pulumi:"deletes"`
+	Deletes GetResourceTypesTypeHandlersDeleteArrayInput `pulumi:"deletes"`
 	// Query operation association information.
-	Gets GetResourceTypesTypeHandlerGetArrayInput `pulumi:"gets"`
+	Gets GetResourceTypesTypeHandlersGetArrayInput `pulumi:"gets"`
 	// List operation association information.
-	Lists GetResourceTypesTypeHandlerListArrayInput `pulumi:"lists"`
+	Lists GetResourceTypesTypeHandlersListArrayInput `pulumi:"lists"`
 	// Update operation association information.
-	Updates GetResourceTypesTypeHandlerUpdateArrayInput `pulumi:"updates"`
+	Updates GetResourceTypesTypeHandlersUpdateArrayInput `pulumi:"updates"`
 }
 
-func (GetResourceTypesTypeHandlerArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandler)(nil)).Elem()
+func (GetResourceTypesTypeHandlersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlers)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerArgs) ToGetResourceTypesTypeHandlerOutput() GetResourceTypesTypeHandlerOutput {
-	return i.ToGetResourceTypesTypeHandlerOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersArgs) ToGetResourceTypesTypeHandlersOutput() GetResourceTypesTypeHandlersOutput {
+	return i.ToGetResourceTypesTypeHandlersOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerArgs) ToGetResourceTypesTypeHandlerOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerOutput)
+func (i GetResourceTypesTypeHandlersArgs) ToGetResourceTypesTypeHandlersOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersOutput)
 }
 
-// GetResourceTypesTypeHandlerArrayInput is an input type that accepts GetResourceTypesTypeHandlerArray and GetResourceTypesTypeHandlerArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerArrayInput` via:
-//
-//	GetResourceTypesTypeHandlerArray{ GetResourceTypesTypeHandlerArgs{...} }
-type GetResourceTypesTypeHandlerArrayInput interface {
-	pulumi.Input
+type GetResourceTypesTypeHandlersOutput struct{ *pulumi.OutputState }
 
-	ToGetResourceTypesTypeHandlerArrayOutput() GetResourceTypesTypeHandlerArrayOutput
-	ToGetResourceTypesTypeHandlerArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerArrayOutput
+func (GetResourceTypesTypeHandlersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlers)(nil)).Elem()
 }
 
-type GetResourceTypesTypeHandlerArray []GetResourceTypesTypeHandlerInput
-
-func (GetResourceTypesTypeHandlerArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandler)(nil)).Elem()
-}
-
-func (i GetResourceTypesTypeHandlerArray) ToGetResourceTypesTypeHandlerArrayOutput() GetResourceTypesTypeHandlerArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerArrayOutputWithContext(context.Background())
-}
-
-func (i GetResourceTypesTypeHandlerArray) ToGetResourceTypesTypeHandlerArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerArrayOutput)
-}
-
-type GetResourceTypesTypeHandlerOutput struct{ *pulumi.OutputState }
-
-func (GetResourceTypesTypeHandlerOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandler)(nil)).Elem()
-}
-
-func (o GetResourceTypesTypeHandlerOutput) ToGetResourceTypesTypeHandlerOutput() GetResourceTypesTypeHandlerOutput {
+func (o GetResourceTypesTypeHandlersOutput) ToGetResourceTypesTypeHandlersOutput() GetResourceTypesTypeHandlersOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerOutput) ToGetResourceTypesTypeHandlerOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerOutput {
+func (o GetResourceTypesTypeHandlersOutput) ToGetResourceTypesTypeHandlersOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersOutput {
 	return o
 }
 
 // Create operation association information.
-func (o GetResourceTypesTypeHandlerOutput) Creates() GetResourceTypesTypeHandlerCreateArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandler) []GetResourceTypesTypeHandlerCreate { return v.Creates }).(GetResourceTypesTypeHandlerCreateArrayOutput)
+func (o GetResourceTypesTypeHandlersOutput) Creates() GetResourceTypesTypeHandlersCreateArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlers) []GetResourceTypesTypeHandlersCreate { return v.Creates }).(GetResourceTypesTypeHandlersCreateArrayOutput)
 }
 
 // Delete operation association information.
-func (o GetResourceTypesTypeHandlerOutput) Deletes() GetResourceTypesTypeHandlerDeleteArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandler) []GetResourceTypesTypeHandlerDelete { return v.Deletes }).(GetResourceTypesTypeHandlerDeleteArrayOutput)
+func (o GetResourceTypesTypeHandlersOutput) Deletes() GetResourceTypesTypeHandlersDeleteArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlers) []GetResourceTypesTypeHandlersDelete { return v.Deletes }).(GetResourceTypesTypeHandlersDeleteArrayOutput)
 }
 
 // Query operation association information.
-func (o GetResourceTypesTypeHandlerOutput) Gets() GetResourceTypesTypeHandlerGetArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandler) []GetResourceTypesTypeHandlerGet { return v.Gets }).(GetResourceTypesTypeHandlerGetArrayOutput)
+func (o GetResourceTypesTypeHandlersOutput) Gets() GetResourceTypesTypeHandlersGetArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlers) []GetResourceTypesTypeHandlersGet { return v.Gets }).(GetResourceTypesTypeHandlersGetArrayOutput)
 }
 
 // List operation association information.
-func (o GetResourceTypesTypeHandlerOutput) Lists() GetResourceTypesTypeHandlerListArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandler) []GetResourceTypesTypeHandlerList { return v.Lists }).(GetResourceTypesTypeHandlerListArrayOutput)
+func (o GetResourceTypesTypeHandlersOutput) Lists() GetResourceTypesTypeHandlersListArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlers) []GetResourceTypesTypeHandlersList { return v.Lists }).(GetResourceTypesTypeHandlersListArrayOutput)
 }
 
 // Update operation association information.
-func (o GetResourceTypesTypeHandlerOutput) Updates() GetResourceTypesTypeHandlerUpdateArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandler) []GetResourceTypesTypeHandlerUpdate { return v.Updates }).(GetResourceTypesTypeHandlerUpdateArrayOutput)
+func (o GetResourceTypesTypeHandlersOutput) Updates() GetResourceTypesTypeHandlersUpdateArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlers) []GetResourceTypesTypeHandlersUpdate { return v.Updates }).(GetResourceTypesTypeHandlersUpdateArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerArrayOutput struct{ *pulumi.OutputState }
-
-func (GetResourceTypesTypeHandlerArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandler)(nil)).Elem()
-}
-
-func (o GetResourceTypesTypeHandlerArrayOutput) ToGetResourceTypesTypeHandlerArrayOutput() GetResourceTypesTypeHandlerArrayOutput {
-	return o
-}
-
-func (o GetResourceTypesTypeHandlerArrayOutput) ToGetResourceTypesTypeHandlerArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerArrayOutput {
-	return o
-}
-
-func (o GetResourceTypesTypeHandlerArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandler {
-		return vs[0].([]GetResourceTypesTypeHandler)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerOutput)
-}
-
-type GetResourceTypesTypeHandlerCreate struct {
+type GetResourceTypesTypeHandlersCreate struct {
 	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
-// GetResourceTypesTypeHandlerCreateInput is an input type that accepts GetResourceTypesTypeHandlerCreateArgs and GetResourceTypesTypeHandlerCreateOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerCreateInput` via:
+// GetResourceTypesTypeHandlersCreateInput is an input type that accepts GetResourceTypesTypeHandlersCreateArgs and GetResourceTypesTypeHandlersCreateOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersCreateInput` via:
 //
-//	GetResourceTypesTypeHandlerCreateArgs{...}
-type GetResourceTypesTypeHandlerCreateInput interface {
+//	GetResourceTypesTypeHandlersCreateArgs{...}
+type GetResourceTypesTypeHandlersCreateInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerCreateOutput() GetResourceTypesTypeHandlerCreateOutput
-	ToGetResourceTypesTypeHandlerCreateOutputWithContext(context.Context) GetResourceTypesTypeHandlerCreateOutput
+	ToGetResourceTypesTypeHandlersCreateOutput() GetResourceTypesTypeHandlersCreateOutput
+	ToGetResourceTypesTypeHandlersCreateOutputWithContext(context.Context) GetResourceTypesTypeHandlersCreateOutput
 }
 
-type GetResourceTypesTypeHandlerCreateArgs struct {
+type GetResourceTypesTypeHandlersCreateArgs struct {
 	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
-func (GetResourceTypesTypeHandlerCreateArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerCreate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersCreateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersCreate)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerCreateArgs) ToGetResourceTypesTypeHandlerCreateOutput() GetResourceTypesTypeHandlerCreateOutput {
-	return i.ToGetResourceTypesTypeHandlerCreateOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersCreateArgs) ToGetResourceTypesTypeHandlersCreateOutput() GetResourceTypesTypeHandlersCreateOutput {
+	return i.ToGetResourceTypesTypeHandlersCreateOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerCreateArgs) ToGetResourceTypesTypeHandlerCreateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerCreateOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerCreateOutput)
+func (i GetResourceTypesTypeHandlersCreateArgs) ToGetResourceTypesTypeHandlersCreateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersCreateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersCreateOutput)
 }
 
-// GetResourceTypesTypeHandlerCreateArrayInput is an input type that accepts GetResourceTypesTypeHandlerCreateArray and GetResourceTypesTypeHandlerCreateArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerCreateArrayInput` via:
+// GetResourceTypesTypeHandlersCreateArrayInput is an input type that accepts GetResourceTypesTypeHandlersCreateArray and GetResourceTypesTypeHandlersCreateArrayOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersCreateArrayInput` via:
 //
-//	GetResourceTypesTypeHandlerCreateArray{ GetResourceTypesTypeHandlerCreateArgs{...} }
-type GetResourceTypesTypeHandlerCreateArrayInput interface {
+//	GetResourceTypesTypeHandlersCreateArray{ GetResourceTypesTypeHandlersCreateArgs{...} }
+type GetResourceTypesTypeHandlersCreateArrayInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerCreateArrayOutput() GetResourceTypesTypeHandlerCreateArrayOutput
-	ToGetResourceTypesTypeHandlerCreateArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerCreateArrayOutput
+	ToGetResourceTypesTypeHandlersCreateArrayOutput() GetResourceTypesTypeHandlersCreateArrayOutput
+	ToGetResourceTypesTypeHandlersCreateArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlersCreateArrayOutput
 }
 
-type GetResourceTypesTypeHandlerCreateArray []GetResourceTypesTypeHandlerCreateInput
+type GetResourceTypesTypeHandlersCreateArray []GetResourceTypesTypeHandlersCreateInput
 
-func (GetResourceTypesTypeHandlerCreateArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerCreate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersCreateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersCreate)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerCreateArray) ToGetResourceTypesTypeHandlerCreateArrayOutput() GetResourceTypesTypeHandlerCreateArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerCreateArrayOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersCreateArray) ToGetResourceTypesTypeHandlersCreateArrayOutput() GetResourceTypesTypeHandlersCreateArrayOutput {
+	return i.ToGetResourceTypesTypeHandlersCreateArrayOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerCreateArray) ToGetResourceTypesTypeHandlerCreateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerCreateArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerCreateArrayOutput)
+func (i GetResourceTypesTypeHandlersCreateArray) ToGetResourceTypesTypeHandlersCreateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersCreateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersCreateArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerCreateOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersCreateOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerCreateOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerCreate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersCreateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersCreate)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerCreateOutput) ToGetResourceTypesTypeHandlerCreateOutput() GetResourceTypesTypeHandlerCreateOutput {
+func (o GetResourceTypesTypeHandlersCreateOutput) ToGetResourceTypesTypeHandlersCreateOutput() GetResourceTypesTypeHandlersCreateOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerCreateOutput) ToGetResourceTypesTypeHandlerCreateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerCreateOutput {
+func (o GetResourceTypesTypeHandlersCreateOutput) ToGetResourceTypesTypeHandlersCreateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersCreateOutput {
 	return o
 }
 
 // (List) The collection of required RAM permission information.
-func (o GetResourceTypesTypeHandlerCreateOutput) Permissions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandlerCreate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+func (o GetResourceTypesTypeHandlersCreateOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlersCreate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerCreateArrayOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersCreateArrayOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerCreateArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerCreate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersCreateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersCreate)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerCreateArrayOutput) ToGetResourceTypesTypeHandlerCreateArrayOutput() GetResourceTypesTypeHandlerCreateArrayOutput {
+func (o GetResourceTypesTypeHandlersCreateArrayOutput) ToGetResourceTypesTypeHandlersCreateArrayOutput() GetResourceTypesTypeHandlersCreateArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerCreateArrayOutput) ToGetResourceTypesTypeHandlerCreateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerCreateArrayOutput {
+func (o GetResourceTypesTypeHandlersCreateArrayOutput) ToGetResourceTypesTypeHandlersCreateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersCreateArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerCreateArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerCreateOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlerCreate {
-		return vs[0].([]GetResourceTypesTypeHandlerCreate)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerCreateOutput)
+func (o GetResourceTypesTypeHandlersCreateArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlersCreateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlersCreate {
+		return vs[0].([]GetResourceTypesTypeHandlersCreate)[vs[1].(int)]
+	}).(GetResourceTypesTypeHandlersCreateOutput)
 }
 
-type GetResourceTypesTypeHandlerDelete struct {
+type GetResourceTypesTypeHandlersDelete struct {
 	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
-// GetResourceTypesTypeHandlerDeleteInput is an input type that accepts GetResourceTypesTypeHandlerDeleteArgs and GetResourceTypesTypeHandlerDeleteOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerDeleteInput` via:
+// GetResourceTypesTypeHandlersDeleteInput is an input type that accepts GetResourceTypesTypeHandlersDeleteArgs and GetResourceTypesTypeHandlersDeleteOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersDeleteInput` via:
 //
-//	GetResourceTypesTypeHandlerDeleteArgs{...}
-type GetResourceTypesTypeHandlerDeleteInput interface {
+//	GetResourceTypesTypeHandlersDeleteArgs{...}
+type GetResourceTypesTypeHandlersDeleteInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerDeleteOutput() GetResourceTypesTypeHandlerDeleteOutput
-	ToGetResourceTypesTypeHandlerDeleteOutputWithContext(context.Context) GetResourceTypesTypeHandlerDeleteOutput
+	ToGetResourceTypesTypeHandlersDeleteOutput() GetResourceTypesTypeHandlersDeleteOutput
+	ToGetResourceTypesTypeHandlersDeleteOutputWithContext(context.Context) GetResourceTypesTypeHandlersDeleteOutput
 }
 
-type GetResourceTypesTypeHandlerDeleteArgs struct {
+type GetResourceTypesTypeHandlersDeleteArgs struct {
 	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
-func (GetResourceTypesTypeHandlerDeleteArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerDelete)(nil)).Elem()
+func (GetResourceTypesTypeHandlersDeleteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersDelete)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerDeleteArgs) ToGetResourceTypesTypeHandlerDeleteOutput() GetResourceTypesTypeHandlerDeleteOutput {
-	return i.ToGetResourceTypesTypeHandlerDeleteOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersDeleteArgs) ToGetResourceTypesTypeHandlersDeleteOutput() GetResourceTypesTypeHandlersDeleteOutput {
+	return i.ToGetResourceTypesTypeHandlersDeleteOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerDeleteArgs) ToGetResourceTypesTypeHandlerDeleteOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerDeleteOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerDeleteOutput)
+func (i GetResourceTypesTypeHandlersDeleteArgs) ToGetResourceTypesTypeHandlersDeleteOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersDeleteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersDeleteOutput)
 }
 
-// GetResourceTypesTypeHandlerDeleteArrayInput is an input type that accepts GetResourceTypesTypeHandlerDeleteArray and GetResourceTypesTypeHandlerDeleteArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerDeleteArrayInput` via:
+// GetResourceTypesTypeHandlersDeleteArrayInput is an input type that accepts GetResourceTypesTypeHandlersDeleteArray and GetResourceTypesTypeHandlersDeleteArrayOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersDeleteArrayInput` via:
 //
-//	GetResourceTypesTypeHandlerDeleteArray{ GetResourceTypesTypeHandlerDeleteArgs{...} }
-type GetResourceTypesTypeHandlerDeleteArrayInput interface {
+//	GetResourceTypesTypeHandlersDeleteArray{ GetResourceTypesTypeHandlersDeleteArgs{...} }
+type GetResourceTypesTypeHandlersDeleteArrayInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerDeleteArrayOutput() GetResourceTypesTypeHandlerDeleteArrayOutput
-	ToGetResourceTypesTypeHandlerDeleteArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerDeleteArrayOutput
+	ToGetResourceTypesTypeHandlersDeleteArrayOutput() GetResourceTypesTypeHandlersDeleteArrayOutput
+	ToGetResourceTypesTypeHandlersDeleteArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlersDeleteArrayOutput
 }
 
-type GetResourceTypesTypeHandlerDeleteArray []GetResourceTypesTypeHandlerDeleteInput
+type GetResourceTypesTypeHandlersDeleteArray []GetResourceTypesTypeHandlersDeleteInput
 
-func (GetResourceTypesTypeHandlerDeleteArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerDelete)(nil)).Elem()
+func (GetResourceTypesTypeHandlersDeleteArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersDelete)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerDeleteArray) ToGetResourceTypesTypeHandlerDeleteArrayOutput() GetResourceTypesTypeHandlerDeleteArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerDeleteArrayOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersDeleteArray) ToGetResourceTypesTypeHandlersDeleteArrayOutput() GetResourceTypesTypeHandlersDeleteArrayOutput {
+	return i.ToGetResourceTypesTypeHandlersDeleteArrayOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerDeleteArray) ToGetResourceTypesTypeHandlerDeleteArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerDeleteArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerDeleteArrayOutput)
+func (i GetResourceTypesTypeHandlersDeleteArray) ToGetResourceTypesTypeHandlersDeleteArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersDeleteArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersDeleteArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerDeleteOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersDeleteOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerDeleteOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerDelete)(nil)).Elem()
+func (GetResourceTypesTypeHandlersDeleteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersDelete)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerDeleteOutput) ToGetResourceTypesTypeHandlerDeleteOutput() GetResourceTypesTypeHandlerDeleteOutput {
+func (o GetResourceTypesTypeHandlersDeleteOutput) ToGetResourceTypesTypeHandlersDeleteOutput() GetResourceTypesTypeHandlersDeleteOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerDeleteOutput) ToGetResourceTypesTypeHandlerDeleteOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerDeleteOutput {
+func (o GetResourceTypesTypeHandlersDeleteOutput) ToGetResourceTypesTypeHandlersDeleteOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersDeleteOutput {
 	return o
 }
 
 // (List) The collection of required RAM permission information.
-func (o GetResourceTypesTypeHandlerDeleteOutput) Permissions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandlerDelete) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+func (o GetResourceTypesTypeHandlersDeleteOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlersDelete) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerDeleteArrayOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersDeleteArrayOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerDeleteArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerDelete)(nil)).Elem()
+func (GetResourceTypesTypeHandlersDeleteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersDelete)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerDeleteArrayOutput) ToGetResourceTypesTypeHandlerDeleteArrayOutput() GetResourceTypesTypeHandlerDeleteArrayOutput {
+func (o GetResourceTypesTypeHandlersDeleteArrayOutput) ToGetResourceTypesTypeHandlersDeleteArrayOutput() GetResourceTypesTypeHandlersDeleteArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerDeleteArrayOutput) ToGetResourceTypesTypeHandlerDeleteArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerDeleteArrayOutput {
+func (o GetResourceTypesTypeHandlersDeleteArrayOutput) ToGetResourceTypesTypeHandlersDeleteArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersDeleteArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerDeleteArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerDeleteOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlerDelete {
-		return vs[0].([]GetResourceTypesTypeHandlerDelete)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerDeleteOutput)
+func (o GetResourceTypesTypeHandlersDeleteArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlersDeleteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlersDelete {
+		return vs[0].([]GetResourceTypesTypeHandlersDelete)[vs[1].(int)]
+	}).(GetResourceTypesTypeHandlersDeleteOutput)
 }
 
-type GetResourceTypesTypeHandlerGet struct {
+type GetResourceTypesTypeHandlersGet struct {
 	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
-// GetResourceTypesTypeHandlerGetInput is an input type that accepts GetResourceTypesTypeHandlerGetArgs and GetResourceTypesTypeHandlerGetOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerGetInput` via:
+// GetResourceTypesTypeHandlersGetInput is an input type that accepts GetResourceTypesTypeHandlersGetArgs and GetResourceTypesTypeHandlersGetOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersGetInput` via:
 //
-//	GetResourceTypesTypeHandlerGetArgs{...}
-type GetResourceTypesTypeHandlerGetInput interface {
+//	GetResourceTypesTypeHandlersGetArgs{...}
+type GetResourceTypesTypeHandlersGetInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerGetOutput() GetResourceTypesTypeHandlerGetOutput
-	ToGetResourceTypesTypeHandlerGetOutputWithContext(context.Context) GetResourceTypesTypeHandlerGetOutput
+	ToGetResourceTypesTypeHandlersGetOutput() GetResourceTypesTypeHandlersGetOutput
+	ToGetResourceTypesTypeHandlersGetOutputWithContext(context.Context) GetResourceTypesTypeHandlersGetOutput
 }
 
-type GetResourceTypesTypeHandlerGetArgs struct {
+type GetResourceTypesTypeHandlersGetArgs struct {
 	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
-func (GetResourceTypesTypeHandlerGetArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerGet)(nil)).Elem()
+func (GetResourceTypesTypeHandlersGetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersGet)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerGetArgs) ToGetResourceTypesTypeHandlerGetOutput() GetResourceTypesTypeHandlerGetOutput {
-	return i.ToGetResourceTypesTypeHandlerGetOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersGetArgs) ToGetResourceTypesTypeHandlersGetOutput() GetResourceTypesTypeHandlersGetOutput {
+	return i.ToGetResourceTypesTypeHandlersGetOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerGetArgs) ToGetResourceTypesTypeHandlerGetOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerGetOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerGetOutput)
+func (i GetResourceTypesTypeHandlersGetArgs) ToGetResourceTypesTypeHandlersGetOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersGetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersGetOutput)
 }
 
-// GetResourceTypesTypeHandlerGetArrayInput is an input type that accepts GetResourceTypesTypeHandlerGetArray and GetResourceTypesTypeHandlerGetArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerGetArrayInput` via:
+// GetResourceTypesTypeHandlersGetArrayInput is an input type that accepts GetResourceTypesTypeHandlersGetArray and GetResourceTypesTypeHandlersGetArrayOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersGetArrayInput` via:
 //
-//	GetResourceTypesTypeHandlerGetArray{ GetResourceTypesTypeHandlerGetArgs{...} }
-type GetResourceTypesTypeHandlerGetArrayInput interface {
+//	GetResourceTypesTypeHandlersGetArray{ GetResourceTypesTypeHandlersGetArgs{...} }
+type GetResourceTypesTypeHandlersGetArrayInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerGetArrayOutput() GetResourceTypesTypeHandlerGetArrayOutput
-	ToGetResourceTypesTypeHandlerGetArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerGetArrayOutput
+	ToGetResourceTypesTypeHandlersGetArrayOutput() GetResourceTypesTypeHandlersGetArrayOutput
+	ToGetResourceTypesTypeHandlersGetArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlersGetArrayOutput
 }
 
-type GetResourceTypesTypeHandlerGetArray []GetResourceTypesTypeHandlerGetInput
+type GetResourceTypesTypeHandlersGetArray []GetResourceTypesTypeHandlersGetInput
 
-func (GetResourceTypesTypeHandlerGetArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerGet)(nil)).Elem()
+func (GetResourceTypesTypeHandlersGetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersGet)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerGetArray) ToGetResourceTypesTypeHandlerGetArrayOutput() GetResourceTypesTypeHandlerGetArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerGetArrayOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersGetArray) ToGetResourceTypesTypeHandlersGetArrayOutput() GetResourceTypesTypeHandlersGetArrayOutput {
+	return i.ToGetResourceTypesTypeHandlersGetArrayOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerGetArray) ToGetResourceTypesTypeHandlerGetArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerGetArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerGetArrayOutput)
+func (i GetResourceTypesTypeHandlersGetArray) ToGetResourceTypesTypeHandlersGetArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersGetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersGetArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerGetOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersGetOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerGetOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerGet)(nil)).Elem()
+func (GetResourceTypesTypeHandlersGetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersGet)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerGetOutput) ToGetResourceTypesTypeHandlerGetOutput() GetResourceTypesTypeHandlerGetOutput {
+func (o GetResourceTypesTypeHandlersGetOutput) ToGetResourceTypesTypeHandlersGetOutput() GetResourceTypesTypeHandlersGetOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerGetOutput) ToGetResourceTypesTypeHandlerGetOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerGetOutput {
+func (o GetResourceTypesTypeHandlersGetOutput) ToGetResourceTypesTypeHandlersGetOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersGetOutput {
 	return o
 }
 
 // (List) The collection of required RAM permission information.
-func (o GetResourceTypesTypeHandlerGetOutput) Permissions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandlerGet) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+func (o GetResourceTypesTypeHandlersGetOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlersGet) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerGetArrayOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersGetArrayOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerGetArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerGet)(nil)).Elem()
+func (GetResourceTypesTypeHandlersGetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersGet)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerGetArrayOutput) ToGetResourceTypesTypeHandlerGetArrayOutput() GetResourceTypesTypeHandlerGetArrayOutput {
+func (o GetResourceTypesTypeHandlersGetArrayOutput) ToGetResourceTypesTypeHandlersGetArrayOutput() GetResourceTypesTypeHandlersGetArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerGetArrayOutput) ToGetResourceTypesTypeHandlerGetArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerGetArrayOutput {
+func (o GetResourceTypesTypeHandlersGetArrayOutput) ToGetResourceTypesTypeHandlersGetArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersGetArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerGetArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerGetOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlerGet {
-		return vs[0].([]GetResourceTypesTypeHandlerGet)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerGetOutput)
+func (o GetResourceTypesTypeHandlersGetArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlersGetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlersGet {
+		return vs[0].([]GetResourceTypesTypeHandlersGet)[vs[1].(int)]
+	}).(GetResourceTypesTypeHandlersGetOutput)
 }
 
-type GetResourceTypesTypeHandlerList struct {
+type GetResourceTypesTypeHandlersList struct {
 	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
-// GetResourceTypesTypeHandlerListInput is an input type that accepts GetResourceTypesTypeHandlerListArgs and GetResourceTypesTypeHandlerListOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerListInput` via:
+// GetResourceTypesTypeHandlersListInput is an input type that accepts GetResourceTypesTypeHandlersListArgs and GetResourceTypesTypeHandlersListOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersListInput` via:
 //
-//	GetResourceTypesTypeHandlerListArgs{...}
-type GetResourceTypesTypeHandlerListInput interface {
+//	GetResourceTypesTypeHandlersListArgs{...}
+type GetResourceTypesTypeHandlersListInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerListOutput() GetResourceTypesTypeHandlerListOutput
-	ToGetResourceTypesTypeHandlerListOutputWithContext(context.Context) GetResourceTypesTypeHandlerListOutput
+	ToGetResourceTypesTypeHandlersListOutput() GetResourceTypesTypeHandlersListOutput
+	ToGetResourceTypesTypeHandlersListOutputWithContext(context.Context) GetResourceTypesTypeHandlersListOutput
 }
 
-type GetResourceTypesTypeHandlerListArgs struct {
+type GetResourceTypesTypeHandlersListArgs struct {
 	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
-func (GetResourceTypesTypeHandlerListArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerList)(nil)).Elem()
+func (GetResourceTypesTypeHandlersListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersList)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerListArgs) ToGetResourceTypesTypeHandlerListOutput() GetResourceTypesTypeHandlerListOutput {
-	return i.ToGetResourceTypesTypeHandlerListOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersListArgs) ToGetResourceTypesTypeHandlersListOutput() GetResourceTypesTypeHandlersListOutput {
+	return i.ToGetResourceTypesTypeHandlersListOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerListArgs) ToGetResourceTypesTypeHandlerListOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerListOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerListOutput)
+func (i GetResourceTypesTypeHandlersListArgs) ToGetResourceTypesTypeHandlersListOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersListOutput)
 }
 
-// GetResourceTypesTypeHandlerListArrayInput is an input type that accepts GetResourceTypesTypeHandlerListArray and GetResourceTypesTypeHandlerListArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerListArrayInput` via:
+// GetResourceTypesTypeHandlersListArrayInput is an input type that accepts GetResourceTypesTypeHandlersListArray and GetResourceTypesTypeHandlersListArrayOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersListArrayInput` via:
 //
-//	GetResourceTypesTypeHandlerListArray{ GetResourceTypesTypeHandlerListArgs{...} }
-type GetResourceTypesTypeHandlerListArrayInput interface {
+//	GetResourceTypesTypeHandlersListArray{ GetResourceTypesTypeHandlersListArgs{...} }
+type GetResourceTypesTypeHandlersListArrayInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerListArrayOutput() GetResourceTypesTypeHandlerListArrayOutput
-	ToGetResourceTypesTypeHandlerListArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerListArrayOutput
+	ToGetResourceTypesTypeHandlersListArrayOutput() GetResourceTypesTypeHandlersListArrayOutput
+	ToGetResourceTypesTypeHandlersListArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlersListArrayOutput
 }
 
-type GetResourceTypesTypeHandlerListArray []GetResourceTypesTypeHandlerListInput
+type GetResourceTypesTypeHandlersListArray []GetResourceTypesTypeHandlersListInput
 
-func (GetResourceTypesTypeHandlerListArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerList)(nil)).Elem()
+func (GetResourceTypesTypeHandlersListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersList)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerListArray) ToGetResourceTypesTypeHandlerListArrayOutput() GetResourceTypesTypeHandlerListArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerListArrayOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersListArray) ToGetResourceTypesTypeHandlersListArrayOutput() GetResourceTypesTypeHandlersListArrayOutput {
+	return i.ToGetResourceTypesTypeHandlersListArrayOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerListArray) ToGetResourceTypesTypeHandlerListArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerListArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerListArrayOutput)
+func (i GetResourceTypesTypeHandlersListArray) ToGetResourceTypesTypeHandlersListArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersListArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerListOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersListOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerListOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerList)(nil)).Elem()
+func (GetResourceTypesTypeHandlersListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersList)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerListOutput) ToGetResourceTypesTypeHandlerListOutput() GetResourceTypesTypeHandlerListOutput {
+func (o GetResourceTypesTypeHandlersListOutput) ToGetResourceTypesTypeHandlersListOutput() GetResourceTypesTypeHandlersListOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerListOutput) ToGetResourceTypesTypeHandlerListOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerListOutput {
+func (o GetResourceTypesTypeHandlersListOutput) ToGetResourceTypesTypeHandlersListOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersListOutput {
 	return o
 }
 
 // (List) The collection of required RAM permission information.
-func (o GetResourceTypesTypeHandlerListOutput) Permissions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandlerList) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+func (o GetResourceTypesTypeHandlersListOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlersList) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerListArrayOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersListArrayOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerListArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerList)(nil)).Elem()
+func (GetResourceTypesTypeHandlersListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersList)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerListArrayOutput) ToGetResourceTypesTypeHandlerListArrayOutput() GetResourceTypesTypeHandlerListArrayOutput {
+func (o GetResourceTypesTypeHandlersListArrayOutput) ToGetResourceTypesTypeHandlersListArrayOutput() GetResourceTypesTypeHandlersListArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerListArrayOutput) ToGetResourceTypesTypeHandlerListArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerListArrayOutput {
+func (o GetResourceTypesTypeHandlersListArrayOutput) ToGetResourceTypesTypeHandlersListArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersListArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerListArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerListOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlerList {
-		return vs[0].([]GetResourceTypesTypeHandlerList)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerListOutput)
+func (o GetResourceTypesTypeHandlersListArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlersListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlersList {
+		return vs[0].([]GetResourceTypesTypeHandlersList)[vs[1].(int)]
+	}).(GetResourceTypesTypeHandlersListOutput)
 }
 
-type GetResourceTypesTypeHandlerUpdate struct {
+type GetResourceTypesTypeHandlersUpdate struct {
 	// (List) The collection of required RAM permission information.
 	Permissions []string `pulumi:"permissions"`
 }
 
-// GetResourceTypesTypeHandlerUpdateInput is an input type that accepts GetResourceTypesTypeHandlerUpdateArgs and GetResourceTypesTypeHandlerUpdateOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerUpdateInput` via:
+// GetResourceTypesTypeHandlersUpdateInput is an input type that accepts GetResourceTypesTypeHandlersUpdateArgs and GetResourceTypesTypeHandlersUpdateOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersUpdateInput` via:
 //
-//	GetResourceTypesTypeHandlerUpdateArgs{...}
-type GetResourceTypesTypeHandlerUpdateInput interface {
+//	GetResourceTypesTypeHandlersUpdateArgs{...}
+type GetResourceTypesTypeHandlersUpdateInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerUpdateOutput() GetResourceTypesTypeHandlerUpdateOutput
-	ToGetResourceTypesTypeHandlerUpdateOutputWithContext(context.Context) GetResourceTypesTypeHandlerUpdateOutput
+	ToGetResourceTypesTypeHandlersUpdateOutput() GetResourceTypesTypeHandlersUpdateOutput
+	ToGetResourceTypesTypeHandlersUpdateOutputWithContext(context.Context) GetResourceTypesTypeHandlersUpdateOutput
 }
 
-type GetResourceTypesTypeHandlerUpdateArgs struct {
+type GetResourceTypesTypeHandlersUpdateArgs struct {
 	// (List) The collection of required RAM permission information.
 	Permissions pulumi.StringArrayInput `pulumi:"permissions"`
 }
 
-func (GetResourceTypesTypeHandlerUpdateArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerUpdate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersUpdateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersUpdate)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerUpdateArgs) ToGetResourceTypesTypeHandlerUpdateOutput() GetResourceTypesTypeHandlerUpdateOutput {
-	return i.ToGetResourceTypesTypeHandlerUpdateOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersUpdateArgs) ToGetResourceTypesTypeHandlersUpdateOutput() GetResourceTypesTypeHandlersUpdateOutput {
+	return i.ToGetResourceTypesTypeHandlersUpdateOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerUpdateArgs) ToGetResourceTypesTypeHandlerUpdateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerUpdateOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerUpdateOutput)
+func (i GetResourceTypesTypeHandlersUpdateArgs) ToGetResourceTypesTypeHandlersUpdateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersUpdateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersUpdateOutput)
 }
 
-// GetResourceTypesTypeHandlerUpdateArrayInput is an input type that accepts GetResourceTypesTypeHandlerUpdateArray and GetResourceTypesTypeHandlerUpdateArrayOutput values.
-// You can construct a concrete instance of `GetResourceTypesTypeHandlerUpdateArrayInput` via:
+// GetResourceTypesTypeHandlersUpdateArrayInput is an input type that accepts GetResourceTypesTypeHandlersUpdateArray and GetResourceTypesTypeHandlersUpdateArrayOutput values.
+// You can construct a concrete instance of `GetResourceTypesTypeHandlersUpdateArrayInput` via:
 //
-//	GetResourceTypesTypeHandlerUpdateArray{ GetResourceTypesTypeHandlerUpdateArgs{...} }
-type GetResourceTypesTypeHandlerUpdateArrayInput interface {
+//	GetResourceTypesTypeHandlersUpdateArray{ GetResourceTypesTypeHandlersUpdateArgs{...} }
+type GetResourceTypesTypeHandlersUpdateArrayInput interface {
 	pulumi.Input
 
-	ToGetResourceTypesTypeHandlerUpdateArrayOutput() GetResourceTypesTypeHandlerUpdateArrayOutput
-	ToGetResourceTypesTypeHandlerUpdateArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlerUpdateArrayOutput
+	ToGetResourceTypesTypeHandlersUpdateArrayOutput() GetResourceTypesTypeHandlersUpdateArrayOutput
+	ToGetResourceTypesTypeHandlersUpdateArrayOutputWithContext(context.Context) GetResourceTypesTypeHandlersUpdateArrayOutput
 }
 
-type GetResourceTypesTypeHandlerUpdateArray []GetResourceTypesTypeHandlerUpdateInput
+type GetResourceTypesTypeHandlersUpdateArray []GetResourceTypesTypeHandlersUpdateInput
 
-func (GetResourceTypesTypeHandlerUpdateArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerUpdate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersUpdateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersUpdate)(nil)).Elem()
 }
 
-func (i GetResourceTypesTypeHandlerUpdateArray) ToGetResourceTypesTypeHandlerUpdateArrayOutput() GetResourceTypesTypeHandlerUpdateArrayOutput {
-	return i.ToGetResourceTypesTypeHandlerUpdateArrayOutputWithContext(context.Background())
+func (i GetResourceTypesTypeHandlersUpdateArray) ToGetResourceTypesTypeHandlersUpdateArrayOutput() GetResourceTypesTypeHandlersUpdateArrayOutput {
+	return i.ToGetResourceTypesTypeHandlersUpdateArrayOutputWithContext(context.Background())
 }
 
-func (i GetResourceTypesTypeHandlerUpdateArray) ToGetResourceTypesTypeHandlerUpdateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerUpdateArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlerUpdateArrayOutput)
+func (i GetResourceTypesTypeHandlersUpdateArray) ToGetResourceTypesTypeHandlersUpdateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersUpdateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResourceTypesTypeHandlersUpdateArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerUpdateOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersUpdateOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerUpdateOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceTypesTypeHandlerUpdate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersUpdateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResourceTypesTypeHandlersUpdate)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerUpdateOutput) ToGetResourceTypesTypeHandlerUpdateOutput() GetResourceTypesTypeHandlerUpdateOutput {
+func (o GetResourceTypesTypeHandlersUpdateOutput) ToGetResourceTypesTypeHandlersUpdateOutput() GetResourceTypesTypeHandlersUpdateOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerUpdateOutput) ToGetResourceTypesTypeHandlerUpdateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerUpdateOutput {
+func (o GetResourceTypesTypeHandlersUpdateOutput) ToGetResourceTypesTypeHandlersUpdateOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersUpdateOutput {
 	return o
 }
 
 // (List) The collection of required RAM permission information.
-func (o GetResourceTypesTypeHandlerUpdateOutput) Permissions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceTypesTypeHandlerUpdate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
+func (o GetResourceTypesTypeHandlersUpdateOutput) Permissions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetResourceTypesTypeHandlersUpdate) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-type GetResourceTypesTypeHandlerUpdateArrayOutput struct{ *pulumi.OutputState }
+type GetResourceTypesTypeHandlersUpdateArrayOutput struct{ *pulumi.OutputState }
 
-func (GetResourceTypesTypeHandlerUpdateArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceTypesTypeHandlerUpdate)(nil)).Elem()
+func (GetResourceTypesTypeHandlersUpdateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResourceTypesTypeHandlersUpdate)(nil)).Elem()
 }
 
-func (o GetResourceTypesTypeHandlerUpdateArrayOutput) ToGetResourceTypesTypeHandlerUpdateArrayOutput() GetResourceTypesTypeHandlerUpdateArrayOutput {
+func (o GetResourceTypesTypeHandlersUpdateArrayOutput) ToGetResourceTypesTypeHandlersUpdateArrayOutput() GetResourceTypesTypeHandlersUpdateArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerUpdateArrayOutput) ToGetResourceTypesTypeHandlerUpdateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlerUpdateArrayOutput {
+func (o GetResourceTypesTypeHandlersUpdateArrayOutput) ToGetResourceTypesTypeHandlersUpdateArrayOutputWithContext(ctx context.Context) GetResourceTypesTypeHandlersUpdateArrayOutput {
 	return o
 }
 
-func (o GetResourceTypesTypeHandlerUpdateArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlerUpdateOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlerUpdate {
-		return vs[0].([]GetResourceTypesTypeHandlerUpdate)[vs[1].(int)]
-	}).(GetResourceTypesTypeHandlerUpdateOutput)
+func (o GetResourceTypesTypeHandlersUpdateArrayOutput) Index(i pulumi.IntInput) GetResourceTypesTypeHandlersUpdateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceTypesTypeHandlersUpdate {
+		return vs[0].([]GetResourceTypesTypeHandlersUpdate)[vs[1].(int)]
+	}).(GetResourceTypesTypeHandlersUpdateOutput)
 }
 
 type GetResourceTypesTypeInfo struct {
@@ -1548,18 +1503,17 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProductsProductArrayInput)(nil)).Elem(), GetProductsProductArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeInput)(nil)).Elem(), GetResourceTypesTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeArrayInput)(nil)).Elem(), GetResourceTypesTypeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerInput)(nil)).Elem(), GetResourceTypesTypeHandlerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerCreateInput)(nil)).Elem(), GetResourceTypesTypeHandlerCreateArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerCreateArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerCreateArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerDeleteInput)(nil)).Elem(), GetResourceTypesTypeHandlerDeleteArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerDeleteArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerDeleteArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerGetInput)(nil)).Elem(), GetResourceTypesTypeHandlerGetArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerGetArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerGetArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerListInput)(nil)).Elem(), GetResourceTypesTypeHandlerListArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerListArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerListArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerUpdateInput)(nil)).Elem(), GetResourceTypesTypeHandlerUpdateArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlerUpdateArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlerUpdateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersInput)(nil)).Elem(), GetResourceTypesTypeHandlersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersCreateInput)(nil)).Elem(), GetResourceTypesTypeHandlersCreateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersCreateArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlersCreateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersDeleteInput)(nil)).Elem(), GetResourceTypesTypeHandlersDeleteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersDeleteArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlersDeleteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersGetInput)(nil)).Elem(), GetResourceTypesTypeHandlersGetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersGetArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlersGetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersListInput)(nil)).Elem(), GetResourceTypesTypeHandlersListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersListArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlersListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersUpdateInput)(nil)).Elem(), GetResourceTypesTypeHandlersUpdateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeHandlersUpdateArrayInput)(nil)).Elem(), GetResourceTypesTypeHandlersUpdateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeInfoInput)(nil)).Elem(), GetResourceTypesTypeInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceTypesTypeInfoArrayInput)(nil)).Elem(), GetResourceTypesTypeInfoArray{})
 	pulumi.RegisterOutputType(GetPricesPriceOutput{})
@@ -1572,18 +1526,17 @@ func init() {
 	pulumi.RegisterOutputType(GetProductsProductArrayOutput{})
 	pulumi.RegisterOutputType(GetResourceTypesTypeOutput{})
 	pulumi.RegisterOutputType(GetResourceTypesTypeArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerCreateOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerCreateArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerDeleteOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerDeleteArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerGetOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerGetArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerListOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerListArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerUpdateOutput{})
-	pulumi.RegisterOutputType(GetResourceTypesTypeHandlerUpdateArrayOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersCreateOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersCreateArrayOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersDeleteOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersDeleteArrayOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersGetOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersGetArrayOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersListOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersListArrayOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersUpdateOutput{})
+	pulumi.RegisterOutputType(GetResourceTypesTypeHandlersUpdateArrayOutput{})
 	pulumi.RegisterOutputType(GetResourceTypesTypeInfoOutput{})
 	pulumi.RegisterOutputType(GetResourceTypesTypeInfoArrayOutput{})
 }

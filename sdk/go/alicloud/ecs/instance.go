@@ -318,7 +318,7 @@ type Instance struct {
 	// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
 	NetworkInterfaceTrafficMode pulumi.StringOutput `pulumi:"networkInterfaceTrafficMode"`
 	// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-	NetworkInterfaces InstanceNetworkInterfaceArrayOutput `pulumi:"networkInterfaces"`
+	NetworkInterfaces InstanceNetworkInterfacesOutput `pulumi:"networkInterfaces"`
 	// The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
 	//
 	// > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
@@ -674,7 +674,7 @@ type instanceState struct {
 	// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
 	NetworkInterfaceTrafficMode *string `pulumi:"networkInterfaceTrafficMode"`
 	// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-	NetworkInterfaces []InstanceNetworkInterface `pulumi:"networkInterfaces"`
+	NetworkInterfaces *InstanceNetworkInterfaces `pulumi:"networkInterfaces"`
 	// The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
 	//
 	// > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
@@ -994,7 +994,7 @@ type InstanceState struct {
 	// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
 	NetworkInterfaceTrafficMode pulumi.StringPtrInput
 	// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-	NetworkInterfaces InstanceNetworkInterfaceArrayInput
+	NetworkInterfaces InstanceNetworkInterfacesPtrInput
 	// The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
 	//
 	// > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
@@ -1314,7 +1314,7 @@ type instanceArgs struct {
 	// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
 	NetworkInterfaceTrafficMode *string `pulumi:"networkInterfaceTrafficMode"`
 	// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-	NetworkInterfaces []InstanceNetworkInterface `pulumi:"networkInterfaces"`
+	NetworkInterfaces *InstanceNetworkInterfaces `pulumi:"networkInterfaces"`
 	// The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
 	//
 	// > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
@@ -1613,7 +1613,7 @@ type InstanceArgs struct {
 	// - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
 	NetworkInterfaceTrafficMode pulumi.StringPtrInput
 	// The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-	NetworkInterfaces InstanceNetworkInterfaceArrayInput
+	NetworkInterfaces InstanceNetworkInterfacesPtrInput
 	// The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
 	//
 	// > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
@@ -2166,8 +2166,8 @@ func (o InstanceOutput) NetworkInterfaceTrafficMode() pulumi.StringOutput {
 }
 
 // The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
-func (o InstanceOutput) NetworkInterfaces() InstanceNetworkInterfaceArrayOutput {
-	return o.ApplyT(func(v *Instance) InstanceNetworkInterfaceArrayOutput { return v.NetworkInterfaces }).(InstanceNetworkInterfaceArrayOutput)
+func (o InstanceOutput) NetworkInterfaces() InstanceNetworkInterfacesOutput {
+	return o.ApplyT(func(v *Instance) InstanceNetworkInterfacesOutput { return v.NetworkInterfaces }).(InstanceNetworkInterfacesOutput)
 }
 
 // The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.

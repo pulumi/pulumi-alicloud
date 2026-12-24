@@ -1125,8 +1125,8 @@ class AlertRuleV2ConditionConfig(dict):
             suggest = "baseline_period"
         elif key == "compareLists":
             suggest = "compare_lists"
-        elif key == "compositeEscalation":
-            suggest = "composite_escalation"
+        elif key == "compositeEscalations":
+            suggest = "composite_escalations"
         elif key == "countOperator":
             suggest = "count_operator"
         elif key == "countThreshold":
@@ -1159,8 +1159,8 @@ class AlertRuleV2ConditionConfig(dict):
             suggest = "no_data_duration_secs"
         elif key == "noDataPolicy":
             suggest = "no_data_policy"
-        elif key == "simpleEscalation":
-            suggest = "simple_escalation"
+        elif key == "simpleEscalations":
+            suggest = "simple_escalations"
         elif key == "thresholdLists":
             suggest = "threshold_lists"
         elif key == "yoyTimeUnit":
@@ -1186,7 +1186,7 @@ class AlertRuleV2ConditionConfig(dict):
                  alert_count: Optional[_builtins.int] = None,
                  baseline_period: Optional[_builtins.str] = None,
                  compare_lists: Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompareList']] = None,
-                 composite_escalation: Optional['outputs.AlertRuleV2ConditionConfigCompositeEscalation'] = None,
+                 composite_escalations: Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompositeEscalation']] = None,
                  count_operator: Optional[_builtins.str] = None,
                  count_threshold: Optional[_builtins.int] = None,
                  duration_secs: Optional[_builtins.int] = None,
@@ -1210,7 +1210,7 @@ class AlertRuleV2ConditionConfig(dict):
                  relation: Optional[_builtins.str] = None,
                  sensitivity: Optional[_builtins.str] = None,
                  severity: Optional[_builtins.str] = None,
-                 simple_escalation: Optional['outputs.AlertRuleV2ConditionConfigSimpleEscalation'] = None,
+                 simple_escalations: Optional[Sequence['outputs.AlertRuleV2ConditionConfigSimpleEscalation']] = None,
                  threshold: Optional[_builtins.float] = None,
                  threshold_lists: Optional[Sequence['outputs.AlertRuleV2ConditionConfigThresholdList']] = None,
                  triggers: Optional[Sequence['outputs.AlertRuleV2ConditionConfigTrigger']] = None,
@@ -1223,7 +1223,7 @@ class AlertRuleV2ConditionConfig(dict):
         :param _builtins.int alert_count: Consecutive trigger count for `SLS_MULTI_CONDITION`.
         :param _builtins.str baseline_period: Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
         :param Sequence['AlertRuleV2ConditionConfigCompareListArgs'] compare_lists: Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compare_list` below.
-        :param 'AlertRuleV2ConditionConfigCompositeEscalationArgs' composite_escalation: The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
+        :param Sequence['AlertRuleV2ConditionConfigCompositeEscalationArgs'] composite_escalations: The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
         :param _builtins.str count_operator: Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
         :param _builtins.int count_threshold: Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
         :param _builtins.int duration_secs: Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
@@ -1247,7 +1247,7 @@ class AlertRuleV2ConditionConfig(dict):
         :param _builtins.str relation: The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         :param _builtins.str sensitivity: Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
         :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
-        :param 'AlertRuleV2ConditionConfigSimpleEscalationArgs' simple_escalation: Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
+        :param Sequence['AlertRuleV2ConditionConfigSimpleEscalationArgs'] simple_escalations: Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
         :param _builtins.float threshold: Threshold.
         :param Sequence['AlertRuleV2ConditionConfigThresholdListArgs'] threshold_lists: Multi-threshold list for APM simple conditions. See `threshold_list` below.
         :param Sequence['AlertRuleV2ConditionConfigTriggerArgs'] triggers: Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `count_condition`; multi entries use `expression_type = "SIMPLE"` with `query_name`, or `COMPOSITE` with `logic_operator` and `conditions`. See `triggers` below.
@@ -1265,8 +1265,8 @@ class AlertRuleV2ConditionConfig(dict):
             pulumi.set(__self__, "baseline_period", baseline_period)
         if compare_lists is not None:
             pulumi.set(__self__, "compare_lists", compare_lists)
-        if composite_escalation is not None:
-            pulumi.set(__self__, "composite_escalation", composite_escalation)
+        if composite_escalations is not None:
+            pulumi.set(__self__, "composite_escalations", composite_escalations)
         if count_operator is not None:
             pulumi.set(__self__, "count_operator", count_operator)
         if count_threshold is not None:
@@ -1313,8 +1313,8 @@ class AlertRuleV2ConditionConfig(dict):
             pulumi.set(__self__, "sensitivity", sensitivity)
         if severity is not None:
             pulumi.set(__self__, "severity", severity)
-        if simple_escalation is not None:
-            pulumi.set(__self__, "simple_escalation", simple_escalation)
+        if simple_escalations is not None:
+            pulumi.set(__self__, "simple_escalations", simple_escalations)
         if threshold is not None:
             pulumi.set(__self__, "threshold", threshold)
         if threshold_lists is not None:
@@ -1375,12 +1375,12 @@ class AlertRuleV2ConditionConfig(dict):
         return pulumi.get(self, "compare_lists")
 
     @_builtins.property
-    @pulumi.getter(name="compositeEscalation")
-    def composite_escalation(self) -> Optional['outputs.AlertRuleV2ConditionConfigCompositeEscalation']:
+    @pulumi.getter(name="compositeEscalations")
+    def composite_escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompositeEscalation']]:
         """
         The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
         """
-        return pulumi.get(self, "composite_escalation")
+        return pulumi.get(self, "composite_escalations")
 
     @_builtins.property
     @pulumi.getter(name="countOperator")
@@ -1567,12 +1567,12 @@ class AlertRuleV2ConditionConfig(dict):
         return pulumi.get(self, "severity")
 
     @_builtins.property
-    @pulumi.getter(name="simpleEscalation")
-    def simple_escalation(self) -> Optional['outputs.AlertRuleV2ConditionConfigSimpleEscalation']:
+    @pulumi.getter(name="simpleEscalations")
+    def simple_escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigSimpleEscalation']]:
         """
         Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
         """
-        return pulumi.get(self, "simple_escalation")
+        return pulumi.get(self, "simple_escalations")
 
     @_builtins.property
     @pulumi.getter

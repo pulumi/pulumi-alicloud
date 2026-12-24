@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Company{}
 	case "alicloud:sslcertificatesservice/contact:Contact":
 		r = &Contact{}
+	case "alicloud:sslcertificatesservice/pcaCertificate:PcaCertificate":
+		r = &PcaCertificate{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"sslcertificatesservice/contact",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"sslcertificatesservice/pcaCertificate",
 		&module{version},
 	)
 }

@@ -558,7 +558,7 @@ class _V3FunctionState:
                  state_reason_code: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeout: pulumi.Input[Optional[_builtins.int]] = None,
-                 tracing_configs: pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionTracingConfigArgs']]]] = None,
+                 tracing_config: pulumi.Input[Optional['V3FunctionTracingConfigArgs']] = None,
                  vpc_config: pulumi.Input[Optional['V3FunctionVpcConfigArgs']] = None):
         """
         Input properties used for looking up and filtering V3Function resources.
@@ -608,7 +608,7 @@ class _V3FunctionState:
         :param pulumi.Input[_builtins.str] state_reason_code: (String) The status code of the reason the function is in the current state.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.int] timeout: The maximum running time of the function, in seconds.
-        :param pulumi.Input[Sequence[pulumi.Input['V3FunctionTracingConfigArgs']]] tracing_configs: Tracing configuration
+        :param pulumi.Input['V3FunctionTracingConfigArgs'] tracing_config: Tracing configuration
         :param pulumi.Input['V3FunctionVpcConfigArgs'] vpc_config: VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpc_config` below.
         """
         if code is not None:
@@ -691,8 +691,8 @@ class _V3FunctionState:
             pulumi.set(__self__, "tags", tags)
         if timeout is not None:
             pulumi.set(__self__, "timeout", timeout)
-        if tracing_configs is not None:
-            pulumi.set(__self__, "tracing_configs", tracing_configs)
+        if tracing_config is not None:
+            pulumi.set(__self__, "tracing_config", tracing_config)
         if vpc_config is not None:
             pulumi.set(__self__, "vpc_config", vpc_config)
 
@@ -1182,16 +1182,16 @@ class _V3FunctionState:
         pulumi.set(self, "timeout", value)
 
     @_builtins.property
-    @pulumi.getter(name="tracingConfigs")
-    def tracing_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionTracingConfigArgs']]]]:
+    @pulumi.getter(name="tracingConfig")
+    def tracing_config(self) -> pulumi.Input[Optional['V3FunctionTracingConfigArgs']]:
         """
         Tracing configuration
         """
-        return pulumi.get(self, "tracing_configs")
+        return pulumi.get(self, "tracing_config")
 
-    @tracing_configs.setter
-    def tracing_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['V3FunctionTracingConfigArgs']]]]):
-        pulumi.set(self, "tracing_configs", value)
+    @tracing_config.setter
+    def tracing_config(self, value: pulumi.Input[Optional['V3FunctionTracingConfigArgs']]):
+        pulumi.set(self, "tracing_config", value)
 
     @_builtins.property
     @pulumi.getter(name="vpcConfig")
@@ -1576,7 +1576,7 @@ class V3Function(pulumi.CustomResource):
             __props__.__dict__["state"] = None
             __props__.__dict__["state_reason"] = None
             __props__.__dict__["state_reason_code"] = None
-            __props__.__dict__["tracing_configs"] = None
+            __props__.__dict__["tracing_config"] = None
         super(V3Function, __self__).__init__(
             'alicloud:fc/v3Function:V3Function',
             resource_name,
@@ -1627,7 +1627,7 @@ class V3Function(pulumi.CustomResource):
             state_reason_code: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeout: pulumi.Input[Optional[_builtins.int]] = None,
-            tracing_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']]]]] = None,
+            tracing_config: pulumi.Input[Optional[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']]] = None,
             vpc_config: pulumi.Input[Optional[Union['V3FunctionVpcConfigArgs', 'V3FunctionVpcConfigArgsDict', 'outputs.V3FunctionVpcConfig']]] = None) -> 'V3Function':
         """
         Get an existing V3Function resource's state with the given name, id, and optional extra
@@ -1681,7 +1681,7 @@ class V3Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] state_reason_code: (String) The status code of the reason the function is in the current state.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.int] timeout: The maximum running time of the function, in seconds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']]]] tracing_configs: Tracing configuration
+        :param pulumi.Input[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']] tracing_config: Tracing configuration
         :param pulumi.Input[Union['V3FunctionVpcConfigArgs', 'V3FunctionVpcConfigArgsDict', 'outputs.V3FunctionVpcConfig']] vpc_config: VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpc_config` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1728,7 +1728,7 @@ class V3Function(pulumi.CustomResource):
         __props__.__dict__["state_reason_code"] = state_reason_code
         __props__.__dict__["tags"] = tags
         __props__.__dict__["timeout"] = timeout
-        __props__.__dict__["tracing_configs"] = tracing_configs
+        __props__.__dict__["tracing_config"] = tracing_config
         __props__.__dict__["vpc_config"] = vpc_config
         return V3Function(resource_name, opts=opts, __props__=__props__)
 
@@ -1775,7 +1775,7 @@ class V3Function(pulumi.CustomResource):
             state_reason_code: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeout: pulumi.Input[Optional[_builtins.int]] = None,
-            tracing_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']]]]] = None,
+            tracing_config: pulumi.Input[Optional[Union['V3FunctionTracingConfigArgs', 'V3FunctionTracingConfigArgsDict', 'outputs.V3FunctionTracingConfig']]] = None,
             vpc_config: pulumi.Input[Optional[Union['V3FunctionVpcConfigArgs', 'V3FunctionVpcConfigArgsDict', 'outputs.V3FunctionVpcConfig']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["code"] = code
@@ -1818,7 +1818,7 @@ class V3Function(pulumi.CustomResource):
         __props__["stateReasonCode"] = state_reason_code
         __props__["tags"] = tags
         __props__["timeout"] = timeout
-        __props__["tracingConfigs"] = tracing_configs
+        __props__["tracingConfig"] = tracing_config
         __props__["vpcConfig"] = vpc_config
         return pulumi.runtime.exists_resource(None, 'alicloud:fc/v3Function:V3Function', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -2148,12 +2148,12 @@ class V3Function(pulumi.CustomResource):
         return pulumi.get(self, "timeout")
 
     @_builtins.property
-    @pulumi.getter(name="tracingConfigs")
-    def tracing_configs(self) -> pulumi.Output[Sequence['outputs.V3FunctionTracingConfig']]:
+    @pulumi.getter(name="tracingConfig")
+    def tracing_config(self) -> pulumi.Output['outputs.V3FunctionTracingConfig']:
         """
         Tracing configuration
         """
-        return pulumi.get(self, "tracing_configs")
+        return pulumi.get(self, "tracing_config")
 
     @_builtins.property
     @pulumi.getter(name="vpcConfig")

@@ -168,7 +168,7 @@ export class V3Trigger extends pulumi.CustomResource {
     /**
      * (Available since v1.234.0) HTTP trigger information
      */
-    declare public /*out*/ readonly httpTriggers: pulumi.Output<outputs.fc.V3TriggerHttpTrigger[]>;
+    declare public /*out*/ readonly httpTrigger: pulumi.Output<outputs.fc.V3TriggerHttpTrigger>;
     /**
      * The role required by the event source (such as OSS) to call the function.
      */
@@ -226,7 +226,7 @@ export class V3Trigger extends pulumi.CustomResource {
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["description"] = state?.description;
             resourceInputs["functionName"] = state?.functionName;
-            resourceInputs["httpTriggers"] = state?.httpTriggers;
+            resourceInputs["httpTrigger"] = state?.httpTrigger;
             resourceInputs["invocationRole"] = state?.invocationRole;
             resourceInputs["lastModifiedTime"] = state?.lastModifiedTime;
             resourceInputs["qualifier"] = state?.qualifier;
@@ -257,7 +257,7 @@ export class V3Trigger extends pulumi.CustomResource {
             resourceInputs["triggerName"] = args?.triggerName;
             resourceInputs["triggerType"] = args?.triggerType;
             resourceInputs["createTime"] = undefined /*out*/;
-            resourceInputs["httpTriggers"] = undefined /*out*/;
+            resourceInputs["httpTrigger"] = undefined /*out*/;
             resourceInputs["lastModifiedTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["targetArn"] = undefined /*out*/;
@@ -287,7 +287,7 @@ export interface V3TriggerState {
     /**
      * (Available since v1.234.0) HTTP trigger information
      */
-    httpTriggers?: pulumi.Input<pulumi.Input<inputs.fc.V3TriggerHttpTrigger>[] | undefined>;
+    httpTrigger?: pulumi.Input<inputs.fc.V3TriggerHttpTrigger | undefined>;
     /**
      * The role required by the event source (such as OSS) to call the function.
      */

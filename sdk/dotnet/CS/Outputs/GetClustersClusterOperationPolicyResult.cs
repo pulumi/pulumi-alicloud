@@ -16,12 +16,12 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Cluster automatic upgrade.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult> ClusterAutoUpgrades;
+        public readonly Outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult ClusterAutoUpgrade;
 
         [OutputConstructor]
-        private GetClustersClusterOperationPolicyResult(ImmutableArray<Outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult> clusterAutoUpgrades)
+        private GetClustersClusterOperationPolicyResult(Outputs.GetClustersClusterOperationPolicyClusterAutoUpgradeResult clusterAutoUpgrade)
         {
-            ClusterAutoUpgrades = clusterAutoUpgrades;
+            ClusterAutoUpgrade = clusterAutoUpgrade;
         }
     }
 }

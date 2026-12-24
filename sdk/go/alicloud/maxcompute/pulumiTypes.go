@@ -3109,15 +3109,15 @@ type GetProjectsProject struct {
 	// (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota string `pulumi:"defaultQuota"`
 	// IP whitelist
-	IpWhiteLists []GetProjectsProjectIpWhiteList `pulumi:"ipWhiteLists"`
+	IpWhiteList GetProjectsProjectIpWhiteList `pulumi:"ipWhiteList"`
 	// (String) Project owner
 	Owner string `pulumi:"owner"`
 	// (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName string `pulumi:"projectName"`
 	// Project base attributes
-	Properties []GetProjectsProjectProperty `pulumi:"properties"`
+	Properties GetProjectsProjectProperties `pulumi:"properties"`
 	// Security-related attributes
-	SecurityProperties []GetProjectsProjectSecurityProperty `pulumi:"securityProperties"`
+	SecurityProperties GetProjectsProjectSecurityProperties `pulumi:"securityProperties"`
 	// (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
 	Status string `pulumi:"status"`
 	// (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
@@ -3145,15 +3145,15 @@ type GetProjectsProjectArgs struct {
 	// (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
 	DefaultQuota pulumi.StringInput `pulumi:"defaultQuota"`
 	// IP whitelist
-	IpWhiteLists GetProjectsProjectIpWhiteListArrayInput `pulumi:"ipWhiteLists"`
+	IpWhiteList GetProjectsProjectIpWhiteListInput `pulumi:"ipWhiteList"`
 	// (String) Project owner
 	Owner pulumi.StringInput `pulumi:"owner"`
 	// (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
 	// Project base attributes
-	Properties GetProjectsProjectPropertyArrayInput `pulumi:"properties"`
+	Properties GetProjectsProjectPropertiesInput `pulumi:"properties"`
 	// Security-related attributes
-	SecurityProperties GetProjectsProjectSecurityPropertyArrayInput `pulumi:"securityProperties"`
+	SecurityProperties GetProjectsProjectSecurityPropertiesInput `pulumi:"securityProperties"`
 	// (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
 	Status pulumi.StringInput `pulumi:"status"`
 	// (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
@@ -3232,8 +3232,8 @@ func (o GetProjectsProjectOutput) DefaultQuota() pulumi.StringOutput {
 }
 
 // IP whitelist
-func (o GetProjectsProjectOutput) IpWhiteLists() GetProjectsProjectIpWhiteListArrayOutput {
-	return o.ApplyT(func(v GetProjectsProject) []GetProjectsProjectIpWhiteList { return v.IpWhiteLists }).(GetProjectsProjectIpWhiteListArrayOutput)
+func (o GetProjectsProjectOutput) IpWhiteList() GetProjectsProjectIpWhiteListOutput {
+	return o.ApplyT(func(v GetProjectsProject) GetProjectsProjectIpWhiteList { return v.IpWhiteList }).(GetProjectsProjectIpWhiteListOutput)
 }
 
 // (String) Project owner
@@ -3247,13 +3247,13 @@ func (o GetProjectsProjectOutput) ProjectName() pulumi.StringOutput {
 }
 
 // Project base attributes
-func (o GetProjectsProjectOutput) Properties() GetProjectsProjectPropertyArrayOutput {
-	return o.ApplyT(func(v GetProjectsProject) []GetProjectsProjectProperty { return v.Properties }).(GetProjectsProjectPropertyArrayOutput)
+func (o GetProjectsProjectOutput) Properties() GetProjectsProjectPropertiesOutput {
+	return o.ApplyT(func(v GetProjectsProject) GetProjectsProjectProperties { return v.Properties }).(GetProjectsProjectPropertiesOutput)
 }
 
 // Security-related attributes
-func (o GetProjectsProjectOutput) SecurityProperties() GetProjectsProjectSecurityPropertyArrayOutput {
-	return o.ApplyT(func(v GetProjectsProject) []GetProjectsProjectSecurityProperty { return v.SecurityProperties }).(GetProjectsProjectSecurityPropertyArrayOutput)
+func (o GetProjectsProjectOutput) SecurityProperties() GetProjectsProjectSecurityPropertiesOutput {
+	return o.ApplyT(func(v GetProjectsProject) GetProjectsProjectSecurityProperties { return v.SecurityProperties }).(GetProjectsProjectSecurityPropertiesOutput)
 }
 
 // (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
@@ -3323,31 +3323,6 @@ func (i GetProjectsProjectIpWhiteListArgs) ToGetProjectsProjectIpWhiteListOutput
 	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectIpWhiteListOutput)
 }
 
-// GetProjectsProjectIpWhiteListArrayInput is an input type that accepts GetProjectsProjectIpWhiteListArray and GetProjectsProjectIpWhiteListArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectIpWhiteListArrayInput` via:
-//
-//	GetProjectsProjectIpWhiteListArray{ GetProjectsProjectIpWhiteListArgs{...} }
-type GetProjectsProjectIpWhiteListArrayInput interface {
-	pulumi.Input
-
-	ToGetProjectsProjectIpWhiteListArrayOutput() GetProjectsProjectIpWhiteListArrayOutput
-	ToGetProjectsProjectIpWhiteListArrayOutputWithContext(context.Context) GetProjectsProjectIpWhiteListArrayOutput
-}
-
-type GetProjectsProjectIpWhiteListArray []GetProjectsProjectIpWhiteListInput
-
-func (GetProjectsProjectIpWhiteListArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectIpWhiteList)(nil)).Elem()
-}
-
-func (i GetProjectsProjectIpWhiteListArray) ToGetProjectsProjectIpWhiteListArrayOutput() GetProjectsProjectIpWhiteListArrayOutput {
-	return i.ToGetProjectsProjectIpWhiteListArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectIpWhiteListArray) ToGetProjectsProjectIpWhiteListArrayOutputWithContext(ctx context.Context) GetProjectsProjectIpWhiteListArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectIpWhiteListArrayOutput)
-}
-
 type GetProjectsProjectIpWhiteListOutput struct{ *pulumi.OutputState }
 
 func (GetProjectsProjectIpWhiteListOutput) ElementType() reflect.Type {
@@ -3372,189 +3347,124 @@ func (o GetProjectsProjectIpWhiteListOutput) VpcIpList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProjectIpWhiteList) string { return v.VpcIpList }).(pulumi.StringOutput)
 }
 
-type GetProjectsProjectIpWhiteListArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectIpWhiteListArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectIpWhiteList)(nil)).Elem()
-}
-
-func (o GetProjectsProjectIpWhiteListArrayOutput) ToGetProjectsProjectIpWhiteListArrayOutput() GetProjectsProjectIpWhiteListArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectIpWhiteListArrayOutput) ToGetProjectsProjectIpWhiteListArrayOutputWithContext(ctx context.Context) GetProjectsProjectIpWhiteListArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectIpWhiteListArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectIpWhiteListOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectIpWhiteList {
-		return vs[0].([]GetProjectsProjectIpWhiteList)[vs[1].(int)]
-	}).(GetProjectsProjectIpWhiteListOutput)
-}
-
-type GetProjectsProjectProperty struct {
+type GetProjectsProjectProperties struct {
 	// (Bool) Whether to allow full table scan. Default: `false`.
 	AllowFullScan bool `pulumi:"allowFullScan"`
 	// (Bool) Whether to turn on Decimal2.0.
 	EnableDecimal2 bool `pulumi:"enableDecimal2"`
 	// Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
-	Encryptions []GetProjectsProjectPropertyEncryption `pulumi:"encryptions"`
+	Encryption GetProjectsProjectPropertiesEncryption `pulumi:"encryption"`
 	// (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
 	RetentionDays int `pulumi:"retentionDays"`
 	// (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
 	SqlMeteringMax string `pulumi:"sqlMeteringMax"`
 	// Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
-	TableLifecycles []GetProjectsProjectPropertyTableLifecycle `pulumi:"tableLifecycles"`
+	TableLifecycle GetProjectsProjectPropertiesTableLifecycle `pulumi:"tableLifecycle"`
 	// (String) Project time zone, example value: Asia/Shanghai.
 	Timezone string `pulumi:"timezone"`
 	// (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
 	TypeSystem string `pulumi:"typeSystem"`
 }
 
-// GetProjectsProjectPropertyInput is an input type that accepts GetProjectsProjectPropertyArgs and GetProjectsProjectPropertyOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyInput` via:
+// GetProjectsProjectPropertiesInput is an input type that accepts GetProjectsProjectPropertiesArgs and GetProjectsProjectPropertiesOutput values.
+// You can construct a concrete instance of `GetProjectsProjectPropertiesInput` via:
 //
-//	GetProjectsProjectPropertyArgs{...}
-type GetProjectsProjectPropertyInput interface {
+//	GetProjectsProjectPropertiesArgs{...}
+type GetProjectsProjectPropertiesInput interface {
 	pulumi.Input
 
-	ToGetProjectsProjectPropertyOutput() GetProjectsProjectPropertyOutput
-	ToGetProjectsProjectPropertyOutputWithContext(context.Context) GetProjectsProjectPropertyOutput
+	ToGetProjectsProjectPropertiesOutput() GetProjectsProjectPropertiesOutput
+	ToGetProjectsProjectPropertiesOutputWithContext(context.Context) GetProjectsProjectPropertiesOutput
 }
 
-type GetProjectsProjectPropertyArgs struct {
+type GetProjectsProjectPropertiesArgs struct {
 	// (Bool) Whether to allow full table scan. Default: `false`.
 	AllowFullScan pulumi.BoolInput `pulumi:"allowFullScan"`
 	// (Bool) Whether to turn on Decimal2.0.
 	EnableDecimal2 pulumi.BoolInput `pulumi:"enableDecimal2"`
 	// Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
-	Encryptions GetProjectsProjectPropertyEncryptionArrayInput `pulumi:"encryptions"`
+	Encryption GetProjectsProjectPropertiesEncryptionInput `pulumi:"encryption"`
 	// (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
 	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
 	// (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
 	SqlMeteringMax pulumi.StringInput `pulumi:"sqlMeteringMax"`
 	// Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
-	TableLifecycles GetProjectsProjectPropertyTableLifecycleArrayInput `pulumi:"tableLifecycles"`
+	TableLifecycle GetProjectsProjectPropertiesTableLifecycleInput `pulumi:"tableLifecycle"`
 	// (String) Project time zone, example value: Asia/Shanghai.
 	Timezone pulumi.StringInput `pulumi:"timezone"`
 	// (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
 	TypeSystem pulumi.StringInput `pulumi:"typeSystem"`
 }
 
-func (GetProjectsProjectPropertyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectProperty)(nil)).Elem()
+func (GetProjectsProjectPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectProperties)(nil)).Elem()
 }
 
-func (i GetProjectsProjectPropertyArgs) ToGetProjectsProjectPropertyOutput() GetProjectsProjectPropertyOutput {
-	return i.ToGetProjectsProjectPropertyOutputWithContext(context.Background())
+func (i GetProjectsProjectPropertiesArgs) ToGetProjectsProjectPropertiesOutput() GetProjectsProjectPropertiesOutput {
+	return i.ToGetProjectsProjectPropertiesOutputWithContext(context.Background())
 }
 
-func (i GetProjectsProjectPropertyArgs) ToGetProjectsProjectPropertyOutputWithContext(ctx context.Context) GetProjectsProjectPropertyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyOutput)
+func (i GetProjectsProjectPropertiesArgs) ToGetProjectsProjectPropertiesOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertiesOutput)
 }
 
-// GetProjectsProjectPropertyArrayInput is an input type that accepts GetProjectsProjectPropertyArray and GetProjectsProjectPropertyArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyArrayInput` via:
-//
-//	GetProjectsProjectPropertyArray{ GetProjectsProjectPropertyArgs{...} }
-type GetProjectsProjectPropertyArrayInput interface {
-	pulumi.Input
+type GetProjectsProjectPropertiesOutput struct{ *pulumi.OutputState }
 
-	ToGetProjectsProjectPropertyArrayOutput() GetProjectsProjectPropertyArrayOutput
-	ToGetProjectsProjectPropertyArrayOutputWithContext(context.Context) GetProjectsProjectPropertyArrayOutput
+func (GetProjectsProjectPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectProperties)(nil)).Elem()
 }
 
-type GetProjectsProjectPropertyArray []GetProjectsProjectPropertyInput
-
-func (GetProjectsProjectPropertyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectProperty)(nil)).Elem()
-}
-
-func (i GetProjectsProjectPropertyArray) ToGetProjectsProjectPropertyArrayOutput() GetProjectsProjectPropertyArrayOutput {
-	return i.ToGetProjectsProjectPropertyArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectPropertyArray) ToGetProjectsProjectPropertyArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyArrayOutput)
-}
-
-type GetProjectsProjectPropertyOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectProperty)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyOutput) ToGetProjectsProjectPropertyOutput() GetProjectsProjectPropertyOutput {
+func (o GetProjectsProjectPropertiesOutput) ToGetProjectsProjectPropertiesOutput() GetProjectsProjectPropertiesOutput {
 	return o
 }
 
-func (o GetProjectsProjectPropertyOutput) ToGetProjectsProjectPropertyOutputWithContext(ctx context.Context) GetProjectsProjectPropertyOutput {
+func (o GetProjectsProjectPropertiesOutput) ToGetProjectsProjectPropertiesOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesOutput {
 	return o
 }
 
 // (Bool) Whether to allow full table scan. Default: `false`.
-func (o GetProjectsProjectPropertyOutput) AllowFullScan() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) bool { return v.AllowFullScan }).(pulumi.BoolOutput)
+func (o GetProjectsProjectPropertiesOutput) AllowFullScan() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) bool { return v.AllowFullScan }).(pulumi.BoolOutput)
 }
 
 // (Bool) Whether to turn on Decimal2.0.
-func (o GetProjectsProjectPropertyOutput) EnableDecimal2() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) bool { return v.EnableDecimal2 }).(pulumi.BoolOutput)
+func (o GetProjectsProjectPropertiesOutput) EnableDecimal2() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) bool { return v.EnableDecimal2 }).(pulumi.BoolOutput)
 }
 
 // Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
-func (o GetProjectsProjectPropertyOutput) Encryptions() GetProjectsProjectPropertyEncryptionArrayOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) []GetProjectsProjectPropertyEncryption { return v.Encryptions }).(GetProjectsProjectPropertyEncryptionArrayOutput)
+func (o GetProjectsProjectPropertiesOutput) Encryption() GetProjectsProjectPropertiesEncryptionOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) GetProjectsProjectPropertiesEncryption { return v.Encryption }).(GetProjectsProjectPropertiesEncryptionOutput)
 }
 
 // (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
-func (o GetProjectsProjectPropertyOutput) RetentionDays() pulumi.IntOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) int { return v.RetentionDays }).(pulumi.IntOutput)
+func (o GetProjectsProjectPropertiesOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
 // (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
-func (o GetProjectsProjectPropertyOutput) SqlMeteringMax() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) string { return v.SqlMeteringMax }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesOutput) SqlMeteringMax() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) string { return v.SqlMeteringMax }).(pulumi.StringOutput)
 }
 
 // Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
-func (o GetProjectsProjectPropertyOutput) TableLifecycles() GetProjectsProjectPropertyTableLifecycleArrayOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) []GetProjectsProjectPropertyTableLifecycle {
-		return v.TableLifecycles
-	}).(GetProjectsProjectPropertyTableLifecycleArrayOutput)
+func (o GetProjectsProjectPropertiesOutput) TableLifecycle() GetProjectsProjectPropertiesTableLifecycleOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) GetProjectsProjectPropertiesTableLifecycle {
+		return v.TableLifecycle
+	}).(GetProjectsProjectPropertiesTableLifecycleOutput)
 }
 
 // (String) Project time zone, example value: Asia/Shanghai.
-func (o GetProjectsProjectPropertyOutput) Timezone() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) string { return v.Timezone }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesOutput) Timezone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) string { return v.Timezone }).(pulumi.StringOutput)
 }
 
 // (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
-func (o GetProjectsProjectPropertyOutput) TypeSystem() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectProperty) string { return v.TypeSystem }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesOutput) TypeSystem() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectProperties) string { return v.TypeSystem }).(pulumi.StringOutput)
 }
 
-type GetProjectsProjectPropertyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectProperty)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyArrayOutput) ToGetProjectsProjectPropertyArrayOutput() GetProjectsProjectPropertyArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyArrayOutput) ToGetProjectsProjectPropertyArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectPropertyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectProperty {
-		return vs[0].([]GetProjectsProjectProperty)[vs[1].(int)]
-	}).(GetProjectsProjectPropertyOutput)
-}
-
-type GetProjectsProjectPropertyEncryption struct {
+type GetProjectsProjectPropertiesEncryption struct {
 	// (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
 	Algorithm string `pulumi:"algorithm"`
 	// (Bool) Only enable function is supported. Value: (true).
@@ -3563,18 +3473,18 @@ type GetProjectsProjectPropertyEncryption struct {
 	Key string `pulumi:"key"`
 }
 
-// GetProjectsProjectPropertyEncryptionInput is an input type that accepts GetProjectsProjectPropertyEncryptionArgs and GetProjectsProjectPropertyEncryptionOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyEncryptionInput` via:
+// GetProjectsProjectPropertiesEncryptionInput is an input type that accepts GetProjectsProjectPropertiesEncryptionArgs and GetProjectsProjectPropertiesEncryptionOutput values.
+// You can construct a concrete instance of `GetProjectsProjectPropertiesEncryptionInput` via:
 //
-//	GetProjectsProjectPropertyEncryptionArgs{...}
-type GetProjectsProjectPropertyEncryptionInput interface {
+//	GetProjectsProjectPropertiesEncryptionArgs{...}
+type GetProjectsProjectPropertiesEncryptionInput interface {
 	pulumi.Input
 
-	ToGetProjectsProjectPropertyEncryptionOutput() GetProjectsProjectPropertyEncryptionOutput
-	ToGetProjectsProjectPropertyEncryptionOutputWithContext(context.Context) GetProjectsProjectPropertyEncryptionOutput
+	ToGetProjectsProjectPropertiesEncryptionOutput() GetProjectsProjectPropertiesEncryptionOutput
+	ToGetProjectsProjectPropertiesEncryptionOutputWithContext(context.Context) GetProjectsProjectPropertiesEncryptionOutput
 }
 
-type GetProjectsProjectPropertyEncryptionArgs struct {
+type GetProjectsProjectPropertiesEncryptionArgs struct {
 	// (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
 	Algorithm pulumi.StringInput `pulumi:"algorithm"`
 	// (Bool) Only enable function is supported. Value: (true).
@@ -3583,199 +3493,109 @@ type GetProjectsProjectPropertyEncryptionArgs struct {
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
-func (GetProjectsProjectPropertyEncryptionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectPropertyEncryption)(nil)).Elem()
+func (GetProjectsProjectPropertiesEncryptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectPropertiesEncryption)(nil)).Elem()
 }
 
-func (i GetProjectsProjectPropertyEncryptionArgs) ToGetProjectsProjectPropertyEncryptionOutput() GetProjectsProjectPropertyEncryptionOutput {
-	return i.ToGetProjectsProjectPropertyEncryptionOutputWithContext(context.Background())
+func (i GetProjectsProjectPropertiesEncryptionArgs) ToGetProjectsProjectPropertiesEncryptionOutput() GetProjectsProjectPropertiesEncryptionOutput {
+	return i.ToGetProjectsProjectPropertiesEncryptionOutputWithContext(context.Background())
 }
 
-func (i GetProjectsProjectPropertyEncryptionArgs) ToGetProjectsProjectPropertyEncryptionOutputWithContext(ctx context.Context) GetProjectsProjectPropertyEncryptionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyEncryptionOutput)
+func (i GetProjectsProjectPropertiesEncryptionArgs) ToGetProjectsProjectPropertiesEncryptionOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesEncryptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertiesEncryptionOutput)
 }
 
-// GetProjectsProjectPropertyEncryptionArrayInput is an input type that accepts GetProjectsProjectPropertyEncryptionArray and GetProjectsProjectPropertyEncryptionArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyEncryptionArrayInput` via:
-//
-//	GetProjectsProjectPropertyEncryptionArray{ GetProjectsProjectPropertyEncryptionArgs{...} }
-type GetProjectsProjectPropertyEncryptionArrayInput interface {
-	pulumi.Input
+type GetProjectsProjectPropertiesEncryptionOutput struct{ *pulumi.OutputState }
 
-	ToGetProjectsProjectPropertyEncryptionArrayOutput() GetProjectsProjectPropertyEncryptionArrayOutput
-	ToGetProjectsProjectPropertyEncryptionArrayOutputWithContext(context.Context) GetProjectsProjectPropertyEncryptionArrayOutput
+func (GetProjectsProjectPropertiesEncryptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectPropertiesEncryption)(nil)).Elem()
 }
 
-type GetProjectsProjectPropertyEncryptionArray []GetProjectsProjectPropertyEncryptionInput
-
-func (GetProjectsProjectPropertyEncryptionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectPropertyEncryption)(nil)).Elem()
-}
-
-func (i GetProjectsProjectPropertyEncryptionArray) ToGetProjectsProjectPropertyEncryptionArrayOutput() GetProjectsProjectPropertyEncryptionArrayOutput {
-	return i.ToGetProjectsProjectPropertyEncryptionArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectPropertyEncryptionArray) ToGetProjectsProjectPropertyEncryptionArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyEncryptionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyEncryptionArrayOutput)
-}
-
-type GetProjectsProjectPropertyEncryptionOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyEncryptionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectPropertyEncryption)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyEncryptionOutput) ToGetProjectsProjectPropertyEncryptionOutput() GetProjectsProjectPropertyEncryptionOutput {
+func (o GetProjectsProjectPropertiesEncryptionOutput) ToGetProjectsProjectPropertiesEncryptionOutput() GetProjectsProjectPropertiesEncryptionOutput {
 	return o
 }
 
-func (o GetProjectsProjectPropertyEncryptionOutput) ToGetProjectsProjectPropertyEncryptionOutputWithContext(ctx context.Context) GetProjectsProjectPropertyEncryptionOutput {
+func (o GetProjectsProjectPropertiesEncryptionOutput) ToGetProjectsProjectPropertiesEncryptionOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesEncryptionOutput {
 	return o
 }
 
 // (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
-func (o GetProjectsProjectPropertyEncryptionOutput) Algorithm() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectPropertyEncryption) string { return v.Algorithm }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesEncryptionOutput) Algorithm() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectPropertiesEncryption) string { return v.Algorithm }).(pulumi.StringOutput)
 }
 
 // (Bool) Only enable function is supported. Value: (true).
-func (o GetProjectsProjectPropertyEncryptionOutput) Enable() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectPropertyEncryption) bool { return v.Enable }).(pulumi.BoolOutput)
+func (o GetProjectsProjectPropertiesEncryptionOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectPropertiesEncryption) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
 // (String) The encryption algorithm Key, the Key type used by the project, including the Default Key (MaxCompute Default Key) and the self-contained Key (BYOK). The MaxCompute Default Key is the Default Key created inside MaxCompute.
-func (o GetProjectsProjectPropertyEncryptionOutput) Key() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectPropertyEncryption) string { return v.Key }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesEncryptionOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectPropertiesEncryption) string { return v.Key }).(pulumi.StringOutput)
 }
 
-type GetProjectsProjectPropertyEncryptionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyEncryptionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectPropertyEncryption)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyEncryptionArrayOutput) ToGetProjectsProjectPropertyEncryptionArrayOutput() GetProjectsProjectPropertyEncryptionArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyEncryptionArrayOutput) ToGetProjectsProjectPropertyEncryptionArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyEncryptionArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyEncryptionArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectPropertyEncryptionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectPropertyEncryption {
-		return vs[0].([]GetProjectsProjectPropertyEncryption)[vs[1].(int)]
-	}).(GetProjectsProjectPropertyEncryptionOutput)
-}
-
-type GetProjectsProjectPropertyTableLifecycle struct {
+type GetProjectsProjectPropertiesTableLifecycle struct {
 	// (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
 	Type string `pulumi:"type"`
 	// (String) The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
 	Value string `pulumi:"value"`
 }
 
-// GetProjectsProjectPropertyTableLifecycleInput is an input type that accepts GetProjectsProjectPropertyTableLifecycleArgs and GetProjectsProjectPropertyTableLifecycleOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyTableLifecycleInput` via:
+// GetProjectsProjectPropertiesTableLifecycleInput is an input type that accepts GetProjectsProjectPropertiesTableLifecycleArgs and GetProjectsProjectPropertiesTableLifecycleOutput values.
+// You can construct a concrete instance of `GetProjectsProjectPropertiesTableLifecycleInput` via:
 //
-//	GetProjectsProjectPropertyTableLifecycleArgs{...}
-type GetProjectsProjectPropertyTableLifecycleInput interface {
+//	GetProjectsProjectPropertiesTableLifecycleArgs{...}
+type GetProjectsProjectPropertiesTableLifecycleInput interface {
 	pulumi.Input
 
-	ToGetProjectsProjectPropertyTableLifecycleOutput() GetProjectsProjectPropertyTableLifecycleOutput
-	ToGetProjectsProjectPropertyTableLifecycleOutputWithContext(context.Context) GetProjectsProjectPropertyTableLifecycleOutput
+	ToGetProjectsProjectPropertiesTableLifecycleOutput() GetProjectsProjectPropertiesTableLifecycleOutput
+	ToGetProjectsProjectPropertiesTableLifecycleOutputWithContext(context.Context) GetProjectsProjectPropertiesTableLifecycleOutput
 }
 
-type GetProjectsProjectPropertyTableLifecycleArgs struct {
+type GetProjectsProjectPropertiesTableLifecycleArgs struct {
 	// (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
 	Type pulumi.StringInput `pulumi:"type"`
 	// (String) The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
-func (GetProjectsProjectPropertyTableLifecycleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectPropertyTableLifecycle)(nil)).Elem()
+func (GetProjectsProjectPropertiesTableLifecycleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectPropertiesTableLifecycle)(nil)).Elem()
 }
 
-func (i GetProjectsProjectPropertyTableLifecycleArgs) ToGetProjectsProjectPropertyTableLifecycleOutput() GetProjectsProjectPropertyTableLifecycleOutput {
-	return i.ToGetProjectsProjectPropertyTableLifecycleOutputWithContext(context.Background())
+func (i GetProjectsProjectPropertiesTableLifecycleArgs) ToGetProjectsProjectPropertiesTableLifecycleOutput() GetProjectsProjectPropertiesTableLifecycleOutput {
+	return i.ToGetProjectsProjectPropertiesTableLifecycleOutputWithContext(context.Background())
 }
 
-func (i GetProjectsProjectPropertyTableLifecycleArgs) ToGetProjectsProjectPropertyTableLifecycleOutputWithContext(ctx context.Context) GetProjectsProjectPropertyTableLifecycleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyTableLifecycleOutput)
+func (i GetProjectsProjectPropertiesTableLifecycleArgs) ToGetProjectsProjectPropertiesTableLifecycleOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesTableLifecycleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertiesTableLifecycleOutput)
 }
 
-// GetProjectsProjectPropertyTableLifecycleArrayInput is an input type that accepts GetProjectsProjectPropertyTableLifecycleArray and GetProjectsProjectPropertyTableLifecycleArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectPropertyTableLifecycleArrayInput` via:
-//
-//	GetProjectsProjectPropertyTableLifecycleArray{ GetProjectsProjectPropertyTableLifecycleArgs{...} }
-type GetProjectsProjectPropertyTableLifecycleArrayInput interface {
-	pulumi.Input
+type GetProjectsProjectPropertiesTableLifecycleOutput struct{ *pulumi.OutputState }
 
-	ToGetProjectsProjectPropertyTableLifecycleArrayOutput() GetProjectsProjectPropertyTableLifecycleArrayOutput
-	ToGetProjectsProjectPropertyTableLifecycleArrayOutputWithContext(context.Context) GetProjectsProjectPropertyTableLifecycleArrayOutput
+func (GetProjectsProjectPropertiesTableLifecycleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectPropertiesTableLifecycle)(nil)).Elem()
 }
 
-type GetProjectsProjectPropertyTableLifecycleArray []GetProjectsProjectPropertyTableLifecycleInput
-
-func (GetProjectsProjectPropertyTableLifecycleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectPropertyTableLifecycle)(nil)).Elem()
-}
-
-func (i GetProjectsProjectPropertyTableLifecycleArray) ToGetProjectsProjectPropertyTableLifecycleArrayOutput() GetProjectsProjectPropertyTableLifecycleArrayOutput {
-	return i.ToGetProjectsProjectPropertyTableLifecycleArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectPropertyTableLifecycleArray) ToGetProjectsProjectPropertyTableLifecycleArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyTableLifecycleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectPropertyTableLifecycleArrayOutput)
-}
-
-type GetProjectsProjectPropertyTableLifecycleOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyTableLifecycleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectPropertyTableLifecycle)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyTableLifecycleOutput) ToGetProjectsProjectPropertyTableLifecycleOutput() GetProjectsProjectPropertyTableLifecycleOutput {
+func (o GetProjectsProjectPropertiesTableLifecycleOutput) ToGetProjectsProjectPropertiesTableLifecycleOutput() GetProjectsProjectPropertiesTableLifecycleOutput {
 	return o
 }
 
-func (o GetProjectsProjectPropertyTableLifecycleOutput) ToGetProjectsProjectPropertyTableLifecycleOutputWithContext(ctx context.Context) GetProjectsProjectPropertyTableLifecycleOutput {
+func (o GetProjectsProjectPropertiesTableLifecycleOutput) ToGetProjectsProjectPropertiesTableLifecycleOutputWithContext(ctx context.Context) GetProjectsProjectPropertiesTableLifecycleOutput {
 	return o
 }
 
 // (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
-func (o GetProjectsProjectPropertyTableLifecycleOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectPropertyTableLifecycle) string { return v.Type }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesTableLifecycleOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectPropertiesTableLifecycle) string { return v.Type }).(pulumi.StringOutput)
 }
 
 // (String) The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
-func (o GetProjectsProjectPropertyTableLifecycleOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectPropertyTableLifecycle) string { return v.Value }).(pulumi.StringOutput)
+func (o GetProjectsProjectPropertiesTableLifecycleOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectPropertiesTableLifecycle) string { return v.Value }).(pulumi.StringOutput)
 }
 
-type GetProjectsProjectPropertyTableLifecycleArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectPropertyTableLifecycleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectPropertyTableLifecycle)(nil)).Elem()
-}
-
-func (o GetProjectsProjectPropertyTableLifecycleArrayOutput) ToGetProjectsProjectPropertyTableLifecycleArrayOutput() GetProjectsProjectPropertyTableLifecycleArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyTableLifecycleArrayOutput) ToGetProjectsProjectPropertyTableLifecycleArrayOutputWithContext(ctx context.Context) GetProjectsProjectPropertyTableLifecycleArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectPropertyTableLifecycleArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectPropertyTableLifecycleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectPropertyTableLifecycle {
-		return vs[0].([]GetProjectsProjectPropertyTableLifecycle)[vs[1].(int)]
-	}).(GetProjectsProjectPropertyTableLifecycleOutput)
-}
-
-type GetProjectsProjectSecurityProperty struct {
+type GetProjectsProjectSecurityProperties struct {
 	// (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
 	EnableDownloadPrivilege bool `pulumi:"enableDownloadPrivilege"`
 	// (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
@@ -3785,25 +3605,25 @@ type GetProjectsProjectSecurityProperty struct {
 	// (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
 	ObjectCreatorHasGrantPermission bool `pulumi:"objectCreatorHasGrantPermission"`
 	// Project protection.
-	ProjectProtections []GetProjectsProjectSecurityPropertyProjectProtection `pulumi:"projectProtections"`
+	ProjectProtection GetProjectsProjectSecurityPropertiesProjectProtection `pulumi:"projectProtection"`
 	// (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
 	UsingAcl bool `pulumi:"usingAcl"`
 	// (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
 	UsingPolicy bool `pulumi:"usingPolicy"`
 }
 
-// GetProjectsProjectSecurityPropertyInput is an input type that accepts GetProjectsProjectSecurityPropertyArgs and GetProjectsProjectSecurityPropertyOutput values.
-// You can construct a concrete instance of `GetProjectsProjectSecurityPropertyInput` via:
+// GetProjectsProjectSecurityPropertiesInput is an input type that accepts GetProjectsProjectSecurityPropertiesArgs and GetProjectsProjectSecurityPropertiesOutput values.
+// You can construct a concrete instance of `GetProjectsProjectSecurityPropertiesInput` via:
 //
-//	GetProjectsProjectSecurityPropertyArgs{...}
-type GetProjectsProjectSecurityPropertyInput interface {
+//	GetProjectsProjectSecurityPropertiesArgs{...}
+type GetProjectsProjectSecurityPropertiesInput interface {
 	pulumi.Input
 
-	ToGetProjectsProjectSecurityPropertyOutput() GetProjectsProjectSecurityPropertyOutput
-	ToGetProjectsProjectSecurityPropertyOutputWithContext(context.Context) GetProjectsProjectSecurityPropertyOutput
+	ToGetProjectsProjectSecurityPropertiesOutput() GetProjectsProjectSecurityPropertiesOutput
+	ToGetProjectsProjectSecurityPropertiesOutputWithContext(context.Context) GetProjectsProjectSecurityPropertiesOutput
 }
 
-type GetProjectsProjectSecurityPropertyArgs struct {
+type GetProjectsProjectSecurityPropertiesArgs struct {
 	// (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
 	EnableDownloadPrivilege pulumi.BoolInput `pulumi:"enableDownloadPrivilege"`
 	// (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
@@ -3813,225 +3633,135 @@ type GetProjectsProjectSecurityPropertyArgs struct {
 	// (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
 	ObjectCreatorHasGrantPermission pulumi.BoolInput `pulumi:"objectCreatorHasGrantPermission"`
 	// Project protection.
-	ProjectProtections GetProjectsProjectSecurityPropertyProjectProtectionArrayInput `pulumi:"projectProtections"`
+	ProjectProtection GetProjectsProjectSecurityPropertiesProjectProtectionInput `pulumi:"projectProtection"`
 	// (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
 	UsingAcl pulumi.BoolInput `pulumi:"usingAcl"`
 	// (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
 	UsingPolicy pulumi.BoolInput `pulumi:"usingPolicy"`
 }
 
-func (GetProjectsProjectSecurityPropertyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectSecurityProperty)(nil)).Elem()
+func (GetProjectsProjectSecurityPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectSecurityProperties)(nil)).Elem()
 }
 
-func (i GetProjectsProjectSecurityPropertyArgs) ToGetProjectsProjectSecurityPropertyOutput() GetProjectsProjectSecurityPropertyOutput {
-	return i.ToGetProjectsProjectSecurityPropertyOutputWithContext(context.Background())
+func (i GetProjectsProjectSecurityPropertiesArgs) ToGetProjectsProjectSecurityPropertiesOutput() GetProjectsProjectSecurityPropertiesOutput {
+	return i.ToGetProjectsProjectSecurityPropertiesOutputWithContext(context.Background())
 }
 
-func (i GetProjectsProjectSecurityPropertyArgs) ToGetProjectsProjectSecurityPropertyOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertyOutput)
+func (i GetProjectsProjectSecurityPropertiesArgs) ToGetProjectsProjectSecurityPropertiesOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertiesOutput)
 }
 
-// GetProjectsProjectSecurityPropertyArrayInput is an input type that accepts GetProjectsProjectSecurityPropertyArray and GetProjectsProjectSecurityPropertyArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectSecurityPropertyArrayInput` via:
-//
-//	GetProjectsProjectSecurityPropertyArray{ GetProjectsProjectSecurityPropertyArgs{...} }
-type GetProjectsProjectSecurityPropertyArrayInput interface {
-	pulumi.Input
+type GetProjectsProjectSecurityPropertiesOutput struct{ *pulumi.OutputState }
 
-	ToGetProjectsProjectSecurityPropertyArrayOutput() GetProjectsProjectSecurityPropertyArrayOutput
-	ToGetProjectsProjectSecurityPropertyArrayOutputWithContext(context.Context) GetProjectsProjectSecurityPropertyArrayOutput
+func (GetProjectsProjectSecurityPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectSecurityProperties)(nil)).Elem()
 }
 
-type GetProjectsProjectSecurityPropertyArray []GetProjectsProjectSecurityPropertyInput
-
-func (GetProjectsProjectSecurityPropertyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectSecurityProperty)(nil)).Elem()
-}
-
-func (i GetProjectsProjectSecurityPropertyArray) ToGetProjectsProjectSecurityPropertyArrayOutput() GetProjectsProjectSecurityPropertyArrayOutput {
-	return i.ToGetProjectsProjectSecurityPropertyArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectSecurityPropertyArray) ToGetProjectsProjectSecurityPropertyArrayOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertyArrayOutput)
-}
-
-type GetProjectsProjectSecurityPropertyOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectSecurityPropertyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectSecurityProperty)(nil)).Elem()
-}
-
-func (o GetProjectsProjectSecurityPropertyOutput) ToGetProjectsProjectSecurityPropertyOutput() GetProjectsProjectSecurityPropertyOutput {
+func (o GetProjectsProjectSecurityPropertiesOutput) ToGetProjectsProjectSecurityPropertiesOutput() GetProjectsProjectSecurityPropertiesOutput {
 	return o
 }
 
-func (o GetProjectsProjectSecurityPropertyOutput) ToGetProjectsProjectSecurityPropertyOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyOutput {
+func (o GetProjectsProjectSecurityPropertiesOutput) ToGetProjectsProjectSecurityPropertiesOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertiesOutput {
 	return o
 }
 
 // (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
-func (o GetProjectsProjectSecurityPropertyOutput) EnableDownloadPrivilege() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.EnableDownloadPrivilege }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) EnableDownloadPrivilege() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.EnableDownloadPrivilege }).(pulumi.BoolOutput)
 }
 
 // (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
-func (o GetProjectsProjectSecurityPropertyOutput) LabelSecurity() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.LabelSecurity }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) LabelSecurity() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.LabelSecurity }).(pulumi.BoolOutput)
 }
 
 // (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
-func (o GetProjectsProjectSecurityPropertyOutput) ObjectCreatorHasAccessPermission() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.ObjectCreatorHasAccessPermission }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) ObjectCreatorHasAccessPermission() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.ObjectCreatorHasAccessPermission }).(pulumi.BoolOutput)
 }
 
 // (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
-func (o GetProjectsProjectSecurityPropertyOutput) ObjectCreatorHasGrantPermission() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.ObjectCreatorHasGrantPermission }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) ObjectCreatorHasGrantPermission() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.ObjectCreatorHasGrantPermission }).(pulumi.BoolOutput)
 }
 
 // Project protection.
-func (o GetProjectsProjectSecurityPropertyOutput) ProjectProtections() GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) []GetProjectsProjectSecurityPropertyProjectProtection {
-		return v.ProjectProtections
-	}).(GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) ProjectProtection() GetProjectsProjectSecurityPropertiesProjectProtectionOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) GetProjectsProjectSecurityPropertiesProjectProtection {
+		return v.ProjectProtection
+	}).(GetProjectsProjectSecurityPropertiesProjectProtectionOutput)
 }
 
 // (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
-func (o GetProjectsProjectSecurityPropertyOutput) UsingAcl() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.UsingAcl }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) UsingAcl() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.UsingAcl }).(pulumi.BoolOutput)
 }
 
 // (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
-func (o GetProjectsProjectSecurityPropertyOutput) UsingPolicy() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityProperty) bool { return v.UsingPolicy }).(pulumi.BoolOutput)
+func (o GetProjectsProjectSecurityPropertiesOutput) UsingPolicy() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityProperties) bool { return v.UsingPolicy }).(pulumi.BoolOutput)
 }
 
-type GetProjectsProjectSecurityPropertyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectSecurityPropertyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectSecurityProperty)(nil)).Elem()
-}
-
-func (o GetProjectsProjectSecurityPropertyArrayOutput) ToGetProjectsProjectSecurityPropertyArrayOutput() GetProjectsProjectSecurityPropertyArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectSecurityPropertyArrayOutput) ToGetProjectsProjectSecurityPropertyArrayOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectSecurityPropertyArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectSecurityPropertyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectSecurityProperty {
-		return vs[0].([]GetProjectsProjectSecurityProperty)[vs[1].(int)]
-	}).(GetProjectsProjectSecurityPropertyOutput)
-}
-
-type GetProjectsProjectSecurityPropertyProjectProtection struct {
+type GetProjectsProjectSecurityPropertiesProjectProtection struct {
 	// (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
 	ExceptionPolicy string `pulumi:"exceptionPolicy"`
 	// (Bool) Whether enabled, value:(true/false).
 	Protected bool `pulumi:"protected"`
 }
 
-// GetProjectsProjectSecurityPropertyProjectProtectionInput is an input type that accepts GetProjectsProjectSecurityPropertyProjectProtectionArgs and GetProjectsProjectSecurityPropertyProjectProtectionOutput values.
-// You can construct a concrete instance of `GetProjectsProjectSecurityPropertyProjectProtectionInput` via:
+// GetProjectsProjectSecurityPropertiesProjectProtectionInput is an input type that accepts GetProjectsProjectSecurityPropertiesProjectProtectionArgs and GetProjectsProjectSecurityPropertiesProjectProtectionOutput values.
+// You can construct a concrete instance of `GetProjectsProjectSecurityPropertiesProjectProtectionInput` via:
 //
-//	GetProjectsProjectSecurityPropertyProjectProtectionArgs{...}
-type GetProjectsProjectSecurityPropertyProjectProtectionInput interface {
+//	GetProjectsProjectSecurityPropertiesProjectProtectionArgs{...}
+type GetProjectsProjectSecurityPropertiesProjectProtectionInput interface {
 	pulumi.Input
 
-	ToGetProjectsProjectSecurityPropertyProjectProtectionOutput() GetProjectsProjectSecurityPropertyProjectProtectionOutput
-	ToGetProjectsProjectSecurityPropertyProjectProtectionOutputWithContext(context.Context) GetProjectsProjectSecurityPropertyProjectProtectionOutput
+	ToGetProjectsProjectSecurityPropertiesProjectProtectionOutput() GetProjectsProjectSecurityPropertiesProjectProtectionOutput
+	ToGetProjectsProjectSecurityPropertiesProjectProtectionOutputWithContext(context.Context) GetProjectsProjectSecurityPropertiesProjectProtectionOutput
 }
 
-type GetProjectsProjectSecurityPropertyProjectProtectionArgs struct {
+type GetProjectsProjectSecurityPropertiesProjectProtectionArgs struct {
 	// (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
 	ExceptionPolicy pulumi.StringInput `pulumi:"exceptionPolicy"`
 	// (Bool) Whether enabled, value:(true/false).
 	Protected pulumi.BoolInput `pulumi:"protected"`
 }
 
-func (GetProjectsProjectSecurityPropertyProjectProtectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectSecurityPropertyProjectProtection)(nil)).Elem()
+func (GetProjectsProjectSecurityPropertiesProjectProtectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectSecurityPropertiesProjectProtection)(nil)).Elem()
 }
 
-func (i GetProjectsProjectSecurityPropertyProjectProtectionArgs) ToGetProjectsProjectSecurityPropertyProjectProtectionOutput() GetProjectsProjectSecurityPropertyProjectProtectionOutput {
-	return i.ToGetProjectsProjectSecurityPropertyProjectProtectionOutputWithContext(context.Background())
+func (i GetProjectsProjectSecurityPropertiesProjectProtectionArgs) ToGetProjectsProjectSecurityPropertiesProjectProtectionOutput() GetProjectsProjectSecurityPropertiesProjectProtectionOutput {
+	return i.ToGetProjectsProjectSecurityPropertiesProjectProtectionOutputWithContext(context.Background())
 }
 
-func (i GetProjectsProjectSecurityPropertyProjectProtectionArgs) ToGetProjectsProjectSecurityPropertyProjectProtectionOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyProjectProtectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertyProjectProtectionOutput)
+func (i GetProjectsProjectSecurityPropertiesProjectProtectionArgs) ToGetProjectsProjectSecurityPropertiesProjectProtectionOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertiesProjectProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertiesProjectProtectionOutput)
 }
 
-// GetProjectsProjectSecurityPropertyProjectProtectionArrayInput is an input type that accepts GetProjectsProjectSecurityPropertyProjectProtectionArray and GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput values.
-// You can construct a concrete instance of `GetProjectsProjectSecurityPropertyProjectProtectionArrayInput` via:
-//
-//	GetProjectsProjectSecurityPropertyProjectProtectionArray{ GetProjectsProjectSecurityPropertyProjectProtectionArgs{...} }
-type GetProjectsProjectSecurityPropertyProjectProtectionArrayInput interface {
-	pulumi.Input
+type GetProjectsProjectSecurityPropertiesProjectProtectionOutput struct{ *pulumi.OutputState }
 
-	ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutput() GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput
-	ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutputWithContext(context.Context) GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput
+func (GetProjectsProjectSecurityPropertiesProjectProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProjectsProjectSecurityPropertiesProjectProtection)(nil)).Elem()
 }
 
-type GetProjectsProjectSecurityPropertyProjectProtectionArray []GetProjectsProjectSecurityPropertyProjectProtectionInput
-
-func (GetProjectsProjectSecurityPropertyProjectProtectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectSecurityPropertyProjectProtection)(nil)).Elem()
-}
-
-func (i GetProjectsProjectSecurityPropertyProjectProtectionArray) ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutput() GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput {
-	return i.ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetProjectsProjectSecurityPropertyProjectProtectionArray) ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput)
-}
-
-type GetProjectsProjectSecurityPropertyProjectProtectionOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectSecurityPropertyProjectProtectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetProjectsProjectSecurityPropertyProjectProtection)(nil)).Elem()
-}
-
-func (o GetProjectsProjectSecurityPropertyProjectProtectionOutput) ToGetProjectsProjectSecurityPropertyProjectProtectionOutput() GetProjectsProjectSecurityPropertyProjectProtectionOutput {
+func (o GetProjectsProjectSecurityPropertiesProjectProtectionOutput) ToGetProjectsProjectSecurityPropertiesProjectProtectionOutput() GetProjectsProjectSecurityPropertiesProjectProtectionOutput {
 	return o
 }
 
-func (o GetProjectsProjectSecurityPropertyProjectProtectionOutput) ToGetProjectsProjectSecurityPropertyProjectProtectionOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyProjectProtectionOutput {
+func (o GetProjectsProjectSecurityPropertiesProjectProtectionOutput) ToGetProjectsProjectSecurityPropertiesProjectProtectionOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertiesProjectProtectionOutput {
 	return o
 }
 
 // (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
-func (o GetProjectsProjectSecurityPropertyProjectProtectionOutput) ExceptionPolicy() pulumi.StringOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityPropertyProjectProtection) string { return v.ExceptionPolicy }).(pulumi.StringOutput)
+func (o GetProjectsProjectSecurityPropertiesProjectProtectionOutput) ExceptionPolicy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityPropertiesProjectProtection) string { return v.ExceptionPolicy }).(pulumi.StringOutput)
 }
 
 // (Bool) Whether enabled, value:(true/false).
-func (o GetProjectsProjectSecurityPropertyProjectProtectionOutput) Protected() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetProjectsProjectSecurityPropertyProjectProtection) bool { return v.Protected }).(pulumi.BoolOutput)
-}
-
-type GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetProjectsProjectSecurityPropertyProjectProtection)(nil)).Elem()
-}
-
-func (o GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput) ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutput() GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput) ToGetProjectsProjectSecurityPropertyProjectProtectionArrayOutputWithContext(ctx context.Context) GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput {
-	return o
-}
-
-func (o GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput) Index(i pulumi.IntInput) GetProjectsProjectSecurityPropertyProjectProtectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProjectsProjectSecurityPropertyProjectProtection {
-		return vs[0].([]GetProjectsProjectSecurityPropertyProjectProtection)[vs[1].(int)]
-	}).(GetProjectsProjectSecurityPropertyProjectProtectionOutput)
+func (o GetProjectsProjectSecurityPropertiesProjectProtectionOutput) Protected() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProjectsProjectSecurityPropertiesProjectProtection) bool { return v.Protected }).(pulumi.BoolOutput)
 }
 
 type GetQuotasQuota struct {
@@ -4491,17 +4221,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectInput)(nil)).Elem(), GetProjectsProjectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectArrayInput)(nil)).Elem(), GetProjectsProjectArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectIpWhiteListInput)(nil)).Elem(), GetProjectsProjectIpWhiteListArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectIpWhiteListArrayInput)(nil)).Elem(), GetProjectsProjectIpWhiteListArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyInput)(nil)).Elem(), GetProjectsProjectPropertyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyArrayInput)(nil)).Elem(), GetProjectsProjectPropertyArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyEncryptionInput)(nil)).Elem(), GetProjectsProjectPropertyEncryptionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyEncryptionArrayInput)(nil)).Elem(), GetProjectsProjectPropertyEncryptionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyTableLifecycleInput)(nil)).Elem(), GetProjectsProjectPropertyTableLifecycleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertyTableLifecycleArrayInput)(nil)).Elem(), GetProjectsProjectPropertyTableLifecycleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertyInput)(nil)).Elem(), GetProjectsProjectSecurityPropertyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertyArrayInput)(nil)).Elem(), GetProjectsProjectSecurityPropertyArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertyProjectProtectionInput)(nil)).Elem(), GetProjectsProjectSecurityPropertyProjectProtectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertyProjectProtectionArrayInput)(nil)).Elem(), GetProjectsProjectSecurityPropertyProjectProtectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertiesInput)(nil)).Elem(), GetProjectsProjectPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertiesEncryptionInput)(nil)).Elem(), GetProjectsProjectPropertiesEncryptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectPropertiesTableLifecycleInput)(nil)).Elem(), GetProjectsProjectPropertiesTableLifecycleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertiesInput)(nil)).Elem(), GetProjectsProjectSecurityPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectSecurityPropertiesProjectProtectionInput)(nil)).Elem(), GetProjectsProjectSecurityPropertiesProjectProtectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotasQuotaInput)(nil)).Elem(), GetQuotasQuotaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotasQuotaArrayInput)(nil)).Elem(), GetQuotasQuotaArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQuotasQuotaSubQuotaInfoListInput)(nil)).Elem(), GetQuotasQuotaSubQuotaInfoListArgs{})
@@ -4546,17 +4270,11 @@ func init() {
 	pulumi.RegisterOutputType(GetProjectsProjectOutput{})
 	pulumi.RegisterOutputType(GetProjectsProjectArrayOutput{})
 	pulumi.RegisterOutputType(GetProjectsProjectIpWhiteListOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectIpWhiteListArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyEncryptionOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyEncryptionArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyTableLifecycleOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectPropertyTableLifecycleArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertyOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertyArrayOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertyProjectProtectionOutput{})
-	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertyProjectProtectionArrayOutput{})
+	pulumi.RegisterOutputType(GetProjectsProjectPropertiesOutput{})
+	pulumi.RegisterOutputType(GetProjectsProjectPropertiesEncryptionOutput{})
+	pulumi.RegisterOutputType(GetProjectsProjectPropertiesTableLifecycleOutput{})
+	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertiesOutput{})
+	pulumi.RegisterOutputType(GetProjectsProjectSecurityPropertiesProjectProtectionOutput{})
 	pulumi.RegisterOutputType(GetQuotasQuotaOutput{})
 	pulumi.RegisterOutputType(GetQuotasQuotaArrayOutput{})
 	pulumi.RegisterOutputType(GetQuotasQuotaSubQuotaInfoListOutput{})

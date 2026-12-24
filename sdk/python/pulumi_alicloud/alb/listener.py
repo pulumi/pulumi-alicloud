@@ -30,7 +30,7 @@ class ListenerArgs:
                  acl_config: pulumi.Input[Optional['ListenerAclConfigArgs']] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCaCertificateArgs']]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]] = None,
+                 certificates: pulumi.Input[Optional['ListenerCertificatesArgs']] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  http2_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -58,7 +58,7 @@ class ListenerArgs:
                > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input['ListenerCaCertificateArgs']]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Sequence[pulumi.Input['ListenerCertificateArgs']]] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input['ListenerCertificatesArgs'] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
@@ -234,14 +234,14 @@ class ListenerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]:
+    def certificates(self) -> pulumi.Input[Optional['ListenerCertificatesArgs']]:
         """
         The list of certificates. See `certificates` below.
         """
         return pulumi.get(self, "certificates")
 
     @certificates.setter
-    def certificates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]):
+    def certificates(self, value: pulumi.Input[Optional['ListenerCertificatesArgs']]):
         pulumi.set(self, "certificates", value)
 
     @_builtins.property
@@ -391,7 +391,7 @@ class _ListenerState:
                  acl_config: pulumi.Input[Optional['ListenerAclConfigArgs']] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCaCertificateArgs']]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]] = None,
+                 certificates: pulumi.Input[Optional['ListenerCertificatesArgs']] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerDefaultActionArgs']]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -419,7 +419,7 @@ class _ListenerState:
                > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input['ListenerCaCertificateArgs']]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Sequence[pulumi.Input['ListenerCertificateArgs']]] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input['ListenerCertificatesArgs'] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input['ListenerDefaultActionArgs']]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
@@ -555,14 +555,14 @@ class _ListenerState:
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]:
+    def certificates(self) -> pulumi.Input[Optional['ListenerCertificatesArgs']]:
         """
         The list of certificates. See `certificates` below.
         """
         return pulumi.get(self, "certificates")
 
     @certificates.setter
-    def certificates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]):
+    def certificates(self, value: pulumi.Input[Optional['ListenerCertificatesArgs']]):
         pulumi.set(self, "certificates", value)
 
     @_builtins.property
@@ -763,7 +763,7 @@ class Listener(pulumi.CustomResource):
                  acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
+                 certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -917,7 +917,7 @@ class Listener(pulumi.CustomResource):
                > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
@@ -1092,7 +1092,7 @@ class Listener(pulumi.CustomResource):
                  acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
+                 certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1161,7 +1161,7 @@ class Listener(pulumi.CustomResource):
             acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
             ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
             ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
+            certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
             default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1193,7 +1193,7 @@ class Listener(pulumi.CustomResource):
                > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
@@ -1251,7 +1251,7 @@ class Listener(pulumi.CustomResource):
             acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
             ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
             ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
+            certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
             default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1338,7 +1338,7 @@ class Listener(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Output[Optional[Sequence['outputs.ListenerCertificate']]]:
+    def certificates(self) -> pulumi.Output[Optional['outputs.ListenerCertificates']]:
         """
         The list of certificates. See `certificates` below.
         """

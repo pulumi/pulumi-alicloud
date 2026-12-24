@@ -300,15 +300,15 @@ public class ShardingInstance extends com.pulumi.resources.CustomResource {
      * The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    @Export(name="configServerList", refs={ShardingInstanceConfigServerList.class}, tree="[0]")
-    private Output<ShardingInstanceConfigServerList> configServerList;
+    @Export(name="configServerLists", refs={List.class,ShardingInstanceConfigServerList.class}, tree="[0,1]")
+    private Output<List<ShardingInstanceConfigServerList>> configServerLists;
 
     /**
      * @return The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    public Output<ShardingInstanceConfigServerList> configServerList() {
-        return this.configServerList;
+    public Output<List<ShardingInstanceConfigServerList>> configServerLists() {
+        return this.configServerLists;
     }
     /**
      * Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.

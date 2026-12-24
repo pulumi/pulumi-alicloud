@@ -85,7 +85,7 @@ import javax.annotation.Nullable;
  *             .name(name)
  *             .storageType("cloud_auto")
  *             .provisionedIops(60)
- *             .configServerList(ShardingInstanceConfigServerListArgs.builder()
+ *             .configServerLists(ShardingInstanceConfigServerListArgs.builder()
  *                 .nodeClass("mdb.shard.2x.xlarge.d")
  *                 .nodeStorage(40)
  *                 .build())

@@ -100,6 +100,20 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.accountId;
     }
     /**
+     * compliance information.
+     * 
+     */
+    @Export(name="compliance", refs={RuleCompliance.class}, tree="[0]")
+    private Output<RuleCompliance> compliance;
+
+    /**
+     * @return compliance information.
+     * 
+     */
+    public Output<RuleCompliance> compliance() {
+        return this.compliance;
+    }
+    /**
      * (String) Compliance Package ID.
      * 
      */
@@ -112,20 +126,6 @@ public class Rule extends com.pulumi.resources.CustomResource {
      */
     public Output<String> compliancePackId() {
         return this.compliancePackId;
-    }
-    /**
-     * compliance information.
-     * 
-     */
-    @Export(name="compliances", refs={List.class,RuleCompliance.class}, tree="[0,1]")
-    private Output<List<RuleCompliance>> compliances;
-
-    /**
-     * @return compliance information.
-     * 
-     */
-    public Output<List<RuleCompliance>> compliances() {
-        return this.compliances;
     }
     /**
      * (String) config rule arn.

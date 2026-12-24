@@ -12,7 +12,7 @@ import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationPolicyConfigur
 import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationQueryList;
 import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSeverityConfiguration;
 import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSinkAlerthub;
-import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSinkCm;
+import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSinkCms;
 import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationSinkEventStore;
 import com.pulumi.alicloud.sls.outputs.GetAlertsAlertConfigurationTemplateConfiguration;
 import com.pulumi.core.annotations.CustomType;
@@ -39,7 +39,7 @@ public final class GetAlertsAlertConfiguration {
      * @return Alarm trigger condition.
      * 
      */
-    private List<GetAlertsAlertConfigurationConditionConfiguration> conditionConfigurations;
+    private GetAlertsAlertConfigurationConditionConfiguration conditionConfiguration;
     /**
      * @return (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
      * 
@@ -49,7 +49,7 @@ public final class GetAlertsAlertConfiguration {
      * @return Group evaluation configuration.
      * 
      */
-    private List<GetAlertsAlertConfigurationGroupConfiguration> groupConfigurations;
+    private GetAlertsAlertConfigurationGroupConfiguration groupConfiguration;
     /**
      * @return Set operation configuration.
      * 
@@ -79,7 +79,7 @@ public final class GetAlertsAlertConfiguration {
      * @return Alert policy configuration.
      * 
      */
-    private List<GetAlertsAlertConfigurationPolicyConfiguration> policyConfigurations;
+    private GetAlertsAlertConfigurationPolicyConfiguration policyConfiguration;
     /**
      * @return Query the statistical list.
      * 
@@ -99,17 +99,17 @@ public final class GetAlertsAlertConfiguration {
      * @return Configuration of Alerts Sent to Alerthub.
      * 
      */
-    private List<GetAlertsAlertConfigurationSinkAlerthub> sinkAlerthubs;
+    private GetAlertsAlertConfigurationSinkAlerthub sinkAlerthub;
     /**
      * @return Configure alerts sent to CloudMonitor.
      * 
      */
-    private List<GetAlertsAlertConfigurationSinkCm> sinkCms;
+    private GetAlertsAlertConfigurationSinkCms sinkCms;
     /**
      * @return Configuration of sending alarms to EventStore.
      * 
      */
-    private List<GetAlertsAlertConfigurationSinkEventStore> sinkEventStores;
+    private GetAlertsAlertConfigurationSinkEventStore sinkEventStore;
     /**
      * @return (List) Customize the category of alarm monitoring rules.
      * 
@@ -119,7 +119,7 @@ public final class GetAlertsAlertConfiguration {
      * @return Alarm rule template configuration.
      * 
      */
-    private List<GetAlertsAlertConfigurationTemplateConfiguration> templateConfigurations;
+    private GetAlertsAlertConfigurationTemplateConfiguration templateConfiguration;
     /**
      * @return (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
      * 
@@ -155,8 +155,8 @@ public final class GetAlertsAlertConfiguration {
      * @return Alarm trigger condition.
      * 
      */
-    public List<GetAlertsAlertConfigurationConditionConfiguration> conditionConfigurations() {
-        return this.conditionConfigurations;
+    public GetAlertsAlertConfigurationConditionConfiguration conditionConfiguration() {
+        return this.conditionConfiguration;
     }
     /**
      * @return (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
@@ -169,8 +169,8 @@ public final class GetAlertsAlertConfiguration {
      * @return Group evaluation configuration.
      * 
      */
-    public List<GetAlertsAlertConfigurationGroupConfiguration> groupConfigurations() {
-        return this.groupConfigurations;
+    public GetAlertsAlertConfigurationGroupConfiguration groupConfiguration() {
+        return this.groupConfiguration;
     }
     /**
      * @return Set operation configuration.
@@ -211,8 +211,8 @@ public final class GetAlertsAlertConfiguration {
      * @return Alert policy configuration.
      * 
      */
-    public List<GetAlertsAlertConfigurationPolicyConfiguration> policyConfigurations() {
-        return this.policyConfigurations;
+    public GetAlertsAlertConfigurationPolicyConfiguration policyConfiguration() {
+        return this.policyConfiguration;
     }
     /**
      * @return Query the statistical list.
@@ -239,22 +239,22 @@ public final class GetAlertsAlertConfiguration {
      * @return Configuration of Alerts Sent to Alerthub.
      * 
      */
-    public List<GetAlertsAlertConfigurationSinkAlerthub> sinkAlerthubs() {
-        return this.sinkAlerthubs;
+    public GetAlertsAlertConfigurationSinkAlerthub sinkAlerthub() {
+        return this.sinkAlerthub;
     }
     /**
      * @return Configure alerts sent to CloudMonitor.
      * 
      */
-    public List<GetAlertsAlertConfigurationSinkCm> sinkCms() {
+    public GetAlertsAlertConfigurationSinkCms sinkCms() {
         return this.sinkCms;
     }
     /**
      * @return Configuration of sending alarms to EventStore.
      * 
      */
-    public List<GetAlertsAlertConfigurationSinkEventStore> sinkEventStores() {
-        return this.sinkEventStores;
+    public GetAlertsAlertConfigurationSinkEventStore sinkEventStore() {
+        return this.sinkEventStore;
     }
     /**
      * @return (List) Customize the category of alarm monitoring rules.
@@ -267,8 +267,8 @@ public final class GetAlertsAlertConfiguration {
      * @return Alarm rule template configuration.
      * 
      */
-    public List<GetAlertsAlertConfigurationTemplateConfiguration> templateConfigurations() {
-        return this.templateConfigurations;
+    public GetAlertsAlertConfigurationTemplateConfiguration templateConfiguration() {
+        return this.templateConfiguration;
     }
     /**
      * @return (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
@@ -303,23 +303,23 @@ public final class GetAlertsAlertConfiguration {
     public static final class Builder {
         private List<GetAlertsAlertConfigurationAnnotation> annotations;
         private Boolean autoAnnotation;
-        private List<GetAlertsAlertConfigurationConditionConfiguration> conditionConfigurations;
+        private GetAlertsAlertConfigurationConditionConfiguration conditionConfiguration;
         private String dashboard;
-        private List<GetAlertsAlertConfigurationGroupConfiguration> groupConfigurations;
+        private GetAlertsAlertConfigurationGroupConfiguration groupConfiguration;
         private List<GetAlertsAlertConfigurationJoinConfiguration> joinConfigurations;
         private List<GetAlertsAlertConfigurationLabel> labels;
         private Integer muteUntil;
         private Boolean noDataFire;
         private Integer noDataSeverity;
-        private List<GetAlertsAlertConfigurationPolicyConfiguration> policyConfigurations;
+        private GetAlertsAlertConfigurationPolicyConfiguration policyConfiguration;
         private List<GetAlertsAlertConfigurationQueryList> queryLists;
         private Boolean sendResolved;
         private List<GetAlertsAlertConfigurationSeverityConfiguration> severityConfigurations;
-        private List<GetAlertsAlertConfigurationSinkAlerthub> sinkAlerthubs;
-        private List<GetAlertsAlertConfigurationSinkCm> sinkCms;
-        private List<GetAlertsAlertConfigurationSinkEventStore> sinkEventStores;
+        private GetAlertsAlertConfigurationSinkAlerthub sinkAlerthub;
+        private GetAlertsAlertConfigurationSinkCms sinkCms;
+        private GetAlertsAlertConfigurationSinkEventStore sinkEventStore;
         private List<String> tags;
-        private List<GetAlertsAlertConfigurationTemplateConfiguration> templateConfigurations;
+        private GetAlertsAlertConfigurationTemplateConfiguration templateConfiguration;
         private Integer threshold;
         private String type;
         private String version;
@@ -328,23 +328,23 @@ public final class GetAlertsAlertConfiguration {
     	      Objects.requireNonNull(defaults);
     	      this.annotations = defaults.annotations;
     	      this.autoAnnotation = defaults.autoAnnotation;
-    	      this.conditionConfigurations = defaults.conditionConfigurations;
+    	      this.conditionConfiguration = defaults.conditionConfiguration;
     	      this.dashboard = defaults.dashboard;
-    	      this.groupConfigurations = defaults.groupConfigurations;
+    	      this.groupConfiguration = defaults.groupConfiguration;
     	      this.joinConfigurations = defaults.joinConfigurations;
     	      this.labels = defaults.labels;
     	      this.muteUntil = defaults.muteUntil;
     	      this.noDataFire = defaults.noDataFire;
     	      this.noDataSeverity = defaults.noDataSeverity;
-    	      this.policyConfigurations = defaults.policyConfigurations;
+    	      this.policyConfiguration = defaults.policyConfiguration;
     	      this.queryLists = defaults.queryLists;
     	      this.sendResolved = defaults.sendResolved;
     	      this.severityConfigurations = defaults.severityConfigurations;
-    	      this.sinkAlerthubs = defaults.sinkAlerthubs;
+    	      this.sinkAlerthub = defaults.sinkAlerthub;
     	      this.sinkCms = defaults.sinkCms;
-    	      this.sinkEventStores = defaults.sinkEventStores;
+    	      this.sinkEventStore = defaults.sinkEventStore;
     	      this.tags = defaults.tags;
-    	      this.templateConfigurations = defaults.templateConfigurations;
+    	      this.templateConfiguration = defaults.templateConfiguration;
     	      this.threshold = defaults.threshold;
     	      this.type = defaults.type;
     	      this.version = defaults.version;
@@ -370,15 +370,12 @@ public final class GetAlertsAlertConfiguration {
             return this;
         }
         @CustomType.Setter
-        public Builder conditionConfigurations(List<GetAlertsAlertConfigurationConditionConfiguration> conditionConfigurations) {
-            if (conditionConfigurations == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "conditionConfigurations");
+        public Builder conditionConfiguration(GetAlertsAlertConfigurationConditionConfiguration conditionConfiguration) {
+            if (conditionConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "conditionConfiguration");
             }
-            this.conditionConfigurations = conditionConfigurations;
+            this.conditionConfiguration = conditionConfiguration;
             return this;
-        }
-        public Builder conditionConfigurations(GetAlertsAlertConfigurationConditionConfiguration... conditionConfigurations) {
-            return conditionConfigurations(List.of(conditionConfigurations));
         }
         @CustomType.Setter
         public Builder dashboard(String dashboard) {
@@ -389,15 +386,12 @@ public final class GetAlertsAlertConfiguration {
             return this;
         }
         @CustomType.Setter
-        public Builder groupConfigurations(List<GetAlertsAlertConfigurationGroupConfiguration> groupConfigurations) {
-            if (groupConfigurations == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "groupConfigurations");
+        public Builder groupConfiguration(GetAlertsAlertConfigurationGroupConfiguration groupConfiguration) {
+            if (groupConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "groupConfiguration");
             }
-            this.groupConfigurations = groupConfigurations;
+            this.groupConfiguration = groupConfiguration;
             return this;
-        }
-        public Builder groupConfigurations(GetAlertsAlertConfigurationGroupConfiguration... groupConfigurations) {
-            return groupConfigurations(List.of(groupConfigurations));
         }
         @CustomType.Setter
         public Builder joinConfigurations(List<GetAlertsAlertConfigurationJoinConfiguration> joinConfigurations) {
@@ -446,15 +440,12 @@ public final class GetAlertsAlertConfiguration {
             return this;
         }
         @CustomType.Setter
-        public Builder policyConfigurations(List<GetAlertsAlertConfigurationPolicyConfiguration> policyConfigurations) {
-            if (policyConfigurations == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "policyConfigurations");
+        public Builder policyConfiguration(GetAlertsAlertConfigurationPolicyConfiguration policyConfiguration) {
+            if (policyConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "policyConfiguration");
             }
-            this.policyConfigurations = policyConfigurations;
+            this.policyConfiguration = policyConfiguration;
             return this;
-        }
-        public Builder policyConfigurations(GetAlertsAlertConfigurationPolicyConfiguration... policyConfigurations) {
-            return policyConfigurations(List.of(policyConfigurations));
         }
         @CustomType.Setter
         public Builder queryLists(List<GetAlertsAlertConfigurationQueryList> queryLists) {
@@ -487,37 +478,28 @@ public final class GetAlertsAlertConfiguration {
             return severityConfigurations(List.of(severityConfigurations));
         }
         @CustomType.Setter
-        public Builder sinkAlerthubs(List<GetAlertsAlertConfigurationSinkAlerthub> sinkAlerthubs) {
-            if (sinkAlerthubs == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "sinkAlerthubs");
+        public Builder sinkAlerthub(GetAlertsAlertConfigurationSinkAlerthub sinkAlerthub) {
+            if (sinkAlerthub == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "sinkAlerthub");
             }
-            this.sinkAlerthubs = sinkAlerthubs;
+            this.sinkAlerthub = sinkAlerthub;
             return this;
         }
-        public Builder sinkAlerthubs(GetAlertsAlertConfigurationSinkAlerthub... sinkAlerthubs) {
-            return sinkAlerthubs(List.of(sinkAlerthubs));
-        }
         @CustomType.Setter
-        public Builder sinkCms(List<GetAlertsAlertConfigurationSinkCm> sinkCms) {
+        public Builder sinkCms(GetAlertsAlertConfigurationSinkCms sinkCms) {
             if (sinkCms == null) {
               throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "sinkCms");
             }
             this.sinkCms = sinkCms;
             return this;
         }
-        public Builder sinkCms(GetAlertsAlertConfigurationSinkCm... sinkCms) {
-            return sinkCms(List.of(sinkCms));
-        }
         @CustomType.Setter
-        public Builder sinkEventStores(List<GetAlertsAlertConfigurationSinkEventStore> sinkEventStores) {
-            if (sinkEventStores == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "sinkEventStores");
+        public Builder sinkEventStore(GetAlertsAlertConfigurationSinkEventStore sinkEventStore) {
+            if (sinkEventStore == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "sinkEventStore");
             }
-            this.sinkEventStores = sinkEventStores;
+            this.sinkEventStore = sinkEventStore;
             return this;
-        }
-        public Builder sinkEventStores(GetAlertsAlertConfigurationSinkEventStore... sinkEventStores) {
-            return sinkEventStores(List.of(sinkEventStores));
         }
         @CustomType.Setter
         public Builder tags(List<String> tags) {
@@ -531,15 +513,12 @@ public final class GetAlertsAlertConfiguration {
             return tags(List.of(tags));
         }
         @CustomType.Setter
-        public Builder templateConfigurations(List<GetAlertsAlertConfigurationTemplateConfiguration> templateConfigurations) {
-            if (templateConfigurations == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "templateConfigurations");
+        public Builder templateConfiguration(GetAlertsAlertConfigurationTemplateConfiguration templateConfiguration) {
+            if (templateConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlertConfiguration", "templateConfiguration");
             }
-            this.templateConfigurations = templateConfigurations;
+            this.templateConfiguration = templateConfiguration;
             return this;
-        }
-        public Builder templateConfigurations(GetAlertsAlertConfigurationTemplateConfiguration... templateConfigurations) {
-            return templateConfigurations(List.of(templateConfigurations));
         }
         @CustomType.Setter
         public Builder threshold(Integer threshold) {
@@ -569,23 +548,23 @@ public final class GetAlertsAlertConfiguration {
             final var _resultValue = new GetAlertsAlertConfiguration();
             _resultValue.annotations = annotations;
             _resultValue.autoAnnotation = autoAnnotation;
-            _resultValue.conditionConfigurations = conditionConfigurations;
+            _resultValue.conditionConfiguration = conditionConfiguration;
             _resultValue.dashboard = dashboard;
-            _resultValue.groupConfigurations = groupConfigurations;
+            _resultValue.groupConfiguration = groupConfiguration;
             _resultValue.joinConfigurations = joinConfigurations;
             _resultValue.labels = labels;
             _resultValue.muteUntil = muteUntil;
             _resultValue.noDataFire = noDataFire;
             _resultValue.noDataSeverity = noDataSeverity;
-            _resultValue.policyConfigurations = policyConfigurations;
+            _resultValue.policyConfiguration = policyConfiguration;
             _resultValue.queryLists = queryLists;
             _resultValue.sendResolved = sendResolved;
             _resultValue.severityConfigurations = severityConfigurations;
-            _resultValue.sinkAlerthubs = sinkAlerthubs;
+            _resultValue.sinkAlerthub = sinkAlerthub;
             _resultValue.sinkCms = sinkCms;
-            _resultValue.sinkEventStores = sinkEventStores;
+            _resultValue.sinkEventStore = sinkEventStore;
             _resultValue.tags = tags;
-            _resultValue.templateConfigurations = templateConfigurations;
+            _resultValue.templateConfiguration = templateConfiguration;
             _resultValue.threshold = threshold;
             _resultValue.type = type;
             _resultValue.version = version;

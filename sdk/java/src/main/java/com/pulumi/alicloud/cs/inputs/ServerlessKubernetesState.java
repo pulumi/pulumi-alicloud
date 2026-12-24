@@ -434,15 +434,15 @@ public final class ServerlessKubernetesState extends com.pulumi.resources.Resour
      * Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    @Import(name="rrsaMetadatas")
-    private @Nullable Output<List<ServerlessKubernetesRrsaMetadataArgs>> rrsaMetadatas;
+    @Import(name="rrsaMetadata")
+    private @Nullable Output<ServerlessKubernetesRrsaMetadataArgs> rrsaMetadata;
 
     /**
      * @return Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public Optional<Output<List<ServerlessKubernetesRrsaMetadataArgs>>> rrsaMetadatas() {
-        return Optional.ofNullable(this.rrsaMetadatas);
+    public Optional<Output<ServerlessKubernetesRrsaMetadataArgs>> rrsaMetadata() {
+        return Optional.ofNullable(this.rrsaMetadata);
     }
 
     /**
@@ -627,7 +627,7 @@ public final class ServerlessKubernetesState extends com.pulumi.resources.Resour
         this.privateZone = $.privateZone;
         this.resourceGroupId = $.resourceGroupId;
         this.retainResources = $.retainResources;
-        this.rrsaMetadatas = $.rrsaMetadatas;
+        this.rrsaMetadata = $.rrsaMetadata;
         this.securityGroupId = $.securityGroupId;
         this.serviceCidr = $.serviceCidr;
         this.serviceDiscoveryTypes = $.serviceDiscoveryTypes;
@@ -1234,34 +1234,24 @@ public final class ServerlessKubernetesState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param rrsaMetadatas Nested attribute containing RRSA related data for your cluster.
+         * @param rrsaMetadata Nested attribute containing RRSA related data for your cluster.
          * 
          * @return builder
          * 
          */
-        public Builder rrsaMetadatas(@Nullable Output<List<ServerlessKubernetesRrsaMetadataArgs>> rrsaMetadatas) {
-            $.rrsaMetadatas = rrsaMetadatas;
+        public Builder rrsaMetadata(@Nullable Output<ServerlessKubernetesRrsaMetadataArgs> rrsaMetadata) {
+            $.rrsaMetadata = rrsaMetadata;
             return this;
         }
 
         /**
-         * @param rrsaMetadatas Nested attribute containing RRSA related data for your cluster.
+         * @param rrsaMetadata Nested attribute containing RRSA related data for your cluster.
          * 
          * @return builder
          * 
          */
-        public Builder rrsaMetadatas(List<ServerlessKubernetesRrsaMetadataArgs> rrsaMetadatas) {
-            return rrsaMetadatas(Output.of(rrsaMetadatas));
-        }
-
-        /**
-         * @param rrsaMetadatas Nested attribute containing RRSA related data for your cluster.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder rrsaMetadatas(ServerlessKubernetesRrsaMetadataArgs... rrsaMetadatas) {
-            return rrsaMetadatas(List.of(rrsaMetadatas));
+        public Builder rrsaMetadata(ServerlessKubernetesRrsaMetadataArgs rrsaMetadata) {
+            return rrsaMetadata(Output.of(rrsaMetadata));
         }
 
         /**

@@ -15,7 +15,6 @@ import com.pulumi.alicloud.servicemesh.outputs.ServiceMeshMeshConfigSidecarInjec
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -76,7 +75,7 @@ public final class ServiceMeshMeshConfig {
      * @return Prometheus configuration
      * 
      */
-    private @Nullable List<ServiceMeshMeshConfigPrometheus> prometheuses;
+    private @Nullable ServiceMeshMeshConfigPrometheus prometheus;
     /**
      * @return Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
      * 
@@ -173,8 +172,8 @@ public final class ServiceMeshMeshConfig {
      * @return Prometheus configuration
      * 
      */
-    public List<ServiceMeshMeshConfigPrometheus> prometheuses() {
-        return this.prometheuses == null ? List.of() : this.prometheuses;
+    public Optional<ServiceMeshMeshConfigPrometheus> prometheus() {
+        return Optional.ofNullable(this.prometheus);
     }
     /**
      * @return Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
@@ -224,7 +223,7 @@ public final class ServiceMeshMeshConfig {
         private @Nullable ServiceMeshMeshConfigOpa opa;
         private @Nullable String outboundTrafficPolicy;
         private @Nullable ServiceMeshMeshConfigPilot pilot;
-        private @Nullable List<ServiceMeshMeshConfigPrometheus> prometheuses;
+        private @Nullable ServiceMeshMeshConfigPrometheus prometheus;
         private @Nullable ServiceMeshMeshConfigProxy proxy;
         private @Nullable ServiceMeshMeshConfigSidecarInjector sidecarInjector;
         private @Nullable Boolean telemetry;
@@ -242,7 +241,7 @@ public final class ServiceMeshMeshConfig {
     	      this.opa = defaults.opa;
     	      this.outboundTrafficPolicy = defaults.outboundTrafficPolicy;
     	      this.pilot = defaults.pilot;
-    	      this.prometheuses = defaults.prometheuses;
+    	      this.prometheus = defaults.prometheus;
     	      this.proxy = defaults.proxy;
     	      this.sidecarInjector = defaults.sidecarInjector;
     	      this.telemetry = defaults.telemetry;
@@ -310,13 +309,10 @@ public final class ServiceMeshMeshConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder prometheuses(@Nullable List<ServiceMeshMeshConfigPrometheus> prometheuses) {
+        public Builder prometheus(@Nullable ServiceMeshMeshConfigPrometheus prometheus) {
 
-            this.prometheuses = prometheuses;
+            this.prometheus = prometheus;
             return this;
-        }
-        public Builder prometheuses(ServiceMeshMeshConfigPrometheus... prometheuses) {
-            return prometheuses(List.of(prometheuses));
         }
         @CustomType.Setter
         public Builder proxy(@Nullable ServiceMeshMeshConfigProxy proxy) {
@@ -354,7 +350,7 @@ public final class ServiceMeshMeshConfig {
             _resultValue.opa = opa;
             _resultValue.outboundTrafficPolicy = outboundTrafficPolicy;
             _resultValue.pilot = pilot;
-            _resultValue.prometheuses = prometheuses;
+            _resultValue.prometheus = prometheus;
             _resultValue.proxy = proxy;
             _resultValue.sidecarInjector = sidecarInjector;
             _resultValue.telemetry = telemetry;

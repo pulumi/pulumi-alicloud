@@ -381,8 +381,8 @@ namespace Pulumi.AliCloud.FC
         /// <summary>
         /// Tracing configuration
         /// </summary>
-        [Output("tracingConfigs")]
-        public Output<ImmutableArray<Outputs.V3FunctionTracingConfig>> TracingConfigs { get; private set; } = null!;
+        [Output("tracingConfig")]
+        public Output<Outputs.V3FunctionTracingConfig> TracingConfig { get; private set; } = null!;
 
         /// <summary>
         /// VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `VpcConfig` below.
@@ -910,17 +910,11 @@ namespace Pulumi.AliCloud.FC
         [Input("timeout")]
         public Input<int>? Timeout { get; set; }
 
-        [Input("tracingConfigs")]
-        private InputList<Inputs.V3FunctionTracingConfigGetArgs>? _tracingConfigs;
-
         /// <summary>
         /// Tracing configuration
         /// </summary>
-        public InputList<Inputs.V3FunctionTracingConfigGetArgs> TracingConfigs
-        {
-            get => _tracingConfigs ?? (_tracingConfigs = new InputList<Inputs.V3FunctionTracingConfigGetArgs>());
-            set => _tracingConfigs = value;
-        }
+        [Input("tracingConfig")]
+        public Input<Inputs.V3FunctionTracingConfigGetArgs>? TracingConfig { get; set; }
 
         /// <summary>
         /// VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `VpcConfig` below.

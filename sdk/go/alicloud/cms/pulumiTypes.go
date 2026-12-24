@@ -2164,7 +2164,7 @@ type AlertRuleV2ConditionConfig struct {
 	// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 	CompareLists []AlertRuleV2ConditionConfigCompareList `pulumi:"compareLists"`
 	// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
-	CompositeEscalation *AlertRuleV2ConditionConfigCompositeEscalation `pulumi:"compositeEscalation"`
+	CompositeEscalations []AlertRuleV2ConditionConfigCompositeEscalation `pulumi:"compositeEscalations"`
 	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
 	CountOperator *string `pulumi:"countOperator"`
 	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
@@ -2212,7 +2212,7 @@ type AlertRuleV2ConditionConfig struct {
 	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity *string `pulumi:"severity"`
 	// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
-	SimpleEscalation *AlertRuleV2ConditionConfigSimpleEscalation `pulumi:"simpleEscalation"`
+	SimpleEscalations []AlertRuleV2ConditionConfigSimpleEscalation `pulumi:"simpleEscalations"`
 	// Threshold.
 	Threshold *float64 `pulumi:"threshold"`
 	// Multi-threshold list for APM simple conditions. See `thresholdList` below.
@@ -2250,7 +2250,7 @@ type AlertRuleV2ConditionConfigArgs struct {
 	// Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
 	CompareLists AlertRuleV2ConditionConfigCompareListArrayInput `pulumi:"compareLists"`
 	// The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
-	CompositeEscalation AlertRuleV2ConditionConfigCompositeEscalationPtrInput `pulumi:"compositeEscalation"`
+	CompositeEscalations AlertRuleV2ConditionConfigCompositeEscalationArrayInput `pulumi:"compositeEscalations"`
 	// Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
 	CountOperator pulumi.StringPtrInput `pulumi:"countOperator"`
 	// Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
@@ -2298,7 +2298,7 @@ type AlertRuleV2ConditionConfigArgs struct {
 	// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
 	// Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
-	SimpleEscalation AlertRuleV2ConditionConfigSimpleEscalationPtrInput `pulumi:"simpleEscalation"`
+	SimpleEscalations AlertRuleV2ConditionConfigSimpleEscalationArrayInput `pulumi:"simpleEscalations"`
 	// Threshold.
 	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
 	// Multi-threshold list for APM simple conditions. See `thresholdList` below.
@@ -2416,10 +2416,10 @@ func (o AlertRuleV2ConditionConfigOutput) CompareLists() AlertRuleV2ConditionCon
 }
 
 // The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
-func (o AlertRuleV2ConditionConfigOutput) CompositeEscalation() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *AlertRuleV2ConditionConfigCompositeEscalation {
-		return v.CompositeEscalation
-	}).(AlertRuleV2ConditionConfigCompositeEscalationPtrOutput)
+func (o AlertRuleV2ConditionConfigOutput) CompositeEscalations() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompositeEscalation {
+		return v.CompositeEscalations
+	}).(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput)
 }
 
 // Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
@@ -2540,10 +2540,10 @@ func (o AlertRuleV2ConditionConfigOutput) Severity() pulumi.StringPtrOutput {
 }
 
 // Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
-func (o AlertRuleV2ConditionConfigOutput) SimpleEscalation() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return o.ApplyT(func(v AlertRuleV2ConditionConfig) *AlertRuleV2ConditionConfigSimpleEscalation {
-		return v.SimpleEscalation
-	}).(AlertRuleV2ConditionConfigSimpleEscalationPtrOutput)
+func (o AlertRuleV2ConditionConfigOutput) SimpleEscalations() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
+	return o.ApplyT(func(v AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigSimpleEscalation {
+		return v.SimpleEscalations
+	}).(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput)
 }
 
 // Threshold.
@@ -2651,13 +2651,13 @@ func (o AlertRuleV2ConditionConfigPtrOutput) CompareLists() AlertRuleV2Condition
 }
 
 // The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
-func (o AlertRuleV2ConditionConfigPtrOutput) CompositeEscalation() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *AlertRuleV2ConditionConfigCompositeEscalation {
+func (o AlertRuleV2ConditionConfigPtrOutput) CompositeEscalations() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigCompositeEscalation {
 		if v == nil {
 			return nil
 		}
-		return v.CompositeEscalation
-	}).(AlertRuleV2ConditionConfigCompositeEscalationPtrOutput)
+		return v.CompositeEscalations
+	}).(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput)
 }
 
 // Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
@@ -2891,13 +2891,13 @@ func (o AlertRuleV2ConditionConfigPtrOutput) Severity() pulumi.StringPtrOutput {
 }
 
 // Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
-func (o AlertRuleV2ConditionConfigPtrOutput) SimpleEscalation() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) *AlertRuleV2ConditionConfigSimpleEscalation {
+func (o AlertRuleV2ConditionConfigPtrOutput) SimpleEscalations() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
+	return o.ApplyT(func(v *AlertRuleV2ConditionConfig) []AlertRuleV2ConditionConfigSimpleEscalation {
 		if v == nil {
 			return nil
 		}
-		return v.SimpleEscalation
-	}).(AlertRuleV2ConditionConfigSimpleEscalationPtrOutput)
+		return v.SimpleEscalations
+	}).(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput)
 }
 
 // Threshold.
@@ -3132,45 +3132,29 @@ func (i AlertRuleV2ConditionConfigCompositeEscalationArgs) ToAlertRuleV2Conditio
 	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigCompositeEscalationOutput)
 }
 
-func (i AlertRuleV2ConditionConfigCompositeEscalationArgs) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutput() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return i.ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(context.Background())
-}
-
-func (i AlertRuleV2ConditionConfigCompositeEscalationArgs) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigCompositeEscalationOutput).ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(ctx)
-}
-
-// AlertRuleV2ConditionConfigCompositeEscalationPtrInput is an input type that accepts AlertRuleV2ConditionConfigCompositeEscalationArgs, AlertRuleV2ConditionConfigCompositeEscalationPtr and AlertRuleV2ConditionConfigCompositeEscalationPtrOutput values.
-// You can construct a concrete instance of `AlertRuleV2ConditionConfigCompositeEscalationPtrInput` via:
+// AlertRuleV2ConditionConfigCompositeEscalationArrayInput is an input type that accepts AlertRuleV2ConditionConfigCompositeEscalationArray and AlertRuleV2ConditionConfigCompositeEscalationArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigCompositeEscalationArrayInput` via:
 //
-//	        AlertRuleV2ConditionConfigCompositeEscalationArgs{...}
-//
-//	or:
-//
-//	        nil
-type AlertRuleV2ConditionConfigCompositeEscalationPtrInput interface {
+//	AlertRuleV2ConditionConfigCompositeEscalationArray{ AlertRuleV2ConditionConfigCompositeEscalationArgs{...} }
+type AlertRuleV2ConditionConfigCompositeEscalationArrayInput interface {
 	pulumi.Input
 
-	ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutput() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput
-	ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(context.Context) AlertRuleV2ConditionConfigCompositeEscalationPtrOutput
+	ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutput() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput
+	ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutputWithContext(context.Context) AlertRuleV2ConditionConfigCompositeEscalationArrayOutput
 }
 
-type alertRuleV2ConditionConfigCompositeEscalationPtrType AlertRuleV2ConditionConfigCompositeEscalationArgs
+type AlertRuleV2ConditionConfigCompositeEscalationArray []AlertRuleV2ConditionConfigCompositeEscalationInput
 
-func AlertRuleV2ConditionConfigCompositeEscalationPtr(v *AlertRuleV2ConditionConfigCompositeEscalationArgs) AlertRuleV2ConditionConfigCompositeEscalationPtrInput {
-	return (*alertRuleV2ConditionConfigCompositeEscalationPtrType)(v)
+func (AlertRuleV2ConditionConfigCompositeEscalationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigCompositeEscalation)(nil)).Elem()
 }
 
-func (*alertRuleV2ConditionConfigCompositeEscalationPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**AlertRuleV2ConditionConfigCompositeEscalation)(nil)).Elem()
+func (i AlertRuleV2ConditionConfigCompositeEscalationArray) ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutput() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
+	return i.ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutputWithContext(context.Background())
 }
 
-func (i *alertRuleV2ConditionConfigCompositeEscalationPtrType) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutput() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return i.ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(context.Background())
-}
-
-func (i *alertRuleV2ConditionConfigCompositeEscalationPtrType) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigCompositeEscalationPtrOutput)
+func (i AlertRuleV2ConditionConfigCompositeEscalationArray) ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput)
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalationOutput struct{ *pulumi.OutputState }
@@ -3185,16 +3169,6 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) ToAlertRuleV2Condit
 
 func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) ToAlertRuleV2ConditionConfigCompositeEscalationOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationOutput {
 	return o
-}
-
-func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutput() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return o.ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(context.Background())
-}
-
-func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleV2ConditionConfigCompositeEscalation) *AlertRuleV2ConditionConfigCompositeEscalation {
-		return &v
-	}).(AlertRuleV2ConditionConfigCompositeEscalationPtrOutput)
 }
 
 // Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
@@ -3219,68 +3193,24 @@ func (o AlertRuleV2ConditionConfigCompositeEscalationOutput) Times() pulumi.IntP
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigCompositeEscalation) *int { return v.Times }).(pulumi.IntPtrOutput)
 }
 
-type AlertRuleV2ConditionConfigCompositeEscalationPtrOutput struct{ *pulumi.OutputState }
+type AlertRuleV2ConditionConfigCompositeEscalationArrayOutput struct{ *pulumi.OutputState }
 
-func (AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**AlertRuleV2ConditionConfigCompositeEscalation)(nil)).Elem()
+func (AlertRuleV2ConditionConfigCompositeEscalationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigCompositeEscalation)(nil)).Elem()
 }
 
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutput() AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
+func (o AlertRuleV2ConditionConfigCompositeEscalationArrayOutput) ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutput() AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
 	return o
 }
 
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) ToAlertRuleV2ConditionConfigCompositeEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationPtrOutput {
+func (o AlertRuleV2ConditionConfigCompositeEscalationArrayOutput) ToAlertRuleV2ConditionConfigCompositeEscalationArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigCompositeEscalationArrayOutput {
 	return o
 }
 
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) Elem() AlertRuleV2ConditionConfigCompositeEscalationOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigCompositeEscalation) AlertRuleV2ConditionConfigCompositeEscalation {
-		if v != nil {
-			return *v
-		}
-		var ret AlertRuleV2ConditionConfigCompositeEscalation
-		return ret
+func (o AlertRuleV2ConditionConfigCompositeEscalationArrayOutput) Index(i pulumi.IntInput) AlertRuleV2ConditionConfigCompositeEscalationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2ConditionConfigCompositeEscalation {
+		return vs[0].([]AlertRuleV2ConditionConfigCompositeEscalation)[vs[1].(int)]
 	}).(AlertRuleV2ConditionConfigCompositeEscalationOutput)
-}
-
-// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) Escalations() AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigCompositeEscalation) []AlertRuleV2ConditionConfigCompositeEscalationEscalation {
-		if v == nil {
-			return nil
-		}
-		return v.Escalations
-	}).(AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput)
-}
-
-// The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) Relation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigCompositeEscalation) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Relation
-	}).(pulumi.StringPtrOutput)
-}
-
-// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) Severity() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigCompositeEscalation) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Severity
-	}).(pulumi.StringPtrOutput)
-}
-
-// Consecutive trigger count.
-func (o AlertRuleV2ConditionConfigCompositeEscalationPtrOutput) Times() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigCompositeEscalation) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Times
-	}).(pulumi.IntPtrOutput)
 }
 
 type AlertRuleV2ConditionConfigCompositeEscalationEscalation struct {
@@ -3693,45 +3623,29 @@ func (i AlertRuleV2ConditionConfigSimpleEscalationArgs) ToAlertRuleV2ConditionCo
 	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigSimpleEscalationOutput)
 }
 
-func (i AlertRuleV2ConditionConfigSimpleEscalationArgs) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutput() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return i.ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(context.Background())
-}
-
-func (i AlertRuleV2ConditionConfigSimpleEscalationArgs) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigSimpleEscalationOutput).ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(ctx)
-}
-
-// AlertRuleV2ConditionConfigSimpleEscalationPtrInput is an input type that accepts AlertRuleV2ConditionConfigSimpleEscalationArgs, AlertRuleV2ConditionConfigSimpleEscalationPtr and AlertRuleV2ConditionConfigSimpleEscalationPtrOutput values.
-// You can construct a concrete instance of `AlertRuleV2ConditionConfigSimpleEscalationPtrInput` via:
+// AlertRuleV2ConditionConfigSimpleEscalationArrayInput is an input type that accepts AlertRuleV2ConditionConfigSimpleEscalationArray and AlertRuleV2ConditionConfigSimpleEscalationArrayOutput values.
+// You can construct a concrete instance of `AlertRuleV2ConditionConfigSimpleEscalationArrayInput` via:
 //
-//	        AlertRuleV2ConditionConfigSimpleEscalationArgs{...}
-//
-//	or:
-//
-//	        nil
-type AlertRuleV2ConditionConfigSimpleEscalationPtrInput interface {
+//	AlertRuleV2ConditionConfigSimpleEscalationArray{ AlertRuleV2ConditionConfigSimpleEscalationArgs{...} }
+type AlertRuleV2ConditionConfigSimpleEscalationArrayInput interface {
 	pulumi.Input
 
-	ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutput() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput
-	ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(context.Context) AlertRuleV2ConditionConfigSimpleEscalationPtrOutput
+	ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutput() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput
+	ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutputWithContext(context.Context) AlertRuleV2ConditionConfigSimpleEscalationArrayOutput
 }
 
-type alertRuleV2ConditionConfigSimpleEscalationPtrType AlertRuleV2ConditionConfigSimpleEscalationArgs
+type AlertRuleV2ConditionConfigSimpleEscalationArray []AlertRuleV2ConditionConfigSimpleEscalationInput
 
-func AlertRuleV2ConditionConfigSimpleEscalationPtr(v *AlertRuleV2ConditionConfigSimpleEscalationArgs) AlertRuleV2ConditionConfigSimpleEscalationPtrInput {
-	return (*alertRuleV2ConditionConfigSimpleEscalationPtrType)(v)
+func (AlertRuleV2ConditionConfigSimpleEscalationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigSimpleEscalation)(nil)).Elem()
 }
 
-func (*alertRuleV2ConditionConfigSimpleEscalationPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**AlertRuleV2ConditionConfigSimpleEscalation)(nil)).Elem()
+func (i AlertRuleV2ConditionConfigSimpleEscalationArray) ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutput() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
+	return i.ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutputWithContext(context.Background())
 }
 
-func (i *alertRuleV2ConditionConfigSimpleEscalationPtrType) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutput() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return i.ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(context.Background())
-}
-
-func (i *alertRuleV2ConditionConfigSimpleEscalationPtrType) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigSimpleEscalationPtrOutput)
+func (i AlertRuleV2ConditionConfigSimpleEscalationArray) ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput)
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalationOutput struct{ *pulumi.OutputState }
@@ -3746,16 +3660,6 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) ToAlertRuleV2Condition
 
 func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) ToAlertRuleV2ConditionConfigSimpleEscalationOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationOutput {
 	return o
-}
-
-func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutput() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return o.ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(context.Background())
-}
-
-func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleV2ConditionConfigSimpleEscalation) *AlertRuleV2ConditionConfigSimpleEscalation {
-		return &v
-	}).(AlertRuleV2ConditionConfigSimpleEscalationPtrOutput)
 }
 
 // Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
@@ -3775,58 +3679,24 @@ func (o AlertRuleV2ConditionConfigSimpleEscalationOutput) Period() pulumi.IntPtr
 	return o.ApplyT(func(v AlertRuleV2ConditionConfigSimpleEscalation) *int { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-type AlertRuleV2ConditionConfigSimpleEscalationPtrOutput struct{ *pulumi.OutputState }
+type AlertRuleV2ConditionConfigSimpleEscalationArrayOutput struct{ *pulumi.OutputState }
 
-func (AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**AlertRuleV2ConditionConfigSimpleEscalation)(nil)).Elem()
+func (AlertRuleV2ConditionConfigSimpleEscalationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertRuleV2ConditionConfigSimpleEscalation)(nil)).Elem()
 }
 
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutput() AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
+func (o AlertRuleV2ConditionConfigSimpleEscalationArrayOutput) ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutput() AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
 	return o
 }
 
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) ToAlertRuleV2ConditionConfigSimpleEscalationPtrOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationPtrOutput {
+func (o AlertRuleV2ConditionConfigSimpleEscalationArrayOutput) ToAlertRuleV2ConditionConfigSimpleEscalationArrayOutputWithContext(ctx context.Context) AlertRuleV2ConditionConfigSimpleEscalationArrayOutput {
 	return o
 }
 
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) Elem() AlertRuleV2ConditionConfigSimpleEscalationOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigSimpleEscalation) AlertRuleV2ConditionConfigSimpleEscalation {
-		if v != nil {
-			return *v
-		}
-		var ret AlertRuleV2ConditionConfigSimpleEscalation
-		return ret
+func (o AlertRuleV2ConditionConfigSimpleEscalationArrayOutput) Index(i pulumi.IntInput) AlertRuleV2ConditionConfigSimpleEscalationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertRuleV2ConditionConfigSimpleEscalation {
+		return vs[0].([]AlertRuleV2ConditionConfigSimpleEscalation)[vs[1].(int)]
 	}).(AlertRuleV2ConditionConfigSimpleEscalationOutput)
-}
-
-// Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) Escalations() AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigSimpleEscalation) []AlertRuleV2ConditionConfigSimpleEscalationEscalation {
-		if v == nil {
-			return nil
-		}
-		return v.Escalations
-	}).(AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput)
-}
-
-// Metric name.
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) MetricName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigSimpleEscalation) *string {
-		if v == nil {
-			return nil
-		}
-		return v.MetricName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Collection period in seconds.
-func (o AlertRuleV2ConditionConfigSimpleEscalationPtrOutput) Period() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *AlertRuleV2ConditionConfigSimpleEscalation) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Period
-	}).(pulumi.IntPtrOutput)
 }
 
 type AlertRuleV2ConditionConfigSimpleEscalationEscalation struct {
@@ -32047,7 +31917,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompareListInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompareListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompareListArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompareListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompositeEscalationInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompositeEscalationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompositeEscalationPtrInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompositeEscalationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompositeEscalationArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompositeEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompositeEscalationEscalationInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigCompositeEscalationEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigExpressEscalationInput)(nil)).Elem(), AlertRuleV2ConditionConfigExpressEscalationArgs{})
@@ -32055,7 +31925,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigPrometheusInput)(nil)).Elem(), AlertRuleV2ConditionConfigPrometheusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigPrometheusArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigPrometheusArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationPtrInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationEscalationInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayInput)(nil)).Elem(), AlertRuleV2ConditionConfigSimpleEscalationEscalationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleV2ConditionConfigThresholdListInput)(nil)).Elem(), AlertRuleV2ConditionConfigThresholdListArgs{})
@@ -32455,7 +32325,7 @@ func init() {
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompareListOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompareListArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompositeEscalationOutput{})
-	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompositeEscalationPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompositeEscalationArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompositeEscalationEscalationOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigCompositeEscalationEscalationArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigExpressEscalationOutput{})
@@ -32463,7 +32333,7 @@ func init() {
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigPrometheusOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigPrometheusArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationOutput{})
-	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationEscalationOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigSimpleEscalationEscalationArrayOutput{})
 	pulumi.RegisterOutputType(AlertRuleV2ConditionConfigThresholdListOutput{})

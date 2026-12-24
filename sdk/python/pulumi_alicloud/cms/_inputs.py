@@ -1350,7 +1350,7 @@ class AlertRuleV2ConditionConfigArgsDict(TypedDict):
     """
     Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compare_list` below.
     """
-    composite_escalation: NotRequired[pulumi.Input[Optional['AlertRuleV2ConditionConfigCompositeEscalationArgsDict']]]
+    composite_escalations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgsDict']]]]]
     """
     The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
     """
@@ -1446,7 +1446,7 @@ class AlertRuleV2ConditionConfigArgsDict(TypedDict):
     """
     Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
     """
-    simple_escalation: NotRequired[pulumi.Input[Optional['AlertRuleV2ConditionConfigSimpleEscalationArgsDict']]]
+    simple_escalations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgsDict']]]]]
     """
     Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
     """
@@ -1480,7 +1480,7 @@ class AlertRuleV2ConditionConfigArgs:
                  alert_count: pulumi.Input[Optional[_builtins.int]] = None,
                  baseline_period: pulumi.Input[Optional[_builtins.str]] = None,
                  compare_lists: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompareListArgs']]]] = None,
-                 composite_escalation: pulumi.Input[Optional['AlertRuleV2ConditionConfigCompositeEscalationArgs']] = None,
+                 composite_escalations: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgs']]]] = None,
                  count_operator: pulumi.Input[Optional[_builtins.str]] = None,
                  count_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  duration_secs: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1504,7 +1504,7 @@ class AlertRuleV2ConditionConfigArgs:
                  relation: pulumi.Input[Optional[_builtins.str]] = None,
                  sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
                  severity: pulumi.Input[Optional[_builtins.str]] = None,
-                 simple_escalation: pulumi.Input[Optional['AlertRuleV2ConditionConfigSimpleEscalationArgs']] = None,
+                 simple_escalations: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgs']]]] = None,
                  threshold: pulumi.Input[Optional[_builtins.float]] = None,
                  threshold_lists: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigThresholdListArgs']]]] = None,
                  triggers: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigTriggerArgs']]]] = None,
@@ -1517,7 +1517,7 @@ class AlertRuleV2ConditionConfigArgs:
         :param pulumi.Input[_builtins.int] alert_count: Consecutive trigger count for `SLS_MULTI_CONDITION`.
         :param pulumi.Input[_builtins.str] baseline_period: Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompareListArgs']]] compare_lists: Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compare_list` below.
-        :param pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgs'] composite_escalation: The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgs']]] composite_escalations: The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
         :param pulumi.Input[_builtins.str] count_operator: Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
         :param pulumi.Input[_builtins.int] count_threshold: Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
         :param pulumi.Input[_builtins.int] duration_secs: Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
@@ -1541,7 +1541,7 @@ class AlertRuleV2ConditionConfigArgs:
         :param pulumi.Input[_builtins.str] relation: The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         :param pulumi.Input[_builtins.str] sensitivity: Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
         :param pulumi.Input[_builtins.str] severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
-        :param pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgs'] simple_escalation: Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgs']]] simple_escalations: Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
         :param pulumi.Input[_builtins.float] threshold: Threshold.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRuleV2ConditionConfigThresholdListArgs']]] threshold_lists: Multi-threshold list for APM simple conditions. See `threshold_list` below.
         :param pulumi.Input[Sequence[pulumi.Input['AlertRuleV2ConditionConfigTriggerArgs']]] triggers: Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `count_condition`; multi entries use `expression_type = "SIMPLE"` with `query_name`, or `COMPOSITE` with `logic_operator` and `conditions`. See `triggers` below.
@@ -1559,8 +1559,8 @@ class AlertRuleV2ConditionConfigArgs:
             pulumi.set(__self__, "baseline_period", baseline_period)
         if compare_lists is not None:
             pulumi.set(__self__, "compare_lists", compare_lists)
-        if composite_escalation is not None:
-            pulumi.set(__self__, "composite_escalation", composite_escalation)
+        if composite_escalations is not None:
+            pulumi.set(__self__, "composite_escalations", composite_escalations)
         if count_operator is not None:
             pulumi.set(__self__, "count_operator", count_operator)
         if count_threshold is not None:
@@ -1607,8 +1607,8 @@ class AlertRuleV2ConditionConfigArgs:
             pulumi.set(__self__, "sensitivity", sensitivity)
         if severity is not None:
             pulumi.set(__self__, "severity", severity)
-        if simple_escalation is not None:
-            pulumi.set(__self__, "simple_escalation", simple_escalation)
+        if simple_escalations is not None:
+            pulumi.set(__self__, "simple_escalations", simple_escalations)
         if threshold is not None:
             pulumi.set(__self__, "threshold", threshold)
         if threshold_lists is not None:
@@ -1693,16 +1693,16 @@ class AlertRuleV2ConditionConfigArgs:
         pulumi.set(self, "compare_lists", value)
 
     @_builtins.property
-    @pulumi.getter(name="compositeEscalation")
-    def composite_escalation(self) -> pulumi.Input[Optional['AlertRuleV2ConditionConfigCompositeEscalationArgs']]:
+    @pulumi.getter(name="compositeEscalations")
+    def composite_escalations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgs']]]]:
         """
         The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
         """
-        return pulumi.get(self, "composite_escalation")
+        return pulumi.get(self, "composite_escalations")
 
-    @composite_escalation.setter
-    def composite_escalation(self, value: pulumi.Input[Optional['AlertRuleV2ConditionConfigCompositeEscalationArgs']]):
-        pulumi.set(self, "composite_escalation", value)
+    @composite_escalations.setter
+    def composite_escalations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigCompositeEscalationArgs']]]]):
+        pulumi.set(self, "composite_escalations", value)
 
     @_builtins.property
     @pulumi.getter(name="countOperator")
@@ -1981,16 +1981,16 @@ class AlertRuleV2ConditionConfigArgs:
         pulumi.set(self, "severity", value)
 
     @_builtins.property
-    @pulumi.getter(name="simpleEscalation")
-    def simple_escalation(self) -> pulumi.Input[Optional['AlertRuleV2ConditionConfigSimpleEscalationArgs']]:
+    @pulumi.getter(name="simpleEscalations")
+    def simple_escalations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgs']]]]:
         """
         Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
         """
-        return pulumi.get(self, "simple_escalation")
+        return pulumi.get(self, "simple_escalations")
 
-    @simple_escalation.setter
-    def simple_escalation(self, value: pulumi.Input[Optional['AlertRuleV2ConditionConfigSimpleEscalationArgs']]):
-        pulumi.set(self, "simple_escalation", value)
+    @simple_escalations.setter
+    def simple_escalations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertRuleV2ConditionConfigSimpleEscalationArgs']]]]):
+        pulumi.set(self, "simple_escalations", value)
 
     @_builtins.property
     @pulumi.getter

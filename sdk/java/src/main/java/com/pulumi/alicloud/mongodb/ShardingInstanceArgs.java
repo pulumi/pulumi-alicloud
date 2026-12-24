@@ -200,15 +200,15 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    @Import(name="configServerList")
-    private @Nullable Output<ShardingInstanceConfigServerListArgs> configServerList;
+    @Import(name="configServerLists")
+    private @Nullable Output<List<ShardingInstanceConfigServerListArgs>> configServerLists;
 
     /**
      * @return The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    public Optional<Output<ShardingInstanceConfigServerListArgs>> configServerList() {
-        return Optional.ofNullable(this.configServerList);
+    public Optional<Output<List<ShardingInstanceConfigServerListArgs>>> configServerLists() {
+        return Optional.ofNullable(this.configServerLists);
     }
 
     /**
@@ -900,7 +900,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         this.backupRetentionPolicyOnClusterDeletion = $.backupRetentionPolicyOnClusterDeletion;
         this.backupTime = $.backupTime;
         this.cloudDiskEncryptionKey = $.cloudDiskEncryptionKey;
-        this.configServerList = $.configServerList;
+        this.configServerLists = $.configServerLists;
         this.dbInstanceReleaseProtection = $.dbInstanceReleaseProtection;
         this.enableBackupLog = $.enableBackupLog;
         this.encrypted = $.encrypted;
@@ -1210,24 +1210,34 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configServerList The ConfigServer nodes of the instance. See `configServerList` below.
+         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
          * 
          * @return builder
          * 
          */
-        public Builder configServerList(@Nullable Output<ShardingInstanceConfigServerListArgs> configServerList) {
-            $.configServerList = configServerList;
+        public Builder configServerLists(@Nullable Output<List<ShardingInstanceConfigServerListArgs>> configServerLists) {
+            $.configServerLists = configServerLists;
             return this;
         }
 
         /**
-         * @param configServerList The ConfigServer nodes of the instance. See `configServerList` below.
+         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
          * 
          * @return builder
          * 
          */
-        public Builder configServerList(ShardingInstanceConfigServerListArgs configServerList) {
-            return configServerList(Output.of(configServerList));
+        public Builder configServerLists(List<ShardingInstanceConfigServerListArgs> configServerLists) {
+            return configServerLists(Output.of(configServerLists));
+        }
+
+        /**
+         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configServerLists(ShardingInstanceConfigServerListArgs... configServerLists) {
+            return configServerLists(List.of(configServerLists));
         }
 
         /**
