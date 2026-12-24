@@ -122,10 +122,7 @@ namespace Pulumi.AliCloud.Ram
     ///     var attach = new AliCloud.Ram.RoleAttachment("attach", new()
     ///     {
     ///         RoleName = role.Name,
-    ///         InstanceIds = new[]
-    ///         {
-    ///             foo,
-    ///         }.Select(__item =&gt; __item.Id).ToList(),
+    ///         InstanceIds = foo.Select(__item =&gt; __item.Id).ToList(),
     ///     });
     /// 
     /// });

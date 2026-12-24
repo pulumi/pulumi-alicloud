@@ -211,11 +211,11 @@ def get_route_entries(cidr_block: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         route_table_id=pulumi.get(__ret__, 'route_table_id'),
         type=pulumi.get(__ret__, 'type'))
-def get_route_entries_output(cidr_block: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_route_entries_output(cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
+                             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
                              route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             type: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteEntriesResult]:
     """
     This data source provides a list of Route Entries owned by an Alibaba Cloud account.

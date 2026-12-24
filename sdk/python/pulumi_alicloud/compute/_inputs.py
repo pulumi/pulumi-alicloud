@@ -162,11 +162,11 @@ class NestServiceInstanceOperationMetadataArgs:
 
 
 class GetNestServiceInstancesFilterArgsDict(TypedDict):
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the service.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Set of values that are accepted for the given field.
     """
@@ -174,11 +174,11 @@ class GetNestServiceInstancesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNestServiceInstancesFilterArgs:
     def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str name: The name of the service.
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[_builtins.str] name: The name of the service.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -187,26 +187,26 @@ class GetNestServiceInstancesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the service.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Set of values that are accepted for the given field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 

@@ -177,12 +177,12 @@ def get_artifact_subscription_rules(enable_details: Optional[_builtins.bool] = N
         output_file=pulumi.get(__ret__, 'output_file'),
         repo_name=pulumi.get(__ret__, 'repo_name'),
         rules=pulumi.get(__ret__, 'rules'))
-def get_artifact_subscription_rules_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                           ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_artifact_subscription_rules_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                           ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                            instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           namespace_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           repo_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                           repo_name: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetArtifactSubscriptionRulesResult]:
     """
     This data source provides Cr Artifact Subscription Rule available to the user.[What is Artifact Subscription Rule](https://next.api.alibabacloud.com/document/cr/2018-12-01/CreateArtifactSubscriptionRule)

@@ -160,10 +160,10 @@ def get_policies(ids: Optional[Sequence[_builtins.str]] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         policies=pulumi.get(__ret__, 'policies'),
         policy_type=pulumi.get(__ret__, 'policy_type'))
-def get_policies_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        policy_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                        policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPoliciesResult]:
     """
     This data source provides the Resource Manager Policies of the current Alibaba Cloud user.

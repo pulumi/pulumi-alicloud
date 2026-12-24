@@ -136,8 +136,8 @@ def get_resource_types(ids: Optional[Sequence[_builtins.str]] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         product=pulumi.get(__ret__, 'product'),
         types=pulumi.get(__ret__, 'types'))
-def get_resource_types_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_resource_types_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
                               product: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResourceTypesResult]:
     """

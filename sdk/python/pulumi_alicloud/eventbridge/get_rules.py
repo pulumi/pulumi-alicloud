@@ -177,11 +177,11 @@ def get_rules(event_bus_name: Optional[_builtins.str] = None,
         rules=pulumi.get(__ret__, 'rules'),
         status=pulumi.get(__ret__, 'status'))
 def get_rules_output(event_bus_name: pulumi.Input[Optional[_builtins.str]] = None,
-                     ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     rule_name_prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                     rule_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                     status: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesResult]:
     """
     This data source provides the Event Bridge Rules of the current Alibaba Cloud user.

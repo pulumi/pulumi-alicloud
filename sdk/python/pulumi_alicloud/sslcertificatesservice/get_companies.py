@@ -188,11 +188,11 @@ def get_companies(company_id: Optional[_builtins.int] = None,
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_companies_output(company_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                         ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         keyword: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_companies_output(company_id: pulumi.Input[Optional[_builtins.int]] = None,
+                         ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         keyword: pulumi.Input[Optional[_builtins.str]] = None,
+                         name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCompaniesResult]:
     """
     This data source provides SSL Certificate Service Companies available to the user.[What is Company](https://next.api.alibabacloud.com/document/cas/2020-04-07/CreateCompany)

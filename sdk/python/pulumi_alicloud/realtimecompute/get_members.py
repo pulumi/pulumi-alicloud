@@ -190,9 +190,9 @@ def get_members(ids: Optional[Sequence[_builtins.str]] = None,
         namespace=pulumi.get(__ret__, 'namespace'),
         output_file=pulumi.get(__ret__, 'output_file'),
         resource_id=pulumi.get(__ret__, 'resource_id'))
-def get_members_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_members_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                        namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
                        resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMembersResult]:
     """

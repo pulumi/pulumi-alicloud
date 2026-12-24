@@ -1740,15 +1740,15 @@ class ReadOnlyInstanceParameterArgs:
 
 
 class GetCollationTimeZonesCollationTimeZoneArgsDict(TypedDict):
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The code of the instance type.
     """
-    standard_time_offset: NotRequired[_builtins.str]
+    standard_time_offset: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
     """
-    time_zone: NotRequired[_builtins.str]
+    time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The time zone that is available for use in ApsaraDB RDS.
     """
@@ -1756,13 +1756,13 @@ class GetCollationTimeZonesCollationTimeZoneArgsDict(TypedDict):
 @pulumi.input_type
 class GetCollationTimeZonesCollationTimeZoneArgs:
     def __init__(__self__, *,
-                 description: Optional[_builtins.str] = None,
-                 standard_time_offset: Optional[_builtins.str] = None,
-                 time_zone: Optional[_builtins.str] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 standard_time_offset: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str description: The code of the instance type.
-        :param _builtins.str standard_time_offset: The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
-        :param _builtins.str time_zone: The time zone that is available for use in ApsaraDB RDS.
+        :param pulumi.Input[_builtins.str] description: The code of the instance type.
+        :param pulumi.Input[_builtins.str] standard_time_offset: The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+        :param pulumi.Input[_builtins.str] time_zone: The time zone that is available for use in ApsaraDB RDS.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -1773,75 +1773,75 @@ class GetCollationTimeZonesCollationTimeZoneArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The code of the instance type.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="standardTimeOffset")
-    def standard_time_offset(self) -> Optional[_builtins.str]:
+    def standard_time_offset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
         """
         return pulumi.get(self, "standard_time_offset")
 
     @standard_time_offset.setter
-    def standard_time_offset(self, value: Optional[_builtins.str]):
+    def standard_time_offset(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "standard_time_offset", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> Optional[_builtins.str]:
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The time zone that is available for use in ApsaraDB RDS.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: Optional[_builtins.str]):
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_zone", value)
 
 
 class GetInstanceClassInfosInfoArgsDict(TypedDict):
-    class_code: NotRequired[_builtins.str]
+    class_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The code of the instance type.
     """
-    class_group: NotRequired[_builtins.str]
+    class_group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The instance family of the instance.
     """
-    cpu: NotRequired[_builtins.str]
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The number of cores that are supported by the instance type. Unit: cores.
     """
-    instruction_set_arch: NotRequired[_builtins.str]
+    instruction_set_arch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The architecture of the instance type.
     """
-    max_connections: NotRequired[_builtins.str]
+    max_connections: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The maximum number of connections that are supported by the instance type. Unit: connections.
     """
-    max_iombps: NotRequired[_builtins.str]
+    max_iombps: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The maximum I/O bandwidth that is supported by the instance type. Unit: Mbit/s.
     """
-    max_iops: NotRequired[_builtins.str]
+    max_iops: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The maximum input/output operations per second (IOPS) that is supported by the instance type. Unit: operations per second.
     """
-    memory_class: NotRequired[_builtins.str]
+    memory_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The memory capacity that is supported by the instance type. Unit: GB.
     """
-    reference_price: NotRequired[_builtins.str]
+    reference_price: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The fee that you must pay for the instance type. Unit: cent (USD).
     """
@@ -1849,25 +1849,25 @@ class GetInstanceClassInfosInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetInstanceClassInfosInfoArgs:
     def __init__(__self__, *,
-                 class_code: Optional[_builtins.str] = None,
-                 class_group: Optional[_builtins.str] = None,
-                 cpu: Optional[_builtins.str] = None,
-                 instruction_set_arch: Optional[_builtins.str] = None,
-                 max_connections: Optional[_builtins.str] = None,
-                 max_iombps: Optional[_builtins.str] = None,
-                 max_iops: Optional[_builtins.str] = None,
-                 memory_class: Optional[_builtins.str] = None,
-                 reference_price: Optional[_builtins.str] = None):
+                 class_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 class_group: pulumi.Input[Optional[_builtins.str]] = None,
+                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
+                 instruction_set_arch: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_connections: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_iombps: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_iops: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory_class: pulumi.Input[Optional[_builtins.str]] = None,
+                 reference_price: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str class_code: The code of the instance type.
-        :param _builtins.str class_group: The instance family of the instance.
-        :param _builtins.str cpu: The number of cores that are supported by the instance type. Unit: cores.
-        :param _builtins.str instruction_set_arch: The architecture of the instance type.
-        :param _builtins.str max_connections: The maximum number of connections that are supported by the instance type. Unit: connections.
-        :param _builtins.str max_iombps: The maximum I/O bandwidth that is supported by the instance type. Unit: Mbit/s.
-        :param _builtins.str max_iops: The maximum input/output operations per second (IOPS) that is supported by the instance type. Unit: operations per second.
-        :param _builtins.str memory_class: The memory capacity that is supported by the instance type. Unit: GB.
-        :param _builtins.str reference_price: The fee that you must pay for the instance type. Unit: cent (USD).
+        :param pulumi.Input[_builtins.str] class_code: The code of the instance type.
+        :param pulumi.Input[_builtins.str] class_group: The instance family of the instance.
+        :param pulumi.Input[_builtins.str] cpu: The number of cores that are supported by the instance type. Unit: cores.
+        :param pulumi.Input[_builtins.str] instruction_set_arch: The architecture of the instance type.
+        :param pulumi.Input[_builtins.str] max_connections: The maximum number of connections that are supported by the instance type. Unit: connections.
+        :param pulumi.Input[_builtins.str] max_iombps: The maximum I/O bandwidth that is supported by the instance type. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.str] max_iops: The maximum input/output operations per second (IOPS) that is supported by the instance type. Unit: operations per second.
+        :param pulumi.Input[_builtins.str] memory_class: The memory capacity that is supported by the instance type. Unit: GB.
+        :param pulumi.Input[_builtins.str] reference_price: The fee that you must pay for the instance type. Unit: cent (USD).
         """
         if class_code is not None:
             pulumi.set(__self__, "class_code", class_code)
@@ -1890,110 +1890,110 @@ class GetInstanceClassInfosInfoArgs:
 
     @_builtins.property
     @pulumi.getter(name="classCode")
-    def class_code(self) -> Optional[_builtins.str]:
+    def class_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The code of the instance type.
         """
         return pulumi.get(self, "class_code")
 
     @class_code.setter
-    def class_code(self, value: Optional[_builtins.str]):
+    def class_code(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "class_code", value)
 
     @_builtins.property
     @pulumi.getter(name="classGroup")
-    def class_group(self) -> Optional[_builtins.str]:
+    def class_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The instance family of the instance.
         """
         return pulumi.get(self, "class_group")
 
     @class_group.setter
-    def class_group(self, value: Optional[_builtins.str]):
+    def class_group(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "class_group", value)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.str]:
+    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The number of cores that are supported by the instance type. Unit: cores.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional[_builtins.str]):
+    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter(name="instructionSetArch")
-    def instruction_set_arch(self) -> Optional[_builtins.str]:
+    def instruction_set_arch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The architecture of the instance type.
         """
         return pulumi.get(self, "instruction_set_arch")
 
     @instruction_set_arch.setter
-    def instruction_set_arch(self, value: Optional[_builtins.str]):
+    def instruction_set_arch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instruction_set_arch", value)
 
     @_builtins.property
     @pulumi.getter(name="maxConnections")
-    def max_connections(self) -> Optional[_builtins.str]:
+    def max_connections(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The maximum number of connections that are supported by the instance type. Unit: connections.
         """
         return pulumi.get(self, "max_connections")
 
     @max_connections.setter
-    def max_connections(self, value: Optional[_builtins.str]):
+    def max_connections(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_connections", value)
 
     @_builtins.property
     @pulumi.getter(name="maxIombps")
-    def max_iombps(self) -> Optional[_builtins.str]:
+    def max_iombps(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The maximum I/O bandwidth that is supported by the instance type. Unit: Mbit/s.
         """
         return pulumi.get(self, "max_iombps")
 
     @max_iombps.setter
-    def max_iombps(self, value: Optional[_builtins.str]):
+    def max_iombps(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_iombps", value)
 
     @_builtins.property
     @pulumi.getter(name="maxIops")
-    def max_iops(self) -> Optional[_builtins.str]:
+    def max_iops(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The maximum input/output operations per second (IOPS) that is supported by the instance type. Unit: operations per second.
         """
         return pulumi.get(self, "max_iops")
 
     @max_iops.setter
-    def max_iops(self, value: Optional[_builtins.str]):
+    def max_iops(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_iops", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryClass")
-    def memory_class(self) -> Optional[_builtins.str]:
+    def memory_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The memory capacity that is supported by the instance type. Unit: GB.
         """
         return pulumi.get(self, "memory_class")
 
     @memory_class.setter
-    def memory_class(self, value: Optional[_builtins.str]):
+    def memory_class(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "memory_class", value)
 
     @_builtins.property
     @pulumi.getter(name="referencePrice")
-    def reference_price(self) -> Optional[_builtins.str]:
+    def reference_price(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The fee that you must pay for the instance type. Unit: cent (USD).
         """
         return pulumi.get(self, "reference_price")
 
     @reference_price.setter
-    def reference_price(self, value: Optional[_builtins.str]):
+    def reference_price(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reference_price", value)
 
 

@@ -166,10 +166,10 @@ def get_instance_engines(engine: Optional[_builtins.str] = None,
         instance_engines=pulumi.get(__ret__, 'instance_engines'),
         output_file=pulumi.get(__ret__, 'output_file'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_instance_engines_output(engine: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                engine_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                instance_charge_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instance_engines_output(engine: pulumi.Input[Optional[_builtins.str]] = None,
+                                engine_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                 zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceEnginesResult]:
     """

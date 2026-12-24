@@ -61,7 +61,7 @@ import (
 //			ctx.Export("vodDomain", _default.ApplyT(func(_default vod.GetDomainsResult) (*vod.GetDomainsDomain, error) {
 //				val := _default.Domains[0].(*vod.GetDomainsDomain)
 //				return &val, nil
-//			}).(Vod.GetDomainsDomainPtrOutput))
+//			}).(pulumi.Vod_GetDomainsDomainPtrOutput))
 //			return nil
 //		})
 //	}

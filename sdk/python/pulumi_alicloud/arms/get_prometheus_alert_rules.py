@@ -194,12 +194,12 @@ def get_prometheus_alert_rules(cluster_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         type=pulumi.get(__ret__, 'type'))
 def get_prometheus_alert_rules_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      match_expressions: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      match_expressions: pulumi.Input[Optional[_builtins.str]] = None,
+                                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                      status: pulumi.Input[Optional[_builtins.int]] = None,
+                                      type: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrometheusAlertRulesResult]:
     """
     This data source provides the Arms Prometheus Alert Rules of the current Alibaba Cloud user.

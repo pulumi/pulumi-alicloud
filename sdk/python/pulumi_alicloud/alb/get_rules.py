@@ -288,13 +288,13 @@ def get_rules(ids: Optional[Sequence[_builtins.str]] = None,
         rule_ids=pulumi.get(__ret__, 'rule_ids'),
         rules=pulumi.get(__ret__, 'rules'),
         status=pulumi.get(__ret__, 'status'))
-def get_rules_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     listener_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     load_balancer_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     rule_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_rules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     listener_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     load_balancer_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                     rule_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     status: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesResult]:
     """
     This data source provides the Alb Rules of the current Alibaba Cloud user.

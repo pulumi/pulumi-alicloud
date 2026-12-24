@@ -164,9 +164,9 @@ def get_remote_writes(cluster_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         remote_writes=pulumi.get(__ret__, 'remote_writes'))
 def get_remote_writes_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRemoteWritesResult]:
     """
     This data source provides the Arms Remote Writes of the current Alibaba Cloud user.

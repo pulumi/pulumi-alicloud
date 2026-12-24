@@ -217,13 +217,13 @@ def get_router_grant_associations(caller_type: Optional[_builtins.str] = None,
         instance_region_id=pulumi.get(__ret__, 'instance_region_id'),
         instance_type=pulumi.get(__ret__, 'instance_type'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_router_grant_associations_output(caller_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_router_grant_associations_output(caller_type: pulumi.Input[Optional[_builtins.str]] = None,
                                          ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         instance_region_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         instance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         instance_region_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                         output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouterGrantAssociationsResult]:
     """
     This data source provides the Express Connect Router Grant Association of the current Alibaba Cloud user.

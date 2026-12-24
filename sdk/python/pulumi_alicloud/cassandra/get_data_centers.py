@@ -162,9 +162,9 @@ def get_data_centers(cluster_id: Optional[_builtins.str] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'))
 def get_data_centers_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataCentersResult]:
     """
     The `cassandra_get_data_centers` data source provides a collection of Cassandra Data Centers available in Alicloud account.

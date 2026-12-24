@@ -125,9 +125,10 @@ def get_account_deletion_check_task(account_id: Optional[_builtins.str] = None,
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     task = alicloud.resourcemanager.get_account_deletion_check_task(account_id="your_account_id")
-    pulumi.export("abandonAbleChecksIds", [__item.check_id for __item in task.abandon_able_checks])
+    pulumi.export("abandonAbleChecksIds", [__item.check_id for __item in typing.cast(typing.Iterable, task.abandon_able_checks)])
     ```
 
 
@@ -163,9 +164,10 @@ def get_account_deletion_check_task_output(account_id: pulumi.Input[Optional[_bu
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     task = alicloud.resourcemanager.get_account_deletion_check_task(account_id="your_account_id")
-    pulumi.export("abandonAbleChecksIds", [__item.check_id for __item in task.abandon_able_checks])
+    pulumi.export("abandonAbleChecksIds", [__item.check_id for __item in typing.cast(typing.Iterable, task.abandon_able_checks)])
     ```
 
 

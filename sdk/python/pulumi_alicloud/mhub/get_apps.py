@@ -185,11 +185,11 @@ def get_apps(enable_details: Optional[_builtins.bool] = None,
         os_type=pulumi.get(__ret__, 'os_type'),
         output_file=pulumi.get(__ret__, 'output_file'),
         product_id=pulumi.get(__ret__, 'product_id'))
-def get_apps_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                    ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                    name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    os_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_apps_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                    ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                    name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                    os_type: pulumi.Input[Optional[_builtins.str]] = None,
+                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
                     product_id: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsResult]:
     """

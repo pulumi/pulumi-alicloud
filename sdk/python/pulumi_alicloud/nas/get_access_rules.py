@@ -181,11 +181,11 @@ def get_access_rules(access_group_name: Optional[_builtins.str] = None,
         source_cidr_ip=pulumi.get(__ret__, 'source_cidr_ip'),
         user_access=pulumi.get(__ret__, 'user_access'))
 def get_access_rules_output(access_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                            ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            rw_access: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            source_cidr_ip: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            user_access: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                            rw_access: pulumi.Input[Optional[_builtins.str]] = None,
+                            source_cidr_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                            user_access: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessRulesResult]:
     """
     This data source provides AccessRule available to the user.

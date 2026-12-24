@@ -197,10 +197,7 @@ return await Deployment.RunAsync(() =>
     var instance = new AliCloud.Ecs.Instance("instance", new()
     {
         AvailabilityZone = @default.Apply(@default => @default.Apply(getZonesResult => getZonesResult.Zones[0]?.Id)),
-        SecurityGroups = new[]
-        {
-            @group,
-        }.Select(__item => __item.Id).ToList(),
+        SecurityGroups = @group.Select(__item => __item.Id).ToList(),
         InstanceType = "ecs.n4.large",
         SystemDiskCategory = "cloud_essd",
         SystemDiskName = name,
@@ -240,93 +237,95 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 )
+
 func main() {
-pulumi.Run(func(ctx *pulumi.Context) error {
-cfg := config.New(ctx, "")
-name := "terraform-example";
-if param := cfg.Get("name"); param != ""{
-name = param
-}
-_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-AvailableDiskCategory: pulumi.StringRef("cloud_essd"),
-AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-}, nil);
-if err != nil {
-return err
-}
-// Create a new ECS instance for VPC
-vpc2, err := vpc.NewNetwork(ctx, "vpc", &vpc.NetworkArgs{
-VpcName: pulumi.String(name),
-CidrBlock: pulumi.String("172.16.0.0/16"),
-})
-if err != nil {
-return err
-}
-vswitch, err := vpc.NewSwitch(ctx, "vswitch", &vpc.SwitchArgs{
-VpcId: vpc2.ID(),
-CidrBlock: pulumi.String("172.16.0.0/24"),
-ZoneId: pulumi.String(_default.Zones[0].Id),
-VswitchName: pulumi.String(name),
-})
-if err != nil {
-return err
-}
-// Create a new Security in a VPC
-group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
-Name: pulumi.String(name),
-Description: pulumi.String("foo"),
-VpcId: vpc2.ID(),
-})
-if err != nil {
-return err
-}
-// Create a kms to encrypt the disk
-key, err := kms.NewKey(ctx, "key", &kms.KeyArgs{
-Description: pulumi.String("Hello KMS"),
-PendingWindowInDays: pulumi.Int(7),
-Status: pulumi.String("Enabled"),
-})
-if err != nil {
-return err
-}
-var splat0 pulumi.IDArray
-for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-splat0 = append(splat0, val0.ID())
-}
-_, err = ecs.NewInstance(ctx, "instance", &ecs.InstanceArgs{
-AvailabilityZone: pulumi.String(_default.Zones[0].Id),
-SecurityGroups: toPulumiIDArray(splat0),
-InstanceType: pulumi.String("ecs.n4.large"),
-SystemDiskCategory: pulumi.String("cloud_essd"),
-SystemDiskName: pulumi.String(name),
-SystemDiskDescription: pulumi.String("system_disk_description"),
-ImageId: pulumi.String("ubuntu_22_04_x64_20G_alibase_20260828.vhd"),
-InstanceName: pulumi.String(name),
-VswitchId: vswitch.ID(),
-InternetMaxBandwidthOut: pulumi.Int(10),
-DataDisks: ecs.InstanceDataDiskArray{
-&ecs.InstanceDataDiskArgs{
-Name: pulumi.String("data-disk"),
-Size: pulumi.Int(20),
-Category: pulumi.String("cloud_essd"),
-Description: pulumi.String("disk-description"),
-Encrypted: pulumi.Bool(true),
-KmsKeyId: key.ID(),
-},
-},
-})
-if err != nil {
-return err
-}
-return nil
-})
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		cfg := config.New(ctx, "")
+		name := "terraform-example"
+		if param := cfg.Get("name"); param != "" {
+			name = param
+		}
+		_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+			AvailableDiskCategory:     pulumi.StringRef("cloud_essd"),
+			AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// Create a new ECS instance for VPC
+		vpc2, err := vpc.NewNetwork(ctx, "vpc", &vpc.NetworkArgs{
+			VpcName:   pulumi.String(name),
+			CidrBlock: pulumi.String("172.16.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		vswitch, err := vpc.NewSwitch(ctx, "vswitch", &vpc.SwitchArgs{
+			VpcId:       vpc2.ID(),
+			CidrBlock:   pulumi.String("172.16.0.0/24"),
+			ZoneId:      pulumi.String(_default.Zones[0].Id),
+			VswitchName: pulumi.String(name),
+		})
+		if err != nil {
+			return err
+		}
+		// Create a new Security in a VPC
+		group, err := ecs.NewSecurityGroup(ctx, "group", &ecs.SecurityGroupArgs{
+			Name:        pulumi.String(name),
+			Description: pulumi.String("foo"),
+			VpcId:       vpc2.ID(),
+		})
+		if err != nil {
+			return err
+		}
+		// Create a kms to encrypt the disk
+		key, err := kms.NewKey(ctx, "key", &kms.KeyArgs{
+			Description:         pulumi.String("Hello KMS"),
+			PendingWindowInDays: pulumi.Int(7),
+			Status:              pulumi.String("Enabled"),
+		})
+		if err != nil {
+			return err
+		}
+		splat0 := pulumi.IDArray{}
+		{
+			val0 := group
+			splat0 = append(splat0, val0.ID())
+		}
+		_, err = ecs.NewInstance(ctx, "instance", &ecs.InstanceArgs{
+			AvailabilityZone:        pulumi.String(_default.Zones[0].Id),
+			SecurityGroups:          toPulumiIDArray(splat0),
+			InstanceType:            pulumi.String("ecs.n4.large"),
+			SystemDiskCategory:      pulumi.String("cloud_essd"),
+			SystemDiskName:          pulumi.String(name),
+			SystemDiskDescription:   pulumi.String("system_disk_description"),
+			ImageId:                 pulumi.String("ubuntu_22_04_x64_20G_alibase_20260828.vhd"),
+			InstanceName:            pulumi.String(name),
+			VswitchId:               vswitch.ID(),
+			InternetMaxBandwidthOut: pulumi.Int(10),
+			DataDisks: ecs.InstanceDataDiskArray{
+				&ecs.InstanceDataDiskArgs{
+					Name:        pulumi.String("data-disk"),
+					Size:        pulumi.Int(20),
+					Category:    pulumi.String("cloud_essd"),
+					Description: pulumi.String("disk-description"),
+					Encrypted:   pulumi.Bool(true),
+					KmsKeyId:    key.ID(),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
 }
 func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-var pulumiArr pulumi.IDArray
-for _, v := range arr {
-pulumiArr = append(pulumiArr, pulumi.ID(v))
-}
-return pulumiArr
+	var pulumiArr pulumi.IDArray
+	for _, v := range arr {
+		pulumiArr = append(pulumiArr, pulumi.ID(v))
+	}
+	return pulumiArr
 }
 ```
 

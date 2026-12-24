@@ -120,7 +120,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			var splat0 pulumi.IDArray
+//			splat0 := pulumi.IDArray{}
 //			for _, val0 := range instance {
 //				splat0 = append(splat0, val0.ID())
 //			}

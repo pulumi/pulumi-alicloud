@@ -136,8 +136,8 @@ def get_ai_model_providers(gateway_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         providers=pulumi.get(__ret__, 'providers'))
 def get_ai_model_providers_output(gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiModelProvidersResult]:
     """
     This data source provides Apig Ai Model Provider available to the user.[What is Ai Model Provider](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateAiModelProvider)

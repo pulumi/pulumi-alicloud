@@ -154,10 +154,10 @@ def get_contacts(enable_details: Optional[_builtins.bool] = None,
         ids=pulumi.get(__ret__, 'ids'),
         name=pulumi.get(__ret__, 'name'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_contacts_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_contacts_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContactsResult]:
     """
     This data source provides Ssl Certificates Service Contact available to the user.[What is Contact](https://next.api.alibabacloud.com/document/cas/2020-04-07/CreateContact)

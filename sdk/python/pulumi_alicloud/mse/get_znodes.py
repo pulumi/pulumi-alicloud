@@ -183,11 +183,11 @@ def get_znodes(accept_language: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         path=pulumi.get(__ret__, 'path'),
         znodes=pulumi.get(__ret__, 'znodes'))
-def get_znodes_output(accept_language: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_znodes_output(accept_language: pulumi.Input[Optional[_builtins.str]] = None,
                       cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
                       path: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZnodesResult]:
     """

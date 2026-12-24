@@ -125,7 +125,7 @@ def get_region_route_entries(instance_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         region_id=pulumi.get(__ret__, 'region_id'))
 def get_region_route_entries_output(instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                     region_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegionRouteEntriesResult]:
     """

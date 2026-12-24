@@ -216,15 +216,15 @@ def get_quota_applications(dimensions: Optional[Sequence[Union['GetQuotaApplicat
         quota_action_code=pulumi.get(__ret__, 'quota_action_code'),
         quota_category=pulumi.get(__ret__, 'quota_category'),
         status=pulumi.get(__ret__, 'status'))
-def get_quota_applications_output(dimensions: pulumi.Input[Optional[Optional[Sequence[Union['GetQuotaApplicationsDimensionArgs', 'GetQuotaApplicationsDimensionArgsDict', 'outputs.GetQuotaApplicationsDimensionResult']]]]] = None,
-                                  enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                  ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  key_word: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_quota_applications_output(dimensions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetQuotaApplicationsDimensionArgs', 'GetQuotaApplicationsDimensionArgsDict', 'outputs.GetQuotaApplicationsDimensionResult']]]]] = None,
+                                  enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                  ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  key_word: pulumi.Input[Optional[_builtins.str]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                   product_code: pulumi.Input[Optional[_builtins.str]] = None,
-                                  quota_action_code: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  quota_category: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  quota_action_code: pulumi.Input[Optional[_builtins.str]] = None,
+                                  quota_category: pulumi.Input[Optional[_builtins.str]] = None,
+                                  status: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetQuotaApplicationsResult]:
     """
     This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.

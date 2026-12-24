@@ -73,14 +73,14 @@ class RouterExpressConnectRouterRegionArgs:
 
 
 class GetRouterInterfacesFilterArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    values: NotRequired[Sequence[_builtins.str]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetRouterInterfacesFilterArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if values is not None:
@@ -88,30 +88,30 @@ class GetRouterInterfacesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetVirtualBorderRoutersFilterArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The key of the field to filter by, as defined by
     [Alibaba Cloud API](https://www.alibabacloud.com/help/en/doc-detail/124791.htm).
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Set of values that are accepted for the given field.
     """
@@ -119,12 +119,12 @@ class GetVirtualBorderRoutersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVirtualBorderRoutersFilterArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: The key of the field to filter by, as defined by
+        :param pulumi.Input[_builtins.str] key: The key of the field to filter by, as defined by
                [Alibaba Cloud API](https://www.alibabacloud.com/help/en/doc-detail/124791.htm).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -133,7 +133,7 @@ class GetVirtualBorderRoutersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The key of the field to filter by, as defined by
         [Alibaba Cloud API](https://www.alibabacloud.com/help/en/doc-detail/124791.htm).
@@ -141,19 +141,19 @@ class GetVirtualBorderRoutersFilterArgs:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Set of values that are accepted for the given field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 

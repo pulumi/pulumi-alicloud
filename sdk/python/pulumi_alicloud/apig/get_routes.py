@@ -280,13 +280,13 @@ def get_routes(environment_info: Optional[Union['GetRoutesEnvironmentInfoArgs', 
         route_name=pulumi.get(__ret__, 'route_name'),
         routes=pulumi.get(__ret__, 'routes'),
         status=pulumi.get(__ret__, 'status'))
-def get_routes_output(environment_info: pulumi.Input[Optional[Optional[Union['GetRoutesEnvironmentInfoArgs', 'GetRoutesEnvironmentInfoArgsDict', 'outputs.GetRoutesEnvironmentInfoResult']]]] = None,
+def get_routes_output(environment_info: pulumi.Input[Optional[Union['GetRoutesEnvironmentInfoArgs', 'GetRoutesEnvironmentInfoArgsDict', 'outputs.GetRoutesEnvironmentInfoResult']]] = None,
                       http_api_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      route_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                      route_name: pulumi.Input[Optional[_builtins.str]] = None,
+                      status: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoutesResult]:
     """
     This data source provides Apig Route available to the user.[What is Route](https://next.api.alibabacloud.com/document/APIG/2024-03-27/CreateHttpApiRoute)

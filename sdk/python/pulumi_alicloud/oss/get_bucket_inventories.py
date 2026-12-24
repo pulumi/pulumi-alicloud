@@ -161,8 +161,8 @@ def get_bucket_inventories(bucket: Optional[_builtins.str] = None,
         inventories=pulumi.get(__ret__, 'inventories'),
         output_file=pulumi.get(__ret__, 'output_file'))
 def get_bucket_inventories_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                                  ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketInventoriesResult]:
     """
     This data source provides Oss Bucket Inventory available to the user.[What is Bucket Inventory](https://next.api.alibabacloud.com/document/Oss/2019-05-17/PutBucketInventory)

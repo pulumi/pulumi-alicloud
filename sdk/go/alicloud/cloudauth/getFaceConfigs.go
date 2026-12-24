@@ -47,7 +47,7 @@ import (
 //			ctx.Export("faceConfig", _default.ApplyT(func(_default cloudauth.GetFaceConfigsResult) (*cloudauth.GetFaceConfigsConfig, error) {
 //				val := _default.Configs[0].(*cloudauth.GetFaceConfigsConfig)
 //				return &val, nil
-//			}).(Cloudauth.GetFaceConfigsConfigPtrOutput))
+//			}).(pulumi.Cloudauth_GetFaceConfigsConfigPtrOutput))
 //			return nil
 //		})
 //	}

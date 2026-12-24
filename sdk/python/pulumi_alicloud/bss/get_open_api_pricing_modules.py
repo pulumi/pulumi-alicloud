@@ -182,11 +182,11 @@ def get_open_api_pricing_modules(ids: Optional[Sequence[_builtins.str]] = None,
         product_code=pulumi.get(__ret__, 'product_code'),
         product_type=pulumi.get(__ret__, 'product_type'),
         subscription_type=pulumi.get(__ret__, 'subscription_type'))
-def get_open_api_pricing_modules_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                        name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_open_api_pricing_modules_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                         product_code: pulumi.Input[Optional[_builtins.str]] = None,
-                                        product_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        product_type: pulumi.Input[Optional[_builtins.str]] = None,
                                         subscription_type: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenApiPricingModulesResult]:
     """

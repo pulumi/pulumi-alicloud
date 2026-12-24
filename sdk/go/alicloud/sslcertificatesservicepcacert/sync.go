@@ -85,7 +85,7 @@ import (
 //				}
 //				_default = append(_default, __res)
 //			}
-//			var splat0 pulumi.IDArray
+//			splat0 := pulumi.IDArray{}
 //			for _, val0 := range _default {
 //				splat0 = append(splat0, val0.ID())
 //			}

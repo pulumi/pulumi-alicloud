@@ -33,92 +33,92 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// _default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-// AvailableDiskCategory: pulumi.StringRef("cloud_efficiency"),
-// AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-// AvailabilityZone: pulumi.StringRef(_default.Zones[0].Id),
-// CpuCoreCount: pulumi.IntRef(2),
-// MemorySize: pulumi.Float64Ref(8),
-// InstanceTypeFamily: pulumi.StringRef("ecs.g6"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-// NameRegex: pulumi.StringRef("^ubuntu_18.*64"),
-// MostRecent: pulumi.BoolRef(true),
-// Owners: pulumi.StringRef("system"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// cfg := config.New(ctx, "")
-// name := "ecsInstanceVPCExample";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-// VpcName: pulumi.String(name),
-// CidrBlock: pulumi.String("172.16.0.0/16"),
-// })
-// if err != nil {
-// return err
-// }
-// defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-// VpcId: defaultNetwork.ID(),
-// CidrBlock: pulumi.String("172.16.0.0/24"),
-// ZoneId: pulumi.String(_default.Zones[0].Id),
-// VswitchName: pulumi.String(name),
-// })
-// if err != nil {
-// return err
-// }
-// defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-// SecurityGroupName: pulumi.String(name),
-// VpcId: defaultNetwork.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// _, err = ecs.NewSecurityGroupRule(ctx, "default", &ecs.SecurityGroupRuleArgs{
-// Type: pulumi.String("ingress"),
-// IpProtocol: pulumi.String("tcp"),
-// NicType: pulumi.String("intranet"),
-// Policy: pulumi.String("accept"),
-// PortRange: pulumi.String("22/22"),
-// Priority: pulumi.Int(1),
-// SecurityGroupId: defaultSecurityGroup.ID(),
-// CidrIp: pulumi.String("172.16.0.0/24"),
-// })
-// if err != nil {
-// return err
-// }
-// foo, err := ecs.NewInstance(ctx, "foo", &ecs.InstanceArgs{
-// VswitchId: defaultSwitch.ID(),
-// ImageId: pulumi.String(defaultGetImages.Images[0].Id),
-// InstanceType: pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-// SystemDiskCategory: pulumi.String("cloud_efficiency"),
-// InternetChargeType: pulumi.String("PayByTraffic"),
-// InternetMaxBandwidthOut: pulumi.Int(5),
-// SecurityGroups: pulumi.StringArray{
-// defaultSecurityGroup.ID(),
-// },
-// InstanceName: pulumi.String(name),
-// })
-// if err != nil {
-// return err
-// }
-// role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
-// Name: pulumi.String("terraform-example"),
 //
-//	Document: pulumi.String(`  {
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+//				AvailableDiskCategory:     pulumi.StringRef("cloud_efficiency"),
+//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
+//				AvailabilityZone:   pulumi.StringRef(_default.Zones[0].Id),
+//				CpuCoreCount:       pulumi.IntRef(2),
+//				MemorySize:         pulumi.Float64Ref(8),
+//				InstanceTypeFamily: pulumi.StringRef("ecs.g6"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
+//				NameRegex:  pulumi.StringRef("^ubuntu_18.*64"),
+//				MostRecent: pulumi.BoolRef(true),
+//				Owners:     pulumi.StringRef("system"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			cfg := config.New(ctx, "")
+//			name := "ecsInstanceVPCExample"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("172.16.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VpcId:       defaultNetwork.ID(),
+//				CidrBlock:   pulumi.String("172.16.0.0/24"),
+//				ZoneId:      pulumi.String(_default.Zones[0].Id),
+//				VswitchName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				SecurityGroupName: pulumi.String(name),
+//				VpcId:             defaultNetwork.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ecs.NewSecurityGroupRule(ctx, "default", &ecs.SecurityGroupRuleArgs{
+//				Type:            pulumi.String("ingress"),
+//				IpProtocol:      pulumi.String("tcp"),
+//				NicType:         pulumi.String("intranet"),
+//				Policy:          pulumi.String("accept"),
+//				PortRange:       pulumi.String("22/22"),
+//				Priority:        pulumi.Int(1),
+//				SecurityGroupId: defaultSecurityGroup.ID(),
+//				CidrIp:          pulumi.String("172.16.0.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			foo, err := ecs.NewInstance(ctx, "foo", &ecs.InstanceArgs{
+//				VswitchId:               defaultSwitch.ID(),
+//				ImageId:                 pulumi.String(defaultGetImages.Images[0].Id),
+//				InstanceType:            pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				SystemDiskCategory:      pulumi.String("cloud_efficiency"),
+//				InternetChargeType:      pulumi.String("PayByTraffic"),
+//				InternetMaxBandwidthOut: pulumi.Int(5),
+//				SecurityGroups: pulumi.StringArray{
+//					defaultSecurityGroup.ID(),
+//				},
+//				InstanceName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
+//				Name: pulumi.String("terraform-example"),
+//				Document: pulumi.String(`  {
 //	    \"Statement\": [
 //	      {
 //	        \"Action\": \"sts:AssumeRole\",
@@ -134,33 +134,37 @@ import (
 //	  }
 //
 // `),
-// Description: pulumi.String("this is a test"),
-// Force: pulumi.Bool(true),
-// })
-// if err != nil {
-// return err
-// }
-// var splat0 pulumi.IDArray
-// for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-// splat0 = append(splat0, val0.ID())
-// }
-// _, err = ram.NewRoleAttachment(ctx, "attach", &ram.RoleAttachmentArgs{
-// RoleName: role.Name,
-// InstanceIds: toPulumiIDArray(splat0),
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-// var pulumiArr pulumi.IDArray
-// for _, v := range arr {
-// pulumiArr = append(pulumiArr, pulumi.ID(v))
-// }
-// return pulumiArr
-// }
+//
+//				Description: pulumi.String("this is a test"),
+//				Force:       pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			splat0 := pulumi.IDArray{}
+//			{
+//				val0 := foo
+//				splat0 = append(splat0, val0.ID())
+//			}
+//			_, err = ram.NewRoleAttachment(ctx, "attach", &ram.RoleAttachmentArgs{
+//				RoleName:    role.Name,
+//				InstanceIds: toPulumiIDArray(splat0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+//	func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
+//		var pulumiArr pulumi.IDArray
+//		for _, v := range arr {
+//			pulumiArr = append(pulumiArr, pulumi.ID(v))
+//		}
+//		return pulumiArr
+//	}
+//
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES

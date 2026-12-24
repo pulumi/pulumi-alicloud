@@ -169,9 +169,9 @@ def get_triggers(function_name: Optional[_builtins.str] = None,
         service_name=pulumi.get(__ret__, 'service_name'),
         triggers=pulumi.get(__ret__, 'triggers'))
 def get_triggers_output(function_name: pulumi.Input[Optional[_builtins.str]] = None,
-                        ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                        output_file: pulumi.Input[Optional[_builtins.str]] = None,
                         service_name: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTriggersResult]:
     """

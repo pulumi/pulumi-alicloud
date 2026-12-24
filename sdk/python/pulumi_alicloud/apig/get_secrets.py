@@ -225,12 +225,12 @@ def get_secrets(gateway_type: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         secrets=pulumi.get(__ret__, 'secrets'),
         status=pulumi.get(__ret__, 'status'))
-def get_secrets_output(gateway_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       name_like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_secrets_output(gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
+                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       name_like: pulumi.Input[Optional[_builtins.str]] = None,
+                       name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                       status: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretsResult]:
     """
     This data source provides the Apig Secrets of the current Alibaba Cloud user.

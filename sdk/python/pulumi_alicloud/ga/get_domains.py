@@ -198,13 +198,13 @@ def get_domains(accelerator_id: Optional[_builtins.str] = None,
         page_number=pulumi.get(__ret__, 'page_number'),
         page_size=pulumi.get(__ret__, 'page_size'),
         status=pulumi.get(__ret__, 'status'))
-def get_domains_output(accelerator_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       page_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_output(accelerator_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       domain: pulumi.Input[Optional[_builtins.str]] = None,
+                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                       page_number: pulumi.Input[Optional[_builtins.int]] = None,
+                       page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                       status: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsResult]:
     """
     This data source provides Ga Domain available to the user.[What is Domain](https://www.alibabacloud.com/help/en/global-accelerator/latest/createdomain)

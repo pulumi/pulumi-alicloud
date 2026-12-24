@@ -92,23 +92,23 @@ class PolicyStatementArgs:
 
 
 class GetPolicyDocumentStatementArgsDict(TypedDict):
-    actions: Sequence[_builtins.str]
+    actions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Action of the RAM policy document. If you want to create a RAM role policy document, it must be `["sts:AssumeRole"]`.
     """
-    conditions: NotRequired[Sequence['GetPolicyDocumentStatementConditionArgsDict']]
+    conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementConditionArgsDict']]]]]
     """
     Specifies the condition that are required for a policy to take effect. See `condition` below.
     """
-    effect: NotRequired[_builtins.str]
+    effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`. Default value is `Allow`. If you want to create a RAM role policy document, it must be `Allow`.
     """
-    principals: NotRequired[Sequence['GetPolicyDocumentStatementPrincipalArgsDict']]
+    principals: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementPrincipalArgsDict']]]]]
     """
     Principal of the RAM policy document. If you want to create a RAM role policy document, it must be set. See `principal` below.
     """
-    resources: NotRequired[Sequence[_builtins.str]]
+    resources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of specific objects which will be authorized. If you want to create a RAM policy document, it must be set.
     """
@@ -116,17 +116,17 @@ class GetPolicyDocumentStatementArgsDict(TypedDict):
 @pulumi.input_type
 class GetPolicyDocumentStatementArgs:
     def __init__(__self__, *,
-                 actions: Sequence[_builtins.str],
-                 conditions: Optional[Sequence['GetPolicyDocumentStatementConditionArgs']] = None,
-                 effect: Optional[_builtins.str] = None,
-                 principals: Optional[Sequence['GetPolicyDocumentStatementPrincipalArgs']] = None,
-                 resources: Optional[Sequence[_builtins.str]] = None):
+                 actions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 conditions: pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementConditionArgs']]]] = None,
+                 effect: pulumi.Input[Optional[_builtins.str]] = None,
+                 principals: pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementPrincipalArgs']]]] = None,
+                 resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] actions: Action of the RAM policy document. If you want to create a RAM role policy document, it must be `["sts:AssumeRole"]`.
-        :param Sequence['GetPolicyDocumentStatementConditionArgs'] conditions: Specifies the condition that are required for a policy to take effect. See `condition` below.
-        :param _builtins.str effect: This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`. Default value is `Allow`. If you want to create a RAM role policy document, it must be `Allow`.
-        :param Sequence['GetPolicyDocumentStatementPrincipalArgs'] principals: Principal of the RAM policy document. If you want to create a RAM role policy document, it must be set. See `principal` below.
-        :param Sequence[_builtins.str] resources: List of specific objects which will be authorized. If you want to create a RAM policy document, it must be set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] actions: Action of the RAM policy document. If you want to create a RAM role policy document, it must be `["sts:AssumeRole"]`.
+        :param pulumi.Input[Sequence[pulumi.Input['GetPolicyDocumentStatementConditionArgs']]] conditions: Specifies the condition that are required for a policy to take effect. See `condition` below.
+        :param pulumi.Input[_builtins.str] effect: This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`. Default value is `Allow`. If you want to create a RAM role policy document, it must be `Allow`.
+        :param pulumi.Input[Sequence[pulumi.Input['GetPolicyDocumentStatementPrincipalArgs']]] principals: Principal of the RAM policy document. If you want to create a RAM role policy document, it must be set. See `principal` below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: List of specific objects which will be authorized. If you want to create a RAM policy document, it must be set.
         """
         pulumi.set(__self__, "actions", actions)
         if conditions is not None:
@@ -140,75 +140,75 @@ class GetPolicyDocumentStatementArgs:
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Sequence[_builtins.str]:
+    def actions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Action of the RAM policy document. If you want to create a RAM role policy document, it must be `["sts:AssumeRole"]`.
         """
         return pulumi.get(self, "actions")
 
     @actions.setter
-    def actions(self, value: Sequence[_builtins.str]):
+    def actions(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter
-    def conditions(self) -> Optional[Sequence['GetPolicyDocumentStatementConditionArgs']]:
+    def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementConditionArgs']]]]:
         """
         Specifies the condition that are required for a policy to take effect. See `condition` below.
         """
         return pulumi.get(self, "conditions")
 
     @conditions.setter
-    def conditions(self, value: Optional[Sequence['GetPolicyDocumentStatementConditionArgs']]):
+    def conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementConditionArgs']]]]):
         pulumi.set(self, "conditions", value)
 
     @_builtins.property
     @pulumi.getter
-    def effect(self) -> Optional[_builtins.str]:
+    def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`. Default value is `Allow`. If you want to create a RAM role policy document, it must be `Allow`.
         """
         return pulumi.get(self, "effect")
 
     @effect.setter
-    def effect(self, value: Optional[_builtins.str]):
+    def effect(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "effect", value)
 
     @_builtins.property
     @pulumi.getter
-    def principals(self) -> Optional[Sequence['GetPolicyDocumentStatementPrincipalArgs']]:
+    def principals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementPrincipalArgs']]]]:
         """
         Principal of the RAM policy document. If you want to create a RAM role policy document, it must be set. See `principal` below.
         """
         return pulumi.get(self, "principals")
 
     @principals.setter
-    def principals(self, value: Optional[Sequence['GetPolicyDocumentStatementPrincipalArgs']]):
+    def principals(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetPolicyDocumentStatementPrincipalArgs']]]]):
         pulumi.set(self, "principals", value)
 
     @_builtins.property
     @pulumi.getter
-    def resources(self) -> Optional[Sequence[_builtins.str]]:
+    def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of specific objects which will be authorized. If you want to create a RAM policy document, it must be set.
         """
         return pulumi.get(self, "resources")
 
     @resources.setter
-    def resources(self, value: Optional[Sequence[_builtins.str]]):
+    def resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resources", value)
 
 
 class GetPolicyDocumentStatementConditionArgsDict(TypedDict):
-    operator: _builtins.str
+    operator: pulumi.Input[_builtins.str]
     """
     The operator of the condition.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The values of the condition.
     """
-    variable: _builtins.str
+    variable: pulumi.Input[_builtins.str]
     """
     The variable of the condition.
     """
@@ -216,13 +216,13 @@ class GetPolicyDocumentStatementConditionArgsDict(TypedDict):
 @pulumi.input_type
 class GetPolicyDocumentStatementConditionArgs:
     def __init__(__self__, *,
-                 operator: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 variable: _builtins.str):
+                 operator: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 variable: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str operator: The operator of the condition.
-        :param Sequence[_builtins.str] values: The values of the condition.
-        :param _builtins.str variable: The variable of the condition.
+        :param pulumi.Input[_builtins.str] operator: The operator of the condition.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The values of the condition.
+        :param pulumi.Input[_builtins.str] variable: The variable of the condition.
         """
         pulumi.set(__self__, "operator", operator)
         pulumi.set(__self__, "values", values)
@@ -230,47 +230,47 @@ class GetPolicyDocumentStatementConditionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> _builtins.str:
+    def operator(self) -> pulumi.Input[_builtins.str]:
         """
         The operator of the condition.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: _builtins.str):
+    def operator(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The values of the condition.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def variable(self) -> _builtins.str:
+    def variable(self) -> pulumi.Input[_builtins.str]:
         """
         The variable of the condition.
         """
         return pulumi.get(self, "variable")
 
     @variable.setter
-    def variable(self, value: _builtins.str):
+    def variable(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "variable", value)
 
 
 class GetPolicyDocumentStatementPrincipalArgsDict(TypedDict):
-    entity: _builtins.str
+    entity: pulumi.Input[_builtins.str]
     """
     The trusted entity. Valid values: `RAM`, `Service` and `Federated`.
     """
-    identifiers: Sequence[_builtins.str]
+    identifiers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The identifiers of the principal.
     """
@@ -278,37 +278,37 @@ class GetPolicyDocumentStatementPrincipalArgsDict(TypedDict):
 @pulumi.input_type
 class GetPolicyDocumentStatementPrincipalArgs:
     def __init__(__self__, *,
-                 entity: _builtins.str,
-                 identifiers: Sequence[_builtins.str]):
+                 entity: pulumi.Input[_builtins.str],
+                 identifiers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str entity: The trusted entity. Valid values: `RAM`, `Service` and `Federated`.
-        :param Sequence[_builtins.str] identifiers: The identifiers of the principal.
+        :param pulumi.Input[_builtins.str] entity: The trusted entity. Valid values: `RAM`, `Service` and `Federated`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identifiers: The identifiers of the principal.
         """
         pulumi.set(__self__, "entity", entity)
         pulumi.set(__self__, "identifiers", identifiers)
 
     @_builtins.property
     @pulumi.getter
-    def entity(self) -> _builtins.str:
+    def entity(self) -> pulumi.Input[_builtins.str]:
         """
         The trusted entity. Valid values: `RAM`, `Service` and `Federated`.
         """
         return pulumi.get(self, "entity")
 
     @entity.setter
-    def entity(self, value: _builtins.str):
+    def entity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "entity", value)
 
     @_builtins.property
     @pulumi.getter
-    def identifiers(self) -> Sequence[_builtins.str]:
+    def identifiers(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The identifiers of the principal.
         """
         return pulumi.get(self, "identifiers")
 
     @identifiers.setter
-    def identifiers(self, value: Sequence[_builtins.str]):
+    def identifiers(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "identifiers", value)
 
 

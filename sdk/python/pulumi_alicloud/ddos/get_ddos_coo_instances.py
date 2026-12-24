@@ -117,9 +117,10 @@ def get_ddos_coo_instances(ids: Optional[Sequence[_builtins.str]] = None,
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     default = alicloud.ddos.get_ddos_coo_instances(name_regex="tf")
-    pulumi.export("instance", [__item.id for __item in default.instances])
+    pulumi.export("instance", [__item.id for __item in typing.cast(typing.Iterable, default.instances)])
     ```
 
 
@@ -141,9 +142,9 @@ def get_ddos_coo_instances(ids: Optional[Sequence[_builtins.str]] = None,
         name_regex=pulumi.get(__ret__, 'name_regex'),
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'))
-def get_ddos_coo_instances_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ddos_coo_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                  output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDdosCooInstancesResult]:
     """
     This data source provides the BGP-Line Anti-DDoS Pro(DdosCoo) instances of the current Alibaba Cloud user.
@@ -157,9 +158,10 @@ def get_ddos_coo_instances_output(ids: pulumi.Input[Optional[Optional[Sequence[_
     ```python
     import pulumi
     import pulumi_alicloud as alicloud
+    import typing
 
     default = alicloud.ddos.get_ddos_coo_instances(name_regex="tf")
-    pulumi.export("instance", [__item.id for __item in default.instances])
+    pulumi.export("instance", [__item.id for __item in typing.cast(typing.Iterable, default.instances)])
     ```
 
 

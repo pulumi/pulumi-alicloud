@@ -199,12 +199,12 @@ def get_route_maps(cen_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         transmit_direction=pulumi.get(__ret__, 'transmit_direction'))
 def get_route_maps_output(cen_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          cen_region_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          description_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                          output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          transmit_direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          cen_region_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          description_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                          ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                          output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                          status: pulumi.Input[Optional[_builtins.str]] = None,
+                          transmit_direction: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteMapsResult]:
     """
     This data source provides CEN Route Maps available to the user.

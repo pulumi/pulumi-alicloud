@@ -221,10 +221,10 @@ def get_open_source_permissions(enable_details: Optional[_builtins.bool] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         permissions=pulumi.get(__ret__, 'permissions'),
         user_name=pulumi.get(__ret__, 'user_name'))
-def get_open_source_permissions_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_open_source_permissions_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                        instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                        user_name: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenSourcePermissionsResult]:
     """

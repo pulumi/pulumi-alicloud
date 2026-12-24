@@ -143,9 +143,9 @@ def get_mount_points(file_system_id: Optional[_builtins.str] = None,
         points=pulumi.get(__ret__, 'points'),
         status=pulumi.get(__ret__, 'status'))
 def get_mount_points_output(file_system_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                            status: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMountPointsResult]:
     """
     This data source provides the Dfs Mount Points of the current Alibaba Cloud user.

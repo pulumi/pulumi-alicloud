@@ -156,8 +156,8 @@ def get_instance_attachments(instance_name: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         vpc_ids=pulumi.get(__ret__, 'vpc_ids'))
 def get_instance_attachments_output(instance_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                    output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceAttachmentsResult]:
     """
     This data source provides the ots instance attachments of the current Alibaba Cloud user.

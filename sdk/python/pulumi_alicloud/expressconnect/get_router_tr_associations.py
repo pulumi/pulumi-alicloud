@@ -229,14 +229,14 @@ def get_router_tr_associations(association_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'),
         transit_router_id=pulumi.get(__ret__, 'transit_router_id'))
-def get_router_tr_associations_output(association_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      association_region_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      cen_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_router_tr_associations_output(association_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      association_region_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      transit_router_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                      status: pulumi.Input[Optional[_builtins.str]] = None,
+                                      transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouterTrAssociationsResult]:
     """
     This data source provides the  Express Connect Router Tr Association of the current Alibaba Cloud user.

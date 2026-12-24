@@ -187,8 +187,8 @@ def get_disk_types_output(cluster_type: pulumi.Input[Optional[_builtins.str]] = 
                           destination_resource: pulumi.Input[Optional[_builtins.str]] = None,
                           instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                           instance_type: pulumi.Input[Optional[_builtins.str]] = None,
-                          output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                          zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiskTypesResult]:
     """
     The `emr_get_disk_types` data source provides a collection of data disk and

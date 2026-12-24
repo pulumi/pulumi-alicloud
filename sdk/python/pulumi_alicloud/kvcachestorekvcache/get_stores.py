@@ -187,13 +187,13 @@ def get_stores(enable_details: Optional[_builtins.bool] = None,
         status=pulumi.get(__ret__, 'status'),
         stores=pulumi.get(__ret__, 'stores'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
-def get_stores_output(enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      kvcs_ids: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_stores_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                      ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      kvcs_ids: pulumi.Input[Optional[_builtins.str]] = None,
+                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                      status: pulumi.Input[Optional[_builtins.str]] = None,
+                      zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStoresResult]:
     """
     This data source provides Kvcachestore Kv Cache Store available to the user. [What is Kv Cache Store](https://next.api.alibabacloud.com/document/Kvcachestore/2026-06-17/CreateKVCacheStore)

@@ -80,10 +80,7 @@ namespace Pulumi.AliCloud.Vpc
     ///         InstanceName = name,
     ///         VswitchId = vsw.Id,
     ///         InternetMaxBandwidthOut = 10,
-    ///         SecurityGroups = new[]
-    ///         {
-    ///             @group,
-    ///         }.Select(__item =&gt; __item.Id).ToList(),
+    ///         SecurityGroups = @group.Select(__item =&gt; __item.Id).ToList(),
     ///     });
     /// 
     ///     var example = new AliCloud.Vpc.Ipv6Gateway("example", new()

@@ -276,9 +276,9 @@ def get_users(cluster_id: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         users=pulumi.get(__ret__, 'users'))
 def get_users_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUsersResult]:
     """
     Provides a Ehpc User resource.

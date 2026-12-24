@@ -203,9 +203,9 @@ def get_db_extensions(database_name: Optional[_builtins.str] = None,
         output_file=pulumi.get(__ret__, 'output_file'))
 def get_db_extensions_output(database_name: pulumi.Input[Optional[_builtins.str]] = None,
                              db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbExtensionsResult]:
     """
     This data source provides Gpdb Db Extension available to the user.[What is Db Extension](https://next.api.alibabacloud.com/document/gpdb/2016-05-03/CreateExtensions)

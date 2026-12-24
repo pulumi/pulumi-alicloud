@@ -200,10 +200,10 @@ def get_rules(frontend_port: Optional[_builtins.int] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         slb_rules=pulumi.get(__ret__, 'slb_rules'))
 def get_rules_output(frontend_port: pulumi.Input[Optional[_builtins.int]] = None,
-                     ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                      load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesResult]:
     """
     This data source provides the rules associated with a server load balancer listener.

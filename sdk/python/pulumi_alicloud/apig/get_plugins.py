@@ -205,11 +205,11 @@ def get_plugins(gateway_id: Optional[_builtins.str] = None,
         plugin_class_id=pulumi.get(__ret__, 'plugin_class_id'),
         plugin_class_name=pulumi.get(__ret__, 'plugin_class_name'),
         plugins=pulumi.get(__ret__, 'plugins'))
-def get_plugins_output(gateway_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       plugin_class_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       plugin_class_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_plugins_output(gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                       plugin_class_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       plugin_class_name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluginsResult]:
     """
     This data source provides Apig Plugin available to the user.[What is Plugin](https://next.api.alibabacloud.com/document/APIG/2024-03-27/InstallPlugin)

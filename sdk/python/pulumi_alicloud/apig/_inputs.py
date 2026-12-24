@@ -2126,23 +2126,23 @@ class SourceNacosSourceInfoArgs:
 
 
 class GetRoutesEnvironmentInfoArgsDict(TypedDict):
-    alias: _builtins.str
+    alias: pulumi.Input[_builtins.str]
     """
     The alias of the environment name.
     """
-    gateway_infos: Sequence['GetRoutesEnvironmentInfoGatewayInfoArgsDict']
+    gateway_infos: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoGatewayInfoArgsDict']]]
     """
     The gateway instance information corresponding to the environment. See `gateway_info` below.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the second-level domain name.
     """
-    sub_domains: Sequence['GetRoutesEnvironmentInfoSubDomainArgsDict']
+    sub_domains: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoSubDomainArgsDict']]]
     """
     The default second-level domain names of the environment. See `sub_domains` below.
     """
-    environment_id: NotRequired[_builtins.str]
+    environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The environment ID.
     """
@@ -2150,17 +2150,17 @@ class GetRoutesEnvironmentInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetRoutesEnvironmentInfoArgs:
     def __init__(__self__, *,
-                 alias: _builtins.str,
-                 gateway_infos: Sequence['GetRoutesEnvironmentInfoGatewayInfoArgs'],
-                 name: _builtins.str,
-                 sub_domains: Sequence['GetRoutesEnvironmentInfoSubDomainArgs'],
-                 environment_id: Optional[_builtins.str] = None):
+                 alias: pulumi.Input[_builtins.str],
+                 gateway_infos: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoGatewayInfoArgs']]],
+                 name: pulumi.Input[_builtins.str],
+                 sub_domains: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoSubDomainArgs']]],
+                 environment_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str alias: The alias of the environment name.
-        :param Sequence['GetRoutesEnvironmentInfoGatewayInfoArgs'] gateway_infos: The gateway instance information corresponding to the environment. See `gateway_info` below.
-        :param _builtins.str name: The name of the second-level domain name.
-        :param Sequence['GetRoutesEnvironmentInfoSubDomainArgs'] sub_domains: The default second-level domain names of the environment. See `sub_domains` below.
-        :param _builtins.str environment_id: The environment ID.
+        :param pulumi.Input[_builtins.str] alias: The alias of the environment name.
+        :param pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoGatewayInfoArgs']]] gateway_infos: The gateway instance information corresponding to the environment. See `gateway_info` below.
+        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
+        :param pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoSubDomainArgs']]] sub_domains: The default second-level domain names of the environment. See `sub_domains` below.
+        :param pulumi.Input[_builtins.str] environment_id: The environment ID.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "gateway_infos", gateway_infos)
@@ -2171,75 +2171,75 @@ class GetRoutesEnvironmentInfoArgs:
 
     @_builtins.property
     @pulumi.getter
-    def alias(self) -> _builtins.str:
+    def alias(self) -> pulumi.Input[_builtins.str]:
         """
         The alias of the environment name.
         """
         return pulumi.get(self, "alias")
 
     @alias.setter
-    def alias(self, value: _builtins.str):
+    def alias(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "alias", value)
 
     @_builtins.property
     @pulumi.getter(name="gatewayInfos")
-    def gateway_infos(self) -> Sequence['GetRoutesEnvironmentInfoGatewayInfoArgs']:
+    def gateway_infos(self) -> pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoGatewayInfoArgs']]]:
         """
         The gateway instance information corresponding to the environment. See `gateway_info` below.
         """
         return pulumi.get(self, "gateway_infos")
 
     @gateway_infos.setter
-    def gateway_infos(self, value: Sequence['GetRoutesEnvironmentInfoGatewayInfoArgs']):
+    def gateway_infos(self, value: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoGatewayInfoArgs']]]):
         pulumi.set(self, "gateway_infos", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="subDomains")
-    def sub_domains(self) -> Sequence['GetRoutesEnvironmentInfoSubDomainArgs']:
+    def sub_domains(self) -> pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoSubDomainArgs']]]:
         """
         The default second-level domain names of the environment. See `sub_domains` below.
         """
         return pulumi.get(self, "sub_domains")
 
     @sub_domains.setter
-    def sub_domains(self, value: Sequence['GetRoutesEnvironmentInfoSubDomainArgs']):
+    def sub_domains(self, value: pulumi.Input[Sequence[pulumi.Input['GetRoutesEnvironmentInfoSubDomainArgs']]]):
         pulumi.set(self, "sub_domains", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentId")
-    def environment_id(self) -> Optional[_builtins.str]:
+    def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The environment ID.
         """
         return pulumi.get(self, "environment_id")
 
     @environment_id.setter
-    def environment_id(self, value: Optional[_builtins.str]):
+    def environment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_id", value)
 
 
 class GetRoutesEnvironmentInfoGatewayInfoArgsDict(TypedDict):
-    gateway_edition: _builtins.str
+    gateway_edition: pulumi.Input[_builtins.str]
     """
     The edition of the gateway instance.
     """
-    gateway_id: _builtins.str
+    gateway_id: pulumi.Input[_builtins.str]
     """
     The ID of the Cloud-native API Gateway.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The parameter name.
     """
@@ -2247,13 +2247,13 @@ class GetRoutesEnvironmentInfoGatewayInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetRoutesEnvironmentInfoGatewayInfoArgs:
     def __init__(__self__, *,
-                 gateway_edition: _builtins.str,
-                 gateway_id: _builtins.str,
-                 name: _builtins.str):
+                 gateway_edition: pulumi.Input[_builtins.str],
+                 gateway_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str gateway_edition: The edition of the gateway instance.
-        :param _builtins.str gateway_id: The ID of the Cloud-native API Gateway.
-        :param _builtins.str name: The parameter name.
+        :param pulumi.Input[_builtins.str] gateway_edition: The edition of the gateway instance.
+        :param pulumi.Input[_builtins.str] gateway_id: The ID of the Cloud-native API Gateway.
+        :param pulumi.Input[_builtins.str] name: The parameter name.
         """
         pulumi.set(__self__, "gateway_edition", gateway_edition)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -2261,55 +2261,55 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
 
     @_builtins.property
     @pulumi.getter(name="gatewayEdition")
-    def gateway_edition(self) -> _builtins.str:
+    def gateway_edition(self) -> pulumi.Input[_builtins.str]:
         """
         The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
     @gateway_edition.setter
-    def gateway_edition(self, value: _builtins.str):
+    def gateway_edition(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gateway_edition", value)
 
     @_builtins.property
     @pulumi.getter(name="gatewayId")
-    def gateway_id(self) -> _builtins.str:
+    def gateway_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
     @gateway_id.setter
-    def gateway_id(self, value: _builtins.str):
+    def gateway_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gateway_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The parameter name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 
 class GetRoutesEnvironmentInfoSubDomainArgsDict(TypedDict):
-    domain_id: _builtins.str
+    domain_id: pulumi.Input[_builtins.str]
     """
     The ID of the second-level domain name.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The parameter name.
     """
-    network_type: _builtins.str
+    network_type: pulumi.Input[_builtins.str]
     """
     The domain access type, such as Intranet or Internet.
     """
-    protocol: _builtins.str
+    protocol: pulumi.Input[_builtins.str]
     """
     The domain protocol, such as HTTP or HTTPS.
     """
@@ -2317,15 +2317,15 @@ class GetRoutesEnvironmentInfoSubDomainArgsDict(TypedDict):
 @pulumi.input_type
 class GetRoutesEnvironmentInfoSubDomainArgs:
     def __init__(__self__, *,
-                 domain_id: _builtins.str,
-                 name: _builtins.str,
-                 network_type: _builtins.str,
-                 protocol: _builtins.str):
+                 domain_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 network_type: pulumi.Input[_builtins.str],
+                 protocol: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str domain_id: The ID of the second-level domain name.
-        :param _builtins.str name: The parameter name.
-        :param _builtins.str network_type: The domain access type, such as Intranet or Internet.
-        :param _builtins.str protocol: The domain protocol, such as HTTP or HTTPS.
+        :param pulumi.Input[_builtins.str] domain_id: The ID of the second-level domain name.
+        :param pulumi.Input[_builtins.str] name: The parameter name.
+        :param pulumi.Input[_builtins.str] network_type: The domain access type, such as Intranet or Internet.
+        :param pulumi.Input[_builtins.str] protocol: The domain protocol, such as HTTP or HTTPS.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -2334,50 +2334,50 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
 
     @_builtins.property
     @pulumi.getter(name="domainId")
-    def domain_id(self) -> _builtins.str:
+    def domain_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
     @domain_id.setter
-    def domain_id(self, value: _builtins.str):
+    def domain_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "domain_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The parameter name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="networkType")
-    def network_type(self) -> _builtins.str:
+    def network_type(self) -> pulumi.Input[_builtins.str]:
         """
         The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
     @network_type.setter
-    def network_type(self, value: _builtins.str):
+    def network_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "network_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> _builtins.str:
+    def protocol(self) -> pulumi.Input[_builtins.str]:
         """
         The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: _builtins.str):
+    def protocol(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "protocol", value)
 
 

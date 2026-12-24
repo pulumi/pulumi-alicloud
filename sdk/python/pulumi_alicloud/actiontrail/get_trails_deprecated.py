@@ -188,12 +188,12 @@ def get_trails_deprecated(ids: Optional[Sequence[_builtins.str]] = None,
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'),
         trails=pulumi.get(__ret__, 'trails'))
-def get_trails_deprecated_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                 include_organization_trail: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 include_shadow_trails: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_trails_deprecated_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                 include_organization_trail: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 include_shadow_trails: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                 output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                 status: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTrailsDeprecatedResult]:
     """
     > **DEPRECATED:**  This datasource has been renamed to actiontrail_get_trails from version 1.95.0.

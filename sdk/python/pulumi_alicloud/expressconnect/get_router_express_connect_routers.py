@@ -226,14 +226,14 @@ def get_router_express_connect_routers(ecr_id: Optional[_builtins.str] = None,
         routers=pulumi.get(__ret__, 'routers'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_router_express_connect_routers_output(ecr_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              ecr_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              resource_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_router_express_connect_routers_output(ecr_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              ecr_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                                              output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                              resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              status: pulumi.Input[Optional[_builtins.str]] = None,
+                                              tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouterExpressConnectRoutersResult]:
     """
     This data source provides the Express Connect Router Express Connect Router of the current Alibaba Cloud user.

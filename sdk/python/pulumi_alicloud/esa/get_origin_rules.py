@@ -247,14 +247,14 @@ def get_origin_rules(config_id: Optional[_builtins.str] = None,
         rules=pulumi.get(__ret__, 'rules'),
         site_id=pulumi.get(__ret__, 'site_id'),
         site_version=pulumi.get(__ret__, 'site_version'))
-def get_origin_rules_output(config_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            config_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            rule_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_origin_rules_output(config_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            config_type: pulumi.Input[Optional[_builtins.str]] = None,
+                            ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                            rule_name: pulumi.Input[Optional[_builtins.str]] = None,
                             site_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            site_version: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                            site_version: pulumi.Input[Optional[_builtins.int]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOriginRulesResult]:
     """
     This data source provides the Esa Origin Rules of the current Alibaba Cloud user.

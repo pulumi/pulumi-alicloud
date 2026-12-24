@@ -287,9 +287,9 @@ def get_alerts(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         project_name=pulumi.get(__ret__, 'project_name'))
-def get_alerts_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_alerts_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
                       project_name: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertsResult]:
     """

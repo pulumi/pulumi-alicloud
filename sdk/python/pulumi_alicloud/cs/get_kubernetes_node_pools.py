@@ -198,9 +198,9 @@ def get_kubernetes_node_pools(cluster_id: Optional[_builtins.str] = None,
         nodepools=pulumi.get(__ret__, 'nodepools'),
         output_file=pulumi.get(__ret__, 'output_file'))
 def get_kubernetes_node_pools_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     node_pool_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     node_pool_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesNodePoolsResult]:
     """
     This data source provides Ack Nodepool available to the user.[What is Nodepool](https://next.api.alibabacloud.com/document/CS/2015-12-15/CreateClusterNodePool)

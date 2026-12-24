@@ -180,12 +180,12 @@ def get_system_groups(ids: Optional[Sequence[_builtins.str]] = None,
         names=pulumi.get(__ret__, 'names'),
         output_file=pulumi.get(__ret__, 'output_file'),
         status=pulumi.get(__ret__, 'status'))
-def get_system_groups_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             in_protocol: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_system_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             in_protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                             name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                             output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                             status: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSystemGroupsResult]:
     """
     This data source provides the Video Surveillance System Groups of the current Alibaba Cloud user.

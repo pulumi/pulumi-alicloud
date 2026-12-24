@@ -259,15 +259,15 @@ def get_snat_entries(ids: Optional[Sequence[_builtins.str]] = None,
         source_cidr=pulumi.get(__ret__, 'source_cidr'),
         source_vswitch_id=pulumi.get(__ret__, 'source_vswitch_id'),
         status=pulumi.get(__ret__, 'status'))
-def get_snat_entries_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            name_regex: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            snat_entry_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            snat_ip: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_snat_entries_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            name_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                            output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                            snat_entry_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            snat_ip: pulumi.Input[Optional[_builtins.str]] = None,
                             snat_table_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            source_cidr: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            source_vswitch_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            source_cidr: pulumi.Input[Optional[_builtins.str]] = None,
+                            source_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            status: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSnatEntriesResult]:
     """
     This data source provides a list of Snat Entries owned by an Alibaba Cloud account.

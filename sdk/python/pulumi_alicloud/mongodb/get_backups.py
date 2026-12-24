@@ -218,13 +218,13 @@ def get_backups(backup_id: Optional[_builtins.str] = None,
         ids=pulumi.get(__ret__, 'ids'),
         output_file=pulumi.get(__ret__, 'output_file'),
         start_time=pulumi.get(__ret__, 'start_time'))
-def get_backups_output(backup_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_backups_output(backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                        db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       enable_details: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       end_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       start_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       enable_details: pulumi.Input[Optional[_builtins.bool]] = None,
+                       end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                       start_time: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBackupsResult]:
     """
     This data source provides Mongodb Backup available to the user. [What is Backup](https://next.api.alibabacloud.com/document/Dds/2015-12-01/CreateBackup)

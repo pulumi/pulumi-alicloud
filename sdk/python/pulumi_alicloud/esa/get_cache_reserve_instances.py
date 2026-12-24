@@ -183,12 +183,12 @@ def get_cache_reserve_instances(cache_reserve_instance_id: Optional[_builtins.st
         sort_by=pulumi.get(__ret__, 'sort_by'),
         sort_order=pulumi.get(__ret__, 'sort_order'),
         status=pulumi.get(__ret__, 'status'))
-def get_cache_reserve_instances_output(cache_reserve_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cache_reserve_instances_output(cache_reserve_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
+                                       sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                       sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                                       status: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCacheReserveInstancesResult]:
     """
     This data source provides the Esa Cache Reserve Instances of the current Alibaba Cloud user.

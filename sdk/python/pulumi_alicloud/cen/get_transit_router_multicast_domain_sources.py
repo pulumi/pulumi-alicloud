@@ -129,8 +129,8 @@ def get_transit_router_multicast_domain_sources(ids: Optional[Sequence[_builtins
         output_file=pulumi.get(__ret__, 'output_file'),
         sources=pulumi.get(__ret__, 'sources'),
         transit_router_multicast_domain_id=pulumi.get(__ret__, 'transit_router_multicast_domain_id'))
-def get_transit_router_multicast_domain_sources_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                       output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_transit_router_multicast_domain_sources_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                       output_file: pulumi.Input[Optional[_builtins.str]] = None,
                                                        transit_router_multicast_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterMulticastDomainSourcesResult]:
     """

@@ -38,91 +38,91 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// cfg := config.New(ctx, "")
-// name := "tfexample";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// _default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetZones, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
-// AvailableDiskCategory: pulumi.StringRef("cloud_efficiency"),
-// AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-// AvailabilityZone: pulumi.StringRef(defaultGetZones.Zones[0].Id),
-// InstanceTypeFamily: pulumi.StringRef("ecs.sn1ne"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
-// NameRegex: pulumi.StringRef("^ubuntu_[0-9]+_[0-9]+_x64*"),
-// Owners: pulumi.StringRef("system"),
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-// VpcName: pulumi.String(name),
-// CidrBlock: pulumi.String("10.0.0.0/8"),
-// })
-// if err != nil {
-// return err
-// }
-// defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-// VswitchName: pulumi.String(name),
-// CidrBlock: pulumi.String("10.1.0.0/16"),
-// VpcId: defaultNetwork.ID(),
-// ZoneId: pulumi.String(defaultGetZones.Zones[0].Id),
-// })
-// if err != nil {
-// return err
-// }
-// defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
-// VpcId: defaultNetwork.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// var splat0 pulumi.IDArray
-// for _, val0 := range %!v(PANIC=Format method: fatal: An assertion has failed: tok: ) {
-// splat0 = append(splat0, val0.ID())
-// }
-// defaultInstance, err := ecs.NewInstance(ctx, "default", &ecs.InstanceArgs{
-// ImageId: pulumi.String(defaultGetImages.Images[0].Id),
-// InstanceType: pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-// SecurityGroups: toPulumiIDArray(splat0),
-// InternetChargeType: pulumi.String("PayByTraffic"),
-// InternetMaxBandwidthOut: pulumi.Int(10),
-// AvailabilityZone: pulumi.String(defaultGetZones.Zones[0].Id),
-// InstanceChargeType: pulumi.String("PostPaid"),
-// SystemDiskCategory: pulumi.String("cloud_efficiency"),
-// VswitchId: defaultSwitch.ID(),
-// })
-// if err != nil {
-// return err
-// }
-// _, err = compute.NewNestServiceInstance(ctx, "default", &compute.NestServiceInstanceArgs{
-// ServiceId: pulumi.String("service-dd475e6e468348799f0f"),
-// ServiceVersion: pulumi.String("1"),
-// ServiceInstanceName: pulumi.String(name),
-// ResourceGroupId: pulumi.String(_default.Groups[0].Id),
-// PaymentType: pulumi.String("Permanent"),
-// OperationMetadata: &compute.NestServiceInstanceOperationMetadataArgs{
-// OperationStartTime: pulumi.String("1681281179000"),
-// OperationEndTime: pulumi.String("1681367579000"),
-// Resources: defaultInstance.ID().ApplyT(func(id pulumi.ID) (string, error) {
 //
-//	return fmt.Sprintf(`    {
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "tfexample"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			_default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetZones, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
+//				AvailableDiskCategory:     pulumi.StringRef("cloud_efficiency"),
+//				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
+//				AvailabilityZone:   pulumi.StringRef(defaultGetZones.Zones[0].Id),
+//				InstanceTypeFamily: pulumi.StringRef("ecs.sn1ne"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultGetImages, err := ecs.GetImages(ctx, &ecs.GetImagesArgs{
+//				NameRegex: pulumi.StringRef("^ubuntu_[0-9]+_[0-9]+_x64*"),
+//				Owners:    pulumi.StringRef("system"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("10.0.0.0/8"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("10.1.0.0/16"),
+//				VpcId:       defaultNetwork.ID(),
+//				ZoneId:      pulumi.String(defaultGetZones.Zones[0].Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultSecurityGroup, err := ecs.NewSecurityGroup(ctx, "default", &ecs.SecurityGroupArgs{
+//				VpcId: defaultNetwork.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			splat0 := pulumi.IDArray{}
+//			{
+//				val0 := defaultSecurityGroup
+//				splat0 = append(splat0, val0.ID())
+//			}
+//			defaultInstance, err := ecs.NewInstance(ctx, "default", &ecs.InstanceArgs{
+//				ImageId:                 pulumi.String(defaultGetImages.Images[0].Id),
+//				InstanceType:            pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				SecurityGroups:          toPulumiIDArray(splat0),
+//				InternetChargeType:      pulumi.String("PayByTraffic"),
+//				InternetMaxBandwidthOut: pulumi.Int(10),
+//				AvailabilityZone:        pulumi.String(defaultGetZones.Zones[0].Id),
+//				InstanceChargeType:      pulumi.String("PostPaid"),
+//				SystemDiskCategory:      pulumi.String("cloud_efficiency"),
+//				VswitchId:               defaultSwitch.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = compute.NewNestServiceInstance(ctx, "default", &compute.NestServiceInstanceArgs{
+//				ServiceId:           pulumi.String("service-dd475e6e468348799f0f"),
+//				ServiceVersion:      pulumi.String("1"),
+//				ServiceInstanceName: pulumi.String(name),
+//				ResourceGroupId:     pulumi.String(_default.Groups[0].Id),
+//				PaymentType:         pulumi.String("Permanent"),
+//				OperationMetadata: &compute.NestServiceInstanceOperationMetadataArgs{
+//					OperationStartTime: pulumi.String("1681281179000"),
+//					OperationEndTime:   pulumi.String("1681367579000"),
+//					Resources: defaultInstance.ID().ApplyT(func(id pulumi.ID) (string, error) {
+//						return fmt.Sprintf(`    {
 //	      \"Type\": \"ResourceIds\",
 //	      \"RegionId\": \"cn-hangzhou\",
 //	      \"ResourceIds\": {
@@ -133,26 +133,29 @@ import (
 //	    }
 //
 // `, id), nil
-// }).(pulumi.StringOutput),
-// },
-// Tags: pulumi.StringMap{
-// "Created": pulumi.String("TF"),
-// "For": pulumi.String("ServiceInstance"),
-// },
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
-// var pulumiArr pulumi.IDArray
-// for _, v := range arr {
-// pulumiArr = append(pulumiArr, pulumi.ID(v))
-// }
-// return pulumiArr
-// }
+//
+//					}).(pulumi.StringOutput),
+//				},
+//				Tags: pulumi.StringMap{
+//					"Created": pulumi.String("TF"),
+//					"For":     pulumi.String("ServiceInstance"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+//	func toPulumiIDArray(arr []pulumi.ID) pulumi.IDArray {
+//		var pulumiArr pulumi.IDArray
+//		for _, v := range arr {
+//			pulumiArr = append(pulumiArr, pulumi.ID(v))
+//		}
+//		return pulumiArr
+//	}
+//
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
