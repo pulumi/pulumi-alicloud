@@ -190,7 +190,7 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return this.contactGroups;
     }
     /**
-     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      * 
      * @deprecated Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
      * 
@@ -200,21 +200,21 @@ public class Alarm extends com.pulumi.resources.CustomResource {
     private Output<Map<String,String>> dimensions;
 
     /**
-     * @return Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead.
+     * @return Field `dimensions` has been deprecated from provider version 1.173.0. New field `metricDimensions` instead. This parameter conflicts with `metricDimensions`.
      * 
      */
     public Output<Map<String,String>> dimensions() {
         return this.dimensions;
     }
     /**
-     * The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+     * The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      * 
      */
     @Export(name="effectiveInterval", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> effectiveInterval;
 
     /**
-     * @return The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`.
+     * @return The interval of effecting alarm rule. It format as &#34;hh:mm-hh:mm&#34;, like &#34;0:00-4:00&#34;. Default value: `00:00-23:59`. This parameter conflicts with `startTime`, `endTime`.
      * 
      */
     public Output<Optional<String>> effectiveInterval() {
@@ -235,7 +235,7 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enabled);
     }
     /**
-     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
      * 
@@ -247,7 +247,7 @@ public class Alarm extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> endTime;
 
     /**
-     * @return Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * @return Field `endTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
      * 
@@ -312,14 +312,14 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return this.metric;
     }
     /**
-     * Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      * 
      */
     @Export(name="metricDimensions", refs={String.class}, tree="[0]")
     private Output<String> metricDimensions;
 
     /**
-     * @return Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
+     * @return Map of the resources associated with the alarm rule, such as &#34;instanceId&#34;, &#34;device&#34; and &#34;port&#34;. Each key&#39;s value is a string, and it uses comma to split multiple items. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm). This parameter conflicts with `dimensions`.
      * 
      */
     public Output<String> metricDimensions() {
@@ -355,7 +355,8 @@ public class Alarm extends com.pulumi.resources.CustomResource {
     }
     /**
      * The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     * 
+     * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
@@ -363,21 +364,26 @@ public class Alarm extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The namespace of the cloud service, such as `acsEcsDashboard` and `acsRdsDashboard`. For more information, see [Metrics Reference](https://www.alibabacloud.com/help/doc-detail/28619.htm).
-     * **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
+     * 
+     * &gt; **NOTE:** The `dimensions` and `metricDimensions` must be empty when `project` is `acsPrometheus`, otherwise, one of them must be set.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * The Prometheus alert rule. See `prometheus` below.
+     * 
+     * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      * 
      */
     @Export(name="prometheuses", refs={List.class,AlarmPrometheus.class}, tree="[0,1]")
     private Output<List<AlarmPrometheus>> prometheuses;
 
     /**
-     * @return The Prometheus alert rule. See `prometheus` below. **Note:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
+     * @return The Prometheus alert rule. See `prometheus` below.
+     * 
+     * &gt; **NOTE:** This parameter is required only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
      * 
      */
     public Output<List<AlarmPrometheus>> prometheuses() {
@@ -398,7 +404,7 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.silenceTime);
     }
     /**
-     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      * @deprecated Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
      * 
@@ -408,21 +414,21 @@ public class Alarm extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> startTime;
 
     /**
-     * @return Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead.
+     * @return Field `startTime` has been deprecated from provider version 1.50.0. New field `effectiveInterval` instead. This parameter conflicts with `effectiveInterval`.
      * 
      */
     public Output<Optional<Integer>> startTime() {
         return Codegen.optional(this.startTime);
     }
     /**
-     * The status of the Alarm.
+     * (String) The status of the Alarm.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Alarm.
+     * @return (String) The status of the Alarm.
      * 
      */
     public Output<String> status() {

@@ -66,13 +66,14 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> AclAction { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.148.0) The unique ID of the access control policy.
+        /// (String, Available since v1.148.0) The unique ID of the access control policy.
         /// </summary>
         [Output("aclUuid")]
         public Output<string> AclUuid { get; private set; } = null!;
 
         /// <summary>
         /// The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationName` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationName` to `ANY`.
         /// </summary>
         [Output("applicationName")]
@@ -80,13 +81,14 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The application types supported by the access control policy.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationNameList` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `ApplicationNameList` and `ApplicationName`. If you specify both `ApplicationNameList` and `ApplicationName`, only the `ApplicationNameList` takes effect.
         /// </summary>
         [Output("applicationNameLists")]
         public Output<ImmutableArray<string>> ApplicationNameLists { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.232.0) The time when the access control policy was created.
+        /// (String, Available since v1.232.0) The time when the access control policy was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -98,13 +100,17 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The destination port in the access control policy. **Note:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
+        /// The destination port in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
         /// </summary>
         [Output("destPort")]
         public Output<string> DestPort { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the destination port address book in the access control policy. **Note:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
+        /// The name of the destination port address book in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
         /// </summary>
         [Output("destPortGroup")]
         public Output<string?> DestPortGroup { get; private set; } = null!;
@@ -144,6 +150,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `StartTime` and `EndTime` must be set.
         /// </summary>
         [Output("endTime")]
@@ -162,7 +169,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        /// The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         [Output("proto")]
         public Output<string> Proto { get; private set; } = null!;
@@ -177,6 +184,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// The days of a week or of a month on which the access control policy takes effect. Valid values:
         /// - If `RepeatType` is set to `Weekly`. Valid values: `0` to `6`.
         /// - If `RepeatType` is set to `Monthly`. Valid values: `1` to `31`.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Weekly`, or `Monthly`, `RepeatDays` must be set.
         /// </summary>
         [Output("repeatDays")]
@@ -184,6 +192,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Daily`, `Weekly`, or `Monthly`, `RepeatStartTime` and `RepeatEndTime` must be set.
         /// </summary>
         [Output("repeatEndTime")]
@@ -284,6 +293,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationName` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationName` to `ANY`.
         /// </summary>
         [Input("applicationName")]
@@ -294,6 +304,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The application types supported by the access control policy.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationNameList` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `ApplicationNameList` and `ApplicationName`. If you specify both `ApplicationNameList` and `ApplicationName`, only the `ApplicationNameList` takes effect.
         /// </summary>
         public InputList<string> ApplicationNameLists
@@ -309,13 +320,17 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string> Description { get; set; } = null!;
 
         /// <summary>
-        /// The destination port in the access control policy. **Note:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
+        /// The destination port in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
         /// </summary>
         [Input("destPort")]
         public Input<string>? DestPort { get; set; }
 
         /// <summary>
-        /// The name of the destination port address book in the access control policy. **Note:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
+        /// The name of the destination port address book in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
         /// </summary>
         [Input("destPortGroup")]
         public Input<string>? DestPortGroup { get; set; }
@@ -355,6 +370,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `StartTime` and `EndTime` must be set.
         /// </summary>
         [Input("endTime")]
@@ -373,7 +389,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        /// The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         [Input("proto", required: true)]
         public Input<string> Proto { get; set; } = null!;
@@ -391,6 +407,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// The days of a week or of a month on which the access control policy takes effect. Valid values:
         /// - If `RepeatType` is set to `Weekly`. Valid values: `0` to `6`.
         /// - If `RepeatType` is set to `Monthly`. Valid values: `1` to `31`.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Weekly`, or `Monthly`, `RepeatDays` must be set.
         /// </summary>
         public InputList<int> RepeatDays
@@ -401,6 +418,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Daily`, `Weekly`, or `Monthly`, `RepeatStartTime` and `RepeatEndTime` must be set.
         /// </summary>
         [Input("repeatEndTime")]
@@ -462,13 +480,14 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? AclAction { get; set; }
 
         /// <summary>
-        /// (Available since v1.148.0) The unique ID of the access control policy.
+        /// (String, Available since v1.148.0) The unique ID of the access control policy.
         /// </summary>
         [Input("aclUuid")]
         public Input<string>? AclUuid { get; set; }
 
         /// <summary>
         /// The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationName` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationName` to `ANY`.
         /// </summary>
         [Input("applicationName")]
@@ -479,6 +498,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The application types supported by the access control policy.
+        /// 
         /// &gt; **NOTE:** If `Proto` is set to `TCP`, you can set `ApplicationNameList` to any valid value. If `Proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `ApplicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `ApplicationNameList` and `ApplicationName`. If you specify both `ApplicationNameList` and `ApplicationName`, only the `ApplicationNameList` takes effect.
         /// </summary>
         public InputList<string> ApplicationNameLists
@@ -488,7 +508,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// (Available since v1.232.0) The time when the access control policy was created.
+        /// (String, Available since v1.232.0) The time when the access control policy was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -500,13 +520,17 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The destination port in the access control policy. **Note:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
+        /// The destination port in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, you must specify `DestPort`.
         /// </summary>
         [Input("destPort")]
         public Input<string>? DestPort { get; set; }
 
         /// <summary>
-        /// The name of the destination port address book in the access control policy. **Note:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
+        /// The name of the destination port address book in the access control policy.
+        /// 
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, you must specify `DestPortGroup`.
         /// </summary>
         [Input("destPortGroup")]
         public Input<string>? DestPortGroup { get; set; }
@@ -546,6 +570,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `StartTime` and `EndTime` must be set.
         /// </summary>
         [Input("endTime")]
@@ -564,7 +589,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+        /// The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
         /// </summary>
         [Input("proto")]
         public Input<string>? Proto { get; set; }
@@ -582,6 +607,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// The days of a week or of a month on which the access control policy takes effect. Valid values:
         /// - If `RepeatType` is set to `Weekly`. Valid values: `0` to `6`.
         /// - If `RepeatType` is set to `Monthly`. Valid values: `1` to `31`.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Weekly`, or `Monthly`, `RepeatDays` must be set.
         /// </summary>
         public InputList<int> RepeatDays
@@ -592,6 +618,7 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+        /// 
         /// &gt; **NOTE:** If `RepeatType` is set to `Daily`, `Weekly`, or `Monthly`, `RepeatStartTime` and `RepeatEndTime` must be set.
         /// </summary>
         [Input("repeatEndTime")]

@@ -64,25 +64,27 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> Cidr { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the activation code was created.
+        /// (String) The time when the activation code was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the O&amp;M task was modified.
+        /// (String) The time when the O&amp;M task was modified.
         /// </summary>
         [Output("gmtModified")]
         public Output<string> GmtModified { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.263.0) The region ID.
+        /// (String, Available since v1.263.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The Resource group ID. **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
+        /// The Resource group ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -94,7 +96,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<ImmutableArray<string>> SecondaryCidrBlocks { get; private set; } = null!;
 
         /// <summary>
-        /// The current state of the instance.
+        /// (String) The current state of the instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -164,7 +166,9 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string> Cidr { get; set; } = null!;
 
         /// <summary>
-        /// The Resource group ID. **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
+        /// The Resource group ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -214,25 +218,27 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? Cidr { get; set; }
 
         /// <summary>
-        /// The time when the activation code was created.
+        /// (String) The time when the activation code was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The time when the O&amp;M task was modified.
+        /// (String) The time when the O&amp;M task was modified.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }
 
         /// <summary>
-        /// (Available since v1.263.0) The region ID.
+        /// (String, Available since v1.263.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The Resource group ID. **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
+        /// The Resource group ID.
+        /// 
+        /// &gt; **NOTE:** From version 1.263.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -250,7 +256,7 @@ namespace Pulumi.AliCloud.Eflo
         }
 
         /// <summary>
-        /// The current state of the instance.
+        /// (String) The current state of the instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

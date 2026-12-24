@@ -26,10 +26,14 @@ class PolicyArgs:
         """
         The set of arguments for constructing a Policy resource.
 
-        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy.
-        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
-        :param pulumi.Input[_builtins.str] policy_desc: The description of the policy. The description must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
+        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
+        :param pulumi.Input[_builtins.str] policy_desc: The description of the tag policy. The description must be 0 to 512 characters in length.
+        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values:
+               - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+               - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+               
+               Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         pulumi.set(__self__, "policy_content", policy_content)
         pulumi.set(__self__, "policy_name", policy_name)
@@ -42,7 +46,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyContent")
     def policy_content(self) -> pulumi.Input[_builtins.str]:
         """
-        The document of the tag policy.
+        The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
         """
         return pulumi.get(self, "policy_content")
 
@@ -54,7 +58,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
         """
         return pulumi.get(self, "policy_name")
 
@@ -66,7 +70,7 @@ class PolicyArgs:
     @pulumi.getter(name="policyDesc")
     def policy_desc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the policy. The description must be 1 to 512 characters in length.
+        The description of the tag policy. The description must be 0 to 512 characters in length.
         """
         return pulumi.get(self, "policy_desc")
 
@@ -78,7 +82,11 @@ class PolicyArgs:
     @pulumi.getter(name="userType")
     def user_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        The mode of the Tag Policy feature. Valid values:
+        - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+
+        Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         return pulumi.get(self, "user_type")
 
@@ -97,10 +105,14 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy.
-        :param pulumi.Input[_builtins.str] policy_desc: The description of the policy. The description must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
-        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
+        :param pulumi.Input[_builtins.str] policy_desc: The description of the tag policy. The description must be 0 to 512 characters in length.
+        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
+        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values:
+               - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+               - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+               
+               Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         if policy_content is not None:
             pulumi.set(__self__, "policy_content", policy_content)
@@ -115,7 +127,7 @@ class _PolicyState:
     @pulumi.getter(name="policyContent")
     def policy_content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The document of the tag policy.
+        The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
         """
         return pulumi.get(self, "policy_content")
 
@@ -127,7 +139,7 @@ class _PolicyState:
     @pulumi.getter(name="policyDesc")
     def policy_desc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the policy. The description must be 1 to 512 characters in length.
+        The description of the tag policy. The description must be 0 to 512 characters in length.
         """
         return pulumi.get(self, "policy_desc")
 
@@ -139,7 +151,7 @@ class _PolicyState:
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
         """
         return pulumi.get(self, "policy_name")
 
@@ -151,7 +163,11 @@ class _PolicyState:
     @pulumi.getter(name="userType")
     def user_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        The mode of the Tag Policy feature. Valid values:
+        - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+
+        Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         return pulumi.get(self, "user_type")
 
@@ -178,6 +194,8 @@ class Policy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.203.0.
 
+        > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
+
         ## Example Usage
 
         Basic Usage
@@ -189,12 +207,12 @@ class Policy(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
+            name = "terraform_example"
         example = alicloud.tag.Policy("example",
             policy_name=name,
             policy_desc=name,
             user_type="USER",
-            policy_content="\\\\t\\\\t{\\\\\\"tags\\\\\\":{\\\\\\"CostCenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
+            policy_content="{\\\\\\"tags\\\\\\":{\\\\\\"costcenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -210,10 +228,14 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy.
-        :param pulumi.Input[_builtins.str] policy_desc: The description of the policy. The description must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
-        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
+        :param pulumi.Input[_builtins.str] policy_desc: The description of the tag policy. The description must be 0 to 512 characters in length.
+        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
+        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values:
+               - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+               - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+               
+               Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         ...
     @overload
@@ -228,6 +250,8 @@ class Policy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.203.0.
 
+        > **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
+
         ## Example Usage
 
         Basic Usage
@@ -239,12 +263,12 @@ class Policy(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
+            name = "terraform_example"
         example = alicloud.tag.Policy("example",
             policy_name=name,
             policy_desc=name,
             user_type="USER",
-            policy_content="\\\\t\\\\t{\\\\\\"tags\\\\\\":{\\\\\\"CostCenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
+            policy_content="{\\\\\\"tags\\\\\\":{\\\\\\"costcenter\\\\\\":{\\\\\\"tag_value\\\\\\":{\\\\\\"@@assign\\\\\\":[\\\\\\"Beijing\\\\\\",\\\\\\"Shanghai\\\\\\"]},\\\\\\"tag_key\\\\\\":{\\\\\\"@@assign\\\\\\":\\\\\\"CostCenter\\\\\\"}}}}\\n")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -315,10 +339,14 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy.
-        :param pulumi.Input[_builtins.str] policy_desc: The description of the policy. The description must be 1 to 512 characters in length.
-        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
-        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        :param pulumi.Input[_builtins.str] policy_content: The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
+        :param pulumi.Input[_builtins.str] policy_desc: The description of the tag policy. The description must be 0 to 512 characters in length.
+        :param pulumi.Input[_builtins.str] policy_name: The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
+        :param pulumi.Input[_builtins.str] user_type: The mode of the Tag Policy feature. Valid values:
+               - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+               - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+               
+               Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -348,7 +376,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyContent")
     def policy_content(self) -> pulumi.Output[_builtins.str]:
         """
-        The document of the tag policy.
+        The document of the tag policy. For more information about the syntax of a tag policy, see [Syntax of a tag policy](https://www.alibabacloud.com/help/en/doc-detail/417436.html). The value is a JSON string; for example, use `jsonencode` or a JSON heredoc.
         """
         return pulumi.get(self, "policy_content")
 
@@ -356,7 +384,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyDesc")
     def policy_desc(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the policy. The description must be 1 to 512 characters in length.
+        The description of the tag policy. The description must be 0 to 512 characters in length.
         """
         return pulumi.get(self, "policy_desc")
 
@@ -364,7 +392,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (_).
+        The name of the tag policy. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores (\\_).
         """
         return pulumi.get(self, "policy_name")
 
@@ -372,7 +400,11 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="userType")
     def user_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The mode of the Tag Policy feature. Valid values: `USER`, `RD`.
+        The mode of the Tag Policy feature. Valid values:
+        - `USER`: single-account mode. Set the value to `USER` if you use an Alibaba Cloud account or a member of a resource directory to call this API operation to create a tag policy for the Alibaba Cloud account or member.
+        - `RD`: multi-account mode. Set the value to `RD` if you use the management account of a resource directory to call this API operation to create a tag policy for the resource directory.
+
+        Specify the mode explicitly to select the intended scope; changing the mode replaces the policy. For more information about the modes of the Tag Policy feature, see [Modes of the Tag Policy feature](https://www.alibabacloud.com/help/en/doc-detail/417434.html).
         """
         return pulumi.get(self, "user_type")
 

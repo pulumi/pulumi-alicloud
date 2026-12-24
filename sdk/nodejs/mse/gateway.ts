@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a Microservice Engine (MSE) Gateway resource.
  *
- * For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://help.aliyun.com/document_detail/347638.html).
+ * For information about Microservice Engine (MSE) Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-addgateway).
  *
  * > **NOTE:** Available since v1.157.0.
  *
@@ -120,7 +120,13 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly gatewayName: pulumi.Output<string | undefined>;
     /**
-     * Public network SLB specifications.
+     * The public network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     declare public readonly internetSlbSpec: pulumi.Output<string | undefined>;
     /**
@@ -128,11 +134,21 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly replica: pulumi.Output<number>;
     /**
+     * The ID of the resource group which the gateway belongs.
+     */
+    declare public readonly resourceGroupId: pulumi.Output<string>;
+    /**
      * A list of gateway Slb.
      */
     declare public /*out*/ readonly slbLists: pulumi.Output<outputs.mse.GatewaySlbList[]>;
     /**
-     * Private network SLB specifications.
+     * The private network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     declare public readonly slbSpec: pulumi.Output<string | undefined>;
     /**
@@ -140,9 +156,13 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly spec: pulumi.Output<string>;
     /**
-     * The status of the gateway.
+     * (String) The status of the gateway.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * A mapping of tags to assign to the resource.
+     */
+    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the vpc.
      */
@@ -171,10 +191,12 @@ export class Gateway extends pulumi.CustomResource {
             resourceInputs["gatewayName"] = state?.gatewayName;
             resourceInputs["internetSlbSpec"] = state?.internetSlbSpec;
             resourceInputs["replica"] = state?.replica;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["slbLists"] = state?.slbLists;
             resourceInputs["slbSpec"] = state?.slbSpec;
             resourceInputs["spec"] = state?.spec;
             resourceInputs["status"] = state?.status;
+            resourceInputs["tags"] = state?.tags;
             resourceInputs["vpcId"] = state?.vpcId;
             resourceInputs["vswitchId"] = state?.vswitchId;
         } else {
@@ -197,8 +219,10 @@ export class Gateway extends pulumi.CustomResource {
             resourceInputs["gatewayName"] = args?.gatewayName;
             resourceInputs["internetSlbSpec"] = args?.internetSlbSpec;
             resourceInputs["replica"] = args?.replica;
+            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["slbSpec"] = args?.slbSpec;
             resourceInputs["spec"] = args?.spec;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["vswitchId"] = args?.vswitchId;
             resourceInputs["slbLists"] = undefined /*out*/;
@@ -230,7 +254,13 @@ export interface GatewayState {
      */
     gatewayName?: pulumi.Input<string | undefined>;
     /**
-     * Public network SLB specifications.
+     * The public network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     internetSlbSpec?: pulumi.Input<string | undefined>;
     /**
@@ -238,11 +268,21 @@ export interface GatewayState {
      */
     replica?: pulumi.Input<number | undefined>;
     /**
+     * The ID of the resource group which the gateway belongs.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
      * A list of gateway Slb.
      */
     slbLists?: pulumi.Input<pulumi.Input<inputs.mse.GatewaySlbList>[] | undefined>;
     /**
-     * Private network SLB specifications.
+     * The private network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     slbSpec?: pulumi.Input<string | undefined>;
     /**
@@ -250,9 +290,13 @@ export interface GatewayState {
      */
     spec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the gateway.
+     * (String) The status of the gateway.
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * A mapping of tags to assign to the resource.
+     */
+    tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The ID of the vpc.
      */
@@ -284,7 +328,13 @@ export interface GatewayArgs {
      */
     gatewayName?: pulumi.Input<string | undefined>;
     /**
-     * Public network SLB specifications.
+     * The public network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     internetSlbSpec?: pulumi.Input<string | undefined>;
     /**
@@ -292,13 +342,27 @@ export interface GatewayArgs {
      */
     replica: pulumi.Input<number>;
     /**
-     * Private network SLB specifications.
+     * The ID of the resource group which the gateway belongs.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The private network SLB specification, applicable to traditional gateways. Supported values:
+     * - `slb.s1.small`: Simplified.
+     * - `slb.s2.small`: Standard 1.
+     * - `slb.s2.medium`: Standard 2.
+     * - `slb.s3.small`: Advanced 1.
+     * - `slb.s3.medium`: Advanced 2.
+     * - `slb.s3.large`: Ultra-large.
      */
     slbSpec?: pulumi.Input<string | undefined>;
     /**
      * Gateway Node Specifications. Valid values: `MSE_GTW_2_4_200_c`, `MSE_GTW_4_8_200_c`, `MSE_GTW_8_16_200_c`, `MSE_GTW_16_32_200_c`.
      */
     spec: pulumi.Input<string>;
+    /**
+     * A mapping of tags to assign to the resource.
+     */
+    tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The ID of the vpc.
      */

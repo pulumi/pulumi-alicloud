@@ -118,7 +118,7 @@ export class Plugin extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The gateway name.
+     * (String) The gateway name.
      */
     declare public /*out*/ readonly gatewayName: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export class Plugin extends pulumi.CustomResource {
      */
     declare public readonly pluginClassId: pulumi.Output<string>;
     /**
-     * The filter parameter for the plugin class name.
+     * (String) The filter parameter for the plugin class name.
      */
     declare public /*out*/ readonly pluginClassName: pulumi.Output<string>;
 
@@ -178,7 +178,7 @@ export interface PluginState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The gateway name.
+     * (String) The gateway name.
      */
     gatewayName?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface PluginState {
      */
     pluginClassId?: pulumi.Input<string | undefined>;
     /**
-     * The filter parameter for the plugin class name.
+     * (String) The filter parameter for the plugin class name.
      */
     pluginClassName?: pulumi.Input<string | undefined>;
 }

@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<ImmutableArray<Outputs.RoutineCodeDeploymentCodeVersion>> CodeVersions { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the deployment record.
+        /// (String) The ID of the deployment record.
         /// </summary>
         [Output("deploymentId")]
         public Output<string> DeploymentId { get; private set; } = null!;
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.Esa
         }
 
         /// <summary>
-        /// The ID of the deployment record.
+        /// (String) The ID of the deployment record.
         /// </summary>
         [Input("deploymentId")]
         public Input<string>? DeploymentId { get; set; }

@@ -67,10 +67,10 @@ class _StorageDomainRoutingRuleState:
         """
         Input properties used for looking up and filtering StorageDomainRoutingRule resources.
 
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Instance.
         :param pulumi.Input[Sequence[pulumi.Input['StorageDomainRoutingRuleRouteArgs']]] routes: Domain name routing entry See `routes` below.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the Rule.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the Rule.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -85,7 +85,7 @@ class _StorageDomainRoutingRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation time of the resource.
+        (Int) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -121,7 +121,7 @@ class _StorageDomainRoutingRuleState:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Rule.
+        (String) The ID of the Rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -301,10 +301,10 @@ class StorageDomainRoutingRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation time of the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry Instance.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StorageDomainRoutingRuleRouteArgs', 'StorageDomainRoutingRuleRouteArgsDict', 'outputs.StorageDomainRoutingRuleRoute']]]] routes: Domain name routing entry See `routes` below.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the Rule.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the Rule.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -334,7 +334,7 @@ class StorageDomainRoutingRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation time of the resource.
+        (Int) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -358,7 +358,7 @@ class StorageDomainRoutingRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Rule.
+        (String) The ID of the Rule.
         """
         return pulumi.get(self, "rule_id")
 

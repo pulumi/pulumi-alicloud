@@ -17,14 +17,14 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
     public static final CustomResponseCodeRuleState Empty = new CustomResponseCodeRuleState();
 
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<String> configId;
 
     /**
-     * @return The ID of the configuration.
+     * @return (String) The ID of the configuration.
      * 
      */
     public Optional<Output<String>> configId() {
@@ -83,20 +83,14 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     @Import(name="ruleEnable")
     private @Nullable Output<String> ruleEnable;
 
     /**
-     * @return Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * @return Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     public Optional<Output<String>> ruleEnable() {
@@ -196,7 +190,7 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param configId The ID of the configuration.
+         * @param configId (String) The ID of the configuration.
          * 
          * @return builder
          * 
@@ -207,7 +201,7 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param configId The ID of the configuration.
+         * @param configId (String) The ID of the configuration.
          * 
          * @return builder
          * 
@@ -286,10 +280,7 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ruleEnable Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-         * 
-         * - on
-         * - off
+         * @param ruleEnable Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
          * 
          * @return builder
          * 
@@ -300,10 +291,7 @@ public final class CustomResponseCodeRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ruleEnable Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-         * 
-         * - on
-         * - off
+         * @param ruleEnable Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
          * 
          * @return builder
          * 

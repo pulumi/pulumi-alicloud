@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetAggregateConfigRulesRuleResult
     {
         /// <summary>
-        /// The Aliyun User ID.
+        /// (String) The Aliyun User ID.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string AggregatorId;
         /// <summary>
-        /// The ID of Compliance Package.
+        /// (String) The ID of Compliance Package.
         /// </summary>
         public readonly string CompliancePackId;
         /// <summary>
@@ -34,67 +34,67 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAggregateConfigRulesRuleComplianceResult> Compliances;
         /// <summary>
-        /// The config rule arn.
+        /// (String) The config rule arn.
         /// </summary>
         public readonly string ConfigRuleArn;
         /// <summary>
-        /// The ID of the rule.
+        /// (String) The ID of the rule.
         /// </summary>
         public readonly string ConfigRuleId;
         /// <summary>
-        /// The trigger types of config rules.
+        /// (String) The trigger types of config rules.
         /// </summary>
         public readonly string ConfigRuleTriggerTypes;
         /// <summary>
-        /// The description of the rule.
+        /// (String) The description of the rule.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Event source of the Config Rule.
+        /// (String) Event source of the Config Rule.
         /// </summary>
         public readonly string EventSource;
         /// <summary>
-        /// The id of the resources to be evaluated against the rule.
+        /// (String) The id of the resources to be evaluated against the rule.
         /// </summary>
         public readonly string ExcludeResourceIdsScope;
         /// <summary>
-        /// The ID of the Aggregate Config Rule.
+        /// (String) The ID of the Aggregate Config Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The settings of the input parameters for the rule.
+        /// (Map) The settings of the input parameters for the rule.
         /// </summary>
         public readonly ImmutableDictionary<string, string> InputParameters;
         /// <summary>
-        /// The frequency of the compliance evaluations.
+        /// (String) The frequency of the compliance evaluations.
         /// </summary>
         public readonly string MaximumExecutionFrequency;
         /// <summary>
-        /// The timestamp when the rule was last modified.
+        /// (String) The timestamp when the rule was last modified.
         /// </summary>
         public readonly string ModifiedTimestamp;
         /// <summary>
-        /// The scope of resource region ids.
+        /// (String) The scope of resource region ids.
         /// </summary>
         public readonly string RegionIdsScope;
         /// <summary>
-        /// The scope of resource group ids.
+        /// (String) The scope of resource group ids.
         /// </summary>
         public readonly string ResourceGroupIdsScope;
         /// <summary>
-        /// The types of resources evaluated by the rule.
+        /// (List) The types of resources evaluated by the rule.
         /// </summary>
         public readonly ImmutableArray<string> ResourceTypesScopes;
         /// <summary>
-        /// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+        /// The risk level. Supported values:
         /// </summary>
         public readonly int RiskLevel;
         /// <summary>
-        /// The identifier of the managed rule or the arn of the custom function.
+        /// (String) The identifier of the managed rule or the arn of the custom function.
         /// </summary>
         public readonly string SourceIdentifier;
         /// <summary>
-        /// The source owner of the Config Rule.
+        /// (String) The source owner of the Config Rule.
         /// </summary>
         public readonly string SourceOwner;
         /// <summary>
@@ -102,11 +102,11 @@ namespace Pulumi.AliCloud.Cfg.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The scope of tay key.
+        /// (String) The scope of tay key.
         /// </summary>
         public readonly string TagKeyScope;
         /// <summary>
-        /// The scope of tay value.
+        /// (String) The scope of tay value.
         /// </summary>
         public readonly string TagValueScope;
 

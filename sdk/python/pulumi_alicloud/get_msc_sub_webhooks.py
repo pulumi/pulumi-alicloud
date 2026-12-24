@@ -69,7 +69,7 @@ class GetMscSubWebhooksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Webhook names.
+        (List) A list of Webhook names.
         """
         return pulumi.get(self, "names")
 
@@ -82,7 +82,7 @@ class GetMscSubWebhooksResult:
     @pulumi.getter
     def webhooks(self) -> Sequence['outputs.GetMscSubWebhooksWebhookResult']:
         """
-        A list of Msc Sub Webhooks. Each element contains the following attributes:
+        A list of Msc Sub Webhooks.
         """
         return pulumi.get(self, "webhooks")
 

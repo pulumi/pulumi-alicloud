@@ -17,42 +17,42 @@ public final class GetProductsProduct {
      */
     private Integer categoryId;
     /**
-     * @return The code of the product.
+     * @return (String) The code of the product.
      * 
      */
     private String code;
     /**
-     * @return The delivery date of the product.
+     * @return (String) The delivery date of the product.
      * 
      */
     private String deliveryDate;
     /**
-     * @return The delivery way of the product.
+     * @return (String) The delivery way of the product.
      * 
      */
     private String deliveryWay;
     /**
-     * @return The image URL of the product.
+     * @return (String) The image URL of the product.
      * 
      */
     private String imageUrl;
     /**
-     * @return The name of the product.
+     * @return (String) The name of the product.
      * 
      */
     private String name;
     /**
-     * @return The operation system of the product.
+     * @return (String) The operation system of the product.
      * 
      */
     private String operationSystem;
     /**
-     * @return The rating information of the product.
+     * @return (String) The rating information of the product.
      * 
      */
     private String score;
     /**
-     * @return The short description of the product.
+     * @return (String) The short description of the product.
      * 
      */
     private String shortDescription;
@@ -67,22 +67,22 @@ public final class GetProductsProduct {
      */
     private Integer supplierId;
     /**
-     * @return The supplier name of the product.
+     * @return (String) The supplier name of the product.
      * 
      */
     private String supplierName;
     /**
-     * @return The tags of the product.
+     * @return (String) The tags of the product.
      * 
      */
     private String tags;
     /**
-     * @return The detail page URL of the product.
+     * @return (String) The detail page URL of the product.
      * 
      */
     private String targetUrl;
     /**
-     * @return The warranty date of the product.
+     * @return (String) The warranty date of the product.
      * 
      */
     private String warrantyDate;
@@ -96,56 +96,56 @@ public final class GetProductsProduct {
         return this.categoryId;
     }
     /**
-     * @return The code of the product.
+     * @return (String) The code of the product.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return The delivery date of the product.
+     * @return (String) The delivery date of the product.
      * 
      */
     public String deliveryDate() {
         return this.deliveryDate;
     }
     /**
-     * @return The delivery way of the product.
+     * @return (String) The delivery way of the product.
      * 
      */
     public String deliveryWay() {
         return this.deliveryWay;
     }
     /**
-     * @return The image URL of the product.
+     * @return (String) The image URL of the product.
      * 
      */
     public String imageUrl() {
         return this.imageUrl;
     }
     /**
-     * @return The name of the product.
+     * @return (String) The name of the product.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The operation system of the product.
+     * @return (String) The operation system of the product.
      * 
      */
     public String operationSystem() {
         return this.operationSystem;
     }
     /**
-     * @return The rating information of the product.
+     * @return (String) The rating information of the product.
      * 
      */
     public String score() {
         return this.score;
     }
     /**
-     * @return The short description of the product.
+     * @return (String) The short description of the product.
      * 
      */
     public String shortDescription() {
@@ -166,28 +166,28 @@ public final class GetProductsProduct {
         return this.supplierId;
     }
     /**
-     * @return The supplier name of the product.
+     * @return (String) The supplier name of the product.
      * 
      */
     public String supplierName() {
         return this.supplierName;
     }
     /**
-     * @return The tags of the product.
+     * @return (String) The tags of the product.
      * 
      */
     public String tags() {
         return this.tags;
     }
     /**
-     * @return The detail page URL of the product.
+     * @return (String) The detail page URL of the product.
      * 
      */
     public String targetUrl() {
         return this.targetUrl;
     }
     /**
-     * @return The warranty date of the product.
+     * @return (String) The warranty date of the product.
      * 
      */
     public String warrantyDate() {

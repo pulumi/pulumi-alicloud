@@ -11,6 +11,10 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.224.0.
  *
+ * > **NOTE:** When an association is created with `createAttachment = true`, destroying it also deletes the TR-side attachment created by that request. When `createAttachment` is `false` or unavailable after import, the provider does not send `DeleteAttachment` and does not inspect or delete independently managed attachments. If deletion returns `OperationDenied.EcrAttachmentExisted`, the attachment manager must delete the TR-side attachment before the association destroy is retried; the provider does not retry that error with `DeleteAttachment = true`. No pre-delete `cen:ListTransitRouterEcrAttachments` permission is required.
+ *
+ * > **NOTE:** The TR-side ECR attachment can also be managed by `alicloud.cen.TransitRouterEcrAttachment`. `CreateTransitRouterEcrAttachment` requires the association to exist first. When the two resources are used together, preserve the association-to-attachment reference shown in the CEN attachment example so Terraform creates the association first and destroys the independently managed attachment before the association. The association resource does not automatically delete an independently managed or unknown-ownership attachment.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -41,6 +45,9 @@ import * as utilities from "../utilities";
  *     ],
  *     transitRouterId: defaultRYcjsc.transitRouterId,
  *     associationRegionId: "cn-hangzhou",
+ *     createAttachment: true,
+ *     allowedPrefixesMode: "MatchMode",
+ *     description: "tf-testacc-description",
  * });
  * ```
  *
@@ -53,6 +60,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:expressconnect/routerTrAssociation:RouterTrAssociation example <ecr_id>:<association_id>:<transit_router_id>
  * ```
+ *
+ * `createAttachment` is create-only and is not returned by the API, so it is not restored on import. An imported association has unknown attachment ownership: the provider omits `DeleteAttachment`, does not inspect the TR side, and does not escalate `OperationDenied.EcrAttachmentExisted` into a cascading delete. The attachment manager must remove an independently managed or unknown-ownership attachment before the association can be destroyed. Only an association configured with `createAttachment = true` may use `DeleteAttachment = true`. Other transient errors (`IncorrectStatus.EcrAssociation`, `Conflict.Lock`, `IncorrectStatus.Ecr`, `OperationDenied.ForceDeleting`) are retried without changing the delete scope.
  */
 export class RouterTrAssociation extends pulumi.CustomResource {
     /**
@@ -98,7 +107,11 @@ export class RouterTrAssociation extends pulumi.CustomResource {
      */
     declare public readonly allowedPrefixes: pulumi.Output<string[] | undefined>;
     /**
-     * The first ID of the resource.
+     * The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     */
+    declare public readonly allowedPrefixesMode: pulumi.Output<string>;
+    /**
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly associationId: pulumi.Output<string>;
     /**
@@ -110,15 +123,23 @@ export class RouterTrAssociation extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource.
+     * Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     */
+    declare public readonly createAttachment: pulumi.Output<boolean>;
+    /**
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    /**
+     * The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     */
+    declare public readonly description: pulumi.Output<string | undefined>;
     /**
      * The ID of the leased line gateway instance.
      */
     declare public readonly ecrId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -144,10 +165,13 @@ export class RouterTrAssociation extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as RouterTrAssociationState | undefined;
             resourceInputs["allowedPrefixes"] = state?.allowedPrefixes;
+            resourceInputs["allowedPrefixesMode"] = state?.allowedPrefixesMode;
             resourceInputs["associationId"] = state?.associationId;
             resourceInputs["associationRegionId"] = state?.associationRegionId;
             resourceInputs["cenId"] = state?.cenId;
+            resourceInputs["createAttachment"] = state?.createAttachment;
             resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["description"] = state?.description;
             resourceInputs["ecrId"] = state?.ecrId;
             resourceInputs["status"] = state?.status;
             resourceInputs["transitRouterId"] = state?.transitRouterId;
@@ -161,8 +185,11 @@ export class RouterTrAssociation extends pulumi.CustomResource {
                 throw new Error("Missing required property 'ecrId'");
             }
             resourceInputs["allowedPrefixes"] = args?.allowedPrefixes;
+            resourceInputs["allowedPrefixesMode"] = args?.allowedPrefixesMode;
             resourceInputs["associationRegionId"] = args?.associationRegionId;
             resourceInputs["cenId"] = args?.cenId;
+            resourceInputs["createAttachment"] = args?.createAttachment;
+            resourceInputs["description"] = args?.description;
             resourceInputs["ecrId"] = args?.ecrId;
             resourceInputs["transitRouterId"] = args?.transitRouterId;
             resourceInputs["transitRouterOwnerId"] = args?.transitRouterOwnerId;
@@ -184,7 +211,11 @@ export interface RouterTrAssociationState {
      */
     allowedPrefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The first ID of the resource.
+     * The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     */
+    allowedPrefixesMode?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The first ID of the resource.
      */
     associationId?: pulumi.Input<string | undefined>;
     /**
@@ -196,15 +227,23 @@ export interface RouterTrAssociationState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     */
+    createAttachment?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
+    /**
+     * The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     */
+    description?: pulumi.Input<string | undefined>;
     /**
      * The ID of the leased line gateway instance.
      */
     ecrId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -226,6 +265,10 @@ export interface RouterTrAssociationArgs {
      */
     allowedPrefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `allowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `allowedPrefixesMode` together with setting `allowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `allowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `allowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+     */
+    allowedPrefixesMode?: pulumi.Input<string | undefined>;
+    /**
      * The region to which the VPC or TR belongs.
      */
     associationRegionId: pulumi.Input<string>;
@@ -233,6 +276,14 @@ export interface RouterTrAssociationArgs {
      * The ID of the CEN instance.
      */
     cenId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the ECR side initiates the association when the ECR binds the TR. `true` means the association does not need to be initiated on the transit router side; `false` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+     */
+    createAttachment?: pulumi.Input<boolean | undefined>;
+    /**
+     * The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+     */
+    description?: pulumi.Input<string | undefined>;
     /**
      * The ID of the leased line gateway instance.
      */

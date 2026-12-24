@@ -62,14 +62,14 @@ public final class ShortUrlState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Short chain status.
+     * (String) Short chain status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Short chain status.
+     * @return (String) Short chain status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -167,7 +167,7 @@ public final class ShortUrlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Short chain status.
+         * @param status (String) Short chain status.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ShortUrlState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Short chain status.
+         * @param status (String) Short chain status.
          * 
          * @return builder
          * 

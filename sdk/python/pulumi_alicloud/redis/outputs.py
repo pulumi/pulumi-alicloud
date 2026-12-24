@@ -15,8 +15,90 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'TairAiGatewayInstanceTimeouts',
+    'TairInstanceAdditionalBandwidth',
     'GetGlobalSecurityIpGroupsGroupResult',
+    'GetTairAiGatewayInstancesInstanceResult',
 ]
+
+@pulumi.output_type
+class TairAiGatewayInstanceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+
+@pulumi.output_type
+class TairInstanceAdditionalBandwidth(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeId":
+            suggest = "node_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TairInstanceAdditionalBandwidth. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TairInstanceAdditionalBandwidth.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TairInstanceAdditionalBandwidth.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bandwidth: Optional[_builtins.int] = None,
+                 node_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int bandwidth: The additional bandwidth to add. Unit: MB/s. Must be set in every `additional_bandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+        :param _builtins.str node_id: The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+        """
+        if bandwidth is not None:
+            pulumi.set(__self__, "bandwidth", bandwidth)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def bandwidth(self) -> Optional[_builtins.int]:
+        """
+        The additional bandwidth to add. Unit: MB/s. Must be set in every `additional_bandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+        """
+        return pulumi.get(self, "bandwidth")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeId")
+    def node_id(self) -> Optional[_builtins.str]:
+        """
+        The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+        """
+        return pulumi.get(self, "node_id")
+
 
 @pulumi.output_type
 class GetGlobalSecurityIpGroupsGroupResult(dict):
@@ -27,11 +109,11 @@ class GetGlobalSecurityIpGroupsGroupResult(dict):
                  id: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param _builtins.str global_ip_group_name: The name of the IP whitelist template.
-        :param _builtins.str global_ip_list: The IP address in the whitelist template.
+        :param _builtins.str global_ip_group_name: (String) The name of the IP whitelist template.
+        :param _builtins.str global_ip_list: (String) The IP address in the whitelist template.
         :param _builtins.str global_security_group_id: The ID of the IP whitelist template.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str region_id: The region ID of the resource.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str region_id: (String) The region ID of the resource.
         """
         pulumi.set(__self__, "global_ip_group_name", global_ip_group_name)
         pulumi.set(__self__, "global_ip_list", global_ip_list)
@@ -43,7 +125,7 @@ class GetGlobalSecurityIpGroupsGroupResult(dict):
     @pulumi.getter(name="globalIpGroupName")
     def global_ip_group_name(self) -> _builtins.str:
         """
-        The name of the IP whitelist template.
+        (String) The name of the IP whitelist template.
         """
         return pulumi.get(self, "global_ip_group_name")
 
@@ -51,7 +133,7 @@ class GetGlobalSecurityIpGroupsGroupResult(dict):
     @pulumi.getter(name="globalIpList")
     def global_ip_list(self) -> _builtins.str:
         """
-        The IP address in the whitelist template.
+        (String) The IP address in the whitelist template.
         """
         return pulumi.get(self, "global_ip_list")
 
@@ -67,7 +149,7 @@ class GetGlobalSecurityIpGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -75,8 +157,136 @@ class GetGlobalSecurityIpGroupsGroupResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
+
+
+@pulumi.output_type
+class GetTairAiGatewayInstancesInstanceResult(dict):
+    def __init__(__self__, *,
+                 charge_type: _builtins.str,
+                 create_time: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_name: _builtins.str,
+                 region_id: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 status: _builtins.str,
+                 tags: Mapping[str, _builtins.str],
+                 v_switch_id: _builtins.str,
+                 vpc_id: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.str charge_type: The billing method to filter instances. Valid values: `PrePaid`, `PostPaid`. The value is sent to the server as the `ChargeType` parameter and is also applied on the provider side.
+        :param _builtins.str create_time: The creation time of the Tair AI gateway instance.
+        :param _builtins.str instance_id: The ID of the Tair AI gateway instance.
+        :param _builtins.str instance_name: The name of the Tair AI gateway instance.
+        :param _builtins.str region_id: The region ID of the Tair AI gateway instance.
+        :param _builtins.str resource_group_id: The resource group ID to filter instances. The list operation declares no server-side resource group filter, so this filter is applied on the provider side.
+        :param _builtins.str status: The status to filter instances. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side.
+        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The list operation declares no server-side tag filter, so this filter is applied on the provider side.
+        :param _builtins.str v_switch_id: The vSwitch ID to filter instances. The value is sent to the server as the `VSwitchId` parameter and is also applied on the provider side.
+        :param _builtins.str vpc_id: The VPC ID to filter instances. The value is sent to the server as the `VpcId` parameter and is also applied on the provider side.
+        :param _builtins.str zone_id: The zone ID to filter instances. The value is sent to the server as the `ZoneId` parameter and is also applied on the provider side.
+        """
+        pulumi.set(__self__, "charge_type", charge_type)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_name", instance_name)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "v_switch_id", v_switch_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="chargeType")
+    def charge_type(self) -> _builtins.str:
+        """
+        The billing method to filter instances. Valid values: `PrePaid`, `PostPaid`. The value is sent to the server as the `ChargeType` parameter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "charge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        The creation time of the Tair AI gateway instance.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        The ID of the Tair AI gateway instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> _builtins.str:
+        """
+        The name of the Tair AI gateway instance.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        The region ID of the Tair AI gateway instance.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        The resource group ID to filter instances. The list operation declares no server-side resource group filter, so this filter is applied on the provider side.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status to filter instances. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The list operation declares no server-side tag filter, so this filter is applied on the provider side.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="vSwitchId")
+    def v_switch_id(self) -> _builtins.str:
+        """
+        The vSwitch ID to filter instances. The value is sent to the server as the `VSwitchId` parameter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "v_switch_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        The VPC ID to filter instances. The value is sent to the server as the `VpcId` parameter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        The zone ID to filter instances. The value is sent to the server as the `ZoneId` parameter and is also applied on the provider side.
+        """
+        return pulumi.get(self, "zone_id")
 
 

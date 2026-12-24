@@ -20,14 +20,14 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
     public static final ServiceQueueState Empty = new ServiceQueueState();
 
     /**
-     * (Available since v1.223.2) The time when the queue was created.
+     * (Int, Available since v1.223.2) The time when the queue was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.223.2) The time when the queue was created.
+     * @return (Int, Available since v1.223.2) The time when the queue was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -80,14 +80,14 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      * 
      */
     @Import(name="encryptionEnabled")
     private @Nullable Output<Boolean> encryptionEnabled;
 
     /**
-     * @return (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+     * @return (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
      * 
      */
     public Optional<Output<Boolean>> encryptionEnabled() {
@@ -200,14 +200,14 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     @Import(name="sseAlgorithm")
     private @Nullable Output<String> sseAlgorithm;
 
     /**
-     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+     * @return The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
      * 
      */
     public Optional<Output<String>> sseAlgorithm() {
@@ -311,7 +311,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.223.2) The time when the queue was created.
+         * @param createTime (Int, Available since v1.223.2) The time when the queue was created.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.223.2) The time when the queue was created.
+         * @param createTime (Int, Available since v1.223.2) The time when the queue was created.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionEnabled (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+         * @param encryptionEnabled (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionEnabled (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
+         * @param encryptionEnabled (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `true` after server-side encryption is disabled because existing messages are still stored as encrypted.
          * 
          * @return builder
          * 
@@ -563,7 +563,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ServiceQueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+         * @param sseAlgorithm The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
          * 
          * @return builder
          * 

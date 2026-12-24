@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<ImmutableArray<Outputs.LoadBalancerBackendServer>> BackendServers { get; private set; } = null!;
 
         /// <summary>
-        /// The creation Time (UTC) of the load balancing instance.
+        /// (String) The creation Time (UTC) of the load balancing instance.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -112,13 +112,13 @@ namespace Pulumi.AliCloud.Ens
         public Output<string> NetworkId { get; private set; } = null!;
 
         /// <summary>
-        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the SLB instance.
+        /// (String) The status of the SLB instance.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string> NetworkId { get; set; } = null!;
 
         /// <summary>
-        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.Ens
         }
 
         /// <summary>
-        /// The creation Time (UTC) of the load balancing instance.
+        /// (String) The creation Time (UTC) of the load balancing instance.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -274,13 +274,13 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? NetworkId { get; set; }
 
         /// <summary>
-        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        /// Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The status of the SLB instance.
+        /// (String) The status of the SLB instance.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

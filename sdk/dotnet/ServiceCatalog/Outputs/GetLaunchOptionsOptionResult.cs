@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLaunchOptionsOptionConstraintSummaryResult> ConstraintSummaries;
         /// <summary>
-        /// ID of Service Catalog Launch Option.
+        /// (String) ID of Service Catalog Launch Option.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Product mix ID.
+        /// (String) Product mix ID.
         /// </summary>
         public readonly string PortfolioId;
         /// <summary>
-        /// Product portfolio name.
+        /// (String) Product portfolio name.
         /// </summary>
         public readonly string PortfolioName;
 

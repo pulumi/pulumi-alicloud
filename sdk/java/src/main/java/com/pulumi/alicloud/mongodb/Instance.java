@@ -139,6 +139,36 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accountPassword);
     }
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     * 
+     */
+    @Export(name="accountPasswordWo", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> accountPasswordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     * 
+     */
+    public Output<Optional<String>> accountPasswordWo() {
+        return Codegen.optional(this.accountPasswordWo);
+    }
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     * 
+     */
+    @Export(name="accountPasswordWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> accountPasswordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     * 
+     */
+    public Output<Optional<Integer>> accountPasswordWoVersion() {
+        return Codegen.optional(this.accountPasswordWoVersion);
+    }
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      * 
      */
@@ -154,6 +184,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     * 
      * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      * 
      */
@@ -162,11 +193,30 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     * 
      * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      * 
      */
     public Output<Integer> autoRenewDuration() {
         return this.autoRenewDuration;
+    }
+    /**
+     * The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+     * 
+     * &gt; **NOTE:** `backupId` must be used together with `srcDbInstanceId` and can&#39;t be set together with `restoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `backupId` forces a new instance, and an imported instance does not carry this argument because it isn&#39;t read back from the API.
+     * 
+     */
+    @Export(name="backupId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> backupId;
+
+    /**
+     * @return The ID of the backup set. You can call the [DescribeBackups](https://www.alibabacloud.com/help/en/mongodb/api-dds-2015-12-01-describebackups) operation or the `alicloud.mongodb.getBackups` data source to query the backup set ID.
+     * 
+     * &gt; **NOTE:** `backupId` must be used together with `srcDbInstanceId` and can&#39;t be set together with `restoreTime`; the instance is then restored from the backup set instead of a point in time. Changing `backupId` forces a new instance, and an imported instance does not carry this argument because it isn&#39;t read back from the API.
+     * 
+     */
+    public Output<Optional<String>> backupId() {
+        return Codegen.optional(this.backupId);
     }
     /**
      * The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
@@ -183,14 +233,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.backupInterval;
     }
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     @Export(name="backupPeriods", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> backupPeriods;
 
     /**
-     * @return MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * @return MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     public Output<List<String>> backupPeriods() {
@@ -341,42 +391,50 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.encrypted);
     }
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     @Export(name="encryptionKey", refs={String.class}, tree="[0]")
     private Output<String> encryptionKey;
 
     /**
-     * @return The ID of the custom key.
+     * @return The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     public Output<String> encryptionKey() {
         return this.encryptionKey;
     }
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     * 
+     * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      * 
      */
     @Export(name="encryptorName", refs={String.class}, tree="[0]")
     private Output<String> encryptorName;
 
     /**
-     * @return The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * @return The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     * 
+     * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      * 
      */
     public Output<String> encryptorName() {
         return this.encryptorName;
     }
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+     * 
+     * &gt; **NOTE:** From version 1.225.0, `engineVersion` can be modified.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`. **NOTE:** From version 1.225.0, `engineVersion` can be modified.
+     * @return Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/doc-detail/61763.htm) `EngineVersion`.
+     * 
+     * &gt; **NOTE:** From version 1.225.0, `engineVersion` can be modified.
      * 
      */
     public Output<String> engineVersion() {
@@ -411,42 +469,50 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.globalSecurityGroupLists);
     }
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
      * 
      */
     @Export(name="hiddenZoneId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> hiddenZoneId;
 
     /**
-     * @return Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
+     * @return Configure the zone where the hidden node is located to deploy multiple zones.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values. From version 1.253.0, `hiddenZoneId` can be modified.
      * 
      */
     public Output<Optional<String>> hiddenZoneId() {
         return Codegen.optional(this.hiddenZoneId);
     }
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     * 
+     * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output<String> instanceChargeType;
 
     /**
-     * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
+     * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     * 
+     * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version 1.63.0.
      * 
      */
     public Output<String> instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * (Available since v1.271.0) A list of instance keys.
+     * (List, Available since v1.271.0) A list of instance keys.
      * 
      */
     @Export(name="keyIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> keyIds;
 
     /**
-     * @return (Available since v1.271.0) A list of instance keys.
+     * @return (List, Available since v1.271.0) A list of instance keys.
      * 
      */
     public Output<List<String>> keyIds() {
@@ -481,14 +547,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsEncryptionContext);
     }
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     * 
+     * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      * 
      */
     @Export(name="logBackupRetentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> logBackupRetentionPeriod;
 
     /**
-     * @return The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * @return The number of days for which log backups are retained. Valid values: `7` to `730`.
+     * 
+     * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      * 
      */
     public Output<Integer> logBackupRetentionPeriod() {
@@ -496,6 +566,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+     * 
      * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
      * 
      */
@@ -504,6 +575,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
+     * 
      * &gt; **NOTE:** The start time to the end time must be 1 hour. For example, the MaintainStartTime is 01:00Z, then the MaintainEndTime must be 02:00Z.
      * 
      */
@@ -539,7 +611,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The network type of the instance. Valid values: `VPC`.
+     * The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
@@ -547,7 +620,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> networkType;
 
     /**
-     * @return The network type of the instance. Valid values: `VPC`.
+     * @return The network type of the instance. Valid values: `Classic`, `VPC`.
+     * 
      * &gt; **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
      * 
      */
@@ -558,6 +632,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
+     * 
      * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      * 
      */
@@ -568,6 +643,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * @return The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
+     * 
      * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      * 
      */
@@ -589,14 +665,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.parameters;
     }
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output<Integer> period;
 
     /**
-     * @return The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Output<Integer> period() {
@@ -617,28 +693,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.provisionedIops);
     }
     /**
-     * The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+     * The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
      * 
      */
     @Export(name="readonlyReplicas", refs={Integer.class}, tree="[0]")
     private Output<Integer> readonlyReplicas;
 
     /**
-     * @return The number of read-only nodes in the replica set instance. Default value: 0. Valid values: 0 to 5.
+     * @return The number of read-only nodes in the replica set instance. Default value: `0`. Valid values: `0` to `5`.
      * 
      */
     public Output<Integer> readonlyReplicas() {
         return this.readonlyReplicas;
     }
     /**
-     * The name of the mongo replica set.
+     * (String) The name of the mongo replica set.
      * 
      */
     @Export(name="replicaSetName", refs={String.class}, tree="[0]")
     private Output<String> replicaSetName;
 
     /**
-     * @return The name of the mongo replica set.
+     * @return (String) The name of the mongo replica set.
      * 
      */
     public Output<String> replicaSetName() {
@@ -688,6 +764,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     * 
      * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      * 
      */
@@ -696,6 +773,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     * 
      * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      * 
      */
@@ -703,14 +781,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.restoreTime);
     }
     /**
-     * Instance data backup retention days. Available since v1.42.0.
+     * (Int) Instance data backup retention days. Available since v1.42.0.
      * 
      */
     @Export(name="retentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> retentionPeriod;
 
     /**
-     * @return Instance data backup retention days. Available since v1.42.0.
+     * @return (Int) Instance data backup retention days. Available since v1.42.0.
      * 
      */
     public Output<Integer> retentionPeriod() {
@@ -731,14 +809,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.roleArn;
     }
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
      * 
      */
     @Export(name="secondaryZoneId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> secondaryZoneId;
 
     /**
-     * @return Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
+     * @return Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values. From version 1.253.0, `secondaryZoneId` can be modified.
      * 
      */
     public Output<Optional<String>> secondaryZoneId() {
@@ -823,6 +905,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     * 
      * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
      * 
      */
@@ -834,6 +917,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     * 
      * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
      * 
      */
@@ -841,14 +925,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sslAction);
     }
     /**
-     * Status of the SSL feature.
+     * (String) Status of the SSL feature.
      * 
      */
     @Export(name="sslStatus", refs={String.class}, tree="[0]")
     private Output<String> sslStatus;
 
     /**
-     * @return Status of the SSL feature.
+     * @return (String) Status of the SSL feature.
      * 
      */
     public Output<String> sslStatus() {
@@ -869,14 +953,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.storageEngine;
     }
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     * 
+     * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      * 
      */
     @Export(name="storageType", refs={String.class}, tree="[0]")
     private Output<String> storageType;
 
     /**
-     * @return The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * @return The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     * 
+     * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      * 
      */
     public Output<String> storageType() {
@@ -897,28 +985,32 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+     * The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `encrypted` and `cloudDiskEncryptionKey`. Valid values: `enabled`, `disabled`.
      * 
      */
     @Export(name="tdeStatus", refs={String.class}, tree="[0]")
     private Output<String> tdeStatus;
 
     /**
-     * @return The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details.
+     * @return The TDE(Transparent Data Encryption) status. Note: `tdeStatus` cannot be set to `disabled` after it is enabled, see [Transparent Data Encryption](https://www.alibabacloud.com/help/en/mongodb/user-guide/configure-tde-for-an-apsaradb-for-mongodb-instance) for more details. It conflicts with `encrypted` and `cloudDiskEncryptionKey`. Valid values: `enabled`, `disabled`.
      * 
      */
     public Output<String> tdeStatus() {
         return this.tdeStatus;
     }
     /**
-     * The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * @return The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     public Output<String> vpcId() {
@@ -1011,7 +1103,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "accountPassword"
+                "accountPassword",
+                "accountPasswordWo"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

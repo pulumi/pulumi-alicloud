@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAppTemplatesTemplateConfigList {
     /**
-     * @return Config key.
+     * @return (String) Config key.
      * 
      */
     private String key;
     /**
-     * @return Config Value.
+     * @return (String) Config Value.
      * 
      */
     private String value;
 
     private GetAppTemplatesTemplateConfigList() {}
     /**
-     * @return Config key.
+     * @return (String) Config key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Config Value.
+     * @return (String) Config Value.
      * 
      */
     public String value() {

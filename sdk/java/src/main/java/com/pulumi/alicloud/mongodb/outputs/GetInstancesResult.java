@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private @Nullable String availabilityZone;
@@ -29,41 +29,41 @@ public final class GetInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     private @Nullable String instanceClass;
     /**
-     * @return The instance architecture.
+     * @return (String) The instance architecture.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return A list of Instances. Each element contains the following attributes:
+     * @return A list of Instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return (Available since v1.42.0) A list of Instance names.
+     * @return (List, Available since v1.42.0) A list of Instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     private @Nullable String status;
     /**
-     * @return (Available since v1.66.0) The details of the resource tags.
+     * @return (Map, Available since v1.66.0) The details of the resource tags.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetInstancesResult() {}
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public Optional<String> availabilityZone() {
@@ -83,21 +83,21 @@ public final class GetInstancesResult {
         return this.ids;
     }
     /**
-     * @return The instance type.
+     * @return (String) The instance type.
      * 
      */
     public Optional<String> instanceClass() {
         return Optional.ofNullable(this.instanceClass);
     }
     /**
-     * @return The instance architecture.
+     * @return (String) The instance architecture.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return A list of Instances. Each element contains the following attributes:
+     * @return A list of Instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -107,7 +107,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Available since v1.42.0) A list of Instance names.
+     * @return (List, Available since v1.42.0) A list of Instance names.
      * 
      */
     public List<String> names() {
@@ -117,14 +117,14 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return (Available since v1.66.0) The details of the resource tags.
+     * @return (Map, Available since v1.66.0) The details of the resource tags.
      * 
      */
     public Map<String,String> tags() {

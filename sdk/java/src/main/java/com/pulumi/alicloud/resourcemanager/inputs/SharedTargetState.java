@@ -5,6 +5,7 @@ package com.pulumi.alicloud.resourcemanager.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,14 +17,14 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
     public static final SharedTargetState Empty = new SharedTargetState();
 
     /**
-     * (Available since v1.259.0) The time when the association of the entity was created.
+     * (String, Available since v1.259.0) The time when the association of the entity was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.259.0) The time when the association of the entity was created.
+     * @return (String, Available since v1.259.0) The time when the association of the entity was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +47,14 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of shared target.
+     * (String) The status of shared target.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of shared target.
+     * @return (String) The status of shared target.
      * 
      */
     public Optional<Output<String>> status() {
@@ -75,6 +76,21 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.targetId);
     }
 
+    /**
+     * Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+     * 
+     */
+    @Import(name="waitForAssociation")
+    private @Nullable Output<Boolean> waitForAssociation;
+
+    /**
+     * @return Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+     * 
+     */
+    public Optional<Output<Boolean>> waitForAssociation() {
+        return Optional.ofNullable(this.waitForAssociation);
+    }
+
     private SharedTargetState() {}
 
     private SharedTargetState(SharedTargetState $) {
@@ -82,6 +98,7 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         this.resourceShareId = $.resourceShareId;
         this.status = $.status;
         this.targetId = $.targetId;
+        this.waitForAssociation = $.waitForAssociation;
     }
 
     public static Builder builder() {
@@ -103,7 +120,7 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.259.0) The time when the association of the entity was created.
+         * @param createTime (String, Available since v1.259.0) The time when the association of the entity was created.
          * 
          * @return builder
          * 
@@ -114,7 +131,7 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.259.0) The time when the association of the entity was created.
+         * @param createTime (String, Available since v1.259.0) The time when the association of the entity was created.
          * 
          * @return builder
          * 
@@ -145,7 +162,7 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of shared target.
+         * @param status (String) The status of shared target.
          * 
          * @return builder
          * 
@@ -156,7 +173,7 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of shared target.
+         * @param status (String) The status of shared target.
          * 
          * @return builder
          * 
@@ -184,6 +201,27 @@ public final class SharedTargetState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder targetId(String targetId) {
             return targetId(Output.of(targetId));
+        }
+
+        /**
+         * @param waitForAssociation Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitForAssociation(@Nullable Output<Boolean> waitForAssociation) {
+            $.waitForAssociation = waitForAssociation;
+            return this;
+        }
+
+        /**
+         * @param waitForAssociation Whether to wait for the association to become Associated before the create returns. Defaults to `true`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `false` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `waitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitForAssociation(Boolean waitForAssociation) {
+            return waitForAssociation(Output.of(waitForAssociation));
         }
 
         public SharedTargetState build() {

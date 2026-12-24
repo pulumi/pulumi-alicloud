@@ -88,7 +88,7 @@ export class ShortUrl extends pulumi.CustomResource {
      */
     declare public readonly sourceUrl: pulumi.Output<string>;
     /**
-     * Short chain status.
+     * (String) Short chain status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -147,7 +147,7 @@ export interface ShortUrlState {
      */
     sourceUrl?: pulumi.Input<string | undefined>;
     /**
-     * Short chain status.
+     * (String) Short chain status.
      */
     status?: pulumi.Input<string | undefined>;
 }

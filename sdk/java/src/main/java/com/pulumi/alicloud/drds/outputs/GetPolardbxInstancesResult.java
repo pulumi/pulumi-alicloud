@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetPolardbxInstancesResult {
     private @Nullable String descriptionRegex;
     /**
-     * @return A list of PolarDB-X instance descriptions.
+     * @return (List) A list of PolarDB-X instance descriptions.
      * 
      */
     private List<String> descriptions;
@@ -28,7 +28,7 @@ public final class GetPolardbxInstancesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of PolarDB-X instances. Each element contains the following attributes:
+     * @return A list of PolarDB-X instances.
      * 
      */
     private List<GetPolardbxInstancesInstance> instances;
@@ -36,12 +36,12 @@ public final class GetPolardbxInstancesResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The ID of the resource group the instance belongs to.
+     * @return (String) The ID of the resource group the instance belongs to.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     private @Nullable String status;
@@ -56,7 +56,7 @@ public final class GetPolardbxInstancesResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return A list of PolarDB-X instance descriptions.
+     * @return (List) A list of PolarDB-X instance descriptions.
      * 
      */
     public List<String> descriptions() {
@@ -73,7 +73,7 @@ public final class GetPolardbxInstancesResult {
         return this.ids;
     }
     /**
-     * @return A list of PolarDB-X instances. Each element contains the following attributes:
+     * @return A list of PolarDB-X instances.
      * 
      */
     public List<GetPolardbxInstancesInstance> instances() {
@@ -89,14 +89,14 @@ public final class GetPolardbxInstancesResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The ID of the resource group the instance belongs to.
+     * @return (String) The ID of the resource group the instance belongs to.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     public Optional<String> status() {

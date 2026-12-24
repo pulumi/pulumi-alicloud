@@ -65,6 +65,11 @@ export type DbInstanceEndpointAddress = import("./dbInstanceEndpointAddress").Db
 export const DbInstanceEndpointAddress: typeof import("./dbInstanceEndpointAddress").DbInstanceEndpointAddress = null as any;
 utilities.lazyLoad(exports, ["DbInstanceEndpointAddress"], () => require("./dbInstanceEndpointAddress"));
 
+export { DbInstanceSecurityGroupRuleArgs, DbInstanceSecurityGroupRuleState } from "./dbInstanceSecurityGroupRule";
+export type DbInstanceSecurityGroupRule = import("./dbInstanceSecurityGroupRule").DbInstanceSecurityGroupRule;
+export const DbInstanceSecurityGroupRule: typeof import("./dbInstanceSecurityGroupRule").DbInstanceSecurityGroupRule = null as any;
+utilities.lazyLoad(exports, ["DbInstanceSecurityGroupRule"], () => require("./dbInstanceSecurityGroupRule"));
+
 export { DbNodeArgs, DbNodeState } from "./dbNode";
 export type DbNode = import("./dbNode").DbNode;
 export const DbNode: typeof import("./dbNode").DbNode = null as any;
@@ -110,6 +115,21 @@ export const getCrossRegions: typeof import("./getCrossRegions").getCrossRegions
 export const getCrossRegionsOutput: typeof import("./getCrossRegions").getCrossRegionsOutput = null as any;
 utilities.lazyLoad(exports, ["getCrossRegions","getCrossRegionsOutput"], () => require("./getCrossRegions"));
 
+export { GetDatabasesArgs, GetDatabasesResult, GetDatabasesOutputArgs } from "./getDatabases";
+export const getDatabases: typeof import("./getDatabases").getDatabases = null as any;
+export const getDatabasesOutput: typeof import("./getDatabases").getDatabasesOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabases","getDatabasesOutput"], () => require("./getDatabases"));
+
+export { GetDbInstancePerformanceArgs, GetDbInstancePerformanceResult, GetDbInstancePerformanceOutputArgs } from "./getDbInstancePerformance";
+export const getDbInstancePerformance: typeof import("./getDbInstancePerformance").getDbInstancePerformance = null as any;
+export const getDbInstancePerformanceOutput: typeof import("./getDbInstancePerformance").getDbInstancePerformanceOutput = null as any;
+utilities.lazyLoad(exports, ["getDbInstancePerformance","getDbInstancePerformanceOutput"], () => require("./getDbInstancePerformance"));
+
+export { GetDbInstanceSecurityGroupRulesArgs, GetDbInstanceSecurityGroupRulesResult, GetDbInstanceSecurityGroupRulesOutputArgs } from "./getDbInstanceSecurityGroupRules";
+export const getDbInstanceSecurityGroupRules: typeof import("./getDbInstanceSecurityGroupRules").getDbInstanceSecurityGroupRules = null as any;
+export const getDbInstanceSecurityGroupRulesOutput: typeof import("./getDbInstanceSecurityGroupRules").getDbInstanceSecurityGroupRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getDbInstanceSecurityGroupRules","getDbInstanceSecurityGroupRulesOutput"], () => require("./getDbInstanceSecurityGroupRules"));
+
 export { GetInstanceClassInfosArgs, GetInstanceClassInfosResult, GetInstanceClassInfosOutputArgs } from "./getInstanceClassInfos";
 export const getInstanceClassInfos: typeof import("./getInstanceClassInfos").getInstanceClassInfos = null as any;
 export const getInstanceClassInfosOutput: typeof import("./getInstanceClassInfos").getInstanceClassInfosOutput = null as any;
@@ -135,6 +155,11 @@ export const getModifyParameterLogs: typeof import("./getModifyParameterLogs").g
 export const getModifyParameterLogsOutput: typeof import("./getModifyParameterLogs").getModifyParameterLogsOutput = null as any;
 utilities.lazyLoad(exports, ["getModifyParameterLogs","getModifyParameterLogsOutput"], () => require("./getModifyParameterLogs"));
 
+export { GetPostgresExtensionsArgs, GetPostgresExtensionsResult, GetPostgresExtensionsOutputArgs } from "./getPostgresExtensions";
+export const getPostgresExtensions: typeof import("./getPostgresExtensions").getPostgresExtensions = null as any;
+export const getPostgresExtensionsOutput: typeof import("./getPostgresExtensions").getPostgresExtensionsOutput = null as any;
+utilities.lazyLoad(exports, ["getPostgresExtensions","getPostgresExtensionsOutput"], () => require("./getPostgresExtensions"));
+
 export { GetRdsBackupsArgs, GetRdsBackupsResult, GetRdsBackupsOutputArgs } from "./getRdsBackups";
 export const getRdsBackups: typeof import("./getRdsBackups").getRdsBackups = null as any;
 export const getRdsBackupsOutput: typeof import("./getRdsBackups").getRdsBackupsOutput = null as any;
@@ -159,6 +184,11 @@ export { InstanceArgs, InstanceState } from "./instance";
 export type Instance = import("./instance").Instance;
 export const Instance: typeof import("./instance").Instance = null as any;
 utilities.lazyLoad(exports, ["Instance"], () => require("./instance"));
+
+export { PostgresExtensionsArgs, PostgresExtensionsState } from "./postgresExtensions";
+export type PostgresExtensions = import("./postgresExtensions").PostgresExtensions;
+export const PostgresExtensions: typeof import("./postgresExtensions").PostgresExtensions = null as any;
+utilities.lazyLoad(exports, ["PostgresExtensions"], () => require("./postgresExtensions"));
 
 export { RdsAccountArgs, RdsAccountState } from "./rdsAccount";
 export type RdsAccount = import("./rdsAccount").RdsAccount;
@@ -244,6 +274,8 @@ const _module = {
                 return new DbInstanceEndpoint(name, <any>undefined, { urn })
             case "alicloud:rds/dbInstanceEndpointAddress:DbInstanceEndpointAddress":
                 return new DbInstanceEndpointAddress(name, <any>undefined, { urn })
+            case "alicloud:rds/dbInstanceSecurityGroupRule:DbInstanceSecurityGroupRule":
+                return new DbInstanceSecurityGroupRule(name, <any>undefined, { urn })
             case "alicloud:rds/dbNode:DbNode":
                 return new DbNode(name, <any>undefined, { urn })
             case "alicloud:rds/dbProxyPublic:DbProxyPublic":
@@ -252,6 +284,8 @@ const _module = {
                 return new DdrInstance(name, <any>undefined, { urn })
             case "alicloud:rds/instance:Instance":
                 return new Instance(name, <any>undefined, { urn })
+            case "alicloud:rds/postgresExtensions:PostgresExtensions":
+                return new PostgresExtensions(name, <any>undefined, { urn })
             case "alicloud:rds/rdsAccount:RdsAccount":
                 return new RdsAccount(name, <any>undefined, { urn })
             case "alicloud:rds/rdsBackup:RdsBackup":
@@ -291,10 +325,12 @@ pulumi.runtime.registerResourceModule("alicloud", "rds/customDiskAttachment", _m
 pulumi.runtime.registerResourceModule("alicloud", "rds/database", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/dbInstanceEndpoint", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/dbInstanceEndpointAddress", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rds/dbInstanceSecurityGroupRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/dbNode", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/dbProxyPublic", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/ddrInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/instance", _module)
+pulumi.runtime.registerResourceModule("alicloud", "rds/postgresExtensions", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/rdsAccount", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/rdsBackup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "rds/rdsCloneDbInstance", _module)

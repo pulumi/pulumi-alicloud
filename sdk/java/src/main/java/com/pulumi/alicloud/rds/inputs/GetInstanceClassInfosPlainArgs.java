@@ -19,14 +19,6 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
     /**
      * The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      * 
      */
     @Import(name="commodityCode", required=true)
@@ -34,14 +26,6 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
     /**
      * @return The commodity code of the instance. Valid values:
-     * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-     * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-     * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-     * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-     * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-     * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-     * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
      * 
      */
     public String commodityCode() {
@@ -64,14 +48,14 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
     }
 
     /**
-     * A list of Rds available resource. Each element contains the following attributes:
+     * A list of Rds available resource. See `infos` below.
      * 
      */
     @Import(name="infos")
     private @Nullable List<GetInstanceClassInfosInfo> infos;
 
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource. See `infos` below.
      * 
      */
     public Optional<List<GetInstanceClassInfosInfo>> infos() {
@@ -80,10 +64,10 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
     /**
      * FThe type of order that you want to query. Valid values:
-     * * **BUY**: specifies the query orders that are used to purchase instances.
-     * * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-     * * **RENEW**: specifies the query orders that are used to renew instances.
-     * * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+     * * `BUY`: specifies the query orders that are used to purchase instances.
+     * * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+     * * `RENEW`: specifies the query orders that are used to renew instances.
+     * * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
      * 
      */
     @Import(name="orderType", required=true)
@@ -91,10 +75,10 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
     /**
      * @return FThe type of order that you want to query. Valid values:
-     * * **BUY**: specifies the query orders that are used to purchase instances.
-     * * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-     * * **RENEW**: specifies the query orders that are used to renew instances.
-     * * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+     * * `BUY`: specifies the query orders that are used to purchase instances.
+     * * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+     * * `RENEW`: specifies the query orders that are used to renew instances.
+     * * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
      * 
      */
     public String orderType() {
@@ -104,7 +88,7 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
     /**
      * File name where to save data source results (after running `pulumi up`).
      * 
-     * &gt; **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+     * &gt; **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
      * 
      */
     @Import(name="outputFile")
@@ -113,7 +97,7 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
     /**
      * @return File name where to save data source results (after running `pulumi up`).
      * 
-     * &gt; **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+     * &gt; **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
      * 
      */
     public Optional<String> outputFile() {
@@ -150,14 +134,6 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
         /**
          * @param commodityCode The commodity code of the instance. Valid values:
-         * * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-         * * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-         * * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-         * * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-         * * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-         * * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-         * * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
          * 
          * @return builder
          * 
@@ -179,7 +155,7 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param infos A list of Rds available resource. Each element contains the following attributes:
+         * @param infos A list of Rds available resource. See `infos` below.
          * 
          * @return builder
          * 
@@ -190,7 +166,7 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param infos A list of Rds available resource. Each element contains the following attributes:
+         * @param infos A list of Rds available resource. See `infos` below.
          * 
          * @return builder
          * 
@@ -201,10 +177,10 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
 
         /**
          * @param orderType FThe type of order that you want to query. Valid values:
-         * * **BUY**: specifies the query orders that are used to purchase instances.
-         * * **UPGRADE**: specifies the query orders that are used to change the specifications of instances.
-         * * **RENEW**: specifies the query orders that are used to renew instances.
-         * * **CONVERT**: specifies the query orders that are used to change the billing methods of instances.
+         * * `BUY`: specifies the query orders that are used to purchase instances.
+         * * `UPGRADE`: specifies the query orders that are used to change the specifications of instances.
+         * * `RENEW`: specifies the query orders that are used to renew instances.
+         * * `CONVERT`: specifies the query orders that are used to change the billing methods of instances.
          * 
          * @return builder
          * 
@@ -217,7 +193,7 @@ public final class GetInstanceClassInfosPlainArgs extends com.pulumi.resources.I
         /**
          * @param outputFile File name where to save data source results (after running `pulumi up`).
          * 
-         * &gt; **NOTE**: If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
+         * &gt; **NOTE:** If you use the CommodityCode parameter to query the instance types that are available to read-only instances, you must specify the DBInstanceId parameter.
          * 
          * @return builder
          * 

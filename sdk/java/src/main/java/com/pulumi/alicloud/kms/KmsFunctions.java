@@ -359,7 +359,7 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.63.0.
      * 
-     * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
      * ## Example Usage
      * 
@@ -413,7 +413,7 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.63.0.
      * 
-     * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
      * ## Example Usage
      * 
@@ -467,7 +467,7 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.63.0.
      * 
-     * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
      * ## Example Usage
      * 
@@ -521,7 +521,7 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.63.0.
      * 
-     * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
      * ## Example Usage
      * 
@@ -575,7 +575,7 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.63.0.
      * 
-     * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * &gt; **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
      * ## Example Usage
      * 
@@ -1698,7 +1698,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; NOTE: Available in v1.85.0+
+     * &gt; **NOTE:** Available since v1.85.0+
      * 
      * ## Example Usage
      * 
@@ -1743,7 +1743,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; NOTE: Available in v1.85.0+
+     * &gt; **NOTE:** Available since v1.85.0+
      * 
      * ## Example Usage
      * 
@@ -1788,7 +1788,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; NOTE: Available in v1.85.0+
+     * &gt; **NOTE:** Available since v1.85.0+
      * 
      * ## Example Usage
      * 
@@ -1833,7 +1833,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; NOTE: Available in v1.85.0+
+     * &gt; **NOTE:** Available since v1.85.0+
      * 
      * ## Example Usage
      * 
@@ -1878,7 +1878,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS KeyVersions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; NOTE: Available in v1.85.0+
+     * &gt; **NOTE:** Available since v1.85.0+
      * 
      * ## Example Usage
      * 
@@ -1927,42 +1927,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.85.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetKeysResult> getKeys() {
         return getKeys(GetKeysArgs.Empty, InvokeOptions.Empty);
@@ -1973,42 +1937,6 @@ public final class KmsFunctions {
      * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
      * 
      * &gt; **NOTE:** Available since v1.85.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetKeysResult> getKeysPlain() {
@@ -2021,42 +1949,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.85.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetKeysResult> getKeys(GetKeysArgs args) {
         return getKeys(args, InvokeOptions.Empty);
@@ -2067,42 +1959,6 @@ public final class KmsFunctions {
      * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
      * 
      * &gt; **NOTE:** Available since v1.85.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetKeysResult> getKeysPlain(GetKeysPlainArgs args) {
@@ -2115,42 +1971,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.85.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetKeysResult> getKeys(GetKeysArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:kms/getKeys:getKeys", TypeShape.of(GetKeysResult.class), args, Utilities.withVersion(options));
@@ -2161,42 +1981,6 @@ public final class KmsFunctions {
      * For information about KMS Key and how to use it, see [What is Key](https://www.alibabacloud.com/help/en/kms/developer-reference/api-createkey).
      * 
      * &gt; **NOTE:** Available since v1.85.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static Output<GetKeysResult> getKeys(GetKeysArgs args, InvokeOutputOptions options) {
@@ -2209,42 +1993,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.85.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetKeysArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsKeysDs = KmsFunctions.getKeys(GetKeysArgs.builder()
-     *             .descriptionRegex("Hello KMS")
-     *             .outputFile("kms_keys.json")
-     *             .build());
-     * 
-     *         ctx.export("firstKeyId", kmsKeysDs.keys()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static CompletableFuture<GetKeysResult> getKeysPlain(GetKeysPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:kms/getKeys:getKeys", TypeShape.of(GetKeysResult.class), args, Utilities.withVersion(options));
@@ -2253,6 +2001,8 @@ public final class KmsFunctions {
      * Decrypt a given ciphertext with KMS to use the resulting plaintext in resources.
      * 
      * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * 
+     * &gt; **NOTE:** Available since v1.63.0+.
      * 
      * ## Example Usage
      * 
@@ -2313,6 +2063,8 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
+     * &gt; **NOTE:** Available since v1.63.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2371,6 +2123,8 @@ public final class KmsFunctions {
      * Decrypt a given ciphertext with KMS to use the resulting plaintext in resources.
      * 
      * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+     * 
+     * &gt; **NOTE:** Available since v1.63.0+.
      * 
      * ## Example Usage
      * 
@@ -2431,6 +2185,8 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
+     * &gt; **NOTE:** Available since v1.63.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2490,6 +2246,8 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
      * 
+     * &gt; **NOTE:** Available since v1.63.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2547,7 +2305,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2592,7 +2350,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2637,7 +2395,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2682,7 +2440,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2727,7 +2485,7 @@ public final class KmsFunctions {
     /**
      * This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
      * 
-     * &gt; **NOTE:** Available in v1.88.0+.
+     * &gt; **NOTE:** Available since v1.88.0+.
      * 
      * ## Example Usage
      * 
@@ -2774,46 +2532,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.86.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetSecretsResult> getSecrets() {
         return getSecrets(GetSecretsArgs.Empty, InvokeOptions.Empty);
@@ -2822,46 +2540,6 @@ public final class KmsFunctions {
      * This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
      * 
      * &gt; **NOTE:** Available since v1.86.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetSecretsResult> getSecretsPlain() {
@@ -2872,46 +2550,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.86.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetSecretsResult> getSecrets(GetSecretsArgs args) {
         return getSecrets(args, InvokeOptions.Empty);
@@ -2920,46 +2558,6 @@ public final class KmsFunctions {
      * This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
      * 
      * &gt; **NOTE:** Available since v1.86.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static CompletableFuture<GetSecretsResult> getSecretsPlain(GetSecretsPlainArgs args) {
@@ -2970,46 +2568,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.86.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetSecretsResult> getSecrets(GetSecretsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:kms/getSecrets:getSecrets", TypeShape.of(GetSecretsResult.class), args, Utilities.withVersion(options));
@@ -3018,46 +2576,6 @@ public final class KmsFunctions {
      * This data source provides a list of KMS Secrets in an Alibaba Cloud account according to the specified filters.
      * 
      * &gt; **NOTE:** Available since v1.86.0.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static Output<GetSecretsResult> getSecrets(GetSecretsArgs args, InvokeOutputOptions options) {
@@ -3068,46 +2586,6 @@ public final class KmsFunctions {
      * 
      * &gt; **NOTE:** Available since v1.86.0.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.kms.KmsFunctions;
-     * import com.pulumi.alicloud.kms.inputs.GetSecretsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         // Declare the function
-     *         final var kmsSecretsDs = KmsFunctions.getSecrets(GetSecretsArgs.builder()
-     *             .fetchTags(true)
-     *             .nameRegex("name_regex")
-     *             .tags(Map.ofEntries(
-     *                 Map.entry("k-aa", "v-aa"),
-     *                 Map.entry("k-bb", "v-bb")
-     *             ))
-     *             .build());
-     * 
-     *         ctx.export("firstSecretId", kmsSecretsDs.secrets()[0].id());
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static CompletableFuture<GetSecretsResult> getSecretsPlain(GetSecretsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:kms/getSecrets:getSecrets", TypeShape.of(GetSecretsResult.class), args, Utilities.withVersion(options));
@@ -3115,9 +2593,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3159,9 +2637,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3203,9 +2681,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3247,9 +2725,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3291,9 +2769,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3335,9 +2813,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 
@@ -3379,9 +2857,9 @@ public final class KmsFunctions {
     /**
      * Using this data source can open KMS service automatically. If the service has been opened, it will return opened.
      * 
-     * For information about KMS and how to use it, see [What is KMS](https://help.aliyun.com/document_detail/186020.html).
+     * For information about KMS and how to use it, see [What is KMS](https://www.alibabacloud.com/help/doc-detail/186020.htm).
      * 
-     * &gt; **NOTE:** Available in v1.108.0+
+     * &gt; **NOTE:** Available since v1.108.0+
      * 
      * ## Example Usage
      * 

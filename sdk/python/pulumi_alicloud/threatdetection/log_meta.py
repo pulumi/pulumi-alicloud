@@ -25,27 +25,27 @@ class LogMetaArgs:
         The set of arguments for constructing a LogMeta resource.
 
         :param pulumi.Input[_builtins.str] log_meta_name: The name of the exclusive Logstore where logs are stored. Value:
-               - aegis-log-client: client event log
-               - aegis-log-crack: Brute Force log
-               - aegis-log-dns-query:DNS request log
-               - aegis-log-login: login log
-               - aegis-log-network: network connection log
-               - aegis-log-process: process startup log
-               - aegis-snapshot-host: account snapshot log
-               - aegis-snapshot-port: port snapshot log
-               - aegis-snapshot-process: process snapshot log
-               - local-dns: local DNS log
-               - sas-log-dns:DNS resolution log
-               - sas-log-http:WEB access log
-               - sas-log-session: Web session log
-               - sas-security-log: alarm log
-               - sas-vul-log: Vulnerability log
-               - sas-cspm-log: Cloud platform configuration check log
-               - sas-hc-log: baseline log
-               - sas-rasp-log: Application Protection Log
-               - sas-filedetect-log: file detection log
-               - sas-net-block: Network Defense Log
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               - `aegis-log-client`: client event log
+               - `aegis-log-crack`: Brute Force log
+               - `aegis-log-dns-query`:DNS request log
+               - `aegis-log-login`: login log
+               - `aegis-log-network`: network connection log
+               - `aegis-log-process`: process startup log
+               - `aegis-snapshot-host`: account snapshot log
+               - `aegis-snapshot-port`: port snapshot log
+               - `aegis-snapshot-process`: process snapshot log
+               - `local-dns`: local DNS log
+               - `sas-log-dns`:DNS resolution log
+               - `sas-log-http`:WEB access log
+               - `sas-log-session`: Web session log
+               - `sas-security-log`: alarm log
+               - `sas-vul-log`: Vulnerability log
+               - `sas-cspm-log`: Cloud platform configuration check log
+               - `sas-hc-log`: baseline log
+               - `sas-rasp-log`: Application Protection Log
+               - `sas-filedetect-log`: file detection log
+               - `sas-net-block`: Network Defense Log
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `disabled`, `enabled`.
         """
         pulumi.set(__self__, "log_meta_name", log_meta_name)
         pulumi.set(__self__, "status", status)
@@ -55,26 +55,26 @@ class LogMetaArgs:
     def log_meta_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the exclusive Logstore where logs are stored. Value:
-        - aegis-log-client: client event log
-        - aegis-log-crack: Brute Force log
-        - aegis-log-dns-query:DNS request log
-        - aegis-log-login: login log
-        - aegis-log-network: network connection log
-        - aegis-log-process: process startup log
-        - aegis-snapshot-host: account snapshot log
-        - aegis-snapshot-port: port snapshot log
-        - aegis-snapshot-process: process snapshot log
-        - local-dns: local DNS log
-        - sas-log-dns:DNS resolution log
-        - sas-log-http:WEB access log
-        - sas-log-session: Web session log
-        - sas-security-log: alarm log
-        - sas-vul-log: Vulnerability log
-        - sas-cspm-log: Cloud platform configuration check log
-        - sas-hc-log: baseline log
-        - sas-rasp-log: Application Protection Log
-        - sas-filedetect-log: file detection log
-        - sas-net-block: Network Defense Log
+        - `aegis-log-client`: client event log
+        - `aegis-log-crack`: Brute Force log
+        - `aegis-log-dns-query`:DNS request log
+        - `aegis-log-login`: login log
+        - `aegis-log-network`: network connection log
+        - `aegis-log-process`: process startup log
+        - `aegis-snapshot-host`: account snapshot log
+        - `aegis-snapshot-port`: port snapshot log
+        - `aegis-snapshot-process`: process snapshot log
+        - `local-dns`: local DNS log
+        - `sas-log-dns`:DNS resolution log
+        - `sas-log-http`:WEB access log
+        - `sas-log-session`: Web session log
+        - `sas-security-log`: alarm log
+        - `sas-vul-log`: Vulnerability log
+        - `sas-cspm-log`: Cloud platform configuration check log
+        - `sas-hc-log`: baseline log
+        - `sas-rasp-log`: Application Protection Log
+        - `sas-filedetect-log`: file detection log
+        - `sas-net-block`: Network Defense Log
         """
         return pulumi.get(self, "log_meta_name")
 
@@ -86,7 +86,7 @@ class LogMetaArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `disabled`, `enabled`.
         """
         return pulumi.get(self, "status")
 
@@ -104,27 +104,27 @@ class _LogMetaState:
         Input properties used for looking up and filtering LogMeta resources.
 
         :param pulumi.Input[_builtins.str] log_meta_name: The name of the exclusive Logstore where logs are stored. Value:
-               - aegis-log-client: client event log
-               - aegis-log-crack: Brute Force log
-               - aegis-log-dns-query:DNS request log
-               - aegis-log-login: login log
-               - aegis-log-network: network connection log
-               - aegis-log-process: process startup log
-               - aegis-snapshot-host: account snapshot log
-               - aegis-snapshot-port: port snapshot log
-               - aegis-snapshot-process: process snapshot log
-               - local-dns: local DNS log
-               - sas-log-dns:DNS resolution log
-               - sas-log-http:WEB access log
-               - sas-log-session: Web session log
-               - sas-security-log: alarm log
-               - sas-vul-log: Vulnerability log
-               - sas-cspm-log: Cloud platform configuration check log
-               - sas-hc-log: baseline log
-               - sas-rasp-log: Application Protection Log
-               - sas-filedetect-log: file detection log
-               - sas-net-block: Network Defense Log
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               - `aegis-log-client`: client event log
+               - `aegis-log-crack`: Brute Force log
+               - `aegis-log-dns-query`:DNS request log
+               - `aegis-log-login`: login log
+               - `aegis-log-network`: network connection log
+               - `aegis-log-process`: process startup log
+               - `aegis-snapshot-host`: account snapshot log
+               - `aegis-snapshot-port`: port snapshot log
+               - `aegis-snapshot-process`: process snapshot log
+               - `local-dns`: local DNS log
+               - `sas-log-dns`:DNS resolution log
+               - `sas-log-http`:WEB access log
+               - `sas-log-session`: Web session log
+               - `sas-security-log`: alarm log
+               - `sas-vul-log`: Vulnerability log
+               - `sas-cspm-log`: Cloud platform configuration check log
+               - `sas-hc-log`: baseline log
+               - `sas-rasp-log`: Application Protection Log
+               - `sas-filedetect-log`: file detection log
+               - `sas-net-block`: Network Defense Log
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `disabled`, `enabled`.
         """
         if log_meta_name is not None:
             pulumi.set(__self__, "log_meta_name", log_meta_name)
@@ -136,26 +136,26 @@ class _LogMetaState:
     def log_meta_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the exclusive Logstore where logs are stored. Value:
-        - aegis-log-client: client event log
-        - aegis-log-crack: Brute Force log
-        - aegis-log-dns-query:DNS request log
-        - aegis-log-login: login log
-        - aegis-log-network: network connection log
-        - aegis-log-process: process startup log
-        - aegis-snapshot-host: account snapshot log
-        - aegis-snapshot-port: port snapshot log
-        - aegis-snapshot-process: process snapshot log
-        - local-dns: local DNS log
-        - sas-log-dns:DNS resolution log
-        - sas-log-http:WEB access log
-        - sas-log-session: Web session log
-        - sas-security-log: alarm log
-        - sas-vul-log: Vulnerability log
-        - sas-cspm-log: Cloud platform configuration check log
-        - sas-hc-log: baseline log
-        - sas-rasp-log: Application Protection Log
-        - sas-filedetect-log: file detection log
-        - sas-net-block: Network Defense Log
+        - `aegis-log-client`: client event log
+        - `aegis-log-crack`: Brute Force log
+        - `aegis-log-dns-query`:DNS request log
+        - `aegis-log-login`: login log
+        - `aegis-log-network`: network connection log
+        - `aegis-log-process`: process startup log
+        - `aegis-snapshot-host`: account snapshot log
+        - `aegis-snapshot-port`: port snapshot log
+        - `aegis-snapshot-process`: process snapshot log
+        - `local-dns`: local DNS log
+        - `sas-log-dns`:DNS resolution log
+        - `sas-log-http`:WEB access log
+        - `sas-log-session`: Web session log
+        - `sas-security-log`: alarm log
+        - `sas-vul-log`: Vulnerability log
+        - `sas-cspm-log`: Cloud platform configuration check log
+        - `sas-hc-log`: baseline log
+        - `sas-rasp-log`: Application Protection Log
+        - `sas-filedetect-log`: file detection log
+        - `sas-net-block`: Network Defense Log
         """
         return pulumi.get(self, "log_meta_name")
 
@@ -167,7 +167,7 @@ class _LogMetaState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `disabled`, `enabled`.
         """
         return pulumi.get(self, "status")
 
@@ -229,27 +229,27 @@ class LogMeta(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] log_meta_name: The name of the exclusive Logstore where logs are stored. Value:
-               - aegis-log-client: client event log
-               - aegis-log-crack: Brute Force log
-               - aegis-log-dns-query:DNS request log
-               - aegis-log-login: login log
-               - aegis-log-network: network connection log
-               - aegis-log-process: process startup log
-               - aegis-snapshot-host: account snapshot log
-               - aegis-snapshot-port: port snapshot log
-               - aegis-snapshot-process: process snapshot log
-               - local-dns: local DNS log
-               - sas-log-dns:DNS resolution log
-               - sas-log-http:WEB access log
-               - sas-log-session: Web session log
-               - sas-security-log: alarm log
-               - sas-vul-log: Vulnerability log
-               - sas-cspm-log: Cloud platform configuration check log
-               - sas-hc-log: baseline log
-               - sas-rasp-log: Application Protection Log
-               - sas-filedetect-log: file detection log
-               - sas-net-block: Network Defense Log
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               - `aegis-log-client`: client event log
+               - `aegis-log-crack`: Brute Force log
+               - `aegis-log-dns-query`:DNS request log
+               - `aegis-log-login`: login log
+               - `aegis-log-network`: network connection log
+               - `aegis-log-process`: process startup log
+               - `aegis-snapshot-host`: account snapshot log
+               - `aegis-snapshot-port`: port snapshot log
+               - `aegis-snapshot-process`: process snapshot log
+               - `local-dns`: local DNS log
+               - `sas-log-dns`:DNS resolution log
+               - `sas-log-http`:WEB access log
+               - `sas-log-session`: Web session log
+               - `sas-security-log`: alarm log
+               - `sas-vul-log`: Vulnerability log
+               - `sas-cspm-log`: Cloud platform configuration check log
+               - `sas-hc-log`: baseline log
+               - `sas-rasp-log`: Application Protection Log
+               - `sas-filedetect-log`: file detection log
+               - `sas-net-block`: Network Defense Log
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `disabled`, `enabled`.
         """
         ...
     @overload
@@ -350,27 +350,27 @@ class LogMeta(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] log_meta_name: The name of the exclusive Logstore where logs are stored. Value:
-               - aegis-log-client: client event log
-               - aegis-log-crack: Brute Force log
-               - aegis-log-dns-query:DNS request log
-               - aegis-log-login: login log
-               - aegis-log-network: network connection log
-               - aegis-log-process: process startup log
-               - aegis-snapshot-host: account snapshot log
-               - aegis-snapshot-port: port snapshot log
-               - aegis-snapshot-process: process snapshot log
-               - local-dns: local DNS log
-               - sas-log-dns:DNS resolution log
-               - sas-log-http:WEB access log
-               - sas-log-session: Web session log
-               - sas-security-log: alarm log
-               - sas-vul-log: Vulnerability log
-               - sas-cspm-log: Cloud platform configuration check log
-               - sas-hc-log: baseline log
-               - sas-rasp-log: Application Protection Log
-               - sas-filedetect-log: file detection log
-               - sas-net-block: Network Defense Log
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               - `aegis-log-client`: client event log
+               - `aegis-log-crack`: Brute Force log
+               - `aegis-log-dns-query`:DNS request log
+               - `aegis-log-login`: login log
+               - `aegis-log-network`: network connection log
+               - `aegis-log-process`: process startup log
+               - `aegis-snapshot-host`: account snapshot log
+               - `aegis-snapshot-port`: port snapshot log
+               - `aegis-snapshot-process`: process snapshot log
+               - `local-dns`: local DNS log
+               - `sas-log-dns`:DNS resolution log
+               - `sas-log-http`:WEB access log
+               - `sas-log-session`: Web session log
+               - `sas-security-log`: alarm log
+               - `sas-vul-log`: Vulnerability log
+               - `sas-cspm-log`: Cloud platform configuration check log
+               - `sas-hc-log`: baseline log
+               - `sas-rasp-log`: Application Protection Log
+               - `sas-filedetect-log`: file detection log
+               - `sas-net-block`: Network Defense Log
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `disabled`, `enabled`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -395,26 +395,26 @@ class LogMeta(pulumi.CustomResource):
     def log_meta_name(self) -> pulumi.Output[_builtins.str]:
         """
         The name of the exclusive Logstore where logs are stored. Value:
-        - aegis-log-client: client event log
-        - aegis-log-crack: Brute Force log
-        - aegis-log-dns-query:DNS request log
-        - aegis-log-login: login log
-        - aegis-log-network: network connection log
-        - aegis-log-process: process startup log
-        - aegis-snapshot-host: account snapshot log
-        - aegis-snapshot-port: port snapshot log
-        - aegis-snapshot-process: process snapshot log
-        - local-dns: local DNS log
-        - sas-log-dns:DNS resolution log
-        - sas-log-http:WEB access log
-        - sas-log-session: Web session log
-        - sas-security-log: alarm log
-        - sas-vul-log: Vulnerability log
-        - sas-cspm-log: Cloud platform configuration check log
-        - sas-hc-log: baseline log
-        - sas-rasp-log: Application Protection Log
-        - sas-filedetect-log: file detection log
-        - sas-net-block: Network Defense Log
+        - `aegis-log-client`: client event log
+        - `aegis-log-crack`: Brute Force log
+        - `aegis-log-dns-query`:DNS request log
+        - `aegis-log-login`: login log
+        - `aegis-log-network`: network connection log
+        - `aegis-log-process`: process startup log
+        - `aegis-snapshot-host`: account snapshot log
+        - `aegis-snapshot-port`: port snapshot log
+        - `aegis-snapshot-process`: process snapshot log
+        - `local-dns`: local DNS log
+        - `sas-log-dns`:DNS resolution log
+        - `sas-log-http`:WEB access log
+        - `sas-log-session`: Web session log
+        - `sas-security-log`: alarm log
+        - `sas-vul-log`: Vulnerability log
+        - `sas-cspm-log`: Cloud platform configuration check log
+        - `sas-hc-log`: baseline log
+        - `sas-rasp-log`: Application Protection Log
+        - `sas-filedetect-log`: file detection log
+        - `sas-net-block`: Network Defense Log
         """
         return pulumi.get(self, "log_meta_name")
 
@@ -422,7 +422,7 @@ class LogMeta(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        The status of the resource. Valid values: `disabled`, `enabled`.
         """
         return pulumi.get(self, "status")
 

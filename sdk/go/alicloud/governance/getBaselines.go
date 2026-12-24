@@ -122,14 +122,14 @@ type GetBaselinesArgs struct {
 
 // A collection of values returned by getBaselines.
 type GetBaselinesResult struct {
-	// A list of Baseline Entries. Each element contains the following attributes:
+	// A list of Baseline Entries.
 	Baselines []GetBaselinesBaseline `pulumi:"baselines"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Baseline IDs.
+	// (List) A list of Baseline IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Baselines.
+	// (List) A list of name of Baselines.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -168,7 +168,7 @@ func (o GetBaselinesResultOutput) ToGetBaselinesResultOutputWithContext(ctx cont
 	return o
 }
 
-// A list of Baseline Entries. Each element contains the following attributes:
+// A list of Baseline Entries.
 func (o GetBaselinesResultOutput) Baselines() GetBaselinesBaselineArrayOutput {
 	return o.ApplyT(func(v GetBaselinesResult) []GetBaselinesBaseline { return v.Baselines }).(GetBaselinesBaselineArrayOutput)
 }
@@ -178,7 +178,7 @@ func (o GetBaselinesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselinesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Baseline IDs.
+// (List) A list of Baseline IDs.
 func (o GetBaselinesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBaselinesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -187,7 +187,7 @@ func (o GetBaselinesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBaselinesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Baselines.
+// (List) A list of name of Baselines.
 func (o GetBaselinesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBaselinesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

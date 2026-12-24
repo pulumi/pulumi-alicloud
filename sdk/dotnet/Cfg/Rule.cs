@@ -20,6 +20,8 @@ namespace Pulumi.AliCloud.Cfg
     /// 
     /// Basic Usage
     /// 
+    /// This example uses the [contains-tag managed rule](https://help.aliyun.com/en/document_detail/209624.html), whose input parameters are `Key` and `Value`.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -28,32 +30,22 @@ namespace Pulumi.AliCloud.Cfg
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = AliCloud.ResourceManager.GetResourceGroups.Invoke(new()
+    ///     var @default = new AliCloud.Cfg.Rule("default", new()
     ///     {
-    ///         Status = "OK",
-    ///     });
-    /// 
-    ///     var defaultRule = new AliCloud.Cfg.Rule("default", new()
-    ///     {
-    ///         Description = "If the resource matches one of the specified tag key-value pairs, the configuration is considered compliant.",
+    ///         Description = "Check that ECS instances have the Environment tag set to production.",
     ///         SourceOwner = "ALIYUN",
     ///         SourceIdentifier = "contains-tag",
     ///         RiskLevel = 1,
-    ///         TagValueScope = "example-value",
-    ///         TagKeyScope = "example-key",
-    ///         ExcludeResourceIdsScope = "example-resource_id",
-    ///         RegionIdsScope = "cn-hangzhou",
     ///         ConfigRuleTriggerTypes = "ConfigurationItemChangeNotification",
-    ///         ResourceGroupIdsScope = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[0])),
     ///         ResourceTypesScopes = new[]
     ///         {
-    ///             "ACS::RDS::DBInstance",
+    ///             "ACS::ECS::Instance",
     ///         },
-    ///         RuleName = "contains-tag",
+    ///         RuleName = "contains-tag-example",
     ///         InputParameters = 
     ///         {
-    ///             { "key1", "value1" },
-    ///             { "key2", "value2" },
+    ///             { "key", "Environment" },
+    ///             { "value", "production" },
     ///         },
     ///     });
     /// 
@@ -74,43 +66,43 @@ namespace Pulumi.AliCloud.Cfg
     public partial class Rule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of Alicloud account.
+        /// (Int) The ID of Alicloud account.
         /// </summary>
         [Output("accountId")]
         public Output<int> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// compliance information.
-        /// </summary>
-        [Output("compliance")]
-        public Output<Outputs.RuleCompliance> Compliance { get; private set; } = null!;
-
-        /// <summary>
-        /// Compliance Package ID.
+        /// (String) Compliance Package ID.
         /// </summary>
         [Output("compliancePackId")]
         public Output<string> CompliancePackId { get; private set; } = null!;
 
         /// <summary>
-        /// config rule arn.
+        /// compliance information.
+        /// </summary>
+        [Output("compliances")]
+        public Output<ImmutableArray<Outputs.RuleCompliance>> Compliances { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) config rule arn.
         /// </summary>
         [Output("configRuleArn")]
         public Output<string> ConfigRuleArn { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the rule.
+        /// (String) The ID of the rule.
         /// </summary>
         [Output("configRuleId")]
         public Output<string> ConfigRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+        /// The trigger type of the rule. Specify exactly one of this argument and the deprecated `SourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
         /// </summary>
         [Output("configRuleTriggerTypes")]
         public Output<string> ConfigRuleTriggerTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the rule was created.
+        /// (Int) The timestamp when the rule was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -122,7 +114,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The event source of the rule.
+        /// (String) The event source of the rule.
         /// </summary>
         [Output("eventSource")]
         public Output<string> EventSource { get; private set; } = null!;
@@ -140,13 +132,13 @@ namespace Pulumi.AliCloud.Cfg
         public Output<ImmutableDictionary<string, string>?> InputParameters { get; private set; } = null!;
 
         /// <summary>
-        /// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+        /// The interval between scheduled evaluations. Set this argument when `ConfigRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `SourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
         /// </summary>
         [Output("maximumExecutionFrequency")]
         public Output<string> MaximumExecutionFrequency { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the rule was last modified.
+        /// (Int) The timestamp when the rule was last modified.
         /// </summary>
         [Output("modifiedTimestamp")]
         public Output<int> ModifiedTimestamp { get; private set; } = null!;
@@ -164,7 +156,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string?> ResourceGroupIdsScope { get; private set; } = null!;
 
         /// <summary>
-        /// The types of the resources to be evaluated against the rule.
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `ScopeComplianceResourceTypes`, which accepts a comma-separated string.
         /// </summary>
         [Output("resourceTypesScopes")]
         public Output<ImmutableArray<string>> ResourceTypesScopes { get; private set; } = null!;
@@ -182,14 +174,14 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> RuleName { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+        /// Field `ScopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `ResourceTypesScope` instead.
         /// </summary>
         [Output("scopeComplianceResourceTypes")]
         [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Output<string> ScopeComplianceResourceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+        /// Field `SourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `ConfigRuleTriggerTypes` instead.
         /// </summary>
         [Output("sourceDetailMessageType")]
         [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
@@ -202,7 +194,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> SourceIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+        /// Field `SourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `MaximumExecutionFrequency` instead.
         /// </summary>
         [Output("sourceMaximumExecutionFrequency")]
         [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
@@ -215,7 +207,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> SourceOwner { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+        /// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -281,7 +273,7 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class RuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+        /// The trigger type of the rule. Specify exactly one of this argument and the deprecated `SourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
         /// </summary>
         [Input("configRuleTriggerTypes")]
         public Input<string>? ConfigRuleTriggerTypes { get; set; }
@@ -311,7 +303,7 @@ namespace Pulumi.AliCloud.Cfg
         }
 
         /// <summary>
-        /// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+        /// The interval between scheduled evaluations. Set this argument when `ConfigRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `SourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
         /// </summary>
         [Input("maximumExecutionFrequency")]
         public Input<string>? MaximumExecutionFrequency { get; set; }
@@ -332,7 +324,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<string>? _resourceTypesScopes;
 
         /// <summary>
-        /// The types of the resources to be evaluated against the rule.
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `ScopeComplianceResourceTypes`, which accepts a comma-separated string.
         /// </summary>
         public InputList<string> ResourceTypesScopes
         {
@@ -353,14 +345,14 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> RuleName { get; set; } = null!;
 
         /// <summary>
-        /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+        /// Field `ScopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `ResourceTypesScope` instead.
         /// </summary>
         [Input("scopeComplianceResourceTypes")]
         [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Input<string>? ScopeComplianceResourceTypes { get; set; }
 
         /// <summary>
-        /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+        /// Field `SourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `ConfigRuleTriggerTypes` instead.
         /// </summary>
         [Input("sourceDetailMessageType")]
         [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
@@ -373,7 +365,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> SourceIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+        /// Field `SourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `MaximumExecutionFrequency` instead.
         /// </summary>
         [Input("sourceMaximumExecutionFrequency")]
         [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
@@ -386,7 +378,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> SourceOwner { get; set; } = null!;
 
         /// <summary>
-        /// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+        /// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -414,43 +406,49 @@ namespace Pulumi.AliCloud.Cfg
     public sealed class RuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of Alicloud account.
+        /// (Int) The ID of Alicloud account.
         /// </summary>
         [Input("accountId")]
         public Input<int>? AccountId { get; set; }
 
         /// <summary>
-        /// compliance information.
-        /// </summary>
-        [Input("compliance")]
-        public Input<Inputs.RuleComplianceGetArgs>? Compliance { get; set; }
-
-        /// <summary>
-        /// Compliance Package ID.
+        /// (String) Compliance Package ID.
         /// </summary>
         [Input("compliancePackId")]
         public Input<string>? CompliancePackId { get; set; }
 
+        [Input("compliances")]
+        private InputList<Inputs.RuleComplianceGetArgs>? _compliances;
+
         /// <summary>
-        /// config rule arn.
+        /// compliance information.
+        /// </summary>
+        public InputList<Inputs.RuleComplianceGetArgs> Compliances
+        {
+            get => _compliances ?? (_compliances = new InputList<Inputs.RuleComplianceGetArgs>());
+            set => _compliances = value;
+        }
+
+        /// <summary>
+        /// (String) config rule arn.
         /// </summary>
         [Input("configRuleArn")]
         public Input<string>? ConfigRuleArn { get; set; }
 
         /// <summary>
-        /// The ID of the rule.
+        /// (String) The ID of the rule.
         /// </summary>
         [Input("configRuleId")]
         public Input<string>? ConfigRuleId { get; set; }
 
         /// <summary>
-        /// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+        /// The trigger type of the rule. Specify exactly one of this argument and the deprecated `SourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
         /// </summary>
         [Input("configRuleTriggerTypes")]
         public Input<string>? ConfigRuleTriggerTypes { get; set; }
 
         /// <summary>
-        /// The timestamp when the rule was created.
+        /// (Int) The timestamp when the rule was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -462,7 +460,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The event source of the rule.
+        /// (String) The event source of the rule.
         /// </summary>
         [Input("eventSource")]
         public Input<string>? EventSource { get; set; }
@@ -486,13 +484,13 @@ namespace Pulumi.AliCloud.Cfg
         }
 
         /// <summary>
-        /// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+        /// The interval between scheduled evaluations. Set this argument when `ConfigRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `SourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
         /// </summary>
         [Input("maximumExecutionFrequency")]
         public Input<string>? MaximumExecutionFrequency { get; set; }
 
         /// <summary>
-        /// The timestamp when the rule was last modified.
+        /// (Int) The timestamp when the rule was last modified.
         /// </summary>
         [Input("modifiedTimestamp")]
         public Input<int>? ModifiedTimestamp { get; set; }
@@ -513,7 +511,7 @@ namespace Pulumi.AliCloud.Cfg
         private InputList<string>? _resourceTypesScopes;
 
         /// <summary>
-        /// The types of the resources to be evaluated against the rule.
+        /// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `ScopeComplianceResourceTypes`, which accepts a comma-separated string.
         /// </summary>
         public InputList<string> ResourceTypesScopes
         {
@@ -534,14 +532,14 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+        /// Field `ScopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `ResourceTypesScope` instead.
         /// </summary>
         [Input("scopeComplianceResourceTypes")]
         [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Input<string>? ScopeComplianceResourceTypes { get; set; }
 
         /// <summary>
-        /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+        /// Field `SourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `ConfigRuleTriggerTypes` instead.
         /// </summary>
         [Input("sourceDetailMessageType")]
         [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
@@ -554,7 +552,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? SourceIdentifier { get; set; }
 
         /// <summary>
-        /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+        /// Field `SourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `MaximumExecutionFrequency` instead.
         /// </summary>
         [Input("sourceMaximumExecutionFrequency")]
         [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
@@ -567,7 +565,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? SourceOwner { get; set; }
 
         /// <summary>
-        /// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+        /// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

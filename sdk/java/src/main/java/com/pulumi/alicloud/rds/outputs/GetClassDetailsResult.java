@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetClassDetailsResult {
     /**
-     * @return The RDS edition of the instance. Valid values:
+     * @return (String) The RDS edition of the instance. Valid values:
      * * **Basic**: Basic Edition.
      * * **HighAvailability**: High-availability Edition.
      * * **AlwaysOn**: Cluster Edition.
@@ -21,18 +21,18 @@ public final class GetClassDetailsResult {
     private String category;
     private String classCode;
     /**
-     * @return The specification family.
+     * @return (String) The specification family.
      * 
      */
     private String classGroup;
     private String commodityCode;
     /**
-     * @return The number of CPU cores corresponding to the instance specification. Unit: pieces.
+     * @return (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
      * 
      */
     private String cpu;
     /**
-     * @return The storage type of the instance. Valid values:
+     * @return (String) The storage type of the instance. Valid values:
      * * **local_ssd**: specifies to use local SSDs.
      * * **cloud_ssd**: specifies to use standard SSDs.
      * * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -49,39 +49,39 @@ public final class GetClassDetailsResult {
      */
     private String id;
     /**
-     * @return The architecture of the instance type.
+     * @return (String) The architecture of the instance type.
      * 
      */
     private String instructionSetArch;
     /**
-     * @return The maximum number of connections.
+     * @return (String) The maximum number of connections.
      * 
      */
     private String maxConnections;
     /**
-     * @return The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+     * @return (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
      * 
      */
     private String maxIombps;
     /**
-     * @return The maximum IOPS of the instance.
+     * @return (String) The maximum IOPS of the instance.
      * 
      */
     private String maxIops;
     /**
-     * @return The memory capacity that is supported by the instance type. Unit: GB.
+     * @return (String) The memory capacity that is supported by the instance type. Unit: GB.
      * 
      */
     private String memoryClass;
     /**
-     * @return The fee that you must pay for the instance type. Unit: cent (RMB).
+     * @return (String) The fee that you must pay for the instance type. Unit: cent (RMB).
      * 
      */
     private String referencePrice;
 
     private GetClassDetailsResult() {}
     /**
-     * @return The RDS edition of the instance. Valid values:
+     * @return (String) The RDS edition of the instance. Valid values:
      * * **Basic**: Basic Edition.
      * * **HighAvailability**: High-availability Edition.
      * * **AlwaysOn**: Cluster Edition.
@@ -95,7 +95,7 @@ public final class GetClassDetailsResult {
         return this.classCode;
     }
     /**
-     * @return The specification family.
+     * @return (String) The specification family.
      * 
      */
     public String classGroup() {
@@ -105,14 +105,14 @@ public final class GetClassDetailsResult {
         return this.commodityCode;
     }
     /**
-     * @return The number of CPU cores corresponding to the instance specification. Unit: pieces.
+     * @return (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
      * 
      */
     public String cpu() {
         return this.cpu;
     }
     /**
-     * @return The storage type of the instance. Valid values:
+     * @return (String) The storage type of the instance. Valid values:
      * * **local_ssd**: specifies to use local SSDs.
      * * **cloud_ssd**: specifies to use standard SSDs.
      * * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -137,42 +137,42 @@ public final class GetClassDetailsResult {
         return this.id;
     }
     /**
-     * @return The architecture of the instance type.
+     * @return (String) The architecture of the instance type.
      * 
      */
     public String instructionSetArch() {
         return this.instructionSetArch;
     }
     /**
-     * @return The maximum number of connections.
+     * @return (String) The maximum number of connections.
      * 
      */
     public String maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+     * @return (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
      * 
      */
     public String maxIombps() {
         return this.maxIombps;
     }
     /**
-     * @return The maximum IOPS of the instance.
+     * @return (String) The maximum IOPS of the instance.
      * 
      */
     public String maxIops() {
         return this.maxIops;
     }
     /**
-     * @return The memory capacity that is supported by the instance type. Unit: GB.
+     * @return (String) The memory capacity that is supported by the instance type. Unit: GB.
      * 
      */
     public String memoryClass() {
         return this.memoryClass;
     }
     /**
-     * @return The fee that you must pay for the instance type. Unit: cent (RMB).
+     * @return (String) The fee that you must pay for the instance type. Unit: cent (RMB).
      * 
      */
     public String referencePrice() {

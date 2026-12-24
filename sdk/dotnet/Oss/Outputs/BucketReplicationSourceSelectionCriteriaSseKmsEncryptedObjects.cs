@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects
     {
         /// <summary>
-        /// The status of the data replication task. Can be starting, doing and closing.
+        /// (String) The status of the data replication task. Can be starting, doing and closing.
         /// </summary>
         public readonly string? Status;
 

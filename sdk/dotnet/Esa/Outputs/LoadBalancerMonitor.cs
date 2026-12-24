@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string? Method;
         /// <summary>
-        /// Probe Point Region, default to Global
+        /// Probe Point Region, default to `Global`
         /// - `Global`: Global.
         /// - `ChineseMainland`: Chinese mainland.
         /// - `OutsideChineseMainland`: Global (excluding the Chinese mainland).

@@ -105,15 +105,15 @@ export class Apply extends pulumi.CustomResource {
     }
 
     /**
-     * The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      */
     declare public /*out*/ readonly certIdentifier: pulumi.Output<string>;
     /**
-     * The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      */
     declare public /*out*/ readonly certificateId: pulumi.Output<number>;
     /**
-     * The status of the certificate this application produces.
+     * (String) The status of the certificate this application produces.
      */
     declare public /*out*/ readonly certificateStatus: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class Apply extends pulumi.CustomResource {
      */
     declare public readonly domain: pulumi.Output<string>;
     /**
-     * The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      */
     declare public /*out*/ readonly domainValidationLists: pulumi.Output<outputs.sslcertificatesservicecertificate.ApplyDomainValidationList[]>;
     /**
@@ -143,7 +143,7 @@ export class Apply extends pulumi.CustomResource {
      */
     declare public readonly keyAlgorithm: pulumi.Output<string>;
     /**
-     * The reason the application is pending, if the review has not passed.
+     * (String) The reason the application is pending, if the review has not passed.
      */
     declare public /*out*/ readonly pendingResult: pulumi.Output<string>;
     /**
@@ -202,15 +202,15 @@ export class Apply extends pulumi.CustomResource {
  */
 export interface ApplyState {
     /**
-     * The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
      */
     certIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+     * (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
      */
     certificateId?: pulumi.Input<number | undefined>;
     /**
-     * The status of the certificate this application produces.
+     * (String) The status of the certificate this application produces.
      */
     certificateStatus?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface ApplyState {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+     * The domain ownership validation records that have to be published before the certificate authority can validate the domains.
      */
     domainValidationLists?: pulumi.Input<pulumi.Input<inputs.sslcertificatesservicecertificate.ApplyDomainValidationList>[] | undefined>;
     /**
@@ -240,7 +240,7 @@ export interface ApplyState {
      */
     keyAlgorithm?: pulumi.Input<string | undefined>;
     /**
-     * The reason the application is pending, if the review has not passed.
+     * (String) The reason the application is pending, if the review has not passed.
      */
     pendingResult?: pulumi.Input<string | undefined>;
     /**

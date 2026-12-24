@@ -32,7 +32,7 @@ class _IpamServiceState:
         """
         Input properties used for looking up and filtering IpamService resources.
 
-        :param pulumi.Input[_builtins.bool] enabled: Whether the IPAM service has been activated.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the IPAM service has been activated.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -41,7 +41,7 @@ class _IpamServiceState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the IPAM service has been activated.
+        (Bool) Whether the IPAM service has been activated.
         """
         return pulumi.get(self, "enabled")
 
@@ -92,7 +92,7 @@ class IpamService(pulumi.CustomResource):
         Vpc Ipam Service can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_vpc_ipam_service.example 
+        $ terraform import alicloud_vpc_ipam_service.example
         ```
 
 
@@ -140,7 +140,7 @@ class IpamService(pulumi.CustomResource):
         Vpc Ipam Service can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_vpc_ipam_service.example 
+        $ terraform import alicloud_vpc_ipam_service.example
         ```
 
 
@@ -187,7 +187,7 @@ class IpamService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the IPAM service has been activated.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the IPAM service has been activated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -208,7 +208,7 @@ class IpamService(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the IPAM service has been activated.
+        (Bool) Whether the IPAM service has been activated.
         """
         return pulumi.get(self, "enabled")
 

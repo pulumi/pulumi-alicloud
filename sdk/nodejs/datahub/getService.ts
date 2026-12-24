@@ -7,9 +7,9 @@ import * as utilities from "../utilities";
 /**
  * Using this data source can open DataHub service automatically. If the service has been opened, it will return opened.
  *
- * For information about DataHub and how to use it, see [What is DataHub](https://help.aliyun.com/product/53345.html).
+ * For information about DataHub and how to use it, see [What is DataHub](https://www.alibabacloud.com/help/product/53345.html).
  *
- * > **NOTE:** Available in v1.111.0+
+ * > **NOTE:** Available since v1.111.0.
  *
  * > **NOTE:** The DataHub service is not support in the international site.
  *
@@ -54,16 +54,16 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
 /**
  * Using this data source can open DataHub service automatically. If the service has been opened, it will return opened.
  *
- * For information about DataHub and how to use it, see [What is DataHub](https://help.aliyun.com/product/53345.html).
+ * For information about DataHub and how to use it, see [What is DataHub](https://www.alibabacloud.com/help/product/53345.html).
  *
- * > **NOTE:** Available in v1.111.0+
+ * > **NOTE:** Available since v1.111.0.
  *
  * > **NOTE:** The DataHub service is not support in the international site.
  *

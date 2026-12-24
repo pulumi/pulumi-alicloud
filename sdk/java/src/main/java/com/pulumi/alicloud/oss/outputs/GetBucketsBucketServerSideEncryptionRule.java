@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucketServerSideEncryptionRule {
     /**
-     * @return The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+     * @return (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
      * 
      */
     private String kmsMasterKeyId;
     /**
-     * @return The server-side encryption algorithm to use.
+     * @return (String) The server-side encryption algorithm to use.
      * 
      */
     private String sseAlgorithm;
 
     private GetBucketsBucketServerSideEncryptionRule() {}
     /**
-     * @return The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+     * @return (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
      * 
      */
     public String kmsMasterKeyId() {
         return this.kmsMasterKeyId;
     }
     /**
-     * @return The server-side encryption algorithm to use.
+     * @return (String) The server-side encryption algorithm to use.
      * 
      */
     public String sseAlgorithm() {

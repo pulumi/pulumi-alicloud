@@ -126,28 +126,28 @@ public class RatePlanInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.coverage);
     }
     /**
-     * The time when the plan was purchased.
+     * (String) The time when the plan was purchased.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the plan was purchased.
+     * @return (String) The time when the plan was purchased.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Export(name="instanceStatus", refs={String.class}, tree="[0]")
     private Output<String> instanceStatus;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Output<String> instanceStatus() {
@@ -206,14 +206,14 @@ public class RatePlanInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.planName);
     }
     /**
-     * The plan status.
+     * (String) The plan status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The plan status.
+     * @return (String) The plan status.
      * 
      */
     public Output<String> status() {

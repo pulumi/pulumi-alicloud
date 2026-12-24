@@ -25,6 +25,8 @@ class ShardingInstanceArgs:
                  mongo_lists: pulumi.Input[Sequence[pulumi.Input['ShardingInstanceMongoListArgs']]],
                  shard_lists: pulumi.Input[Sequence[pulumi.Input['ShardingInstanceShardListArgs']]],
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,7 +35,7 @@ class ShardingInstanceArgs:
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]] = None,
+                 config_server_list: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -75,32 +77,46 @@ class ShardingInstanceArgs:
         """
         The set of arguments for constructing a ShardingInstance resource.
 
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+               
+               > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceMongoListArgs']]] mongo_lists: The Mongo nodes of the instance. The mongo-node count can be purchased is in range of [2, 32]. See `mongo_list` below.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceShardListArgs']]] shard_lists: The Shard nodes of the instance. The shard-node count can be purchased is in range of [2, 32]. See `shard_list` below.
         :param pulumi.Input[_builtins.str] account_password: Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
+        :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+               
                > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         :param pulumi.Input[_builtins.str] backup_interval: The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         :param pulumi.Input[_builtins.int] backup_retention_period: The retention period of full backups.
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input['ShardingInstanceConfigServerListArgs'] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key.
-        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+               
+               > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
         :param pulumi.Input[_builtins.str] force_encryption: Specifies whether to forcibly enable SSL encryption for connections. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
-        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+               
+               > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a instance. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`.
+               
+               > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[_builtins.str] name: The name of DB instance. It must be 2 to 256 characters in length.
@@ -108,16 +124,20 @@ class ShardingInstanceArgs:
         :param pulumi.Input[_builtins.str] order_type: The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
                - `UPGRADE`: The specifications are upgraded.
                - `DOWNGRADE`: The specifications are downgraded.
-                 **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+               
+               > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceParameterArgs']]] parameters: Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[_builtins.str] protocol_type: The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
         :param pulumi.Input[_builtins.int] provisioned_iops: The provisioned IOPS. Valid values: `0` to `50000`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+               
                > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
-        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         :param pulumi.Input[_builtins.str] security_group_id: The Security Group ID of ECS.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceSecurityIpGroupArgs']]] security_ip_groups: The list of named security IP groups. Each element represents a separate IP whitelist group managed independently from `security_ip_list` (which manages the `default` group). See `security_ip_groups` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
@@ -129,12 +149,17 @@ class ShardingInstanceArgs:
                - `Open`: turn on SSL encryption.
                - `Close`: turn off SSL encryption.
                - `Update`: update SSL certificate.
+               
                > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+               
+               > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
@@ -144,6 +169,10 @@ class ShardingInstanceArgs:
         pulumi.set(__self__, "shard_lists", shard_lists)
         if account_password is not None:
             pulumi.set(__self__, "account_password", account_password)
+        if account_password_wo is not None:
+            pulumi.set(__self__, "account_password_wo", account_password_wo)
+        if account_password_wo_version is not None:
+            pulumi.set(__self__, "account_password_wo_version", account_password_wo_version)
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
         if auto_renew_duration is not None:
@@ -160,8 +189,8 @@ class ShardingInstanceArgs:
             pulumi.set(__self__, "backup_time", backup_time)
         if cloud_disk_encryption_key is not None:
             pulumi.set(__self__, "cloud_disk_encryption_key", cloud_disk_encryption_key)
-        if config_server_lists is not None:
-            pulumi.set(__self__, "config_server_lists", config_server_lists)
+        if config_server_list is not None:
+            pulumi.set(__self__, "config_server_list", config_server_list)
         if db_instance_release_protection is not None:
             pulumi.set(__self__, "db_instance_release_protection", db_instance_release_protection)
         if enable_backup_log is not None:
@@ -243,7 +272,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[_builtins.str]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+
+        > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         """
         return pulumi.get(self, "engine_version")
 
@@ -288,6 +319,31 @@ class ShardingInstanceArgs:
         pulumi.set(self, "account_password", value)
 
     @_builtins.property
+    @pulumi.getter(name="accountPasswordWo")
+    def account_password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "account_password_wo")
+
+    @account_password_wo.setter
+    def account_password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountPasswordWoVersion")
+    def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        """
+        return pulumi.get(self, "account_password_wo_version")
+
+    @account_password_wo_version.setter
+    def account_password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "account_password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -304,6 +360,7 @@ class ShardingInstanceArgs:
     def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+
         > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         """
         return pulumi.get(self, "auto_renew_duration")
@@ -328,7 +385,7 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="backupPeriods")
     def backup_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         """
         return pulumi.get(self, "backup_periods")
 
@@ -385,16 +442,16 @@ class ShardingInstanceArgs:
         pulumi.set(self, "cloud_disk_encryption_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="configServerLists")
-    def config_server_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]:
+    @pulumi.getter(name="configServerList")
+    def config_server_list(self) -> pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_lists")
+        return pulumi.get(self, "config_server_list")
 
-    @config_server_lists.setter
-    def config_server_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]):
-        pulumi.set(self, "config_server_lists", value)
+    @config_server_list.setter
+    def config_server_list(self, value: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]):
+        pulumi.set(self, "config_server_list", value)
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")
@@ -436,7 +493,7 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the custom key.
+        The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -448,7 +505,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="encryptorName")
     def encryptor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+
+        > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
         """
         return pulumi.get(self, "encryptor_name")
 
@@ -484,7 +543,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="hiddenZoneId")
     def hidden_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        Configure the zone where the hidden node is located to deploy multiple zones.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
         """
         return pulumi.get(self, "hidden_zone_id")
 
@@ -496,7 +557,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+
+        > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -532,7 +595,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="logBackupRetentionPeriod")
     def log_backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        The number of days for which log backups are retained. Valid values: `7` to `730`.
+
+        > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         """
         return pulumi.get(self, "log_backup_retention_period")
 
@@ -595,7 +660,8 @@ class ShardingInstanceArgs:
         The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         - `UPGRADE`: The specifications are upgraded.
         - `DOWNGRADE`: The specifications are downgraded.
-          **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+
+        > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         """
         return pulumi.get(self, "order_type")
 
@@ -619,7 +685,7 @@ class ShardingInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period")
 
@@ -668,6 +734,7 @@ class ShardingInstanceArgs:
     def restore_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+
         > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
         """
         return pulumi.get(self, "restore_time")
@@ -692,7 +759,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="secondaryZoneId")
     def secondary_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         """
         return pulumi.get(self, "secondary_zone_id")
 
@@ -770,6 +839,7 @@ class ShardingInstanceArgs:
         - `Open`: turn on SSL encryption.
         - `Close`: turn off SSL encryption.
         - `Update`: update SSL certificate.
+
         > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
         """
         return pulumi.get(self, "ssl_action")
@@ -794,7 +864,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+
+        > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -818,7 +890,7 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="tdeStatus")
     def tde_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "tde_status")
 
@@ -830,7 +902,9 @@ class ShardingInstanceArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        The ID of the VPC. ->
+
+        > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -868,6 +942,8 @@ class ShardingInstanceArgs:
 class _ShardingInstanceState:
     def __init__(__self__, *,
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -876,7 +952,7 @@ class _ShardingInstanceState:
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]] = None,
+                 config_server_list: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -926,30 +1002,44 @@ class _ShardingInstanceState:
         Input properties used for looking up and filtering ShardingInstance resources.
 
         :param pulumi.Input[_builtins.str] account_password: Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
+        :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+               
                > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         :param pulumi.Input[_builtins.str] backup_interval: The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         :param pulumi.Input[_builtins.int] backup_retention_period: The retention period of full backups.
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input['ShardingInstanceConfigServerListArgs'] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key.
-        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+               
+               > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+               
+               > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         :param pulumi.Input[_builtins.str] force_encryption: Specifies whether to forcibly enable SSL encryption for connections. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
-        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] key_ids: (Available since v1.271.0) A list of instance keys.
+        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+               
+               > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] key_ids: (List, Available since v1.271.0) A list of instance keys.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a instance. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`.
+               
+               > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceMongoListArgs']]] mongo_lists: The Mongo nodes of the instance. The mongo-node count can be purchased is in range of [2, 32]. See `mongo_list` below.
@@ -958,17 +1048,21 @@ class _ShardingInstanceState:
         :param pulumi.Input[_builtins.str] order_type: The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
                - `UPGRADE`: The specifications are upgraded.
                - `DOWNGRADE`: The specifications are downgraded.
-                 **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+               
+               > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceParameterArgs']]] parameters: Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[_builtins.str] protocol_type: The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
         :param pulumi.Input[_builtins.int] provisioned_iops: The provisioned IOPS. Valid values: `0` to `50000`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+               
                > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
-        :param pulumi.Input[_builtins.int] retention_period: (Available since v1.42.0) Instance data backup retention days.
+        :param pulumi.Input[_builtins.int] retention_period: (Int, Available since v1.42.0) Instance data backup retention days.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
-        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         :param pulumi.Input[_builtins.str] security_group_id: The Security Group ID of ECS.
         :param pulumi.Input[Sequence[pulumi.Input['ShardingInstanceSecurityIpGroupArgs']]] security_ip_groups: The list of named security IP groups. Each element represents a separate IP whitelist group managed independently from `security_ip_list` (which manages the `default` group). See `security_ip_groups` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
@@ -981,13 +1075,18 @@ class _ShardingInstanceState:
                - `Open`: turn on SSL encryption.
                - `Close`: turn off SSL encryption.
                - `Update`: update SSL certificate.
+               
                > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
-        :param pulumi.Input[_builtins.str] ssl_status: (Available since v1.259.0) The status of the SSL feature.
+        :param pulumi.Input[_builtins.str] ssl_status: (String, Available since v1.259.0) The status of the SSL feature.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+               
+               > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
@@ -995,6 +1094,10 @@ class _ShardingInstanceState:
         """
         if account_password is not None:
             pulumi.set(__self__, "account_password", account_password)
+        if account_password_wo is not None:
+            pulumi.set(__self__, "account_password_wo", account_password_wo)
+        if account_password_wo_version is not None:
+            pulumi.set(__self__, "account_password_wo_version", account_password_wo_version)
         if auto_renew is not None:
             pulumi.set(__self__, "auto_renew", auto_renew)
         if auto_renew_duration is not None:
@@ -1011,8 +1114,8 @@ class _ShardingInstanceState:
             pulumi.set(__self__, "backup_time", backup_time)
         if cloud_disk_encryption_key is not None:
             pulumi.set(__self__, "cloud_disk_encryption_key", cloud_disk_encryption_key)
-        if config_server_lists is not None:
-            pulumi.set(__self__, "config_server_lists", config_server_lists)
+        if config_server_list is not None:
+            pulumi.set(__self__, "config_server_list", config_server_list)
         if db_instance_release_protection is not None:
             pulumi.set(__self__, "db_instance_release_protection", db_instance_release_protection)
         if enable_backup_log is not None:
@@ -1117,6 +1220,31 @@ class _ShardingInstanceState:
         pulumi.set(self, "account_password", value)
 
     @_builtins.property
+    @pulumi.getter(name="accountPasswordWo")
+    def account_password_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "account_password_wo")
+
+    @account_password_wo.setter
+    def account_password_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_password_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountPasswordWoVersion")
+    def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        """
+        return pulumi.get(self, "account_password_wo_version")
+
+    @account_password_wo_version.setter
+    def account_password_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "account_password_wo_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1133,6 +1261,7 @@ class _ShardingInstanceState:
     def auto_renew_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+
         > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         """
         return pulumi.get(self, "auto_renew_duration")
@@ -1157,7 +1286,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="backupPeriods")
     def backup_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         """
         return pulumi.get(self, "backup_periods")
 
@@ -1214,16 +1343,16 @@ class _ShardingInstanceState:
         pulumi.set(self, "cloud_disk_encryption_key", value)
 
     @_builtins.property
-    @pulumi.getter(name="configServerLists")
-    def config_server_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]:
+    @pulumi.getter(name="configServerList")
+    def config_server_list(self) -> pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_lists")
+        return pulumi.get(self, "config_server_list")
 
-    @config_server_lists.setter
-    def config_server_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ShardingInstanceConfigServerListArgs']]]]):
-        pulumi.set(self, "config_server_lists", value)
+    @config_server_list.setter
+    def config_server_list(self, value: pulumi.Input[Optional['ShardingInstanceConfigServerListArgs']]):
+        pulumi.set(self, "config_server_list", value)
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")
@@ -1265,7 +1394,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the custom key.
+        The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -1277,7 +1406,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="encryptorName")
     def encryptor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+
+        > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
         """
         return pulumi.get(self, "encryptor_name")
 
@@ -1289,7 +1420,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+
+        > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1325,7 +1458,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="hiddenZoneId")
     def hidden_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        Configure the zone where the hidden node is located to deploy multiple zones.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
         """
         return pulumi.get(self, "hidden_zone_id")
 
@@ -1337,7 +1472,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+
+        > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1349,7 +1486,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="keyIds")
     def key_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        (Available since v1.271.0) A list of instance keys.
+        (List, Available since v1.271.0) A list of instance keys.
         """
         return pulumi.get(self, "key_ids")
 
@@ -1385,7 +1522,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="logBackupRetentionPeriod")
     def log_backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        The number of days for which log backups are retained. Valid values: `7` to `730`.
+
+        > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         """
         return pulumi.get(self, "log_backup_retention_period")
 
@@ -1460,7 +1599,8 @@ class _ShardingInstanceState:
         The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         - `UPGRADE`: The specifications are upgraded.
         - `DOWNGRADE`: The specifications are downgraded.
-          **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+
+        > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         """
         return pulumi.get(self, "order_type")
 
@@ -1484,7 +1624,7 @@ class _ShardingInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period")
 
@@ -1533,6 +1673,7 @@ class _ShardingInstanceState:
     def restore_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+
         > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
         """
         return pulumi.get(self, "restore_time")
@@ -1545,7 +1686,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.42.0) Instance data backup retention days.
+        (Int, Available since v1.42.0) Instance data backup retention days.
         """
         return pulumi.get(self, "retention_period")
 
@@ -1569,7 +1710,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="secondaryZoneId")
     def secondary_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         """
         return pulumi.get(self, "secondary_zone_id")
 
@@ -1659,6 +1802,7 @@ class _ShardingInstanceState:
         - `Open`: turn on SSL encryption.
         - `Close`: turn off SSL encryption.
         - `Update`: update SSL certificate.
+
         > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
         """
         return pulumi.get(self, "ssl_action")
@@ -1671,7 +1815,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="sslStatus")
     def ssl_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.259.0) The status of the SSL feature.
+        (String, Available since v1.259.0) The status of the SSL feature.
         """
         return pulumi.get(self, "ssl_status")
 
@@ -1695,7 +1839,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+
+        > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -1719,7 +1865,7 @@ class _ShardingInstanceState:
     @pulumi.getter(name="tdeStatus")
     def tde_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "tde_status")
 
@@ -1731,7 +1877,9 @@ class _ShardingInstanceState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        The ID of the VPC. ->
+
+        > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1784,6 +1932,8 @@ class ShardingInstance(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1792,7 +1942,7 @@ class ShardingInstance(pulumi.CustomResource):
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
+                 config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1841,6 +1991,8 @@ class ShardingInstance(pulumi.CustomResource):
         You can see detail product introduction [MongoDB documentation](https://www.alibabacloud.com/help/doc-detail/26558.htm)
 
         > **NOTE:** Available since v1.40.0.
+
+        > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         > **NOTE:**  The following regions don't support create Classic network MongoDB Sharding Instance.
         [`cn-zhangjiakou`,`cn-huhehaote`,`ap-southeast-3`,`ap-southeast-5`,`me-east-1`,`ap-northeast-1`,`eu-west-1`]
@@ -1913,29 +2065,43 @@ class ShardingInstance(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_password: Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
+        :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+               
                > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         :param pulumi.Input[_builtins.str] backup_interval: The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         :param pulumi.Input[_builtins.int] backup_retention_period: The retention period of full backups.
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key.
-        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+               
+               > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+               
+               > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         :param pulumi.Input[_builtins.str] force_encryption: Specifies whether to forcibly enable SSL encryption for connections. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
-        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+               
+               > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a instance. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`.
+               
+               > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceMongoListArgs', 'ShardingInstanceMongoListArgsDict', 'outputs.ShardingInstanceMongoList']]]] mongo_lists: The Mongo nodes of the instance. The mongo-node count can be purchased is in range of [2, 32]. See `mongo_list` below.
@@ -1944,16 +2110,20 @@ class ShardingInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] order_type: The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
                - `UPGRADE`: The specifications are upgraded.
                - `DOWNGRADE`: The specifications are downgraded.
-                 **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+               
+               > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceParameterArgs', 'ShardingInstanceParameterArgsDict', 'outputs.ShardingInstanceParameter']]]] parameters: Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[_builtins.str] protocol_type: The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
         :param pulumi.Input[_builtins.int] provisioned_iops: The provisioned IOPS. Valid values: `0` to `50000`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+               
                > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
-        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         :param pulumi.Input[_builtins.str] security_group_id: The Security Group ID of ECS.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceSecurityIpGroupArgs', 'ShardingInstanceSecurityIpGroupArgsDict', 'outputs.ShardingInstanceSecurityIpGroup']]]] security_ip_groups: The list of named security IP groups. Each element represents a separate IP whitelist group managed independently from `security_ip_list` (which manages the `default` group). See `security_ip_groups` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
@@ -1966,12 +2136,17 @@ class ShardingInstance(pulumi.CustomResource):
                - `Open`: turn on SSL encryption.
                - `Close`: turn off SSL encryption.
                - `Update`: update SSL certificate.
+               
                > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+               
+               > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
@@ -1988,6 +2163,8 @@ class ShardingInstance(pulumi.CustomResource):
         You can see detail product introduction [MongoDB documentation](https://www.alibabacloud.com/help/doc-detail/26558.htm)
 
         > **NOTE:** Available since v1.40.0.
+
+        > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         > **NOTE:**  The following regions don't support create Classic network MongoDB Sharding Instance.
         [`cn-zhangjiakou`,`cn-huhehaote`,`ap-southeast-3`,`ap-southeast-5`,`me-east-1`,`ap-northeast-1`,`eu-west-1`]
@@ -2073,6 +2250,8 @@ class ShardingInstance(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2081,7 +2260,7 @@ class ShardingInstance(pulumi.CustomResource):
                  backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_time: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-                 config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
+                 config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
                  db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2133,6 +2312,8 @@ class ShardingInstance(pulumi.CustomResource):
             __props__ = ShardingInstanceArgs.__new__(ShardingInstanceArgs)
 
             __props__.__dict__["account_password"] = None if account_password is None else pulumi.Output.secret(account_password)
+            __props__.__dict__["account_password_wo"] = None if account_password_wo is None else pulumi.Output.secret(account_password_wo)
+            __props__.__dict__["account_password_wo_version"] = account_password_wo_version
             __props__.__dict__["auto_renew"] = auto_renew
             __props__.__dict__["auto_renew_duration"] = auto_renew_duration
             __props__.__dict__["backup_interval"] = backup_interval
@@ -2141,7 +2322,7 @@ class ShardingInstance(pulumi.CustomResource):
             __props__.__dict__["backup_retention_policy_on_cluster_deletion"] = backup_retention_policy_on_cluster_deletion
             __props__.__dict__["backup_time"] = backup_time
             __props__.__dict__["cloud_disk_encryption_key"] = cloud_disk_encryption_key
-            __props__.__dict__["config_server_lists"] = config_server_lists
+            __props__.__dict__["config_server_list"] = config_server_list
             __props__.__dict__["db_instance_release_protection"] = db_instance_release_protection
             __props__.__dict__["enable_backup_log"] = enable_backup_log
             __props__.__dict__["encrypted"] = encrypted
@@ -2193,7 +2374,7 @@ class ShardingInstance(pulumi.CustomResource):
             __props__.__dict__["retention_period"] = None
             __props__.__dict__["ssl_status"] = None
             __props__.__dict__["zone_infos"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["accountPassword"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["accountPassword", "accountPasswordWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(ShardingInstance, __self__).__init__(
             'alicloud:mongodb/shardingInstance:ShardingInstance',
@@ -2206,6 +2387,8 @@ class ShardingInstance(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_password: pulumi.Input[Optional[_builtins.str]] = None,
+            account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
             backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2214,7 +2397,7 @@ class ShardingInstance(pulumi.CustomResource):
             backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-            config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
+            config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
             db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
             encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2268,30 +2451,44 @@ class ShardingInstance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_password: Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
+        :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.bool] auto_renew: Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] auto_renew_duration: The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+               
                > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         :param pulumi.Input[_builtins.str] backup_interval: The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backup_periods: MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         :param pulumi.Input[_builtins.int] backup_retention_period: The retention period of full backups.
         :param pulumi.Input[_builtins.int] backup_retention_policy_on_cluster_deletion: The backup retention policy configured for the instance. Valid values:
         :param pulumi.Input[_builtins.str] backup_time: Sharding Instance backup time. It is required when `backup_period` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
         :param pulumi.Input[_builtins.str] cloud_disk_encryption_key: The ID of the encryption key.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]] config_server_lists: The ConfigServer nodes of the instance. See `config_server_list` below.
+        :param pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']] config_server_list: The ConfigServer nodes of the instance. See `config_server_list` below.
         :param pulumi.Input[_builtins.bool] db_instance_release_protection: Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] enable_backup_log: Specifies whether to enable the log backup feature. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted: Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key.
-        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
-        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        :param pulumi.Input[_builtins.str] encryption_key: The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] encryptor_name: The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+               
+               > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        :param pulumi.Input[_builtins.str] engine_version: Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+               
+               > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         :param pulumi.Input[_builtins.str] force_encryption: Specifies whether to forcibly enable SSL encryption for connections. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_security_group_lists: The list of Global Security Group Ids.
-        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
-        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] key_ids: (Available since v1.271.0) A list of instance keys.
+        :param pulumi.Input[_builtins.str] hidden_zone_id: Configure the zone where the hidden node is located to deploy multiple zones.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+               
+               > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] key_ids: (List, Available since v1.271.0) A list of instance keys.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to a instance. If the `account_password` is filled in, this field will be ignored.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set.
-        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        :param pulumi.Input[_builtins.int] log_backup_retention_period: The number of days for which log backups are retained. Valid values: `7` to `730`.
+               
+               > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceMongoListArgs', 'ShardingInstanceMongoListArgsDict', 'outputs.ShardingInstanceMongoList']]]] mongo_lists: The Mongo nodes of the instance. The mongo-node count can be purchased is in range of [2, 32]. See `mongo_list` below.
@@ -2300,17 +2497,21 @@ class ShardingInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] order_type: The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
                - `UPGRADE`: The specifications are upgraded.
                - `DOWNGRADE`: The specifications are downgraded.
-                 **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+               
+               > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceParameterArgs', 'ShardingInstanceParameterArgsDict', 'outputs.ShardingInstanceParameter']]]] parameters: Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         :param pulumi.Input[_builtins.str] protocol_type: The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
         :param pulumi.Input[_builtins.int] provisioned_iops: The provisioned IOPS. Valid values: `0` to `50000`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the Resource Group.
         :param pulumi.Input[_builtins.str] restore_time: The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+               
                > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
-        :param pulumi.Input[_builtins.int] retention_period: (Available since v1.42.0) Instance data backup retention days.
+        :param pulumi.Input[_builtins.int] retention_period: (Int, Available since v1.42.0) Instance data backup retention days.
         :param pulumi.Input[_builtins.str] role_arn: The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
-        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        :param pulumi.Input[_builtins.str] secondary_zone_id: Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+               
+               > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         :param pulumi.Input[_builtins.str] security_group_id: The Security Group ID of ECS.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ShardingInstanceSecurityIpGroupArgs', 'ShardingInstanceSecurityIpGroupArgsDict', 'outputs.ShardingInstanceSecurityIpGroup']]]] security_ip_groups: The list of named security IP groups. Each element represents a separate IP whitelist group managed independently from `security_ip_list` (which manages the `default` group). See `security_ip_groups` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
@@ -2323,13 +2524,18 @@ class ShardingInstance(pulumi.CustomResource):
                - `Open`: turn on SSL encryption.
                - `Close`: turn off SSL encryption.
                - `Update`: update SSL certificate.
+               
                > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
-        :param pulumi.Input[_builtins.str] ssl_status: (Available since v1.259.0) The status of the SSL feature.
+        :param pulumi.Input[_builtins.str] ssl_status: (String, Available since v1.259.0) The status of the SSL feature.
         :param pulumi.Input[_builtins.str] storage_engine: The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
-        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        :param pulumi.Input[_builtins.str] storage_type: The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+               
+               > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        :param pulumi.Input[_builtins.str] tde_status: The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. ->
+               
+               > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch DB instances in one VPC.
         :param pulumi.Input[_builtins.str] zone_id: The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
                If it is a multi-zone and `vswitch_id` is specified, the vswitch must in one of them.
@@ -2340,6 +2546,8 @@ class ShardingInstance(pulumi.CustomResource):
         __props__ = _ShardingInstanceState.__new__(_ShardingInstanceState)
 
         __props__.__dict__["account_password"] = account_password
+        __props__.__dict__["account_password_wo"] = account_password_wo
+        __props__.__dict__["account_password_wo_version"] = account_password_wo_version
         __props__.__dict__["auto_renew"] = auto_renew
         __props__.__dict__["auto_renew_duration"] = auto_renew_duration
         __props__.__dict__["backup_interval"] = backup_interval
@@ -2348,7 +2556,7 @@ class ShardingInstance(pulumi.CustomResource):
         __props__.__dict__["backup_retention_policy_on_cluster_deletion"] = backup_retention_policy_on_cluster_deletion
         __props__.__dict__["backup_time"] = backup_time
         __props__.__dict__["cloud_disk_encryption_key"] = cloud_disk_encryption_key
-        __props__.__dict__["config_server_lists"] = config_server_lists
+        __props__.__dict__["config_server_list"] = config_server_list
         __props__.__dict__["db_instance_release_protection"] = db_instance_release_protection
         __props__.__dict__["enable_backup_log"] = enable_backup_log
         __props__.__dict__["encrypted"] = encrypted
@@ -2400,6 +2608,8 @@ class ShardingInstance(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_password: pulumi.Input[Optional[_builtins.str]] = None,
+            account_password_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            account_password_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             auto_renew: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_renew_duration: pulumi.Input[Optional[_builtins.int]] = None,
             backup_interval: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2408,7 +2618,7 @@ class ShardingInstance(pulumi.CustomResource):
             backup_retention_policy_on_cluster_deletion: pulumi.Input[Optional[_builtins.int]] = None,
             backup_time: pulumi.Input[Optional[_builtins.str]] = None,
             cloud_disk_encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
-            config_server_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]]]] = None,
+            config_server_list: pulumi.Input[Optional[Union['ShardingInstanceConfigServerListArgs', 'ShardingInstanceConfigServerListArgsDict', 'outputs.ShardingInstanceConfigServerList']]] = None,
             db_instance_release_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_backup_log: pulumi.Input[Optional[_builtins.int]] = None,
             encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2456,6 +2666,8 @@ class ShardingInstance(pulumi.CustomResource):
             zone_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ShardingInstanceZoneInfoArgs', 'ShardingInstanceZoneInfoArgsDict', 'outputs.ShardingInstanceZoneInfo']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountPassword"] = account_password
+        __props__["accountPasswordWo"] = account_password_wo
+        __props__["accountPasswordWoVersion"] = account_password_wo_version
         __props__["autoRenew"] = auto_renew
         __props__["autoRenewDuration"] = auto_renew_duration
         __props__["backupInterval"] = backup_interval
@@ -2464,7 +2676,7 @@ class ShardingInstance(pulumi.CustomResource):
         __props__["backupRetentionPolicyOnClusterDeletion"] = backup_retention_policy_on_cluster_deletion
         __props__["backupTime"] = backup_time
         __props__["cloudDiskEncryptionKey"] = cloud_disk_encryption_key
-        __props__["configServerLists"] = config_server_lists
+        __props__["configServerList"] = config_server_list
         __props__["dbInstanceReleaseProtection"] = db_instance_release_protection
         __props__["enableBackupLog"] = enable_backup_log
         __props__["encrypted"] = encrypted
@@ -2521,6 +2733,23 @@ class ShardingInstance(pulumi.CustomResource):
         return pulumi.get(self, "account_password")
 
     @_builtins.property
+    @pulumi.getter(name="accountPasswordWo")
+    def account_password_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It conflicts with `account_password` and `kms_encrypted_password`.
+        """
+        return pulumi.get(self, "account_password_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="accountPasswordWoVersion")
+    def account_password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
+        """
+        return pulumi.get(self, "account_password_wo_version")
+
+    @_builtins.property
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -2533,6 +2762,7 @@ class ShardingInstance(pulumi.CustomResource):
     def auto_renew_duration(self) -> pulumi.Output[_builtins.int]:
         """
         The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+
         > **NOTE:** If `auto_renew` is set to `true`, `auto_renew_duration` must be set.
         """
         return pulumi.get(self, "auto_renew_duration")
@@ -2549,7 +2779,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="backupPeriods")
     def backup_periods(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+        MongoDB Instance backup period. It is required when `backup_time` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
         """
         return pulumi.get(self, "backup_periods")
 
@@ -2586,12 +2816,12 @@ class ShardingInstance(pulumi.CustomResource):
         return pulumi.get(self, "cloud_disk_encryption_key")
 
     @_builtins.property
-    @pulumi.getter(name="configServerLists")
-    def config_server_lists(self) -> pulumi.Output[Sequence['outputs.ShardingInstanceConfigServerList']]:
+    @pulumi.getter(name="configServerList")
+    def config_server_list(self) -> pulumi.Output['outputs.ShardingInstanceConfigServerList']:
         """
         The ConfigServer nodes of the instance. See `config_server_list` below.
         """
-        return pulumi.get(self, "config_server_lists")
+        return pulumi.get(self, "config_server_list")
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceReleaseProtection")
@@ -2621,7 +2851,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the custom key.
+        The ID of the custom key. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "encryption_key")
 
@@ -2629,7 +2859,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="encryptorName")
     def encryptor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The encryption method. **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
+        The encryption method. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
+
+        > **NOTE:** `encryptor_name` is valid only when `tde_status` is set to `enabled`.
         """
         return pulumi.get(self, "encryptor_name")
 
@@ -2637,7 +2869,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engine_version` can be modified.
+        Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+
+        > **NOTE:** From version 1.225.1, `engine_version` can be modified.
         """
         return pulumi.get(self, "engine_version")
 
@@ -2661,7 +2895,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="hiddenZoneId")
     def hidden_zone_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
+        Configure the zone where the hidden node is located to deploy multiple zones.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `secondary_zone_id` parameter values.
         """
         return pulumi.get(self, "hidden_zone_id")
 
@@ -2669,7 +2905,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+        The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+
+        > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -2677,7 +2915,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="keyIds")
     def key_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        (Available since v1.271.0) A list of instance keys.
+        (List, Available since v1.271.0) A list of instance keys.
         """
         return pulumi.get(self, "key_ids")
 
@@ -2701,7 +2939,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="logBackupRetentionPeriod")
     def log_backup_retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
+        The number of days for which log backups are retained. Valid values: `7` to `730`.
+
+        > **NOTE:** `log_backup_retention_period` is valid only when `enable_backup_log` is set to `1`.
         """
         return pulumi.get(self, "log_backup_retention_period")
 
@@ -2752,7 +2992,8 @@ class ShardingInstance(pulumi.CustomResource):
         The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
         - `UPGRADE`: The specifications are upgraded.
         - `DOWNGRADE`: The specifications are downgraded.
-          **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
+
+        > **NOTE:** `order_type` is only applicable to instances when `instance_charge_type` is `PrePaid`.
         """
         return pulumi.get(self, "order_type")
 
@@ -2768,7 +3009,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[_builtins.int]:
         """
-        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB instance (in month). It is valid when `instance_charge_type` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
         """
         return pulumi.get(self, "period")
 
@@ -2801,6 +3042,7 @@ class ShardingInstance(pulumi.CustomResource):
     def restore_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+
         > **NOTE:** You must specify `src_db_instance_id` and `restore_time` only when you clone an instance based on a point in time.
         """
         return pulumi.get(self, "restore_time")
@@ -2809,7 +3051,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.42.0) Instance data backup retention days.
+        (Int, Available since v1.42.0) Instance data backup retention days.
         """
         return pulumi.get(self, "retention_period")
 
@@ -2825,7 +3067,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="secondaryZoneId")
     def secondary_zone_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
+        Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+
+        > **NOTE:** This parameter value cannot be the same as `zone_id` and `hidden_zone_id` parameter values.
         """
         return pulumi.get(self, "secondary_zone_id")
 
@@ -2887,6 +3131,7 @@ class ShardingInstance(pulumi.CustomResource):
         - `Open`: turn on SSL encryption.
         - `Close`: turn off SSL encryption.
         - `Update`: update SSL certificate.
+
         > **NOTE:** Once `ssl_action` is set, it isn't allowed to be removed from the Terraform code.
         """
         return pulumi.get(self, "ssl_action")
@@ -2895,7 +3140,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="sslStatus")
     def ssl_status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.259.0) The status of the SSL feature.
+        (String, Available since v1.259.0) The status of the SSL feature.
         """
         return pulumi.get(self, "ssl_status")
 
@@ -2911,7 +3156,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`. **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
+        The storage type of the instance. Valid values: `cloud_essd1`, `cloud_essd2`, `cloud_essd3`, `cloud_auto`, `local_ssd`.
+
+        > **NOTE:** From version 1.229.0, `storage_type` can be modified. However, `storage_type` can only be modified to `cloud_auto`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -2927,7 +3174,7 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="tdeStatus")
     def tde_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+        The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloud_disk_encryption_key`.
         """
         return pulumi.get(self, "tde_status")
 
@@ -2935,7 +3182,9 @@ class ShardingInstance(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VPC. > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
+        The ID of the VPC. ->
+
+        > **NOTE:** `vpc_id` is valid only when `network_type` is set to `VPC`.
         """
         return pulumi.get(self, "vpc_id")
 

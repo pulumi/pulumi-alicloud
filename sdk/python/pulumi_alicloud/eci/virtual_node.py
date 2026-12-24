@@ -38,7 +38,9 @@ class VirtualNodeArgs:
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
         :param pulumi.Input[_builtins.str] eip_instance_id: The Id of eip.
-        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network.
+               
+               > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input['VirtualNodeTaintArgs']]] taints: The taint. See `taints` below.
@@ -115,7 +117,9 @@ class VirtualNodeArgs:
     @pulumi.getter(name="enablePublicNetwork")
     def enable_public_network(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        Whether to enable public network.
+
+        > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         """
         return pulumi.get(self, "enable_public_network")
 
@@ -202,11 +206,13 @@ class _VirtualNodeState:
         Input properties used for looking up and filtering VirtualNode resources.
 
         :param pulumi.Input[_builtins.str] eip_instance_id: The Id of eip.
-        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network.
+               
+               > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         :param pulumi.Input[_builtins.str] kube_config: The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] status: The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input['VirtualNodeTaintArgs']]] taints: The taint. See `taints` below.
         :param pulumi.Input[_builtins.str] virtual_node_name: The name of the virtual node. The length of the name is limited to `2` to `128` characters. It can contain uppercase and lowercase letters, Chinese characters, numbers, half-width colon (:), underscores (_), or hyphens (-), and must start with letters.
@@ -252,7 +258,9 @@ class _VirtualNodeState:
     @pulumi.getter(name="enablePublicNetwork")
     def enable_public_network(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        Whether to enable public network.
+
+        > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         """
         return pulumi.get(self, "enable_public_network")
 
@@ -300,7 +308,7 @@ class _VirtualNodeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         """
         return pulumi.get(self, "status")
 
@@ -457,7 +465,9 @@ class VirtualNode(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] eip_instance_id: The Id of eip.
-        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network.
+               
+               > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         :param pulumi.Input[_builtins.str] kube_config: The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
@@ -621,11 +631,13 @@ class VirtualNode(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] eip_instance_id: The Id of eip.
-        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        :param pulumi.Input[_builtins.bool] enable_public_network: Whether to enable public network.
+               
+               > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         :param pulumi.Input[_builtins.str] kube_config: The kube config for the k8s cluster. It needs to be connected after Base64 encoding.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
-        :param pulumi.Input[_builtins.str] status: The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        :param pulumi.Input[_builtins.str] status: (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VirtualNodeTaintArgs', 'VirtualNodeTaintArgsDict', 'outputs.VirtualNodeTaint']]]] taints: The taint. See `taints` below.
         :param pulumi.Input[_builtins.str] virtual_node_name: The name of the virtual node. The length of the name is limited to `2` to `128` characters. It can contain uppercase and lowercase letters, Chinese characters, numbers, half-width colon (:), underscores (_), or hyphens (-), and must start with letters.
@@ -689,7 +701,9 @@ class VirtualNode(pulumi.CustomResource):
     @pulumi.getter(name="enablePublicNetwork")
     def enable_public_network(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable public network. **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
+        Whether to enable public network.
+
+        > **NOTE:** If `eip_instance_id` is not configured and `enable_public_network` is true, the system will create an elastic public network IP.
         """
         return pulumi.get(self, "enable_public_network")
 
@@ -721,7 +735,7 @@ class VirtualNode(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         """
         return pulumi.get(self, "status")
 

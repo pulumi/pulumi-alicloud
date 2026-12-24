@@ -33,7 +33,6 @@ public final class ServiceEndpointState extends com.pulumi.resources.ResourceArg
 
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     @Import(name="endpointType")
@@ -41,7 +40,6 @@ public final class ServiceEndpointState extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -96,7 +94,6 @@ public final class ServiceEndpointState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param endpointType Access point type. Value:
-         * - public: indicates a public access point. (Currently only public is supported)
          * 
          * @return builder
          * 
@@ -108,7 +105,6 @@ public final class ServiceEndpointState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param endpointType Access point type. Value:
-         * - public: indicates a public access point. (Currently only public is supported)
          * 
          * @return builder
          * 

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Route Service available to the user.
  *
- * > **NOTE:** Available in v1.102.0+
+ * > **NOTE:** Available since v1.102.0+
  *
  * ## Example Usage
  *
@@ -77,23 +77,23 @@ export interface GetRouteServicesArgs {
  */
 export interface GetRouteServicesResult {
     /**
-     * The region of the network instances that access the cloud services.
+     * (String) The region of the network instances that access the cloud services.
      */
     readonly accessRegionId?: string;
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId: string;
     /**
-     * The domain name or IP address of the cloud service.
+     * (String) The domain name or IP address of the cloud service.
      */
     readonly host?: string;
     /**
-     * The region of the cloud service.
+     * (String) The region of the cloud service.
      */
     readonly hostRegionId?: string;
     /**
-     * The VPC associated with the cloud service.
+     * (String) The VPC associated with the cloud service.
      */
     readonly hostVpcId?: string;
     /**
@@ -101,23 +101,23 @@ export interface GetRouteServicesResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Route Service IDs.
+     * (List) A list of CEN Route Service IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of CEN Route Services. Each element contains the following attributes:
+     * A list of CEN Route Services.
      */
     readonly services: outputs.cen.GetRouteServicesService[];
     /**
-     * The status of the cloud service.
+     * (String) The status of the cloud service.
      */
     readonly status?: string;
 }
 /**
  * This data source provides CEN Route Service available to the user.
  *
- * > **NOTE:** Available in v1.102.0+
+ * > **NOTE:** Available since v1.102.0+
  *
  * ## Example Usage
  *

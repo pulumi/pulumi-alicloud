@@ -171,16 +171,16 @@ namespace Pulumi.AliCloud.PrivateLink
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Endpoint Zone IDs.
+        /// (List) A list of Vpc Endpoint Zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The Status of Vpc Endpoint Zone..
+        /// (String) The Status of Vpc Endpoint Zone..
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of Privatelink Vpc Endpoint Zones. Each element contains the following attributes:
+        /// A list of Privatelink Vpc Endpoint Zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointZonesZoneResult> Zones;
 

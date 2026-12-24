@@ -44,12 +44,12 @@ class StackGroupArgs:
                This parameter is required only if the PermissionModel is SERVICE_MANAGED. See `auto_deployment` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The list of resource stack group options. The maximum length is 1.
         :param pulumi.Input[_builtins.str] description: The description of the stack group.
-        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         :param pulumi.Input[Sequence[pulumi.Input['StackGroupParameterArgs']]] parameters: Parameters See `parameters` below.
-        :param pulumi.Input[_builtins.str] permission_model: The permission model.
+        :param pulumi.Input[_builtins.str] permission_model: The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label of the resource stack group.
-        :param pulumi.Input[_builtins.str] template_body: The template body.
+        :param pulumi.Input[_builtins.str] template_body: The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         :param pulumi.Input[_builtins.str] template_id: The ID of the template.
         :param pulumi.Input[_builtins.str] template_url: The location of the file that contains the template body. The URL must point to the template (1 to 524,288 bytes) located in the HTTP Web server (HTTP or HTTPS) or Alibaba Cloud OSS bucket. The URL of the OSS bucket, such as oss:// ros/template/demo or oss:// ros/template/demo? RegionId = cn-hangzhou. If the OSS region is not specified, the RegionId of the interface is the same by default.
                
@@ -149,7 +149,7 @@ class StackGroupArgs:
     @pulumi.getter(name="executionRoleName")
     def execution_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         """
         return pulumi.get(self, "execution_role_name")
 
@@ -173,7 +173,7 @@ class StackGroupArgs:
     @pulumi.getter(name="permissionModel")
     def permission_model(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The permission model.
+        The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         """
         return pulumi.get(self, "permission_model")
 
@@ -209,7 +209,7 @@ class StackGroupArgs:
     @pulumi.getter(name="templateBody")
     def template_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The template body.
+        The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         """
         return pulumi.get(self, "template_body")
 
@@ -283,15 +283,15 @@ class _StackGroupState:
                This parameter is required only if the PermissionModel is SERVICE_MANAGED. See `auto_deployment` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The list of resource stack group options. The maximum length is 1.
         :param pulumi.Input[_builtins.str] description: The description of the stack group.
-        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         :param pulumi.Input[Sequence[pulumi.Input['StackGroupParameterArgs']]] parameters: Parameters See `parameters` below.
-        :param pulumi.Input[_builtins.str] permission_model: The permission model.
+        :param pulumi.Input[_builtins.str] permission_model: The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] stack_group_id: The ID of stack group.
+        :param pulumi.Input[_builtins.str] stack_group_id: (String) The ID of stack group.
         :param pulumi.Input[_builtins.str] stack_group_name: StackGroupName
-        :param pulumi.Input[_builtins.str] status: The status of the stack group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the stack group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label of the resource stack group.
-        :param pulumi.Input[_builtins.str] template_body: The template body.
+        :param pulumi.Input[_builtins.str] template_body: The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         :param pulumi.Input[_builtins.str] template_id: The ID of the template.
         :param pulumi.Input[_builtins.str] template_url: The location of the file that contains the template body. The URL must point to the template (1 to 524,288 bytes) located in the HTTP Web server (HTTP or HTTPS) or Alibaba Cloud OSS bucket. The URL of the OSS bucket, such as oss:// ros/template/demo or oss:// ros/template/demo? RegionId = cn-hangzhou. If the OSS region is not specified, the RegionId of the interface is the same by default.
                
@@ -384,7 +384,7 @@ class _StackGroupState:
     @pulumi.getter(name="executionRoleName")
     def execution_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         """
         return pulumi.get(self, "execution_role_name")
 
@@ -408,7 +408,7 @@ class _StackGroupState:
     @pulumi.getter(name="permissionModel")
     def permission_model(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The permission model.
+        The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         """
         return pulumi.get(self, "permission_model")
 
@@ -432,7 +432,7 @@ class _StackGroupState:
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of stack group.
+        (String) The ID of stack group.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -456,7 +456,7 @@ class _StackGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the stack group.
+        (String) The status of the stack group.
         """
         return pulumi.get(self, "status")
 
@@ -480,7 +480,7 @@ class _StackGroupState:
     @pulumi.getter(name="templateBody")
     def template_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The template body.
+        The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         """
         return pulumi.get(self, "template_body")
 
@@ -568,7 +568,7 @@ class StackGroup(pulumi.CustomResource):
         example = alicloud.ros.StackGroup("example",
             stack_group_name="example_value",
             template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+             \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
             }
         \"\"\")
         ```
@@ -591,13 +591,13 @@ class StackGroup(pulumi.CustomResource):
                This parameter is required only if the PermissionModel is SERVICE_MANAGED. See `auto_deployment` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The list of resource stack group options. The maximum length is 1.
         :param pulumi.Input[_builtins.str] description: The description of the stack group.
-        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackGroupParameterArgs', 'StackGroupParameterArgsDict', 'outputs.StackGroupParameter']]]] parameters: Parameters See `parameters` below.
-        :param pulumi.Input[_builtins.str] permission_model: The permission model.
+        :param pulumi.Input[_builtins.str] permission_model: The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] stack_group_name: StackGroupName
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label of the resource stack group.
-        :param pulumi.Input[_builtins.str] template_body: The template body.
+        :param pulumi.Input[_builtins.str] template_body: The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         :param pulumi.Input[_builtins.str] template_id: The ID of the template.
         :param pulumi.Input[_builtins.str] template_url: The location of the file that contains the template body. The URL must point to the template (1 to 524,288 bytes) located in the HTTP Web server (HTTP or HTTPS) or Alibaba Cloud OSS bucket. The URL of the OSS bucket, such as oss:// ros/template/demo or oss:// ros/template/demo? RegionId = cn-hangzhou. If the OSS region is not specified, the RegionId of the interface is the same by default.
                
@@ -630,7 +630,7 @@ class StackGroup(pulumi.CustomResource):
         example = alicloud.ros.StackGroup("example",
             stack_group_name="example_value",
             template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+             \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
             }
         \"\"\")
         ```
@@ -740,15 +740,15 @@ class StackGroup(pulumi.CustomResource):
                This parameter is required only if the PermissionModel is SERVICE_MANAGED. See `auto_deployment` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The list of resource stack group options. The maximum length is 1.
         :param pulumi.Input[_builtins.str] description: The description of the stack group.
-        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        :param pulumi.Input[_builtins.str] execution_role_name: The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackGroupParameterArgs', 'StackGroupParameterArgsDict', 'outputs.StackGroupParameter']]]] parameters: Parameters See `parameters` below.
-        :param pulumi.Input[_builtins.str] permission_model: The permission model.
+        :param pulumi.Input[_builtins.str] permission_model: The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] stack_group_id: The ID of stack group.
+        :param pulumi.Input[_builtins.str] stack_group_id: (String) The ID of stack group.
         :param pulumi.Input[_builtins.str] stack_group_name: StackGroupName
-        :param pulumi.Input[_builtins.str] status: The status of the stack group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the stack group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The label of the resource stack group.
-        :param pulumi.Input[_builtins.str] template_body: The template body.
+        :param pulumi.Input[_builtins.str] template_body: The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         :param pulumi.Input[_builtins.str] template_id: The ID of the template.
         :param pulumi.Input[_builtins.str] template_url: The location of the file that contains the template body. The URL must point to the template (1 to 524,288 bytes) located in the HTTP Web server (HTTP or HTTPS) or Alibaba Cloud OSS bucket. The URL of the OSS bucket, such as oss:// ros/template/demo or oss:// ros/template/demo? RegionId = cn-hangzhou. If the OSS region is not specified, the RegionId of the interface is the same by default.
                
@@ -852,7 +852,7 @@ class StackGroup(pulumi.CustomResource):
     @pulumi.getter(name="executionRoleName")
     def execution_role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+        The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permission_model` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
         """
         return pulumi.get(self, "execution_role_name")
 
@@ -868,7 +868,7 @@ class StackGroup(pulumi.CustomResource):
     @pulumi.getter(name="permissionModel")
     def permission_model(self) -> pulumi.Output[_builtins.str]:
         """
-        The permission model.
+        The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
         """
         return pulumi.get(self, "permission_model")
 
@@ -884,7 +884,7 @@ class StackGroup(pulumi.CustomResource):
     @pulumi.getter(name="stackGroupId")
     def stack_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of stack group.
+        (String) The ID of stack group.
         """
         return pulumi.get(self, "stack_group_id")
 
@@ -900,7 +900,7 @@ class StackGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the stack group.
+        (String) The status of the stack group.
         """
         return pulumi.get(self, "status")
 
@@ -916,7 +916,7 @@ class StackGroup(pulumi.CustomResource):
     @pulumi.getter(name="templateBody")
     def template_body(self) -> pulumi.Output[_builtins.str]:
         """
-        The template body.
+        The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{"ROSTemplateFormatVersion":"2015-09-01"}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `template_body`, `template_url` and `template_id`.
         """
         return pulumi.get(self, "template_body")
 

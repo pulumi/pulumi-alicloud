@@ -12,12 +12,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteMatchQueryParam {
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     private @Nullable String type;
@@ -29,14 +29,14 @@ public final class RouteMatchQueryParam {
 
     private RouteMatchQueryParam() {}
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+     * @return The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
      * 
      */
     public Optional<String> type() {

@@ -88,7 +88,7 @@ type InternetEndpoint struct {
 	Entries InternetEndpointEntryArrayOutput `pulumi:"entries"`
 	// The ID of the Container Registry Enterprise Edition instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The status of the Internet endpoint.
+	// (String) The status of the Internet endpoint.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -129,7 +129,7 @@ type internetEndpointState struct {
 	Entries []InternetEndpointEntry `pulumi:"entries"`
 	// The ID of the Container Registry Enterprise Edition instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of the Internet endpoint.
+	// (String) The status of the Internet endpoint.
 	Status *string `pulumi:"status"`
 }
 
@@ -138,7 +138,7 @@ type InternetEndpointState struct {
 	Entries InternetEndpointEntryArrayInput
 	// The ID of the Container Registry Enterprise Edition instance.
 	InstanceId pulumi.StringPtrInput
-	// The status of the Internet endpoint.
+	// (String) The status of the Internet endpoint.
 	Status pulumi.StringPtrInput
 }
 
@@ -264,7 +264,7 @@ func (o InternetEndpointOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InternetEndpoint) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the Internet endpoint.
+// (String) The status of the Internet endpoint.
 func (o InternetEndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *InternetEndpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

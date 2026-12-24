@@ -110,11 +110,18 @@ import (
 type BackupPolicy struct {
 	pulumi.CustomResourceState
 
-	// Backup retention time.
+	// Backup retention period in `days` (`BackupRetentionPeriod`).
 	BackupRetentionPeriod pulumi.IntOutput `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// Backup period.
+	// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringOutput `pulumi:"preferredBackupPeriod"`
 	// Backup time.
 	PreferredBackupTime pulumi.StringOutput `pulumi:"preferredBackupTime"`
@@ -162,22 +169,36 @@ func GetBackupPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BackupPolicy resources.
 type backupPolicyState struct {
-	// Backup retention time.
+	// Backup retention period in `days` (`BackupRetentionPeriod`).
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// Backup period.
+	// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod *string `pulumi:"preferredBackupPeriod"`
 	// Backup time.
 	PreferredBackupTime *string `pulumi:"preferredBackupTime"`
 }
 
 type BackupPolicyState struct {
-	// Backup retention time.
+	// Backup retention period in `days` (`BackupRetentionPeriod`).
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The instance ID.
 	DbInstanceId pulumi.StringPtrInput
-	// Backup period.
+	// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringPtrInput
 	// Backup time.
 	PreferredBackupTime pulumi.StringPtrInput
@@ -194,11 +215,18 @@ func BackupPolicyExists(ctx *pulumi.Context,
 }
 
 type backupPolicyArgs struct {
-	// Backup retention time.
+	// Backup retention period in `days` (`BackupRetentionPeriod`).
 	BackupRetentionPeriod int `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// Backup period.
+	// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod string `pulumi:"preferredBackupPeriod"`
 	// Backup time.
 	PreferredBackupTime string `pulumi:"preferredBackupTime"`
@@ -206,11 +234,18 @@ type backupPolicyArgs struct {
 
 // The set of arguments for constructing a BackupPolicy resource.
 type BackupPolicyArgs struct {
-	// Backup retention time.
+	// Backup retention period in `days` (`BackupRetentionPeriod`).
 	BackupRetentionPeriod pulumi.IntInput
 	// The instance ID.
 	DbInstanceId pulumi.StringInput
-	// Backup period.
+	// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringInput
 	// Backup time.
 	PreferredBackupTime pulumi.StringInput
@@ -303,7 +338,7 @@ func (o BackupPolicyOutput) ToBackupPolicyOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Backup retention time.
+// Backup retention period in `days` (`BackupRetentionPeriod`).
 func (o BackupPolicyOutput) BackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.IntOutput { return v.BackupRetentionPeriod }).(pulumi.IntOutput)
 }
@@ -313,7 +348,14 @@ func (o BackupPolicyOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// Backup period.
+// The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+// - `Monday`: Monday.
+// - `Tuesday`: Tuesday.
+// - `Wednesday`: Wednesday.
+// - `Thursday`: Thursday.
+// - `Friday`: Friday.
+// - `Saturday`: Saturday.
+// - `Sunday`: Sunday.
 func (o BackupPolicyOutput) PreferredBackupPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.PreferredBackupPeriod }).(pulumi.StringOutput)
 }

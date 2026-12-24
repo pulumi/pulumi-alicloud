@@ -61,7 +61,7 @@ import (
 type ServiceEnterprisePublic struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 }
 
@@ -95,12 +95,12 @@ func GetServiceEnterprisePublic(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceEnterprisePublic resources.
 type serviceEnterprisePublicState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 }
 
 type ServiceEnterprisePublicState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 }
 
@@ -208,7 +208,7 @@ func (o ServiceEnterprisePublicOutput) ToServiceEnterprisePublicOutputWithContex
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o ServiceEnterprisePublicOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceEnterprisePublic) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

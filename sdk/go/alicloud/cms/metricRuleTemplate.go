@@ -82,9 +82,11 @@ type MetricRuleTemplate struct {
 
 	// The details of alert rules that are generated based on the alert template. See `alertTemplates` below.
 	AlertTemplates MetricRuleTemplateAlertTemplateArrayOutput `pulumi:"alertTemplates"`
+	// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+	AppendMode pulumi.StringPtrOutput `pulumi:"appendMode"`
 	// The mode in which the alert template is applied. Valid values:
 	// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-	// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+	// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 	ApplyMode pulumi.StringPtrOutput `pulumi:"applyMode"`
 	// The description of the alert template.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -98,7 +100,7 @@ type MetricRuleTemplate struct {
 	MetricRuleTemplateName pulumi.StringOutput `pulumi:"metricRuleTemplateName"`
 	// The alert notification method. Valid values:
 	NotifyLevel pulumi.StringPtrOutput `pulumi:"notifyLevel"`
-	// The version of the alert template.
+	// (String) The version of the alert template.
 	RestVersion pulumi.StringOutput `pulumi:"restVersion"`
 	// The mute period during which notifications are not repeatedly sent for an alert. Unit: seconds. Default value: `86400`. Valid values: `0` to `86400`.
 	SilenceTime pulumi.IntPtrOutput `pulumi:"silenceTime"`
@@ -141,9 +143,11 @@ func GetMetricRuleTemplate(ctx *pulumi.Context,
 type metricRuleTemplateState struct {
 	// The details of alert rules that are generated based on the alert template. See `alertTemplates` below.
 	AlertTemplates []MetricRuleTemplateAlertTemplate `pulumi:"alertTemplates"`
+	// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+	AppendMode *string `pulumi:"appendMode"`
 	// The mode in which the alert template is applied. Valid values:
 	// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-	// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+	// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 	ApplyMode *string `pulumi:"applyMode"`
 	// The description of the alert template.
 	Description *string `pulumi:"description"`
@@ -157,7 +161,7 @@ type metricRuleTemplateState struct {
 	MetricRuleTemplateName *string `pulumi:"metricRuleTemplateName"`
 	// The alert notification method. Valid values:
 	NotifyLevel *string `pulumi:"notifyLevel"`
-	// The version of the alert template.
+	// (String) The version of the alert template.
 	RestVersion *string `pulumi:"restVersion"`
 	// The mute period during which notifications are not repeatedly sent for an alert. Unit: seconds. Default value: `86400`. Valid values: `0` to `86400`.
 	SilenceTime *int `pulumi:"silenceTime"`
@@ -168,9 +172,11 @@ type metricRuleTemplateState struct {
 type MetricRuleTemplateState struct {
 	// The details of alert rules that are generated based on the alert template. See `alertTemplates` below.
 	AlertTemplates MetricRuleTemplateAlertTemplateArrayInput
+	// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+	AppendMode pulumi.StringPtrInput
 	// The mode in which the alert template is applied. Valid values:
 	// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-	// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+	// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 	ApplyMode pulumi.StringPtrInput
 	// The description of the alert template.
 	Description pulumi.StringPtrInput
@@ -184,7 +190,7 @@ type MetricRuleTemplateState struct {
 	MetricRuleTemplateName pulumi.StringPtrInput
 	// The alert notification method. Valid values:
 	NotifyLevel pulumi.StringPtrInput
-	// The version of the alert template.
+	// (String) The version of the alert template.
 	RestVersion pulumi.StringPtrInput
 	// The mute period during which notifications are not repeatedly sent for an alert. Unit: seconds. Default value: `86400`. Valid values: `0` to `86400`.
 	SilenceTime pulumi.IntPtrInput
@@ -205,9 +211,11 @@ func MetricRuleTemplateExists(ctx *pulumi.Context,
 type metricRuleTemplateArgs struct {
 	// The details of alert rules that are generated based on the alert template. See `alertTemplates` below.
 	AlertTemplates []MetricRuleTemplateAlertTemplate `pulumi:"alertTemplates"`
+	// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+	AppendMode *string `pulumi:"appendMode"`
 	// The mode in which the alert template is applied. Valid values:
 	// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-	// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+	// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 	ApplyMode *string `pulumi:"applyMode"`
 	// The description of the alert template.
 	Description *string `pulumi:"description"`
@@ -231,9 +239,11 @@ type metricRuleTemplateArgs struct {
 type MetricRuleTemplateArgs struct {
 	// The details of alert rules that are generated based on the alert template. See `alertTemplates` below.
 	AlertTemplates MetricRuleTemplateAlertTemplateArrayInput
+	// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+	AppendMode pulumi.StringPtrInput
 	// The mode in which the alert template is applied. Valid values:
 	// - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-	// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+	// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 	ApplyMode pulumi.StringPtrInput
 	// The description of the alert template.
 	Description pulumi.StringPtrInput
@@ -345,9 +355,14 @@ func (o MetricRuleTemplateOutput) AlertTemplates() MetricRuleTemplateAlertTempla
 	return o.ApplyT(func(v *MetricRuleTemplate) MetricRuleTemplateAlertTemplateArrayOutput { return v.AlertTemplates }).(MetricRuleTemplateAlertTemplateArrayOutput)
 }
 
+// The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+func (o MetricRuleTemplateOutput) AppendMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MetricRuleTemplate) pulumi.StringPtrOutput { return v.AppendMode }).(pulumi.StringPtrOutput)
+}
+
 // The mode in which the alert template is applied. Valid values:
 // - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-// - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+// - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
 func (o MetricRuleTemplateOutput) ApplyMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MetricRuleTemplate) pulumi.StringPtrOutput { return v.ApplyMode }).(pulumi.StringPtrOutput)
 }
@@ -382,7 +397,7 @@ func (o MetricRuleTemplateOutput) NotifyLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MetricRuleTemplate) pulumi.StringPtrOutput { return v.NotifyLevel }).(pulumi.StringPtrOutput)
 }
 
-// The version of the alert template.
+// (String) The version of the alert template.
 func (o MetricRuleTemplateOutput) RestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *MetricRuleTemplate) pulumi.StringOutput { return v.RestVersion }).(pulumi.StringOutput)
 }

@@ -59,6 +59,9 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
+        """
+        A list of Scdn Domains.
+        """
         return pulumi.get(self, "domains")
 
     @_builtins.property
@@ -87,6 +90,9 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Domain names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -97,11 +103,17 @@ class GetDomainsResult:
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The Resource Group ID.
+        """
         return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
 
@@ -132,7 +144,7 @@ def get_domains(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Scdn Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.131.0+.
+    > **NOTE:** Available since v1.131.0.
 
     ## Example Usage
 
@@ -152,7 +164,7 @@ def get_domains(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.str name_regex: A regex string to filter results by Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Resource Group ID.
-    :param _builtins.str status: The status of the resource. Valid values: "check_failed", "checking", "configure_failed", "configuring", "offline", "online".
+    :param _builtins.str status: The status of the resource. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -184,7 +196,7 @@ def get_domains_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
     """
     This data source provides the Scdn Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.131.0+.
+    > **NOTE:** Available since v1.131.0.
 
     ## Example Usage
 
@@ -204,7 +216,7 @@ def get_domains_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
     :param _builtins.str name_regex: A regex string to filter results by Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str resource_group_id: The Resource Group ID.
-    :param _builtins.str status: The status of the resource. Valid values: "check_failed", "checking", "configure_failed", "configuring", "offline", "online".
+    :param _builtins.str status: The status of the resource. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

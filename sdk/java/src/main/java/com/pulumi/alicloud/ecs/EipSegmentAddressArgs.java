@@ -119,14 +119,14 @@ public final class EipSegmentAddressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The network type. Set the value to `public`, which specifies the public network type.
+     * The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     @Import(name="netmode")
     private @Nullable Output<String> netmode;
 
     /**
-     * @return The network type. Set the value to `public`, which specifies the public network type.
+     * @return The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
      * 
      */
     public Optional<Output<String>> netmode() {
@@ -320,7 +320,7 @@ public final class EipSegmentAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param netmode The network type. Set the value to `public`, which specifies the public network type.
+         * @param netmode The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class EipSegmentAddressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param netmode The network type. Set the value to `public`, which specifies the public network type.
+         * @param netmode The network type. Set the value to `public`, which specifies the public network type. Valid values: `public`.
          * 
          * @return builder
          * 

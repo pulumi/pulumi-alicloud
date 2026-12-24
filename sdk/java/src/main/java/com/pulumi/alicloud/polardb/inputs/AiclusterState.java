@@ -17,14 +17,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     public static final AiclusterState Empty = new AiclusterState();
 
     /**
-     * (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      * 
      */
     @Import(name="apiKey")
     private @Nullable Output<String> apiKey;
 
     /**
-     * @return (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * @return (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      * 
      */
     public Optional<Output<String>> apiKey() {
@@ -62,14 +62,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * @return (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -107,14 +107,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     @Import(name="dbNodeClass")
     private @Nullable Output<String> dbNodeClass;
 
     /**
-     * @return The DB node class of the AI cluster.
+     * @return The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     public Optional<Output<String>> dbNodeClass() {
@@ -182,14 +182,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The model type. Example: `public`.
+     * (String) The model type. Example: `public`.
      * 
      */
     @Import(name="modelType")
     private @Nullable Output<String> modelType;
 
     /**
-     * @return The model type. Example: `public`.
+     * @return (String) The model type. Example: `public`.
      * 
      */
     public Optional<Output<String>> modelType() {
@@ -212,14 +212,18 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return The subscription period.
+     * @return The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     public Optional<Output<String>> period() {
@@ -272,14 +276,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the AI cluster.
+     * (String) The status of the AI cluster.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the AI cluster.
+     * @return (String) The status of the AI cluster.
      * 
      */
     public Optional<Output<String>> status() {
@@ -287,14 +291,14 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     @Import(name="usedTime")
     private @Nullable Output<String> usedTime;
 
     /**
-     * @return The subscription duration.
+     * @return The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     public Optional<Output<String>> usedTime() {
@@ -392,7 +396,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiKey (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+         * @param apiKey (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
          * 
          * @return builder
          * 
@@ -403,7 +407,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiKey (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+         * @param apiKey (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
          * 
          * @return builder
          * 
@@ -455,7 +459,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since 1.284.0) The connection string of the AI cluster endpoint.
+         * @param connectionString (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
          * 
          * @return builder
          * 
@@ -466,7 +470,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since 1.284.0) The connection string of the AI cluster endpoint.
+         * @param connectionString (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
          * 
          * @return builder
          * 
@@ -518,7 +522,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbNodeClass The DB node class of the AI cluster.
+         * @param dbNodeClass The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
          * 
          * @return builder
          * 
@@ -529,7 +533,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbNodeClass The DB node class of the AI cluster.
+         * @param dbNodeClass The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
          * 
          * @return builder
          * 
@@ -623,7 +627,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modelType The model type. Example: `public`.
+         * @param modelType (String) The model type. Example: `public`.
          * 
          * @return builder
          * 
@@ -634,7 +638,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modelType The model type. Example: `public`.
+         * @param modelType (String) The model type. Example: `public`.
          * 
          * @return builder
          * 
@@ -665,7 +669,9 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription period.
+         * @param period The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+         * - `Year`: Yearly subscription; `usedTime` is the number of years.
+         * - `Month`: Monthly subscription; `usedTime` is the number of months.
          * 
          * @return builder
          * 
@@ -676,7 +682,9 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription period.
+         * @param period The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+         * - `Year`: Yearly subscription; `usedTime` is the number of years.
+         * - `Month`: Monthly subscription; `usedTime` is the number of months.
          * 
          * @return builder
          * 
@@ -749,7 +757,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the AI cluster.
+         * @param status (String) The status of the AI cluster.
          * 
          * @return builder
          * 
@@ -760,7 +768,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the AI cluster.
+         * @param status (String) The status of the AI cluster.
          * 
          * @return builder
          * 
@@ -770,7 +778,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The subscription duration.
+         * @param usedTime The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
          * 
          * @return builder
          * 
@@ -781,7 +789,7 @@ public final class AiclusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The subscription duration.
+         * @param usedTime The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
          * 
          * @return builder
          * 

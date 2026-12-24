@@ -223,11 +223,11 @@ namespace Pulumi.AliCloud.Ga
     public sealed class GetAclsResult
     {
         /// <summary>
-        /// The name of the acl.
+        /// (String) The name of the acl.
         /// </summary>
         public readonly string? AclName;
         /// <summary>
-        /// A list of Ga Acls. Each element contains the following attributes:
+        /// A list of Ga Acls.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAclsAclResult> Acls;
         public readonly bool? EnableDetails;
@@ -238,12 +238,12 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Acl names.
+        /// (List) A list of Acl names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
 

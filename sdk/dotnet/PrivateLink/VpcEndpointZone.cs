@@ -130,13 +130,13 @@ namespace Pulumi.AliCloud.PrivateLink
         public Output<string> EniIp { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        /// (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the zone.
+        /// (String) The state of the zone.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -256,13 +256,13 @@ namespace Pulumi.AliCloud.PrivateLink
         public Input<string>? EniIp { get; set; }
 
         /// <summary>
-        /// (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        /// (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The state of the zone.
+        /// (String) The state of the zone.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

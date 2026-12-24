@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Rds.Outputs
     public sealed class GetAccountsAccountResult
     {
         /// <summary>
-        /// Database description.
+        /// (String) Database description.
         /// </summary>
         public readonly string AccountDescription;
         /// <summary>
-        /// Name of database account.
+        /// (String) Name of database account.
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// Privilege type of account.
+        /// (String) Privilege type of account.
         /// </summary>
         public readonly string AccountType;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.Rds.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountsAccountDatabasePrivilegeResult> DatabasePrivileges;
         /// <summary>
-        /// The ID of the Account.
+        /// (String) The ID of the Account.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the maximum number of databases managed by the account is exceeded.
+        /// (String) Whether the maximum number of databases managed by the account is exceeded.
         /// </summary>
         public readonly string PrivExceeded;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Available`, `Unavailable`.
         /// </summary>
         public readonly string Status;
 

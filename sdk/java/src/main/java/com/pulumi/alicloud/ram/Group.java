@@ -91,14 +91,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comments);
     }
     /**
-     * (Available since v1.245.0) The create time of the group.
+     * (String, Available since v1.245.0) The create time of the group.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.245.0) The create time of the group.
+     * @return (String, Available since v1.245.0) The create time of the group.
      * 
      */
     public Output<String> createTime() {
@@ -139,7 +139,7 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.groupName;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      * 
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      * 
@@ -149,7 +149,7 @@ public class Group extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.120.0. New field &#39;group_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      * 
      */
     public Output<String> name() {

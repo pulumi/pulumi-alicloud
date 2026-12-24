@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Available since v1.194.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -34,13 +36,10 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ga.NewBasicAccelerator(ctx, "default", &ga.BasicAcceleratorArgs{
-//				Duration:             pulumi.Int(1),
-//				PricingCycle:         pulumi.String("Month"),
+//				PaymentType:          pulumi.String("PayAsYouGo"),
 //				BasicAcceleratorName: pulumi.String("tf-example-value"),
 //				Description:          pulumi.String("tf-example-value"),
-//				BandwidthBillingType: pulumi.String("BandwidthPackage"),
-//				AutoPay:              pulumi.Bool(true),
-//				AutoUseCoupon:        pulumi.String("true"),
+//				BandwidthBillingType: pulumi.String("CDT"),
 //			})
 //			if err != nil {
 //				return err
@@ -67,9 +66,13 @@ type BasicAccelerator struct {
 	AutoPay pulumi.BoolPtrOutput `pulumi:"autoPay"`
 	// Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 	AutoRenewDuration pulumi.IntPtrOutput `pulumi:"autoRenewDuration"`
-	// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+	// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+	//
+	// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 	AutoUseCoupon pulumi.StringPtrOutput `pulumi:"autoUseCoupon"`
 	// The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
 	BandwidthBillingType pulumi.StringPtrOutput `pulumi:"bandwidthBillingType"`
@@ -87,11 +90,15 @@ type BasicAccelerator struct {
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
 	PricingCycle pulumi.StringPtrOutput `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrOutput `pulumi:"promotionOptionNo"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the Basic Accelerator instance.
+	// (String) The status of the Basic Accelerator instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -131,9 +138,13 @@ type basicAcceleratorState struct {
 	AutoPay *bool `pulumi:"autoPay"`
 	// Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
-	// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+	// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+	//
+	// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 	AutoUseCoupon *string `pulumi:"autoUseCoupon"`
 	// The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
 	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
@@ -151,11 +162,15 @@ type basicAcceleratorState struct {
 	PaymentType *string `pulumi:"paymentType"`
 	// The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the Basic Accelerator instance.
+	// (String) The status of the Basic Accelerator instance.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -166,9 +181,13 @@ type BasicAcceleratorState struct {
 	AutoPay pulumi.BoolPtrInput
 	// Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 	AutoRenewDuration pulumi.IntPtrInput
-	// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+	// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+	//
+	// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 	AutoUseCoupon pulumi.StringPtrInput
 	// The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
 	BandwidthBillingType pulumi.StringPtrInput
@@ -186,11 +205,15 @@ type BasicAcceleratorState struct {
 	PaymentType pulumi.StringPtrInput
 	// The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
 	PricingCycle pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the Basic Accelerator instance.
+	// (String) The status of the Basic Accelerator instance.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -211,9 +234,13 @@ type basicAcceleratorArgs struct {
 	AutoPay *bool `pulumi:"autoPay"`
 	// Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
-	// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+	// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+	//
+	// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 	AutoUseCoupon *string `pulumi:"autoUseCoupon"`
 	// The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
 	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
@@ -231,9 +258,13 @@ type basicAcceleratorArgs struct {
 	PaymentType *string `pulumi:"paymentType"`
 	// The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
 	PricingCycle *string `pulumi:"pricingCycle"`
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo *string `pulumi:"promotionOptionNo"`
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -245,9 +276,13 @@ type BasicAcceleratorArgs struct {
 	AutoPay pulumi.BoolPtrInput
 	// Specifies whether to enable auto-renewal for the GA Basic Accelerator instance. Default value: `false`. Valid values:
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+	// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+	//
+	// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 	AutoRenewDuration pulumi.IntPtrInput
-	// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+	// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+	//
+	// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 	AutoUseCoupon pulumi.StringPtrInput
 	// The bandwidth billing method. Valid values: `BandwidthPackage`, `CDT`, `CDT95`.
 	BandwidthBillingType pulumi.StringPtrInput
@@ -265,9 +300,13 @@ type BasicAcceleratorArgs struct {
 	PaymentType pulumi.StringPtrInput
 	// The billing cycle. Default value: `Month`. Valid values: `Month`, `Year`.
 	PricingCycle pulumi.StringPtrInput
-	// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+	// The code of the coupon.
+	//
+	// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 	PromotionOptionNo pulumi.StringPtrInput
-	// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// The ID of the resource group.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -370,12 +409,16 @@ func (o BasicAcceleratorOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`. **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
+// The auto-renewal period. Unit: months. Default value: `1`. Valid values: `1` to `12`.
+//
+// > **NOTE:** This parameter is required only if `autoRenew` is set to `true`.
 func (o BasicAcceleratorOutput) AutoRenewDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.IntPtrOutput { return v.AutoRenewDuration }).(pulumi.IntPtrOutput)
 }
 
-// Specifies whether to automatically pay bills by using coupons. Default value: `false`. **NOTE:** This parameter is required only if `autoPay` is set to `true`.
+// Specifies whether to automatically pay bills by using coupons. Default value: `false`.
+//
+// > **NOTE:** This parameter is required only if `autoPay` is set to `true`.
 func (o BasicAcceleratorOutput) AutoUseCoupon() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.StringPtrOutput { return v.AutoUseCoupon }).(pulumi.StringPtrOutput)
 }
@@ -417,17 +460,21 @@ func (o BasicAcceleratorOutput) PricingCycle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.StringPtrOutput { return v.PricingCycle }).(pulumi.StringPtrOutput)
 }
 
-// The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+// The code of the coupon.
+//
+// > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
 func (o BasicAcceleratorOutput) PromotionOptionNo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.StringPtrOutput { return v.PromotionOptionNo }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// The ID of the resource group.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o BasicAcceleratorOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the Basic Accelerator instance.
+// (String) The status of the Basic Accelerator instance.
 func (o BasicAcceleratorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicAccelerator) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

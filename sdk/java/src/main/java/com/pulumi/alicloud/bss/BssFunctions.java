@@ -4,12 +4,21 @@
 package com.pulumi.alicloud.bss;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiAccountBillArgs;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiAccountBillPlainArgs;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiInstanceBillArgs;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiInstanceBillPlainArgs;
 import com.pulumi.alicloud.bss.inputs.GetOpenApiPricingModulesArgs;
 import com.pulumi.alicloud.bss.inputs.GetOpenApiPricingModulesPlainArgs;
 import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
 import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsPlainArgs;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsPlainArgs;
+import com.pulumi.alicloud.bss.outputs.GetOpenApiAccountBillResult;
+import com.pulumi.alicloud.bss.outputs.GetOpenApiInstanceBillResult;
 import com.pulumi.alicloud.bss.outputs.GetOpenApiPricingModulesResult;
 import com.pulumi.alicloud.bss.outputs.GetOpenApiProductsResult;
+import com.pulumi.alicloud.bss.outputs.GetOpenApiReportDefinitionsResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -18,6 +27,176 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class BssFunctions {
+    /**
+     * This data source provides the account bill of the current Alibaba Cloud account for a billing cycle. The account bill records the consumption of every product the account was billed for, grouped by the dimensions the query asks for.
+     * 
+     * For information about Bss Open Api and how to use it, see [QueryAccountBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-queryaccountbill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The records of a settled cycle can lag behind the settlement by about a day.
+     * 
+     * &gt; **NOTE:** `QueryAccountBill` has been observed to ignore the `productCode` filter and return the bill of every product, so the data source verifies every returned record against `productCode` and keeps only the matching ones. The service returns the product code of a record only in a product-grouped query, so `productCode` requires `isGroupByProduct = true`; the configuration is rejected otherwise.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetOpenApiAccountBillResult> getOpenApiAccountBill(GetOpenApiAccountBillArgs args) {
+        return getOpenApiAccountBill(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the account bill of the current Alibaba Cloud account for a billing cycle. The account bill records the consumption of every product the account was billed for, grouped by the dimensions the query asks for.
+     * 
+     * For information about Bss Open Api and how to use it, see [QueryAccountBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-queryaccountbill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The records of a settled cycle can lag behind the settlement by about a day.
+     * 
+     * &gt; **NOTE:** `QueryAccountBill` has been observed to ignore the `productCode` filter and return the bill of every product, so the data source verifies every returned record against `productCode` and keeps only the matching ones. The service returns the product code of a record only in a product-grouped query, so `productCode` requires `isGroupByProduct = true`; the configuration is rejected otherwise.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetOpenApiAccountBillResult> getOpenApiAccountBillPlain(GetOpenApiAccountBillPlainArgs args) {
+        return getOpenApiAccountBillPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the account bill of the current Alibaba Cloud account for a billing cycle. The account bill records the consumption of every product the account was billed for, grouped by the dimensions the query asks for.
+     * 
+     * For information about Bss Open Api and how to use it, see [QueryAccountBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-queryaccountbill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The records of a settled cycle can lag behind the settlement by about a day.
+     * 
+     * &gt; **NOTE:** `QueryAccountBill` has been observed to ignore the `productCode` filter and return the bill of every product, so the data source verifies every returned record against `productCode` and keeps only the matching ones. The service returns the product code of a record only in a product-grouped query, so `productCode` requires `isGroupByProduct = true`; the configuration is rejected otherwise.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetOpenApiAccountBillResult> getOpenApiAccountBill(GetOpenApiAccountBillArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiAccountBill:getOpenApiAccountBill", TypeShape.of(GetOpenApiAccountBillResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the account bill of the current Alibaba Cloud account for a billing cycle. The account bill records the consumption of every product the account was billed for, grouped by the dimensions the query asks for.
+     * 
+     * For information about Bss Open Api and how to use it, see [QueryAccountBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-queryaccountbill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The records of a settled cycle can lag behind the settlement by about a day.
+     * 
+     * &gt; **NOTE:** `QueryAccountBill` has been observed to ignore the `productCode` filter and return the bill of every product, so the data source verifies every returned record against `productCode` and keeps only the matching ones. The service returns the product code of a record only in a product-grouped query, so `productCode` requires `isGroupByProduct = true`; the configuration is rejected otherwise.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetOpenApiAccountBillResult> getOpenApiAccountBill(GetOpenApiAccountBillArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiAccountBill:getOpenApiAccountBill", TypeShape.of(GetOpenApiAccountBillResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the account bill of the current Alibaba Cloud account for a billing cycle. The account bill records the consumption of every product the account was billed for, grouped by the dimensions the query asks for.
+     * 
+     * For information about Bss Open Api and how to use it, see [QueryAccountBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-queryaccountbill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The records of a settled cycle can lag behind the settlement by about a day.
+     * 
+     * &gt; **NOTE:** `QueryAccountBill` has been observed to ignore the `productCode` filter and return the bill of every product, so the data source verifies every returned record against `productCode` and keeps only the matching ones. The service returns the product code of a record only in a product-grouped query, so `productCode` requires `isGroupByProduct = true`; the configuration is rejected otherwise.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetOpenApiAccountBillResult> getOpenApiAccountBillPlain(GetOpenApiAccountBillPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:bss/getOpenApiAccountBill:getOpenApiAccountBill", TypeShape.of(GetOpenApiAccountBillResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the instance bill of the current Alibaba Cloud account for a billing cycle. The instance bill records the consumption of every billed instance, with the instance identity and configuration the service attributed the usage to.
+     * 
+     * For information about Bss Open Api and how to use it, see [DescribeInstanceBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-describeinstancebill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The instance members of a record (configuration, specification, nickname, IP addresses, zone) can lag behind the amounts by about a day.
+     * 
+     * ## Example Usage
+     * 
+     * The example returns a list instead of a map keyed by `instanceId`, because one instance can carry several billing items, and a map comprehension would fail with &#34;Duplicate object key&#34; when it does.
+     * 
+     */
+    public static Output<GetOpenApiInstanceBillResult> getOpenApiInstanceBill(GetOpenApiInstanceBillArgs args) {
+        return getOpenApiInstanceBill(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the instance bill of the current Alibaba Cloud account for a billing cycle. The instance bill records the consumption of every billed instance, with the instance identity and configuration the service attributed the usage to.
+     * 
+     * For information about Bss Open Api and how to use it, see [DescribeInstanceBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-describeinstancebill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The instance members of a record (configuration, specification, nickname, IP addresses, zone) can lag behind the amounts by about a day.
+     * 
+     * ## Example Usage
+     * 
+     * The example returns a list instead of a map keyed by `instanceId`, because one instance can carry several billing items, and a map comprehension would fail with &#34;Duplicate object key&#34; when it does.
+     * 
+     */
+    public static CompletableFuture<GetOpenApiInstanceBillResult> getOpenApiInstanceBillPlain(GetOpenApiInstanceBillPlainArgs args) {
+        return getOpenApiInstanceBillPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the instance bill of the current Alibaba Cloud account for a billing cycle. The instance bill records the consumption of every billed instance, with the instance identity and configuration the service attributed the usage to.
+     * 
+     * For information about Bss Open Api and how to use it, see [DescribeInstanceBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-describeinstancebill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The instance members of a record (configuration, specification, nickname, IP addresses, zone) can lag behind the amounts by about a day.
+     * 
+     * ## Example Usage
+     * 
+     * The example returns a list instead of a map keyed by `instanceId`, because one instance can carry several billing items, and a map comprehension would fail with &#34;Duplicate object key&#34; when it does.
+     * 
+     */
+    public static Output<GetOpenApiInstanceBillResult> getOpenApiInstanceBill(GetOpenApiInstanceBillArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiInstanceBill:getOpenApiInstanceBill", TypeShape.of(GetOpenApiInstanceBillResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the instance bill of the current Alibaba Cloud account for a billing cycle. The instance bill records the consumption of every billed instance, with the instance identity and configuration the service attributed the usage to.
+     * 
+     * For information about Bss Open Api and how to use it, see [DescribeInstanceBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-describeinstancebill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The instance members of a record (configuration, specification, nickname, IP addresses, zone) can lag behind the amounts by about a day.
+     * 
+     * ## Example Usage
+     * 
+     * The example returns a list instead of a map keyed by `instanceId`, because one instance can carry several billing items, and a map comprehension would fail with &#34;Duplicate object key&#34; when it does.
+     * 
+     */
+    public static Output<GetOpenApiInstanceBillResult> getOpenApiInstanceBill(GetOpenApiInstanceBillArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiInstanceBill:getOpenApiInstanceBill", TypeShape.of(GetOpenApiInstanceBillResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the instance bill of the current Alibaba Cloud account for a billing cycle. The instance bill records the consumption of every billed instance, with the instance identity and configuration the service attributed the usage to.
+     * 
+     * For information about Bss Open Api and how to use it, see [DescribeInstanceBill](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bss-2017-12-14-describeinstancebill).
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * &gt; **NOTE:** The expense center settles the last 18 billing cycles; the current cycle is for reference only, because it is still being written to. The instance members of a record (configuration, specification, nickname, IP addresses, zone) can lag behind the amounts by about a day.
+     * 
+     * ## Example Usage
+     * 
+     * The example returns a list instead of a map keyed by `instanceId`, because one instance can carry several billing items, and a map comprehension would fail with &#34;Duplicate object key&#34; when it does.
+     * 
+     */
+    public static CompletableFuture<GetOpenApiInstanceBillResult> getOpenApiInstanceBillPlain(GetOpenApiInstanceBillPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:bss/getOpenApiInstanceBill:getOpenApiInstanceBill", TypeShape.of(GetOpenApiInstanceBillResult.class), args, Utilities.withVersion(options));
+    }
     /**
      * This data source provides Bss Open Api Pricing Module available to the user.[What is Pricing Module](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-describepricingmodule)
      * 
@@ -253,6 +432,40 @@ public final class BssFunctions {
      * 
      * &gt; **NOTE:** Available since v1.195.0.
      * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetOpenApiProductsResult> getOpenApiProducts() {
         return getOpenApiProducts(GetOpenApiProductsArgs.Empty, InvokeOptions.Empty);
@@ -261,6 +474,40 @@ public final class BssFunctions {
      * This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
      * 
      * &gt; **NOTE:** Available since v1.195.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
      * 
      */
     public static CompletableFuture<GetOpenApiProductsResult> getOpenApiProductsPlain() {
@@ -271,6 +518,40 @@ public final class BssFunctions {
      * 
      * &gt; **NOTE:** Available since v1.195.0.
      * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetOpenApiProductsResult> getOpenApiProducts(GetOpenApiProductsArgs args) {
         return getOpenApiProducts(args, InvokeOptions.Empty);
@@ -279,6 +560,40 @@ public final class BssFunctions {
      * This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
      * 
      * &gt; **NOTE:** Available since v1.195.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
      * 
      */
     public static CompletableFuture<GetOpenApiProductsResult> getOpenApiProductsPlain(GetOpenApiProductsPlainArgs args) {
@@ -289,6 +604,40 @@ public final class BssFunctions {
      * 
      * &gt; **NOTE:** Available since v1.195.0.
      * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static Output<GetOpenApiProductsResult> getOpenApiProducts(GetOpenApiProductsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:bss/getOpenApiProducts:getOpenApiProducts", TypeShape.of(GetOpenApiProductsResult.class), args, Utilities.withVersion(options));
@@ -297,6 +646,40 @@ public final class BssFunctions {
      * This data source provides Bss Open Api Product available to the user.[What is Product](https://www.alibabacloud.com/help/en/boa/latest/api-bssopenapi-2017-12-14-queryproductlist)
      * 
      * &gt; **NOTE:** Available since v1.195.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
      * 
      */
     public static Output<GetOpenApiProductsResult> getOpenApiProducts(GetOpenApiProductsArgs args, InvokeOutputOptions options) {
@@ -307,8 +690,350 @@ public final class BssFunctions {
      * 
      * &gt; **NOTE:** Available since v1.195.0.
      * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiProductsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiProducts(GetOpenApiProductsArgs.builder()
+     *             .nameRegex("内容分发网络CDN")
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiProductExampleId", default_.products()[0].productCode());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     public static CompletableFuture<GetOpenApiProductsResult> getOpenApiProductsPlain(GetOpenApiProductsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:bss/getOpenApiProducts:getOpenApiProducts", TypeShape.of(GetOpenApiProductsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitions() {
+        return getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitionsPlain() {
+        return getOpenApiReportDefinitionsPlain(GetOpenApiReportDefinitionsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs args) {
+        return getOpenApiReportDefinitions(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitionsPlain(GetOpenApiReportDefinitionsPlainArgs args) {
+        return getOpenApiReportDefinitionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiReportDefinitions:getOpenApiReportDefinitions", TypeShape.of(GetOpenApiReportDefinitionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:bss/getOpenApiReportDefinitions:getOpenApiReportDefinitions", TypeShape.of(GetOpenApiReportDefinitionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the Bss Open Api Report Definitions of the current Alibaba Cloud account. A report definition is a bill subscription that delivers bill files to an OSS bucket, a MaxCompute table, or by email.
+     * 
+     * For information about Bss Open Api Report Definition and how to use it, see [What is ReportDefinition](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2023-09-30-listreportdefinitions).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.bss.BssFunctions;
+     * import com.pulumi.alicloud.bss.inputs.GetOpenApiReportDefinitionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = BssFunctions.getOpenApiReportDefinitions(GetOpenApiReportDefinitionsArgs.builder()
+     *             .build());
+     * 
+     *         ctx.export("alicloudBssOpenApiReportDefinitionIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOpenApiReportDefinitionsResult> getOpenApiReportDefinitionsPlain(GetOpenApiReportDefinitionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:bss/getOpenApiReportDefinitions:getOpenApiReportDefinitions", TypeShape.of(GetOpenApiReportDefinitionsResult.class), args, Utilities.withVersion(options));
     }
 }

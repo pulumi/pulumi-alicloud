@@ -311,14 +311,14 @@ public class SyntheticTask extends com.pulumi.resources.CustomResource {
         return this.frequency;
     }
     /**
-     * Classification of selected monitors.
+     * The classification of selected monitors. Supported values:
      * 
      */
     @Export(name="monitorCategory", refs={Integer.class}, tree="[0]")
     private Output<Integer> monitorCategory;
 
     /**
-     * @return Classification of selected monitors.
+     * @return The classification of selected monitors. Supported values:
      * 
      */
     public Output<Integer> monitorCategory() {
@@ -367,14 +367,34 @@ public class SyntheticTask extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * task status.
+     * The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return task status.
+     * @return The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      * 
      */
     public Output<String> status() {
@@ -409,14 +429,14 @@ public class SyntheticTask extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The type of synthetic task.
+     * The type of synthetic task. Supported values:
      * 
      */
     @Export(name="taskType", refs={Integer.class}, tree="[0]")
     private Output<Integer> taskType;
 
     /**
-     * @return The type of synthetic task.
+     * @return The type of synthetic task. Supported values:
      * 
      */
     public Output<Integer> taskType() {

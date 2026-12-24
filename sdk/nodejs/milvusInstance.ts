@@ -134,11 +134,19 @@ export class MilvusInstance extends pulumi.CustomResource {
      */
     declare public readonly components: pulumi.Output<outputs.MilvusInstanceComponent[]>;
     /**
-     * User-defined configuration
+     * {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     *
+     * ```yaml
+     * rootCoord:
+     * maxDatabaseNum: 64 # Maximum number of database
+     * maxPartitionNum: 4096
+     * ```
+     * {{% /examples %}}
      */
     declare public readonly configuration: pulumi.Output<string | undefined>;
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -154,7 +162,7 @@ export class MilvusInstance extends pulumi.CustomResource {
      */
     declare public readonly encrypted: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      */
     declare public /*out*/ readonly expireTime: pulumi.Output<string>;
     /**
@@ -178,13 +186,13 @@ export class MilvusInstance extends pulumi.CustomResource {
      */
     declare public readonly loadReplicas: pulumi.Output<number | undefined>;
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      */
     declare public readonly multiZoneMode: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.294.0) Alibaba Cloud Order Number.
+     * (String, Available since v1.294.0) Alibaba Cloud Order Number.
      */
     declare public /*out*/ readonly orderId: pulumi.Output<string>;
     /**
@@ -195,16 +203,12 @@ export class MilvusInstance extends pulumi.CustomResource {
     declare public readonly paymentDuration: pulumi.Output<number | undefined>;
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     declare public readonly paymentDurationUnit: pulumi.Output<string | undefined>;
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -212,7 +216,7 @@ export class MilvusInstance extends pulumi.CustomResource {
      */
     declare public readonly promotionNo: pulumi.Output<string | undefined>;
     /**
-     * The regionId.
+     * (String) The regionId.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -220,15 +224,15 @@ export class MilvusInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * (Available since v1.294.0) Instance running time.
+     * (Int, Available since v1.294.0) Instance running time.
      */
     declare public /*out*/ readonly runningTime: pulumi.Output<number>;
     /**
-     * (Available since v1.294.0) Configured Security Group id.
+     * (List, Available since v1.294.0) Configured Security Group id.
      */
     declare public /*out*/ readonly securityGroupIds: pulumi.Output<string[]>;
     /**
-     * Instance status.
+     * (String) Instance status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -370,11 +374,19 @@ export interface MilvusInstanceState {
      */
     components?: pulumi.Input<pulumi.Input<inputs.MilvusInstanceComponent>[] | undefined>;
     /**
-     * User-defined configuration
+     * {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     *
+     * ```yaml
+     * rootCoord:
+     * maxDatabaseNum: 64 # Maximum number of database
+     * maxPartitionNum: 4096
+     * ```
+     * {{% /examples %}}
      */
     configuration?: pulumi.Input<string | undefined>;
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -390,7 +402,7 @@ export interface MilvusInstanceState {
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      */
     expireTime?: pulumi.Input<string | undefined>;
     /**
@@ -414,13 +426,13 @@ export interface MilvusInstanceState {
      */
     loadReplicas?: pulumi.Input<number | undefined>;
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      */
     multiZoneMode?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.294.0) Alibaba Cloud Order Number.
+     * (String, Available since v1.294.0) Alibaba Cloud Order Number.
      */
     orderId?: pulumi.Input<string | undefined>;
     /**
@@ -431,16 +443,12 @@ export interface MilvusInstanceState {
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     paymentDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -448,7 +456,7 @@ export interface MilvusInstanceState {
      */
     promotionNo?: pulumi.Input<string | undefined>;
     /**
-     * The regionId.
+     * (String) The regionId.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -456,15 +464,15 @@ export interface MilvusInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.294.0) Instance running time.
+     * (Int, Available since v1.294.0) Instance running time.
      */
     runningTime?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.294.0) Configured Security Group id.
+     * (List, Available since v1.294.0) Configured Security Group id.
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Instance status.
+     * (String) Instance status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -512,7 +520,15 @@ export interface MilvusInstanceArgs {
      */
     components?: pulumi.Input<pulumi.Input<inputs.MilvusInstanceComponent>[] | undefined>;
     /**
-     * User-defined configuration
+     * {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     *
+     * ```yaml
+     * rootCoord:
+     * maxDatabaseNum: 64 # Maximum number of database
+     * maxPartitionNum: 4096
+     * ```
+     * {{% /examples %}}
      */
     configuration?: pulumi.Input<string | undefined>;
     /**
@@ -548,9 +564,9 @@ export interface MilvusInstanceArgs {
      */
     loadReplicas?: pulumi.Input<number | undefined>;
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      */
     multiZoneMode?: pulumi.Input<string | undefined>;
     /**
@@ -561,16 +577,12 @@ export interface MilvusInstanceArgs {
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     *
-     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     paymentDurationUnit?: pulumi.Input<string | undefined>;
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      */
     paymentType: pulumi.Input<string>;
     /**

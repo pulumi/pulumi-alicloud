@@ -205,7 +205,7 @@ type StreamingJob struct {
 	// - ATLEAST
 	// - EXACTLY
 	Consistency pulumi.StringPtrOutput `pulumi:"consistency"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The data source ID.
 	DataSourceId pulumi.StringOutput `pulumi:"dataSourceId"`
@@ -215,7 +215,7 @@ type StreamingJob struct {
 	DestColumns pulumi.StringArrayOutput `pulumi:"destColumns"`
 	// The name of the destination database.
 	DestDatabase pulumi.StringPtrOutput `pulumi:"destDatabase"`
-	// Target Schema
+	// Target schema name, for example `public`.
 	DestSchema pulumi.StringPtrOutput `pulumi:"destSchema"`
 	// The name of the destination table.
 	DestTable pulumi.StringPtrOutput `pulumi:"destTable"`
@@ -229,7 +229,7 @@ type StreamingJob struct {
 	JobConfig pulumi.StringPtrOutput `pulumi:"jobConfig"`
 	// The description of the job.
 	JobDescription pulumi.StringPtrOutput `pulumi:"jobDescription"`
-	// The job ID.
+	// (String) The job ID.
 	JobId pulumi.StringOutput `pulumi:"jobId"`
 	// The name of the job.
 	JobName pulumi.StringOutput `pulumi:"jobName"`
@@ -237,22 +237,22 @@ type StreamingJob struct {
 	MatchColumns pulumi.StringArrayOutput `pulumi:"matchColumns"`
 	// The configuration mode. Valid values:
 	//
-	// 1.  basic: In basic mode, you must configure the configuration parameters.
+	// 1. basic: In basic mode, you must configure the configuration parameters.
 	//
-	// 2.  professional: In professional mode, you can submit a YAML configuration file.
+	// 2. professional: In professional mode, you can submit a YAML configuration file.
 	Mode pulumi.StringPtrOutput `pulumi:"mode"`
 	// The password of the database account.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Source Field
 	SrcColumns pulumi.StringArrayOutput `pulumi:"srcColumns"`
-	// Service status, value:
+	// (String) Service status, value:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specifies whether to test the real-time job. Valid values:
 	//
 	// - true
 	// - false
 	//
-	// Default value: false.
+	// Default value: `false`.
 	TryRun pulumi.BoolPtrOutput `pulumi:"tryRun"`
 	// Update Field
 	UpdateColumns pulumi.StringArrayOutput `pulumi:"updateColumns"`
@@ -314,7 +314,7 @@ type streamingJobState struct {
 	// - ATLEAST
 	// - EXACTLY
 	Consistency *string `pulumi:"consistency"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The data source ID.
 	DataSourceId *string `pulumi:"dataSourceId"`
@@ -324,7 +324,7 @@ type streamingJobState struct {
 	DestColumns []string `pulumi:"destColumns"`
 	// The name of the destination database.
 	DestDatabase *string `pulumi:"destDatabase"`
-	// Target Schema
+	// Target schema name, for example `public`.
 	DestSchema *string `pulumi:"destSchema"`
 	// The name of the destination table.
 	DestTable *string `pulumi:"destTable"`
@@ -338,7 +338,7 @@ type streamingJobState struct {
 	JobConfig *string `pulumi:"jobConfig"`
 	// The description of the job.
 	JobDescription *string `pulumi:"jobDescription"`
-	// The job ID.
+	// (String) The job ID.
 	JobId *string `pulumi:"jobId"`
 	// The name of the job.
 	JobName *string `pulumi:"jobName"`
@@ -346,22 +346,22 @@ type streamingJobState struct {
 	MatchColumns []string `pulumi:"matchColumns"`
 	// The configuration mode. Valid values:
 	//
-	// 1.  basic: In basic mode, you must configure the configuration parameters.
+	// 1. basic: In basic mode, you must configure the configuration parameters.
 	//
-	// 2.  professional: In professional mode, you can submit a YAML configuration file.
+	// 2. professional: In professional mode, you can submit a YAML configuration file.
 	Mode *string `pulumi:"mode"`
 	// The password of the database account.
 	Password *string `pulumi:"password"`
 	// Source Field
 	SrcColumns []string `pulumi:"srcColumns"`
-	// Service status, value:
+	// (String) Service status, value:
 	Status *string `pulumi:"status"`
 	// Specifies whether to test the real-time job. Valid values:
 	//
 	// - true
 	// - false
 	//
-	// Default value: false.
+	// Default value: `false`.
 	TryRun *bool `pulumi:"tryRun"`
 	// Update Field
 	UpdateColumns []string `pulumi:"updateColumns"`
@@ -385,7 +385,7 @@ type StreamingJobState struct {
 	// - ATLEAST
 	// - EXACTLY
 	Consistency pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The data source ID.
 	DataSourceId pulumi.StringPtrInput
@@ -395,7 +395,7 @@ type StreamingJobState struct {
 	DestColumns pulumi.StringArrayInput
 	// The name of the destination database.
 	DestDatabase pulumi.StringPtrInput
-	// Target Schema
+	// Target schema name, for example `public`.
 	DestSchema pulumi.StringPtrInput
 	// The name of the destination table.
 	DestTable pulumi.StringPtrInput
@@ -409,7 +409,7 @@ type StreamingJobState struct {
 	JobConfig pulumi.StringPtrInput
 	// The description of the job.
 	JobDescription pulumi.StringPtrInput
-	// The job ID.
+	// (String) The job ID.
 	JobId pulumi.StringPtrInput
 	// The name of the job.
 	JobName pulumi.StringPtrInput
@@ -417,22 +417,22 @@ type StreamingJobState struct {
 	MatchColumns pulumi.StringArrayInput
 	// The configuration mode. Valid values:
 	//
-	// 1.  basic: In basic mode, you must configure the configuration parameters.
+	// 1. basic: In basic mode, you must configure the configuration parameters.
 	//
-	// 2.  professional: In professional mode, you can submit a YAML configuration file.
+	// 2. professional: In professional mode, you can submit a YAML configuration file.
 	Mode pulumi.StringPtrInput
 	// The password of the database account.
 	Password pulumi.StringPtrInput
 	// Source Field
 	SrcColumns pulumi.StringArrayInput
-	// Service status, value:
+	// (String) Service status, value:
 	Status pulumi.StringPtrInput
 	// Specifies whether to test the real-time job. Valid values:
 	//
 	// - true
 	// - false
 	//
-	// Default value: false.
+	// Default value: `false`.
 	TryRun pulumi.BoolPtrInput
 	// Update Field
 	UpdateColumns pulumi.StringArrayInput
@@ -474,7 +474,7 @@ type streamingJobArgs struct {
 	DestColumns []string `pulumi:"destColumns"`
 	// The name of the destination database.
 	DestDatabase *string `pulumi:"destDatabase"`
-	// Target Schema
+	// Target schema name, for example `public`.
 	DestSchema *string `pulumi:"destSchema"`
 	// The name of the destination table.
 	DestTable *string `pulumi:"destTable"`
@@ -494,9 +494,9 @@ type streamingJobArgs struct {
 	MatchColumns []string `pulumi:"matchColumns"`
 	// The configuration mode. Valid values:
 	//
-	// 1.  basic: In basic mode, you must configure the configuration parameters.
+	// 1. basic: In basic mode, you must configure the configuration parameters.
 	//
-	// 2.  professional: In professional mode, you can submit a YAML configuration file.
+	// 2. professional: In professional mode, you can submit a YAML configuration file.
 	Mode *string `pulumi:"mode"`
 	// The password of the database account.
 	Password *string `pulumi:"password"`
@@ -507,7 +507,7 @@ type streamingJobArgs struct {
 	// - true
 	// - false
 	//
-	// Default value: false.
+	// Default value: `false`.
 	TryRun *bool `pulumi:"tryRun"`
 	// Update Field
 	UpdateColumns []string `pulumi:"updateColumns"`
@@ -540,7 +540,7 @@ type StreamingJobArgs struct {
 	DestColumns pulumi.StringArrayInput
 	// The name of the destination database.
 	DestDatabase pulumi.StringPtrInput
-	// Target Schema
+	// Target schema name, for example `public`.
 	DestSchema pulumi.StringPtrInput
 	// The name of the destination table.
 	DestTable pulumi.StringPtrInput
@@ -560,9 +560,9 @@ type StreamingJobArgs struct {
 	MatchColumns pulumi.StringArrayInput
 	// The configuration mode. Valid values:
 	//
-	// 1.  basic: In basic mode, you must configure the configuration parameters.
+	// 1. basic: In basic mode, you must configure the configuration parameters.
 	//
-	// 2.  professional: In professional mode, you can submit a YAML configuration file.
+	// 2. professional: In professional mode, you can submit a YAML configuration file.
 	Mode pulumi.StringPtrInput
 	// The password of the database account.
 	Password pulumi.StringPtrInput
@@ -573,7 +573,7 @@ type StreamingJobArgs struct {
 	// - true
 	// - false
 	//
-	// Default value: false.
+	// Default value: `false`.
 	TryRun pulumi.BoolPtrInput
 	// Update Field
 	UpdateColumns pulumi.StringArrayInput
@@ -689,7 +689,7 @@ func (o StreamingJobOutput) Consistency() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringPtrOutput { return v.Consistency }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o StreamingJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -714,7 +714,7 @@ func (o StreamingJobOutput) DestDatabase() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringPtrOutput { return v.DestDatabase }).(pulumi.StringPtrOutput)
 }
 
-// Target Schema
+// Target schema name, for example `public`.
 func (o StreamingJobOutput) DestSchema() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringPtrOutput { return v.DestSchema }).(pulumi.StringPtrOutput)
 }
@@ -749,7 +749,7 @@ func (o StreamingJobOutput) JobDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringPtrOutput { return v.JobDescription }).(pulumi.StringPtrOutput)
 }
 
-// The job ID.
+// (String) The job ID.
 func (o StreamingJobOutput) JobId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringOutput { return v.JobId }).(pulumi.StringOutput)
 }
@@ -766,9 +766,9 @@ func (o StreamingJobOutput) MatchColumns() pulumi.StringArrayOutput {
 
 // The configuration mode. Valid values:
 //
-// 1.  basic: In basic mode, you must configure the configuration parameters.
+// 1. basic: In basic mode, you must configure the configuration parameters.
 //
-// 2.  professional: In professional mode, you can submit a YAML configuration file.
+// 2. professional: In professional mode, you can submit a YAML configuration file.
 func (o StreamingJobOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringPtrOutput { return v.Mode }).(pulumi.StringPtrOutput)
 }
@@ -783,7 +783,7 @@ func (o StreamingJobOutput) SrcColumns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringArrayOutput { return v.SrcColumns }).(pulumi.StringArrayOutput)
 }
 
-// Service status, value:
+// (String) Service status, value:
 func (o StreamingJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -793,7 +793,7 @@ func (o StreamingJobOutput) Status() pulumi.StringOutput {
 // - true
 // - false
 //
-// Default value: false.
+// Default value: `false`.
 func (o StreamingJobOutput) TryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StreamingJob) pulumi.BoolPtrOutput { return v.TryRun }).(pulumi.BoolPtrOutput)
 }

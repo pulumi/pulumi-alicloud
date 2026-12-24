@@ -33,14 +33,14 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
     }
 
     /**
-     * (Available since v1.242.0) The region ID of the transit router.
+     * (String, Available since v1.242.0) The region ID of the transit router.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the transit router.
+     * @return (String, Available since v1.242.0) The region ID of the transit router.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -48,14 +48,14 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
     }
 
     /**
-     * The status of the Transit Router Multicast Domain.
+     * (String) The status of the Transit Router Multicast Domain.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Transit Router Multicast Domain.
+     * @return (String) The status of the Transit Router Multicast Domain.
      * 
      */
     public Optional<Output<String>> status() {
@@ -174,7 +174,7 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the transit router.
+         * @param regionId (String, Available since v1.242.0) The region ID of the transit router.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the transit router.
+         * @param regionId (String, Available since v1.242.0) The region ID of the transit router.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the Transit Router Multicast Domain.
+         * @param status (String) The status of the Transit Router Multicast Domain.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class TransitRouterMulticastDomainState extends com.pulumi.resource
         }
 
         /**
-         * @param status The status of the Transit Router Multicast Domain.
+         * @param status (String) The status of the Transit Router Multicast Domain.
          * 
          * @return builder
          * 

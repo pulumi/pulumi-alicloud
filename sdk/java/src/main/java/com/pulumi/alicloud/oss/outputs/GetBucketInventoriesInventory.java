@@ -28,12 +28,12 @@ public final class GetBucketInventoriesInventory {
      */
     private List<GetBucketInventoriesInventoryFilter> filters;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Whether the Object version information is included in the list.
+     * @return (String) Whether the Object version information is included in the list.
      * 
      */
     private String includedObjectVersions;
@@ -43,22 +43,22 @@ public final class GetBucketInventoriesInventory {
      */
     private List<GetBucketInventoriesInventoryIncrementalInventory> incrementalInventories;
     /**
-     * @return The ID of the inventory rule.
+     * @return (String) The ID of the inventory rule.
      * 
      */
     private String inventoryId;
     /**
-     * @return Identification of whether the manifest feature is enabled.
+     * @return (Bool) Incremental inventory enabled.
      * 
      */
     private Boolean isEnabled;
     /**
-     * @return Sets the configuration items included in the manifest results.
+     * @return Configuration container for incremental manifest file properties.
      * 
      */
     private List<GetBucketInventoriesInventoryOptionalField> optionalFields;
     /**
-     * @return Container for storing inventory export cycle information.
+     * @return Incremental inventory export cycle container.
      * 
      */
     private List<GetBucketInventoriesInventorySchedule> schedules;
@@ -79,14 +79,14 @@ public final class GetBucketInventoriesInventory {
         return this.filters;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether the Object version information is included in the list.
+     * @return (String) Whether the Object version information is included in the list.
      * 
      */
     public String includedObjectVersions() {
@@ -100,28 +100,28 @@ public final class GetBucketInventoriesInventory {
         return this.incrementalInventories;
     }
     /**
-     * @return The ID of the inventory rule.
+     * @return (String) The ID of the inventory rule.
      * 
      */
     public String inventoryId() {
         return this.inventoryId;
     }
     /**
-     * @return Identification of whether the manifest feature is enabled.
+     * @return (Bool) Incremental inventory enabled.
      * 
      */
     public Boolean isEnabled() {
         return this.isEnabled;
     }
     /**
-     * @return Sets the configuration items included in the manifest results.
+     * @return Configuration container for incremental manifest file properties.
      * 
      */
     public List<GetBucketInventoriesInventoryOptionalField> optionalFields() {
         return this.optionalFields;
     }
     /**
-     * @return Container for storing inventory export cycle information.
+     * @return Incremental inventory export cycle container.
      * 
      */
     public List<GetBucketInventoriesInventorySchedule> schedules() {

@@ -27,7 +27,7 @@ public final class DbInstancePlanPlanConfigScaleUp {
      */
     private @Nullable String planCronTime;
     /**
-     * @return (Available since v1.231.0) The status of the plan task.
+     * @return (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     private @Nullable String planTaskStatus;
@@ -55,7 +55,7 @@ public final class DbInstancePlanPlanConfigScaleUp {
         return Optional.ofNullable(this.planCronTime);
     }
     /**
-     * @return (Available since v1.231.0) The status of the plan task.
+     * @return (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     public Optional<String> planTaskStatus() {

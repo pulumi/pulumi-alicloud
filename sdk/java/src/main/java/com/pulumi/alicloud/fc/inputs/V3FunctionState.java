@@ -52,14 +52,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The code package size of the function returned by the system, in byte Example : 1024
+     * (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     @Import(name="codeSize")
     private @Nullable Output<Integer> codeSize;
 
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     public Optional<Output<Integer>> codeSize() {
@@ -82,14 +82,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the function.
+     * (String) The creation time of the function.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -187,14 +187,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ARN of function
+     * (String) ARN of function
      * 
      */
     @Import(name="functionArn")
     private @Nullable Output<String> functionArn;
 
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     public Optional<Output<String>> functionArn() {
@@ -202,14 +202,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Import(name="functionId")
     private @Nullable Output<String> functionId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Optional<Output<String>> functionId() {
@@ -292,14 +292,20 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     @Import(name="instanceIsolationMode")
     private @Nullable Output<String> instanceIsolationMode;
 
     /**
-     * @return Instance isolation mode
+     * @return The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     public Optional<Output<String>> instanceIsolationMode() {
@@ -352,14 +358,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last time the function was Updated
+     * (String) Last modified time of invocation restriction
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -367,14 +373,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     @Import(name="lastUpdateStatus")
     private @Nullable Output<String> lastUpdateStatus;
 
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     public Optional<Output<String>> lastUpdateStatus() {
@@ -382,14 +388,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reason that caused the last function to update the Operation State to the current value
+     * (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     @Import(name="lastUpdateStatusReason")
     private @Nullable Output<String> lastUpdateStatusReason;
 
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     public Optional<Output<String>> lastUpdateStatusReason() {
@@ -397,14 +403,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status code of the reason that caused the last function update operation status to the current value
+     * (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     @Import(name="lastUpdateStatusReasonCode")
     private @Nullable Output<String> lastUpdateStatusReasonCode;
 
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     public Optional<Output<String>> lastUpdateStatusReasonCode() {
@@ -442,14 +448,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     @Import(name="memorySize")
     private @Nullable Output<Integer> memorySize;
 
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     public Optional<Output<Integer>> memorySize() {
@@ -517,14 +523,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     @Import(name="runtime")
     private @Nullable Output<String> runtime;
 
     /**
-     * @return Function runtime type
+     * @return Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     public Optional<Output<String>> runtime() {
@@ -562,14 +568,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Function Status
+     * (String) Function Status
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     public Optional<Output<String>> state() {
@@ -577,14 +583,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reason why the function is in the current state
+     * (String) The reason why the function is in the current state
      * 
      */
     @Import(name="stateReason")
     private @Nullable Output<String> stateReason;
 
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     public Optional<Output<String>> stateReason() {
@@ -592,14 +598,14 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status code of the reason the function is in the current state.
+     * (String) The status code of the reason the function is in the current state.
      * 
      */
     @Import(name="stateReasonCode")
     private @Nullable Output<String> stateReasonCode;
 
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     public Optional<Output<String>> stateReasonCode() {
@@ -640,15 +646,15 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
      * Tracing configuration
      * 
      */
-    @Import(name="tracingConfig")
-    private @Nullable Output<V3FunctionTracingConfigArgs> tracingConfig;
+    @Import(name="tracingConfigs")
+    private @Nullable Output<List<V3FunctionTracingConfigArgs>> tracingConfigs;
 
     /**
      * @return Tracing configuration
      * 
      */
-    public Optional<Output<V3FunctionTracingConfigArgs>> tracingConfig() {
-        return Optional.ofNullable(this.tracingConfig);
+    public Optional<Output<List<V3FunctionTracingConfigArgs>>> tracingConfigs() {
+        return Optional.ofNullable(this.tracingConfigs);
     }
 
     /**
@@ -709,7 +715,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         this.stateReasonCode = $.stateReasonCode;
         this.tags = $.tags;
         this.timeout = $.timeout;
-        this.tracingConfig = $.tracingConfig;
+        this.tracingConfigs = $.tracingConfigs;
         this.vpcConfig = $.vpcConfig;
     }
 
@@ -757,7 +763,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param codeSize The code package size of the function returned by the system, in byte Example : 1024
+         * @param codeSize (Int) The code package size of the function returned by the system, in byte Example : 1024
          * 
          * @return builder
          * 
@@ -768,7 +774,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param codeSize The code package size of the function returned by the system, in byte Example : 1024
+         * @param codeSize (Int) The code package size of the function returned by the system, in byte Example : 1024
          * 
          * @return builder
          * 
@@ -799,7 +805,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the function.
+         * @param createTime (String) The creation time of the function.
          * 
          * @return builder
          * 
@@ -810,7 +816,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the function.
+         * @param createTime (String) The creation time of the function.
          * 
          * @return builder
          * 
@@ -946,7 +952,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArn ARN of function
+         * @param functionArn (String) ARN of function
          * 
          * @return builder
          * 
@@ -957,7 +963,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionArn ARN of function
+         * @param functionArn (String) ARN of function
          * 
          * @return builder
          * 
@@ -967,7 +973,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionId The first ID of the resource
+         * @param functionId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -978,7 +984,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param functionId The first ID of the resource
+         * @param functionId (String) The first ID of the resource
          * 
          * @return builder
          * 
@@ -1093,7 +1099,10 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceIsolationMode Instance isolation mode
+         * @param instanceIsolationMode The instance isolation mode. Supported values:
+         * - `SHARE`: Shared isolation mode.
+         * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+         * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
          * 
          * @return builder
          * 
@@ -1104,7 +1113,10 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceIsolationMode Instance isolation mode
+         * @param instanceIsolationMode The instance isolation mode. Supported values:
+         * - `SHARE`: Shared isolation mode.
+         * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+         * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
          * 
          * @return builder
          * 
@@ -1177,7 +1189,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime Last time the function was Updated
+         * @param lastModifiedTime (String) Last modified time of invocation restriction
          * 
          * @return builder
          * 
@@ -1188,7 +1200,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime Last time the function was Updated
+         * @param lastModifiedTime (String) Last modified time of invocation restriction
          * 
          * @return builder
          * 
@@ -1198,7 +1210,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatus The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+         * @param lastUpdateStatus (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
          * 
          * @return builder
          * 
@@ -1209,7 +1221,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatus The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+         * @param lastUpdateStatus (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
          * 
          * @return builder
          * 
@@ -1219,7 +1231,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatusReason The reason that caused the last function to update the Operation State to the current value
+         * @param lastUpdateStatusReason (String) The reason that caused the last function to update the Operation State to the current value
          * 
          * @return builder
          * 
@@ -1230,7 +1242,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatusReason The reason that caused the last function to update the Operation State to the current value
+         * @param lastUpdateStatusReason (String) The reason that caused the last function to update the Operation State to the current value
          * 
          * @return builder
          * 
@@ -1240,7 +1252,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatusReasonCode Status code of the reason that caused the last function update operation status to the current value
+         * @param lastUpdateStatusReasonCode (String) Status code of the reason that caused the last function update operation status to the current value
          * 
          * @return builder
          * 
@@ -1251,7 +1263,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastUpdateStatusReasonCode Status code of the reason that caused the last function update operation status to the current value
+         * @param lastUpdateStatusReasonCode (String) Status code of the reason that caused the last function update operation status to the current value
          * 
          * @return builder
          * 
@@ -1313,7 +1325,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
          * 
          * @return builder
          * 
@@ -1324,7 +1336,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
          * 
          * @return builder
          * 
@@ -1418,7 +1430,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime Function runtime type
+         * @param runtime Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
          * 
          * @return builder
          * 
@@ -1429,7 +1441,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime Function runtime type
+         * @param runtime Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
          * 
          * @return builder
          * 
@@ -1481,7 +1493,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state Function Status
+         * @param state (String) Function Status
          * 
          * @return builder
          * 
@@ -1492,7 +1504,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state Function Status
+         * @param state (String) Function Status
          * 
          * @return builder
          * 
@@ -1502,7 +1514,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stateReason The reason why the function is in the current state
+         * @param stateReason (String) The reason why the function is in the current state
          * 
          * @return builder
          * 
@@ -1513,7 +1525,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stateReason The reason why the function is in the current state
+         * @param stateReason (String) The reason why the function is in the current state
          * 
          * @return builder
          * 
@@ -1523,7 +1535,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stateReasonCode The status code of the reason the function is in the current state.
+         * @param stateReasonCode (String) The status code of the reason the function is in the current state.
          * 
          * @return builder
          * 
@@ -1534,7 +1546,7 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stateReasonCode The status code of the reason the function is in the current state.
+         * @param stateReasonCode (String) The status code of the reason the function is in the current state.
          * 
          * @return builder
          * 
@@ -1586,24 +1598,34 @@ public final class V3FunctionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tracingConfig Tracing configuration
+         * @param tracingConfigs Tracing configuration
          * 
          * @return builder
          * 
          */
-        public Builder tracingConfig(@Nullable Output<V3FunctionTracingConfigArgs> tracingConfig) {
-            $.tracingConfig = tracingConfig;
+        public Builder tracingConfigs(@Nullable Output<List<V3FunctionTracingConfigArgs>> tracingConfigs) {
+            $.tracingConfigs = tracingConfigs;
             return this;
         }
 
         /**
-         * @param tracingConfig Tracing configuration
+         * @param tracingConfigs Tracing configuration
          * 
          * @return builder
          * 
          */
-        public Builder tracingConfig(V3FunctionTracingConfigArgs tracingConfig) {
-            return tracingConfig(Output.of(tracingConfig));
+        public Builder tracingConfigs(List<V3FunctionTracingConfigArgs> tracingConfigs) {
+            return tracingConfigs(Output.of(tracingConfigs));
+        }
+
+        /**
+         * @param tracingConfigs Tracing configuration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tracingConfigs(V3FunctionTracingConfigArgs... tracingConfigs) {
+            return tracingConfigs(List.of(tracingConfigs));
         }
 
         /**

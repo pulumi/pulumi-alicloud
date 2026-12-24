@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSecretsSecret {
     /**
-     * @return The creation timestamp of the secret.
+     * @return (String) The creation timestamp of the secret.
      * 
      */
     private String createTimestamp;
     /**
-     * @return The secret description.
+     * @return (String) The secret description.
      * 
      */
     private String description;
@@ -29,7 +29,7 @@ public final class GetSecretsSecret {
      */
     private String gatewayType;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -39,22 +39,22 @@ public final class GetSecretsSecret {
      */
     private List<GetSecretsSecretKmsConfig> kmsConfigs;
     /**
-     * @return The secret name.
+     * @return (String) The secret name.
      * 
      */
     private String name;
     /**
-     * @return The reference count of the secret.
+     * @return (Int) The reference count of the secret.
      * 
      */
     private Integer referenceCount;
     /**
-     * @return The secret ID.
+     * @return (String) The secret ID.
      * 
      */
     private String secretId;
     /**
-     * @return The secret source.
+     * @return (String) The secret source.
      * 
      */
     private String secretSource;
@@ -64,21 +64,21 @@ public final class GetSecretsSecret {
      */
     private String status;
     /**
-     * @return The update timestamp of the secret.
+     * @return (String) The update timestamp of the secret.
      * 
      */
     private String updateTimestamp;
 
     private GetSecretsSecret() {}
     /**
-     * @return The creation timestamp of the secret.
+     * @return (String) The creation timestamp of the secret.
      * 
      */
     public String createTimestamp() {
         return this.createTimestamp;
     }
     /**
-     * @return The secret description.
+     * @return (String) The secret description.
      * 
      */
     public String description() {
@@ -92,7 +92,7 @@ public final class GetSecretsSecret {
         return this.gatewayType;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -106,28 +106,28 @@ public final class GetSecretsSecret {
         return this.kmsConfigs;
     }
     /**
-     * @return The secret name.
+     * @return (String) The secret name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The reference count of the secret.
+     * @return (Int) The reference count of the secret.
      * 
      */
     public Integer referenceCount() {
         return this.referenceCount;
     }
     /**
-     * @return The secret ID.
+     * @return (String) The secret ID.
      * 
      */
     public String secretId() {
         return this.secretId;
     }
     /**
-     * @return The secret source.
+     * @return (String) The secret source.
      * 
      */
     public String secretSource() {
@@ -141,7 +141,7 @@ public final class GetSecretsSecret {
         return this.status;
     }
     /**
-     * @return The update timestamp of the secret.
+     * @return (String) The update timestamp of the secret.
      * 
      */
     public String updateTimestamp() {

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetAttackPathWhitelistsWhitelistResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The list of attack path cloud product assets.
+        /// The list of attack path cloud product assets.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAttackPathWhitelistsWhitelistAttackPathAssetListResult> AttackPathAssetLists;
         /// <summary>
-        /// The ID of the attack path whitelist.
+        /// (String) The ID of the attack path whitelist.
         /// </summary>
         public readonly string AttackPathWhitelistId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The path name of the whitelist.
+        /// (String) The path name of the whitelist.
         /// </summary>
         public readonly string PathName;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string PathType;
         /// <summary>
-        /// The remarks of the whitelist.
+        /// (String) The remarks of the whitelist.
         /// </summary>
         public readonly string Remark;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string WhitelistName;
         /// <summary>
-        /// The type of the whitelist.
+        /// (String) The type of the whitelist.
         /// </summary>
         public readonly string WhitelistType;
 

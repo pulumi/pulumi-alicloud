@@ -59,15 +59,15 @@ namespace Pulumi.AliCloud.Dfs
     public partial class FileSystem : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the file system instance.
+        /// (String) The creation time of the file system instance.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// Redundancy mode of the file system. Value:
-        /// - LRS (default): Local redundancy.
-        /// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        /// - `LRS` (default): Local redundancy.
+        /// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         /// </summary>
         [Output("dataRedundancyType")]
         public Output<string?> DataRedundancyType { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<int?> PartitionNumber { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol type. Value: `HDFS`, `PANGU`.
+        /// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         /// </summary>
         [Output("protocolType")]
         public Output<string> ProtocolType { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<int?> ProvisionedThroughputInMiBps { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the File System.
+        /// (String, Available since v1.242.0) The region ID of the File System.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -127,13 +127,13 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string?> StorageSetName { get; private set; } = null!;
 
         /// <summary>
-        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         /// </summary>
         [Output("storageType")]
         public Output<string> StorageType { get; private set; } = null!;
 
         /// <summary>
-        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         /// </summary>
         [Output("throughputMode")]
         public Output<string> ThroughputMode { get; private set; } = null!;
@@ -192,8 +192,8 @@ namespace Pulumi.AliCloud.Dfs
     {
         /// <summary>
         /// Redundancy mode of the file system. Value:
-        /// - LRS (default): Local redundancy.
-        /// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        /// - `LRS` (default): Local redundancy.
+        /// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         /// </summary>
         [Input("dataRedundancyType")]
         public Input<string>? DataRedundancyType { get; set; }
@@ -223,7 +223,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<int>? PartitionNumber { get; set; }
 
         /// <summary>
-        /// The protocol type. Value: `HDFS`, `PANGU`.
+        /// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         /// </summary>
         [Input("protocolType", required: true)]
         public Input<string> ProtocolType { get; set; } = null!;
@@ -247,13 +247,13 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? StorageSetName { get; set; }
 
         /// <summary>
-        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         /// </summary>
         [Input("storageType", required: true)]
         public Input<string> StorageType { get; set; } = null!;
 
         /// <summary>
-        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         /// </summary>
         [Input("throughputMode")]
         public Input<string>? ThroughputMode { get; set; }
@@ -273,15 +273,15 @@ namespace Pulumi.AliCloud.Dfs
     public sealed class FileSystemState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the file system instance.
+        /// (String) The creation time of the file system instance.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// Redundancy mode of the file system. Value:
-        /// - LRS (default): Local redundancy.
-        /// - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+        /// - `LRS` (default): Local redundancy.
+        /// - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
         /// </summary>
         [Input("dataRedundancyType")]
         public Input<string>? DataRedundancyType { get; set; }
@@ -311,7 +311,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<int>? PartitionNumber { get; set; }
 
         /// <summary>
-        /// The protocol type. Value: `HDFS`, `PANGU`.
+        /// The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
         /// </summary>
         [Input("protocolType")]
         public Input<string>? ProtocolType { get; set; }
@@ -323,7 +323,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<int>? ProvisionedThroughputInMiBps { get; set; }
 
         /// <summary>
-        /// (Available since v1.242.0) The region ID of the File System.
+        /// (String, Available since v1.242.0) The region ID of the File System.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -341,13 +341,13 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? StorageSetName { get; set; }
 
         /// <summary>
-        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+        /// The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
 
         /// <summary>
-        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+        /// The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
         /// </summary>
         [Input("throughputMode")]
         public Input<string>? ThroughputMode { get; set; }

@@ -18,6 +18,12 @@ import (
 //
 // > **NOTE:** Available since v1.187.0.
 //
+// > **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+//
+// > **NOTE:** The search index API does not return every configured value, so the imported `schema` is a best-effort reconstruction. `store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+//
+// > **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `schema` state, so review the first plan after upgrading the Provider before applying it.
+//
 // ## Example Usage
 //
 // ```go
@@ -26,7 +32,6 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ots"
-//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -39,15 +44,8 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultInstance, err := ots.NewInstance(ctx, "default", &ots.InstanceArgs{
-//				Name:        pulumi.Sprintf("%v-%v", name, _default.Result),
+//			_default, err := ots.NewInstance(ctx, "default", &ots.InstanceArgs{
+//				Name:        pulumi.String("tf-example-ots3"),
 //				Description: pulumi.String(name),
 //				AccessedBy:  pulumi.String("Any"),
 //				Tags: pulumi.StringMap{
@@ -59,7 +57,7 @@ import (
 //				return err
 //			}
 //			defaultTable, err := ots.NewTable(ctx, "default", &ots.TableArgs{
-//				InstanceName: defaultInstance.Name,
+//				InstanceName: _default.Name,
 //				TableName:    pulumi.String("tf_example"),
 //				TimeToLive:   pulumi.Int(-1),
 //				MaxVersion:   pulumi.Int(1),
@@ -84,7 +82,7 @@ import (
 //				return err
 //			}
 //			_, err = ots.NewSearchIndex(ctx, "default", &ots.SearchIndexArgs{
-//				InstanceName: defaultInstance.Name,
+//				InstanceName: _default.Name,
 //				TableName:    defaultTable.TableName,
 //				IndexName:    pulumi.String("example_index"),
 //				TimeToLive:   pulumi.Int(-1),
@@ -151,6 +149,140 @@ import (
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
+// ### Search Index with Nested, Vector, Date and Virtual Fields
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ots"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := ots.NewInstance(ctx, "default", &ots.InstanceArgs{
+//				Name:        pulumi.String("tf-example-ots2"),
+//				Description: pulumi.String("tf-example-ots2"),
+//				AccessedBy:  pulumi.String("Any"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultTable, err := ots.NewTable(ctx, "default", &ots.TableArgs{
+//				InstanceName: _default.Name,
+//				TableName:    pulumi.String("terraform_example_nested"),
+//				PrimaryKeys: ots.TablePrimaryKeyArray{
+//					&ots.TablePrimaryKeyArgs{
+//						Name: pulumi.String("pk1"),
+//						Type: pulumi.String("Integer"),
+//					},
+//					&ots.TablePrimaryKeyArgs{
+//						Name: pulumi.String("pk2"),
+//						Type: pulumi.String("String"),
+//					},
+//				},
+//				DefinedColumns: ots.TableDefinedColumnArray{
+//					&ots.TableDefinedColumnArgs{
+//						Name: pulumi.String("vector_col"),
+//						Type: pulumi.String("String"),
+//					},
+//					&ots.TableDefinedColumnArgs{
+//						Name: pulumi.String("fuzzy_col"),
+//						Type: pulumi.String("String"),
+//					},
+//					&ots.TableDefinedColumnArgs{
+//						Name: pulumi.String("nested_col"),
+//						Type: pulumi.String("String"),
+//					},
+//					&ots.TableDefinedColumnArgs{
+//						Name: pulumi.String("date_col"),
+//						Type: pulumi.String("String"),
+//					},
+//				},
+//				TimeToLive: pulumi.Int(-1),
+//				MaxVersion: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ots.NewSearchIndex(ctx, "default", &ots.SearchIndexArgs{
+//				InstanceName: _default.Name,
+//				TableName:    defaultTable.TableName,
+//				IndexName:    pulumi.String("terraform_example_nested_index"),
+//				TimeToLive:   pulumi.Int(-1),
+//				Schemas: ots.SearchIndexSchemaArray{
+//					&ots.SearchIndexSchemaArgs{
+//						FieldSchemas: ots.SearchIndexSchemaFieldSchemaArray{
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName: pulumi.String("vector_col"),
+//								FieldType: pulumi.String("Vector"),
+//								VectorOptions: &ots.SearchIndexSchemaFieldSchemaVectorOptionsArgs{
+//									DataType:   pulumi.String("float32"),
+//									Dimension:  pulumi.Int(4),
+//									MetricType: pulumi.String("cosine"),
+//								},
+//							},
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName: pulumi.String("fuzzy_col"),
+//								FieldType: pulumi.String("FuzzyKeyword"),
+//							},
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName: pulumi.String("nested_col"),
+//								FieldType: pulumi.String("Nested"),
+//								SubFieldSchemas: ots.SearchIndexSchemaFieldSchemaSubFieldSchemaArray{
+//									&ots.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{
+//										FieldName:        pulumi.String("nested_long"),
+//										FieldType:        pulumi.String("Long"),
+//										EnableSortAndAgg: pulumi.Bool(true),
+//									},
+//									&ots.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{
+//										FieldName: pulumi.String("nested_text"),
+//										FieldType: pulumi.String("Text"),
+//										Analyzer:  pulumi.String("SingleWord"),
+//										Store:     pulumi.Bool(true),
+//									},
+//									&ots.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs{
+//										FieldName:       pulumi.String("nested_virtual"),
+//										FieldType:       pulumi.String("Keyword"),
+//										IsVirtualField:  pulumi.Bool(true),
+//										SourceFieldName: pulumi.String("pk2"),
+//									},
+//								},
+//							},
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName: pulumi.String("date_col"),
+//								FieldType: pulumi.String("Date"),
+//								DateFormatLists: pulumi.StringArray{
+//									pulumi.String("yyyy-MM-dd HH:mm:ss"),
+//									pulumi.String("yyyy-MM-dd"),
+//								},
+//							},
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName:       pulumi.String("virtual_keyword"),
+//								FieldType:       pulumi.String("Keyword"),
+//								IsVirtualField:  pulumi.Bool(true),
+//								SourceFieldName: pulumi.String("pk2"),
+//							},
+//							&ots.SearchIndexSchemaFieldSchemaArgs{
+//								FieldName: pulumi.String("pk2"),
+//								FieldType: pulumi.String("Text"),
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // OTS search index can be imported using id, e.g.
@@ -158,14 +290,16 @@ import (
 // ```sh
 // $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 <instance_name>:<table_name>:<index_name>:<index_type>
 // ```
+//
+// The importer reads `schema`, `instanceName`, `tableName`, `indexName` and `timeToLive` from the existing search index.
 type SearchIndex struct {
 	pulumi.CustomResourceState
 
-	// The search index create time.
+	// (Int) The search index create time.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
-	// The timestamp for sync phase.
+	// (Int) The timestamp for sync phase.
 	CurrentSyncTimestamp pulumi.IntOutput `pulumi:"currentSyncTimestamp"`
-	// The index id of the search index which could not be changed.
+	// (String) The index id of the search index which could not be changed.
 	IndexId pulumi.StringOutput `pulumi:"indexId"`
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName pulumi.StringOutput `pulumi:"indexName"`
@@ -173,11 +307,11 @@ type SearchIndex struct {
 	InstanceName pulumi.StringOutput `pulumi:"instanceName"`
 	// The schema of the search index. If changed, a new index would be created. See `schema` below.
 	Schemas SearchIndexSchemaArrayOutput `pulumi:"schemas"`
-	// The search index sync phase. possible values: `Full`, `Incr`.
+	// (String) The search index sync phase. possible values: `Full`, `Incr`.
 	SyncPhase pulumi.StringOutput `pulumi:"syncPhase"`
 	// The name of the OTS table. If changed, a new table would be created.
 	TableName pulumi.StringOutput `pulumi:"tableName"`
-	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 	// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 	TimeToLive pulumi.IntPtrOutput `pulumi:"timeToLive"`
 }
@@ -224,11 +358,11 @@ func GetSearchIndex(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SearchIndex resources.
 type searchIndexState struct {
-	// The search index create time.
+	// (Int) The search index create time.
 	CreateTime *int `pulumi:"createTime"`
-	// The timestamp for sync phase.
+	// (Int) The timestamp for sync phase.
 	CurrentSyncTimestamp *int `pulumi:"currentSyncTimestamp"`
-	// The index id of the search index which could not be changed.
+	// (String) The index id of the search index which could not be changed.
 	IndexId *string `pulumi:"indexId"`
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName *string `pulumi:"indexName"`
@@ -236,21 +370,21 @@ type searchIndexState struct {
 	InstanceName *string `pulumi:"instanceName"`
 	// The schema of the search index. If changed, a new index would be created. See `schema` below.
 	Schemas []SearchIndexSchema `pulumi:"schemas"`
-	// The search index sync phase. possible values: `Full`, `Incr`.
+	// (String) The search index sync phase. possible values: `Full`, `Incr`.
 	SyncPhase *string `pulumi:"syncPhase"`
 	// The name of the OTS table. If changed, a new table would be created.
 	TableName *string `pulumi:"tableName"`
-	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 	// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 	TimeToLive *int `pulumi:"timeToLive"`
 }
 
 type SearchIndexState struct {
-	// The search index create time.
+	// (Int) The search index create time.
 	CreateTime pulumi.IntPtrInput
-	// The timestamp for sync phase.
+	// (Int) The timestamp for sync phase.
 	CurrentSyncTimestamp pulumi.IntPtrInput
-	// The index id of the search index which could not be changed.
+	// (String) The index id of the search index which could not be changed.
 	IndexId pulumi.StringPtrInput
 	// The index name of the OTS Table. If changed, a new index would be created.
 	IndexName pulumi.StringPtrInput
@@ -258,11 +392,11 @@ type SearchIndexState struct {
 	InstanceName pulumi.StringPtrInput
 	// The schema of the search index. If changed, a new index would be created. See `schema` below.
 	Schemas SearchIndexSchemaArrayInput
-	// The search index sync phase. possible values: `Full`, `Incr`.
+	// (String) The search index sync phase. possible values: `Full`, `Incr`.
 	SyncPhase pulumi.StringPtrInput
 	// The name of the OTS table. If changed, a new table would be created.
 	TableName pulumi.StringPtrInput
-	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 	// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 	TimeToLive pulumi.IntPtrInput
 }
@@ -286,7 +420,7 @@ type searchIndexArgs struct {
 	Schemas []SearchIndexSchema `pulumi:"schemas"`
 	// The name of the OTS table. If changed, a new table would be created.
 	TableName string `pulumi:"tableName"`
-	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 	// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 	TimeToLive *int `pulumi:"timeToLive"`
 }
@@ -301,7 +435,7 @@ type SearchIndexArgs struct {
 	Schemas SearchIndexSchemaArrayInput
 	// The name of the OTS table. If changed, a new table would be created.
 	TableName pulumi.StringInput
-	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+	// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 	// If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 	TimeToLive pulumi.IntPtrInput
 }
@@ -393,17 +527,17 @@ func (o SearchIndexOutput) ToSearchIndexOutputWithContext(ctx context.Context) S
 	return o
 }
 
-// The search index create time.
+// (Int) The search index create time.
 func (o SearchIndexOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The timestamp for sync phase.
+// (Int) The timestamp for sync phase.
 func (o SearchIndexOutput) CurrentSyncTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.IntOutput { return v.CurrentSyncTimestamp }).(pulumi.IntOutput)
 }
 
-// The index id of the search index which could not be changed.
+// (String) The index id of the search index which could not be changed.
 func (o SearchIndexOutput) IndexId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.StringOutput { return v.IndexId }).(pulumi.StringOutput)
 }
@@ -423,7 +557,7 @@ func (o SearchIndexOutput) Schemas() SearchIndexSchemaArrayOutput {
 	return o.ApplyT(func(v *SearchIndex) SearchIndexSchemaArrayOutput { return v.Schemas }).(SearchIndexSchemaArrayOutput)
 }
 
-// The search index sync phase. possible values: `Full`, `Incr`.
+// (String) The search index sync phase. possible values: `Full`, `Incr`.
 func (o SearchIndexOutput) SyncPhase() pulumi.StringOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.StringOutput { return v.SyncPhase }).(pulumi.StringOutput)
 }
@@ -433,7 +567,7 @@ func (o SearchIndexOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.StringOutput { return v.TableName }).(pulumi.StringOutput)
 }
 
-// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+// The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
 // If the retention period exceeds the TTL value, OTS automatically deletes expired data.
 func (o SearchIndexOutput) TimeToLive() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SearchIndex) pulumi.IntPtrOutput { return v.TimeToLive }).(pulumi.IntPtrOutput)

@@ -505,15 +505,15 @@ namespace Pulumi.AliCloud.Vpn
         public readonly int? PageSize;
         public readonly string? RouteEntryType;
         /// <summary>
-        /// A list of Vpn Gateway Vco Routes. Each element contains the following attributes:
+        /// A list of Vpn Gateway Vco Routes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewayVcoRoutesRouteResult> Routes;
         /// <summary>
-        /// The status of the vpn route entry.
+        /// (String) The status of the vpn route entry.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The id of the vpn connection.
+        /// (String) The id of the vpn connection.
         /// </summary>
         public readonly string VpnConnectionId;
 

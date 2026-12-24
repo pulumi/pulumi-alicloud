@@ -53,7 +53,7 @@ class GetZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone IDs.
+        (List) A list of zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -66,7 +66,7 @@ class GetZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetZonesZoneResult']:
         """
-        A list of availability zones. Each element contains the following attributes:
+        A list of availability zones.
         """
         return pulumi.get(self, "zones")
 
@@ -88,7 +88,7 @@ def get_zones(output_file: Optional[_builtins.str] = None,
     """
     This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.74.0+.
+    > **NOTE:** Available since v1.74.0+.
 
     ## Example Usage
 
@@ -118,7 +118,7 @@ def get_zones_output(output_file: pulumi.Input[Optional[_builtins.str]] = None,
     """
     This data source provides availability zones for FunctionCompute that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 
-    > **NOTE:** Available in v1.74.0+.
+    > **NOTE:** Available since v1.74.0+.
 
     ## Example Usage
 

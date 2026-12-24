@@ -95,24 +95,24 @@ type GetEcsKeyPairsArgs struct {
 
 // A collection of values returned by getEcsKeyPairs.
 type GetEcsKeyPairsResult struct {
-	// The fingerprint of the Key Pair.
+	// (String) The fingerprint of the Key Pair.
 	FingerPrint *string `pulumi:"fingerPrint"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+	// (Deprecated since v1.121.0) A list of Ecs Key Pairs.
 	//
 	// Deprecated: Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
 	KeyPairs  []GetEcsKeyPairsKeyPair `pulumi:"keyPairs"`
 	NameRegex *string                 `pulumi:"nameRegex"`
-	// A list of Key Pair names.
+	// (List) A list of Key Pair names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ecs Key Pairs. Each element contains the following attributes:
+	// A list of Ecs Key Pairs.
 	Pairs []GetEcsKeyPairsPair `pulumi:"pairs"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tags of the Key Pair.
+	// (Map) The tags of the Key Pair.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -156,7 +156,7 @@ func (o GetEcsKeyPairsResultOutput) ToGetEcsKeyPairsResultOutputWithContext(ctx 
 	return o
 }
 
-// The fingerprint of the Key Pair.
+// (String) The fingerprint of the Key Pair.
 func (o GetEcsKeyPairsResultOutput) FingerPrint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) *string { return v.FingerPrint }).(pulumi.StringPtrOutput)
 }
@@ -170,7 +170,7 @@ func (o GetEcsKeyPairsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+// (Deprecated since v1.121.0) A list of Ecs Key Pairs.
 //
 // Deprecated: Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
 func (o GetEcsKeyPairsResultOutput) KeyPairs() GetEcsKeyPairsKeyPairArrayOutput {
@@ -181,7 +181,7 @@ func (o GetEcsKeyPairsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Key Pair names.
+// (List) A list of Key Pair names.
 func (o GetEcsKeyPairsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -190,17 +190,17 @@ func (o GetEcsKeyPairsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ecs Key Pairs. Each element contains the following attributes:
+// A list of Ecs Key Pairs.
 func (o GetEcsKeyPairsResultOutput) Pairs() GetEcsKeyPairsPairArrayOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) []GetEcsKeyPairsPair { return v.Pairs }).(GetEcsKeyPairsPairArrayOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetEcsKeyPairsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the Key Pair.
+// (Map) The tags of the Key Pair.
 func (o GetEcsKeyPairsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsKeyPairsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

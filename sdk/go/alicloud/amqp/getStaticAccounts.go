@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides Amqp Static Account available to the user.[What is Static Account](https://help.aliyun.com/document_detail/184399.html)
+// This data source provides Amqp Static Account available to the user.[What is Static Account](https://www.alibabacloud.com/help/doc-detail/184399.htm)
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -63,12 +63,12 @@ type GetStaticAccountsArgs struct {
 
 // A collection of values returned by getStaticAccounts.
 type GetStaticAccountsResult struct {
-	// A list of Static Account Entries. Each element contains the following attributes:
+	// A list of Static Account Entries.
 	Accounts []GetStaticAccountsAccount `pulumi:"accounts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// Amqp instance ID.
+	// (String) Amqp instance ID.
 	InstanceId *string `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -107,7 +107,7 @@ func (o GetStaticAccountsResultOutput) ToGetStaticAccountsResultOutputWithContex
 	return o
 }
 
-// A list of Static Account Entries. Each element contains the following attributes:
+// A list of Static Account Entries.
 func (o GetStaticAccountsResultOutput) Accounts() GetStaticAccountsAccountArrayOutput {
 	return o.ApplyT(func(v GetStaticAccountsResult) []GetStaticAccountsAccount { return v.Accounts }).(GetStaticAccountsAccountArrayOutput)
 }
@@ -121,7 +121,7 @@ func (o GetStaticAccountsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetStaticAccountsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Amqp instance ID.
+// (String) Amqp instance ID.
 func (o GetStaticAccountsResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetStaticAccountsResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }

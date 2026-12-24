@@ -14,18 +14,38 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetBindingsResult {
+    /**
+     * @return A list of Amqp Bindings.
+     * 
+     */
     private List<GetBindingsBinding> bindings;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of Binding IDs. Each item value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return (String) Instance Id.
+     * 
+     */
     private String instanceId;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Virtualhost Name.
+     * 
+     */
     private String virtualHostName;
 
     private GetBindingsResult() {}
+    /**
+     * @return A list of Amqp Bindings.
+     * 
+     */
     public List<GetBindingsBinding> bindings() {
         return this.bindings;
     }
@@ -36,15 +56,27 @@ public final class GetBindingsResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of Binding IDs. Each item value formats as `&lt;instance_id&gt;:&lt;virtual_host_name&gt;:&lt;source_exchange&gt;:&lt;destination_name&gt;`.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) Instance Id.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Virtualhost Name.
+     * 
+     */
     public String virtualHostName() {
         return this.virtualHostName;
     }

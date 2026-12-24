@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// Represents the forwarding mode of the current region.
+        /// Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
         /// </summary>
         public readonly string? TransitMode;
 

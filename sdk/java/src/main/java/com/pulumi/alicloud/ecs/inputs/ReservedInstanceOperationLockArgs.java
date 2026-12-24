@@ -16,14 +16,14 @@ public final class ReservedInstanceOperationLockArgs extends com.pulumi.resource
     public static final ReservedInstanceOperationLockArgs Empty = new ReservedInstanceOperationLockArgs();
 
     /**
-     * The reason why the reserved instance was locked.
+     * (String) The reason why the reserved instance was locked.
      * 
      */
     @Import(name="lockReason")
     private @Nullable Output<String> lockReason;
 
     /**
-     * @return The reason why the reserved instance was locked.
+     * @return (String) The reason why the reserved instance was locked.
      * 
      */
     public Optional<Output<String>> lockReason() {
@@ -55,7 +55,7 @@ public final class ReservedInstanceOperationLockArgs extends com.pulumi.resource
         }
 
         /**
-         * @param lockReason The reason why the reserved instance was locked.
+         * @param lockReason (String) The reason why the reserved instance was locked.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ReservedInstanceOperationLockArgs extends com.pulumi.resource
         }
 
         /**
-         * @param lockReason The reason why the reserved instance was locked.
+         * @param lockReason (String) The reason why the reserved instance was locked.
          * 
          * @return builder
          * 

@@ -112,12 +112,12 @@ export interface GetZoneRecordsResult {
     readonly lang?: string;
     readonly outputFile?: string;
     /**
-     * A list of Zone Record. Each element contains the following attributes:
+     * A list of Zone Record.
      */
     readonly records: outputs.pvtz.GetZoneRecordsRecord[];
     readonly searchMode?: string;
     /**
-     * The state of the Private Zone Record.
+     * (String) The state of the Private Zone Record.
      */
     readonly status?: string;
     readonly tag?: string;

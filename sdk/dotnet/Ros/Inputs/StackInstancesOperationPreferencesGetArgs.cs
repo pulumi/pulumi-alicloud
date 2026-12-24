@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Ros.Inputs
     public sealed class StackInstancesOperationPreferencesGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `FailureTolerancePercentage`.
+        /// Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `FailureTolerancePercentage`.
         /// </summary>
         [Input("failureToleranceCount")]
         public Input<int>? FailureToleranceCount { get; set; }
 
         /// <summary>
-        /// Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `FailureToleranceCount`.
+        /// Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `FailureToleranceCount`.
         /// </summary>
         [Input("failureTolerancePercentage")]
         public Input<int>? FailureTolerancePercentage { get; set; }
 
         /// <summary>
-        /// Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `MaxConcurrentPercentage`.
+        /// Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `MaxConcurrentPercentage`.
         /// </summary>
         [Input("maxConcurrentCount")]
         public Input<int>? MaxConcurrentCount { get; set; }
 
         /// <summary>
-        /// Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `MaxConcurrentCount`.
+        /// Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `MaxConcurrentCount`.
         /// </summary>
         [Input("maxConcurrentPercentage")]
         public Input<int>? MaxConcurrentPercentage { get; set; }

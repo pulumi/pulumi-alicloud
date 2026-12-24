@@ -114,11 +114,11 @@ type DbCluster struct {
 	Category pulumi.StringOutput `pulumi:"category"`
 	// Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `coldStorage` cannot be set to `DISABLE` again.
 	ColdStorage pulumi.StringOutput `pulumi:"coldStorage"`
-	// (Available since v1.196.0) - The connection string of the cluster.
+	// (String, Available since v1.196.0) - The connection string of the cluster.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The db cluster access white list. See `dbClusterAccessWhiteList` below.
 	DbClusterAccessWhiteLists DbClusterDbClusterAccessWhiteListArrayOutput `pulumi:"dbClusterAccessWhiteLists"`
-	// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+	// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 	// * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 	// * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 	DbClusterClass pulumi.StringOutput `pulumi:"dbClusterClass"`
@@ -126,13 +126,15 @@ type DbCluster struct {
 	DbClusterDescription pulumi.StringOutput `pulumi:"dbClusterDescription"`
 	// The DBCluster network type. Valid values: `vpc`.
 	DbClusterNetworkType pulumi.StringOutput `pulumi:"dbClusterNetworkType"`
-	// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+	// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+	//
+	// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 	DbClusterVersion pulumi.StringOutput `pulumi:"dbClusterVersion"`
 	// The db node group count. The number should between 1 and 48.
 	DbNodeGroupCount pulumi.IntOutput `pulumi:"dbNodeGroupCount"`
 	// The db node storage.
 	DbNodeStorage pulumi.StringOutput `pulumi:"dbNodeStorage"`
-	// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+	// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 	EncryptionKey pulumi.StringPtrOutput `pulumi:"encryptionKey"`
 	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType pulumi.StringPtrOutput `pulumi:"encryptionType"`
@@ -143,13 +145,13 @@ type DbCluster struct {
 	MultiZoneVswitchLists DbClusterMultiZoneVswitchListArrayOutput `pulumi:"multiZoneVswitchLists"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
-	// (Available since v1.196.0) The connection port of the cluster.
+	// (String, Available since v1.196.0) The connection port of the cluster.
 	Port pulumi.StringOutput `pulumi:"port"`
-	// (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+	// (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
 	PublicConnectionString pulumi.StringOutput `pulumi:"publicConnectionString"`
-	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -157,7 +159,7 @@ type DbCluster struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
-	// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+	// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 	UsedTime pulumi.StringPtrOutput `pulumi:"usedTime"`
 	// The id of the VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -227,11 +229,11 @@ type dbClusterState struct {
 	Category *string `pulumi:"category"`
 	// Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `coldStorage` cannot be set to `DISABLE` again.
 	ColdStorage *string `pulumi:"coldStorage"`
-	// (Available since v1.196.0) - The connection string of the cluster.
+	// (String, Available since v1.196.0) - The connection string of the cluster.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The db cluster access white list. See `dbClusterAccessWhiteList` below.
 	DbClusterAccessWhiteLists []DbClusterDbClusterAccessWhiteList `pulumi:"dbClusterAccessWhiteLists"`
-	// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+	// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 	// * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 	// * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 	DbClusterClass *string `pulumi:"dbClusterClass"`
@@ -239,13 +241,15 @@ type dbClusterState struct {
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
 	// The DBCluster network type. Valid values: `vpc`.
 	DbClusterNetworkType *string `pulumi:"dbClusterNetworkType"`
-	// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+	// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+	//
+	// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 	DbClusterVersion *string `pulumi:"dbClusterVersion"`
 	// The db node group count. The number should between 1 and 48.
 	DbNodeGroupCount *int `pulumi:"dbNodeGroupCount"`
 	// The db node storage.
 	DbNodeStorage *string `pulumi:"dbNodeStorage"`
-	// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+	// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 	EncryptionKey *string `pulumi:"encryptionKey"`
 	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType *string `pulumi:"encryptionType"`
@@ -256,13 +260,13 @@ type dbClusterState struct {
 	MultiZoneVswitchLists []DbClusterMultiZoneVswitchList `pulumi:"multiZoneVswitchLists"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
-	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 	Period *string `pulumi:"period"`
-	// (Available since v1.196.0) The connection port of the cluster.
+	// (String, Available since v1.196.0) The connection port of the cluster.
 	Port *string `pulumi:"port"`
-	// (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+	// (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
 	PublicConnectionString *string `pulumi:"publicConnectionString"`
-	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -270,7 +274,7 @@ type dbClusterState struct {
 	Status *string `pulumi:"status"`
 	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType *string `pulumi:"storageType"`
-	// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+	// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 	UsedTime *string `pulumi:"usedTime"`
 	// The id of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -287,11 +291,11 @@ type DbClusterState struct {
 	Category pulumi.StringPtrInput
 	// Whether to use cold storage. Valid values: `ENABLE`, `DISABLE`, default to `DISABLE`. When it's set to `ENABLE`, cold storage will be used, and `coldStorage` cannot be set to `DISABLE` again.
 	ColdStorage pulumi.StringPtrInput
-	// (Available since v1.196.0) - The connection string of the cluster.
+	// (String, Available since v1.196.0) - The connection string of the cluster.
 	ConnectionString pulumi.StringPtrInput
 	// The db cluster access white list. See `dbClusterAccessWhiteList` below.
 	DbClusterAccessWhiteLists DbClusterDbClusterAccessWhiteListArrayInput
-	// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+	// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 	// * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 	// * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 	DbClusterClass pulumi.StringPtrInput
@@ -299,13 +303,15 @@ type DbClusterState struct {
 	DbClusterDescription pulumi.StringPtrInput
 	// The DBCluster network type. Valid values: `vpc`.
 	DbClusterNetworkType pulumi.StringPtrInput
-	// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+	// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+	//
+	// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 	DbClusterVersion pulumi.StringPtrInput
 	// The db node group count. The number should between 1 and 48.
 	DbNodeGroupCount pulumi.IntPtrInput
 	// The db node storage.
 	DbNodeStorage pulumi.StringPtrInput
-	// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+	// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 	EncryptionKey pulumi.StringPtrInput
 	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType pulumi.StringPtrInput
@@ -316,13 +322,13 @@ type DbClusterState struct {
 	MultiZoneVswitchLists DbClusterMultiZoneVswitchListArrayInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringPtrInput
-	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 	Period pulumi.StringPtrInput
-	// (Available since v1.196.0) The connection port of the cluster.
+	// (String, Available since v1.196.0) The connection port of the cluster.
 	Port pulumi.StringPtrInput
-	// (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+	// (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
 	PublicConnectionString pulumi.StringPtrInput
-	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -330,7 +336,7 @@ type DbClusterState struct {
 	Status pulumi.StringPtrInput
 	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType pulumi.StringPtrInput
-	// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+	// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 	UsedTime pulumi.StringPtrInput
 	// The id of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -359,7 +365,7 @@ type dbClusterArgs struct {
 	ColdStorage *string `pulumi:"coldStorage"`
 	// The db cluster access white list. See `dbClusterAccessWhiteList` below.
 	DbClusterAccessWhiteLists []DbClusterDbClusterAccessWhiteList `pulumi:"dbClusterAccessWhiteLists"`
-	// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+	// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 	// * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 	// * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 	DbClusterClass string `pulumi:"dbClusterClass"`
@@ -367,13 +373,15 @@ type dbClusterArgs struct {
 	DbClusterDescription *string `pulumi:"dbClusterDescription"`
 	// The DBCluster network type. Valid values: `vpc`.
 	DbClusterNetworkType string `pulumi:"dbClusterNetworkType"`
-	// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+	// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+	//
+	// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 	DbClusterVersion string `pulumi:"dbClusterVersion"`
 	// The db node group count. The number should between 1 and 48.
 	DbNodeGroupCount int `pulumi:"dbNodeGroupCount"`
 	// The db node storage.
 	DbNodeStorage string `pulumi:"dbNodeStorage"`
-	// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+	// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 	EncryptionKey *string `pulumi:"encryptionKey"`
 	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType *string `pulumi:"encryptionType"`
@@ -384,9 +392,9 @@ type dbClusterArgs struct {
 	MultiZoneVswitchLists []DbClusterMultiZoneVswitchList `pulumi:"multiZoneVswitchLists"`
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 	Period *string `pulumi:"period"`
-	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 	RenewalStatus *string `pulumi:"renewalStatus"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -394,7 +402,7 @@ type dbClusterArgs struct {
 	Status *string `pulumi:"status"`
 	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType string `pulumi:"storageType"`
-	// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+	// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 	UsedTime *string `pulumi:"usedTime"`
 	// The id of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -414,7 +422,7 @@ type DbClusterArgs struct {
 	ColdStorage pulumi.StringPtrInput
 	// The db cluster access white list. See `dbClusterAccessWhiteList` below.
 	DbClusterAccessWhiteLists DbClusterDbClusterAccessWhiteListArrayInput
-	// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+	// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 	// * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 	// * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 	DbClusterClass pulumi.StringInput
@@ -422,13 +430,15 @@ type DbClusterArgs struct {
 	DbClusterDescription pulumi.StringPtrInput
 	// The DBCluster network type. Valid values: `vpc`.
 	DbClusterNetworkType pulumi.StringInput
-	// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+	// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+	//
+	// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 	DbClusterVersion pulumi.StringInput
 	// The db node group count. The number should between 1 and 48.
 	DbNodeGroupCount pulumi.IntInput
 	// The db node storage.
 	DbNodeStorage pulumi.StringInput
-	// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+	// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 	EncryptionKey pulumi.StringPtrInput
 	// Currently only supports ECS disk encryption, with a value of CloudDisk, not encrypted when empty.
 	EncryptionType pulumi.StringPtrInput
@@ -439,9 +449,9 @@ type DbClusterArgs struct {
 	MultiZoneVswitchLists DbClusterMultiZoneVswitchListArrayInput
 	// The payment type of the resource. Valid values: `PayAsYouGo`,`Subscription`.
 	PaymentType pulumi.StringInput
-	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+	// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 	Period pulumi.StringPtrInput
-	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+	// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 	RenewalStatus pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -449,7 +459,7 @@ type DbClusterArgs struct {
 	Status pulumi.StringPtrInput
 	// Storage type of DBCluster. Valid values: `cloudEssd`, `cloudEfficiency`, `cloudEssdPl2`, `cloudEssdPl3`.
 	StorageType pulumi.StringInput
-	// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+	// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 	UsedTime pulumi.StringPtrInput
 	// The id of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -561,7 +571,7 @@ func (o DbClusterOutput) ColdStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.ColdStorage }).(pulumi.StringOutput)
 }
 
-// (Available since v1.196.0) - The connection string of the cluster.
+// (String, Available since v1.196.0) - The connection string of the cluster.
 func (o DbClusterOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -571,7 +581,7 @@ func (o DbClusterOutput) DbClusterAccessWhiteLists() DbClusterDbClusterAccessWhi
 	return o.ApplyT(func(v *DbCluster) DbClusterDbClusterAccessWhiteListArrayOutput { return v.DbClusterAccessWhiteLists }).(DbClusterDbClusterAccessWhiteListArrayOutput)
 }
 
-// The DBCluster class. According to the category, dbClusterClass has two value ranges:
+// The DBCluster class. According to the category, `dbClusterClass` has two value ranges:
 // * Under the condition that the category is the `Basic`, Valid values: `LS20`, `LS40`, `LS80`,`S8`, `S16`, `S32`, `S64`,`S80`, `S104`.
 // * Under the condition that the category is the `HighAvailability`, Valid values: `LC20`, `LC40`, `LC80`,`C8`, `C16`, `C32`, `C64`, `C80`, `C104`.
 func (o DbClusterOutput) DbClusterClass() pulumi.StringOutput {
@@ -588,7 +598,9 @@ func (o DbClusterOutput) DbClusterNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbClusterNetworkType }).(pulumi.StringOutput)
 }
 
-// The DBCluster version. Valid values: `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`. **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
+// The DBCluster version. Valid values: `19.15.2.2`, `20.3.10.75`, `20.8.7.15`, `21.8.10.19`, `22.8.5.29`, `23.8`, `25.3`, `26.3`.
+//
+// > **NOTE:** `19.15.2.2` is no longer supported. From version 1.191.0, `dbClusterVersion` can be set to `22.8.5.29`.
 func (o DbClusterOutput) DbClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbClusterVersion }).(pulumi.StringOutput)
 }
@@ -603,7 +615,7 @@ func (o DbClusterOutput) DbNodeStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.DbNodeStorage }).(pulumi.StringOutput)
 }
 
-// Key management service KMS key ID. It is valid and required when encryptionType is `CloudDisk`.
+// Key management service KMS key ID. It is valid and required when `encryptionType` is `CloudDisk`.
 func (o DbClusterOutput) EncryptionKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringPtrOutput { return v.EncryptionKey }).(pulumi.StringPtrOutput)
 }
@@ -629,22 +641,22 @@ func (o DbClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when paymentType is `Subscription`. Valid values: `Month`, `Year`.
+// Pre-paid cluster of the pay-as-you-go cycle. It is valid and required when `paymentType` is `Subscription`. Valid values: `Month`, `Year`.
 func (o DbClusterOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.196.0) The connection port of the cluster.
+// (String, Available since v1.196.0) The connection port of the cluster.
 func (o DbClusterOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.Port }).(pulumi.StringOutput)
 }
 
-// (Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
+// (String, Available since v1.245.0) The public connection string of the cluster. Only valid when `allocatePublicConnection` is `true`.
 func (o DbClusterOutput) PublicConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.PublicConnectionString }).(pulumi.StringOutput)
 }
 
-// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when paymentType is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
+// The renewal status of the resource. Valid values: `AutoRenewal`,`Normal`. It is valid and required when `paymentType` is `Subscription`. When `renewalStatus` is set to `AutoRenewal`, the resource is renewed automatically.
 func (o DbClusterOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.RenewalStatus }).(pulumi.StringOutput)
 }
@@ -664,7 +676,7 @@ func (o DbClusterOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// The used time of DBCluster. It is valid and required when paymentType is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
+// The used time of DBCluster. It is valid and required when `paymentType` is `Subscription`. item choices: [1-9] when period is `Month`, [1-3] when period is `Year`.
 func (o DbClusterOutput) UsedTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringPtrOutput { return v.UsedTime }).(pulumi.StringPtrOutput)
 }

@@ -68,11 +68,11 @@ export interface GetIpamIpamPoolCidrsArgs {
  */
 export interface GetIpamIpamPoolCidrsResult {
     /**
-     * The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
+     * (String) The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
      */
     readonly cidr?: string;
     /**
-     * A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+     * A list of Ipam Pool Cidr Entries.
      */
     readonly cidrs: outputs.vpc.GetIpamIpamPoolCidrsCidr[];
     /**
@@ -80,7 +80,7 @@ export interface GetIpamIpamPoolCidrsResult {
      */
     readonly id: string;
     /**
-     * The ID of the IPAM pool instance.
+     * (String) The ID of the IPAM pool instance.
      */
     readonly ipamPoolId: string;
     readonly outputFile?: string;

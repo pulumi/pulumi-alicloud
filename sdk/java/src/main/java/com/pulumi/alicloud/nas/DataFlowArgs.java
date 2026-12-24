@@ -134,14 +134,18 @@ public final class DataFlowArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     @Import(name="throughput", required=true)
     private Output<Integer> throughput;
 
     /**
-     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * @return The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     * 
+     * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      * 
      */
     public Output<Integer> throughput() {
@@ -337,7 +341,9 @@ public final class DataFlowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+         * 
+         * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
          * 
          * @return builder
          * 
@@ -348,7 +354,9 @@ public final class DataFlowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+         * @param throughput The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+         * 
+         * &gt; **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
          * 
          * @return builder
          * 

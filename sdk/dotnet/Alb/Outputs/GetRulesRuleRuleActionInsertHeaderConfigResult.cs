@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionInsertHeaderConfigResult
     {
         /// <summary>
-        /// The key of the query string.
+        /// (String) The key of the response header field.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of the query string.
+        /// (String) The value of the query string.
         /// </summary>
         public readonly string Value;
         /// <summary>
-        /// The value type of the inserted header field.
+        /// (String) The value type of the inserted header field.
         /// </summary>
         public readonly string ValueType;
 

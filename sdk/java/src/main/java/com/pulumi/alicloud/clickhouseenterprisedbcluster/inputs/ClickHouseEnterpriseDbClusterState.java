@@ -21,14 +21,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     public static final ClickHouseEnterpriseDbClusterState Empty = new ClickHouseEnterpriseDbClusterState();
 
     /**
-     * Instance type.
+     * (String) Instance type.
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     public Optional<Output<String>> category() {
@@ -36,14 +36,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The billing method.
+     * (String) The billing method.
      * 
      */
     @Import(name="chargeType")
     private @Nullable Output<String> chargeType;
 
     /**
-     * @return The billing method.
+     * @return (String) The billing method.
      * 
      */
     public Optional<Output<String>> chargeType() {
@@ -51,14 +51,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * List of computing group IDs.
+     * (List) List of computing group IDs.
      * 
      */
     @Import(name="computingGroupIds")
     private @Nullable Output<List<String>> computingGroupIds;
 
     /**
-     * @return List of computing group IDs.
+     * @return (List) List of computing group IDs.
      * 
      */
     public Optional<Output<List<String>>> computingGroupIds() {
@@ -66,14 +66,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -111,14 +111,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The minor version number of the cluster engine.
+     * (String) The minor version number of the cluster engine.
      * 
      */
     @Import(name="engineMinorVersion")
     private @Nullable Output<String> engineMinorVersion;
 
     /**
-     * @return The minor version number of the cluster engine.
+     * @return (String) The minor version number of the cluster engine.
      * 
      */
     public Optional<Output<String>> engineMinorVersion() {
@@ -126,14 +126,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * Network type of the instance.
+     * (String) Network type of the instance.
      * 
      */
     @Import(name="instanceNetworkType")
     private @Nullable Output<String> instanceNetworkType;
 
     /**
-     * @return Network type of the instance.
+     * @return (String) Network type of the instance.
      * 
      */
     public Optional<Output<String>> instanceNetworkType() {
@@ -156,14 +156,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     @Import(name="nodeCount")
     private @Nullable Output<Integer> nodeCount;
 
     /**
-     * @return The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * @return The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     public Optional<Output<Integer>> nodeCount() {
@@ -186,14 +186,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     @Import(name="nodeScaleMin")
     private @Nullable Output<Integer> nodeScaleMin;
 
     /**
-     * @return The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * @return The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     public Optional<Output<Integer>> nodeScaleMin() {
@@ -201,14 +201,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -261,14 +261,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The instance status.
+     * (String) Status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) Status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -276,14 +276,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * Pre-purchased storage capacity (GB).
+     * (String) Pre-purchased storage capacity (GB).
      * 
      */
     @Import(name="storageQuota")
     private @Nullable Output<String> storageQuota;
 
     /**
-     * @return Pre-purchased storage capacity (GB).
+     * @return (String) Pre-purchased storage capacity (GB).
      * 
      */
     public Optional<Output<String>> storageQuota() {
@@ -291,14 +291,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The storage capacity.
+     * (Int) The storage capacity.
      * 
      */
     @Import(name="storageSize")
     private @Nullable Output<Integer> storageSize;
 
     /**
-     * @return The storage capacity.
+     * @return (Int) The storage capacity.
      * 
      */
     public Optional<Output<Integer>> storageSize() {
@@ -306,14 +306,14 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
     }
 
     /**
-     * The storage type.
+     * (String) The storage type.
      * 
      */
     @Import(name="storageType")
     private @Nullable Output<String> storageType;
 
     /**
-     * @return The storage type.
+     * @return (String) The storage type.
      * 
      */
     public Optional<Output<String>> storageType() {
@@ -428,7 +428,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param category Instance type.
+         * @param category (String) Instance type.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param category Instance type.
+         * @param category (String) Instance type.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param chargeType The billing method.
+         * @param chargeType (String) The billing method.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param chargeType The billing method.
+         * @param chargeType (String) The billing method.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param computingGroupIds List of computing group IDs.
+         * @param computingGroupIds (List) List of computing group IDs.
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param computingGroupIds List of computing group IDs.
+         * @param computingGroupIds (List) List of computing group IDs.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param computingGroupIds List of computing group IDs.
+         * @param computingGroupIds (List) List of computing group IDs.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param createTime The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param createTime The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+         * @param createTime (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param engineMinorVersion The minor version number of the cluster engine.
+         * @param engineMinorVersion (String) The minor version number of the cluster engine.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param engineMinorVersion The minor version number of the cluster engine.
+         * @param engineMinorVersion (String) The minor version number of the cluster engine.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param instanceNetworkType Network type of the instance.
+         * @param instanceNetworkType (String) Network type of the instance.
          * 
          * @return builder
          * 
@@ -606,7 +606,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param instanceNetworkType Network type of the instance.
+         * @param instanceNetworkType (String) Network type of the instance.
          * 
          * @return builder
          * 
@@ -647,7 +647,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param nodeCount The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+         * @param nodeCount The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
          * 
          * @return builder
          * 
@@ -658,7 +658,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param nodeCount The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+         * @param nodeCount The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
          * 
          * @return builder
          * 
@@ -689,7 +689,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: 4–32.
+         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
          * 
          * @return builder
          * 
@@ -700,7 +700,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: 4–32.
+         * @param nodeScaleMin The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
          * 
          * @return builder
          * 
@@ -710,7 +710,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -721,7 +721,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -794,7 +794,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 
@@ -805,7 +805,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param status The instance status.
+         * @param status (String) Status.
          * 
          * @return builder
          * 
@@ -815,7 +815,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageQuota Pre-purchased storage capacity (GB).
+         * @param storageQuota (String) Pre-purchased storage capacity (GB).
          * 
          * @return builder
          * 
@@ -826,7 +826,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageQuota Pre-purchased storage capacity (GB).
+         * @param storageQuota (String) Pre-purchased storage capacity (GB).
          * 
          * @return builder
          * 
@@ -836,7 +836,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageSize The storage capacity.
+         * @param storageSize (Int) The storage capacity.
          * 
          * @return builder
          * 
@@ -847,7 +847,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageSize The storage capacity.
+         * @param storageSize (Int) The storage capacity.
          * 
          * @return builder
          * 
@@ -857,7 +857,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageType The storage type.
+         * @param storageType (String) The storage type.
          * 
          * @return builder
          * 
@@ -868,7 +868,7 @@ public final class ClickHouseEnterpriseDbClusterState extends com.pulumi.resourc
         }
 
         /**
-         * @param storageType The storage type.
+         * @param storageType (String) The storage type.
          * 
          * @return builder
          * 

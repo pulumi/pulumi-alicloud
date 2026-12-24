@@ -21,14 +21,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     public static final ImageState Empty = new ImageState();
 
     /**
-     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
      * 
      */
     @Import(name="architecture")
     private @Nullable Output<String> architecture;
 
     /**
-     * @return The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+     * @return The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
      * 
      */
     public Optional<Output<String>> architecture() {
@@ -38,11 +38,11 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     /**
      * The new boot mode of the image. Valid values:
      * 
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      * 
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      * 
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      * 
      * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      * 
@@ -55,11 +55,11 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The new boot mode of the image. Valid values:
      * 
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      * 
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      * 
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      * 
      * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      * 
@@ -71,14 +71,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The create time
+     * (String) The create time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The create time
+     * @return (String) The create time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -169,7 +169,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      * 
-     * Default value: false
+     * Default value: `false`
      * 
      */
     @Import(name="force")
@@ -180,7 +180,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      * 
-     * Default value: false
+     * Default value: `false`
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -267,7 +267,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.227.0. New field &#39;image_name&#39; instead.
      * 
@@ -277,7 +277,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.227.0. New field &#39;image_name&#39; instead.
      * 
@@ -337,14 +337,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * @return (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      * 
      */
     public Optional<Output<String>> status() {
@@ -371,14 +371,18 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the image is available. Valid values:
+     * (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      * 
      */
     @Import(name="usable")
     private @Nullable Output<Boolean> usable;
 
     /**
-     * @return Indicates whether the image is available. Valid values:
+     * @return (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      * 
      */
     public Optional<Output<Boolean>> usable() {
@@ -430,7 +434,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param architecture The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+         * @param architecture The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
          * 
          * @return builder
          * 
@@ -441,7 +445,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param architecture The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+         * @param architecture The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
          * 
          * @return builder
          * 
@@ -453,11 +457,11 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param bootMode The new boot mode of the image. Valid values:
          * 
-         * *   BIOS: Basic Input/Output System (BIOS)
+         * * BIOS: Basic Input/Output System (BIOS)
          * 
-         * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+         * * UEFI: Unified Extensible Firmware Interface (UEFI)
          * 
-         * *   UEFI-Preferred: BIOS and UEFI
+         * * UEFI-Preferred: BIOS and UEFI
          * 
          * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
          * 
@@ -474,11 +478,11 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param bootMode The new boot mode of the image. Valid values:
          * 
-         * *   BIOS: Basic Input/Output System (BIOS)
+         * * BIOS: Basic Input/Output System (BIOS)
          * 
-         * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+         * * UEFI: Unified Extensible Firmware Interface (UEFI)
          * 
-         * *   UEFI-Preferred: BIOS and UEFI
+         * * UEFI-Preferred: BIOS and UEFI
          * 
          * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
          * 
@@ -492,7 +496,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The create time
+         * @param createTime (String) The create time
          * 
          * @return builder
          * 
@@ -503,7 +507,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The create time
+         * @param createTime (String) The create time
          * 
          * @return builder
          * 
@@ -636,7 +640,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
          * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
          * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
          * 
-         * Default value: false
+         * Default value: `false`
          * 
          * @return builder
          * 
@@ -651,7 +655,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
          * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
          * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
          * 
-         * Default value: false
+         * Default value: `false`
          * 
          * @return builder
          * 
@@ -770,7 +774,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
          * 
          * @return builder
          * 
@@ -784,7 +788,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
          * 
          * @return builder
          * 
@@ -864,7 +868,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+         * @param status (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
          * 
          * @return builder
          * 
@@ -875,7 +879,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+         * @param status (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
          * 
          * @return builder
          * 
@@ -910,7 +914,9 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usable Indicates whether the image is available. Valid values:
+         * @param usable (Bool) Indicates whether the image is available. Valid values:
+         * * true: The image is available and can be used to create ECS instances.
+         * * false: The image is unavailable and cannot be used to create ECS instances.
          * 
          * @return builder
          * 
@@ -921,7 +927,9 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usable Indicates whether the image is available. Valid values:
+         * @param usable (Bool) Indicates whether the image is available. Valid values:
+         * * true: The image is available and can be used to create ECS instances.
+         * * false: The image is unavailable and cannot be used to create ECS instances.
          * 
          * @return builder
          * 

@@ -36,7 +36,7 @@ class InstanceDataDiskArgsDict(TypedDict):
     """
     disk_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Cloud Disk ID.
+    (String) Cloud Disk ID.
     """
     encrypt_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -65,7 +65,7 @@ class InstanceDataDiskArgs:
                - cloud_ssd: Full Flash cloud disk
                - local_hdd: local hdd disk
                - local_ssd: local disk ssd.
-        :param pulumi.Input[_builtins.str] disk_id: Cloud Disk ID.
+        :param pulumi.Input[_builtins.str] disk_id: (String) Cloud Disk ID.
         :param pulumi.Input[_builtins.str] encrypt_key_id: The ID of the KMS key used by the cloud disk.
         :param pulumi.Input[_builtins.bool] encrypted: Whether to encrypt the cloud disk. Value range:  true: Yes  false (default): No.
         :param pulumi.Input[_builtins.int] size: Data disk size, unit: GB.
@@ -101,7 +101,7 @@ class InstanceDataDiskArgs:
     @pulumi.getter(name="diskId")
     def disk_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cloud Disk ID.
+        (String) Cloud Disk ID.
         """
         return pulumi.get(self, "disk_id")
 
@@ -210,7 +210,7 @@ class InstanceSystemDiskArgs:
 class LoadBalancerBackendServerArgsDict(TypedDict):
     server_id: pulumi.Input[_builtins.str]
     """
-    Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+    Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
     """
     ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -222,7 +222,7 @@ class LoadBalancerBackendServerArgsDict(TypedDict):
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Backend server type  Example value: ens.
+    Backend server type  Example value: ens. Valid values: `ens`.
     """
     weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -238,10 +238,10 @@ class LoadBalancerBackendServerArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] server_id: Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        :param pulumi.Input[_builtins.str] server_id: Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         :param pulumi.Input[_builtins.str] ip: IP address of the backend server  Example value: 192.168.0.5.
         :param pulumi.Input[_builtins.int] port: Port used by the backend server.
-        :param pulumi.Input[_builtins.str] type: Backend server type  Example value: ens.
+        :param pulumi.Input[_builtins.str] type: Backend server type  Example value: ens. Valid values: `ens`.
         :param pulumi.Input[_builtins.int] weight: Weight of the backend server  Example value: 100.
         """
         pulumi.set(__self__, "server_id", server_id)
@@ -258,7 +258,7 @@ class LoadBalancerBackendServerArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         """
         return pulumi.get(self, "server_id")
 
@@ -294,7 +294,7 @@ class LoadBalancerBackendServerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server type  Example value: ens.
+        Backend server type  Example value: ens. Valid values: `ens`.
         """
         return pulumi.get(self, "type")
 
@@ -331,12 +331,12 @@ class SecurityGroupPermissionArgsDict(TypedDict):
     """
     direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Authorized direction
+    Authorized direction. Valid values: `ingress`, `egress`.
     Example value: ingress
     """
     ip_protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    IP protocol
+    IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
     Example value: TCP
     """
     ipv6_dest_cidr_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -349,7 +349,7 @@ class SecurityGroupPermissionArgsDict(TypedDict):
     """
     policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Authorization Policy
+    Authorization Policy. Valid values: `Accept`, `Drop`.
     Example value: Accept
     """
     port_range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -391,13 +391,13 @@ class SecurityGroupPermissionArgs:
         :param pulumi.Input[_builtins.str] description: Rule description information
         :param pulumi.Input[_builtins.str] dest_cidr_ip: Destination IP address segment for outbound authorization
                Example value: 0.0.0.0/0
-        :param pulumi.Input[_builtins.str] direction: Authorized direction
+        :param pulumi.Input[_builtins.str] direction: Authorized direction. Valid values: `ingress`, `egress`.
                Example value: ingress
-        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol
+        :param pulumi.Input[_builtins.str] ip_protocol: IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
                Example value: TCP
         :param pulumi.Input[_builtins.str] ipv6_dest_cidr_ip: The target IPv6 address segment.
         :param pulumi.Input[_builtins.str] ipv6_source_cidr_ip: The source IPv6 address segment.
-        :param pulumi.Input[_builtins.str] policy: Authorization Policy
+        :param pulumi.Input[_builtins.str] policy: Authorization Policy. Valid values: `Accept`, `Drop`.
                Example value: Accept
         :param pulumi.Input[_builtins.str] port_range: Source end port range.
         :param pulumi.Input[_builtins.int] priority: Rule Priority
@@ -472,7 +472,7 @@ class SecurityGroupPermissionArgs:
     @pulumi.getter
     def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Authorized direction
+        Authorized direction. Valid values: `ingress`, `egress`.
         Example value: ingress
         """
         return pulumi.get(self, "direction")
@@ -485,7 +485,7 @@ class SecurityGroupPermissionArgs:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IP protocol
+        IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
         Example value: TCP
         """
         return pulumi.get(self, "ip_protocol")
@@ -522,7 +522,7 @@ class SecurityGroupPermissionArgs:
     @pulumi.getter
     def policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Authorization Policy
+        Authorization Policy. Valid values: `Accept`, `Drop`.
         Example value: Accept
         """
         return pulumi.get(self, "policy")

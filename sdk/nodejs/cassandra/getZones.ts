@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides availability zones for Cassandra that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *
@@ -57,20 +57,20 @@ export interface GetZonesResult {
      */
     readonly id: string;
     /**
-     * A list of zone IDs.
+     * (List) A list of zone IDs.
      */
     readonly ids: string[];
     readonly multi?: boolean;
     readonly outputFile?: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly zones: outputs.cassandra.GetZonesZone[];
 }
 /**
  * This data source provides availability zones for Cassandra that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  *

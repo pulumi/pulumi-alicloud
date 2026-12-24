@@ -263,7 +263,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<bool> ProxyProtocolEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        /// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
         /// You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         /// </summary>
         [Output("regionId")]
@@ -654,7 +654,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<bool>? ProxyProtocolEnabled { get; set; }
 
         /// <summary>
-        /// The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+        /// (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
         /// You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
         /// </summary>
         [Input("regionId")]

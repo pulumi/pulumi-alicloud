@@ -80,11 +80,11 @@ export interface GetEndpointsArgs {
 export interface GetEndpointsResult {
     readonly dbClusterId: string;
     /**
-     * The endpoint ID.
+     * (String) The endpoint ID.
      */
     readonly dbEndpointId?: string;
     /**
-     * A list of PolarDB cluster endpoints. Each element contains the following attributes:
+     * A list of PolarDB cluster endpoints.
      */
     readonly endpoints: outputs.polardb.GetEndpointsEndpoint[];
     /**

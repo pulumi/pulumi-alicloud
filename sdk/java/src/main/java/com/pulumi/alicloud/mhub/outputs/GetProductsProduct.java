@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetProductsProduct {
     /**
-     * @return The ID of the Product.
+     * @return (String) The ID of the Product.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Product.
+     * @return (String) The ID of the Product.
      * 
      */
     private String productId;
     /**
-     * @return The name of the Product.
+     * @return (String) The name of the Product.
      * 
      */
     private String productName;
 
     private GetProductsProduct() {}
     /**
-     * @return The ID of the Product.
+     * @return (String) The ID of the Product.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Product.
+     * @return (String) The ID of the Product.
      * 
      */
     public String productId() {
         return this.productId;
     }
     /**
-     * @return The name of the Product.
+     * @return (String) The name of the Product.
      * 
      */
     public String productName() {

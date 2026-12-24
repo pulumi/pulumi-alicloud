@@ -19,27 +19,27 @@ public final class GetRouteEntriesEntry {
      */
     private String cidrBlock;
     /**
-     * @return A list of conflicted Route Entries. Each element contains the following attributes:
+     * @return A list of conflicted Route Entries.
      * 
      */
     private List<GetRouteEntriesEntryConflict> conflicts;
     /**
-     * @return ID of the next hop.
+     * @return (String) ID of the next hop.
      * 
      */
     private String nextHopId;
     /**
-     * @return Type of the next hop, including &#34;Instance&#34;, &#34;HaVip&#34; and &#34;RouterInterface&#34;.
+     * @return (String) Type of the next hop, including &#34;Instance&#34;, &#34;HaVip&#34; and &#34;RouterInterface&#34;.
      * 
      */
     private String nextHopType;
     /**
-     * @return Whether to allow the route entry to be published or removed to or from CEN.
+     * @return (Bool) Whether to allow the route entry to be published or removed to or from CEN.
      * 
      */
     private Boolean operationalMode;
     /**
-     * @return The publish status of the route entry in CEN, including &#34;Published&#34; and &#34;NonPublished&#34;.
+     * @return (String) The publish status of the route entry in CEN, including &#34;Published&#34; and &#34;NonPublished&#34;.
      * 
      */
     private String publishStatus;
@@ -49,7 +49,7 @@ public final class GetRouteEntriesEntry {
      */
     private String routeTableId;
     /**
-     * @return Type of the route entry, including &#34;System&#34;, &#34;Custom&#34; and &#34;BGP&#34;.
+     * @return (String) Type of the route entry, including &#34;System&#34;, &#34;Custom&#34; and &#34;BGP&#34;.
      * 
      */
     private String routeType;
@@ -63,35 +63,35 @@ public final class GetRouteEntriesEntry {
         return this.cidrBlock;
     }
     /**
-     * @return A list of conflicted Route Entries. Each element contains the following attributes:
+     * @return A list of conflicted Route Entries.
      * 
      */
     public List<GetRouteEntriesEntryConflict> conflicts() {
         return this.conflicts;
     }
     /**
-     * @return ID of the next hop.
+     * @return (String) ID of the next hop.
      * 
      */
     public String nextHopId() {
         return this.nextHopId;
     }
     /**
-     * @return Type of the next hop, including &#34;Instance&#34;, &#34;HaVip&#34; and &#34;RouterInterface&#34;.
+     * @return (String) Type of the next hop, including &#34;Instance&#34;, &#34;HaVip&#34; and &#34;RouterInterface&#34;.
      * 
      */
     public String nextHopType() {
         return this.nextHopType;
     }
     /**
-     * @return Whether to allow the route entry to be published or removed to or from CEN.
+     * @return (Bool) Whether to allow the route entry to be published or removed to or from CEN.
      * 
      */
     public Boolean operationalMode() {
         return this.operationalMode;
     }
     /**
-     * @return The publish status of the route entry in CEN, including &#34;Published&#34; and &#34;NonPublished&#34;.
+     * @return (String) The publish status of the route entry in CEN, including &#34;Published&#34; and &#34;NonPublished&#34;.
      * 
      */
     public String publishStatus() {
@@ -105,7 +105,7 @@ public final class GetRouteEntriesEntry {
         return this.routeTableId;
     }
     /**
-     * @return Type of the route entry, including &#34;System&#34;, &#34;Custom&#34; and &#34;BGP&#34;.
+     * @return (String) Type of the route entry, including &#34;System&#34;, &#34;Custom&#34; and &#34;BGP&#34;.
      * 
      */
     public String routeType() {

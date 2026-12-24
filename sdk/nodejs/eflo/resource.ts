@@ -123,7 +123,7 @@ export class Resource extends pulumi.CustomResource {
      */
     declare public readonly machineTypes: pulumi.Output<outputs.eflo.ResourceMachineTypes>;
     /**
-     * The ID of the Resource.
+     * (String) The ID of the Resource.
      */
     declare public /*out*/ readonly resourceId: pulumi.Output<string>;
     /**
@@ -197,7 +197,7 @@ export interface ResourceState {
      */
     machineTypes?: pulumi.Input<inputs.eflo.ResourceMachineTypes | undefined>;
     /**
-     * The ID of the Resource.
+     * (String) The ID of the Resource.
      */
     resourceId?: pulumi.Input<string | undefined>;
     /**

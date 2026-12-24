@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Custom Lines of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -216,6 +216,9 @@ namespace Pulumi.AliCloud.Dns
     [OutputType]
     public sealed class GetCustomLinesResult
     {
+        /// <summary>
+        /// (String) The Domain name.
+        /// </summary>
         public readonly string DomainName;
         public readonly bool? EnableDetails;
         /// <summary>
@@ -224,8 +227,14 @@ namespace Pulumi.AliCloud.Dns
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
+        /// <summary>
+        /// A list of Alidns Custom Lines.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCustomLinesLineResult> Lines;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Custom Line names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
 

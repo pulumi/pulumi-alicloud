@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainTlsCipherSuitesConfig {
     /**
-     * @return config type, Default or Custom.
+     * @return (String) config type, Default or Custom.
      * 
      */
     private String configType;
@@ -25,7 +25,7 @@ public final class GetDomainsDomainTlsCipherSuitesConfig {
 
     private GetDomainsDomainTlsCipherSuitesConfig() {}
     /**
-     * @return config type, Default or Custom.
+     * @return (String) config type, Default or Custom.
      * 
      */
     public String configType() {

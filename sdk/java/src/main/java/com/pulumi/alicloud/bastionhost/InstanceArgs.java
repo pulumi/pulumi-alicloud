@@ -123,7 +123,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -131,7 +132,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * @return Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -174,14 +176,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+     * @return Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -189,7 +195,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * The unit of the auto-renewal period. Valid values:
+     * 
+     * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * 
      * - `M`: months.
      * - `Y`: years.
      * 
@@ -198,7 +207,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> renewalPeriodUnit;
 
     /**
-     * @return The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * @return The unit of the auto-renewal period. Valid values:
+     * 
+     * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+     * 
      * - `M`: months.
      * - `Y`: years.
      * 
@@ -239,7 +251,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -249,7 +262,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return security group IDs configured to Bastionhost.
-     * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+     * 
+     * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
      * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
      * and you can use tolist to convert it to a list.
      * 
@@ -276,7 +290,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      * 
-     * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+     * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
      * 
      */
     @Import(name="storage", required=true)
@@ -285,7 +299,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
      * 
-     * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+     * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
      * 
      */
     public Output<String> storage() {
@@ -520,7 +534,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+         * @param period Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
          * 
          * @return builder
@@ -532,7 +547,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period Duration for initially producing the instance. Valid values: [1~9], 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+         * @param period Duration for initially producing the instance. Valid values: `1~9`, 12, 24, 36. At present, the provider does not support modify &#34;period&#34;.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
          * 
          * @return builder
@@ -601,7 +617,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
          * 
          * @return builder
          * 
@@ -612,7 +630,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewPeriod Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`. **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
+         * @param renewPeriod Automatic renewal period. Valid values: `1` to `9`, `12`, `24`, `36`.
+         * 
+         * &gt; **NOTE:** The `renewPeriod` is required under the condition that `renewalStatus` is `AutoRenewal`. From version 1.193.0, `renewPeriod` can be modified.
          * 
          * @return builder
          * 
@@ -622,7 +642,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalPeriodUnit The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+         * @param renewalPeriodUnit The unit of the auto-renewal period. Valid values:
+         * 
+         * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+         * 
          * - `M`: months.
          * - `Y`: years.
          * 
@@ -635,7 +658,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalPeriodUnit The unit of the auto-renewal period. Valid values:  **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+         * @param renewalPeriodUnit The unit of the auto-renewal period. Valid values:
+         * 
+         * &gt; **NOTE:** The `renewalPeriodUnit` is required under the condition that `renewalStatus` is `AutoRenewal`.
+         * 
          * - `M`: months.
          * - `Y`: years.
          * 
@@ -690,7 +716,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param securityGroupIds security group IDs configured to Bastionhost.
-         * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
          * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -704,7 +731,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param securityGroupIds security group IDs configured to Bastionhost.
-         * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
          * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -717,7 +745,8 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param securityGroupIds security group IDs configured to Bastionhost.
-         * **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
+         * 
+         * &gt; **NOTE:** There is a potential diff error because of the order of `securityGroupIds` values indefinite.
          * So, from version 1.160.0, `securityGroupIds` type has been updated as `set` from `list`,
          * and you can use tolist to convert it to a list.
          * 
@@ -752,7 +781,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param storage The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
          * 
-         * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+         * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
          * 
          * @return builder
          * 
@@ -765,7 +794,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param storage The storage of Cloud Bastionhost instance. Valid values: `0` to `500`. Unit: TB.
          * 
-         * -&gt;**NOTE:** From version 1.251.0, `storage` can be modified.
+         * &gt; **NOTE:** From version 1.251.0, `storage` can be modified.
          * 
          * @return builder
          * 

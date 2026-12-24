@@ -22,14 +22,16 @@ class NetworkArgs:
                  is_default: pulumi.Input[_builtins.bool],
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Network resource.
 
-        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
-        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to null.
+        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
+        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to `null`.
         :param pulumi.Input[_builtins.str] description: The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] name: The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
         """
         pulumi.set(__self__, "is_default", is_default)
         if cidr_block is not None:
@@ -38,12 +40,14 @@ class NetworkArgs:
             pulumi.set(__self__, "description", description)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
     def is_default(self) -> pulumi.Input[_builtins.bool]:
         """
-        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         """
         return pulumi.get(self, "is_default")
 
@@ -55,7 +59,7 @@ class NetworkArgs:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CidrBlock of the CCN instance. Defaults to null.
+        The CidrBlock of the CCN instance. Defaults to `null`.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -87,6 +91,18 @@ class NetworkArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
+
 
 @pulumi.input_type
 class _NetworkState:
@@ -94,14 +110,16 @@ class _NetworkState:
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  is_default: pulumi.Input[Optional[_builtins.bool]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Network resources.
 
-        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to `null`.
         :param pulumi.Input[_builtins.str] description: The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] name: The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
         """
         if cidr_block is not None:
             pulumi.set(__self__, "cidr_block", cidr_block)
@@ -111,12 +129,14 @@ class _NetworkState:
             pulumi.set(__self__, "is_default", is_default)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
 
     @_builtins.property
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The CidrBlock of the CCN instance. Defaults to null.
+        The CidrBlock of the CCN instance. Defaults to `null`.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -140,7 +160,7 @@ class _NetworkState:
     @pulumi.getter(name="isDefault")
     def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         """
         return pulumi.get(self, "is_default")
 
@@ -160,6 +180,18 @@ class _NetworkState:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
+
 
 @pulumi.type_token("alicloud:cloudconnect/network:Network")
 class Network(pulumi.CustomResource):
@@ -171,6 +203,7 @@ class Network(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  is_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a cloud connect network resource. Cloud Connect Network (CCN) is another important component of Smart Access Gateway. It is a device access matrix composed of Alibaba Cloud distributed access gateways. You can add multiple Smart Access Gateway (SAG) devices to a CCN instance and then attach the CCN instance to a Cloud Enterprise Network (CEN) instance to connect the local branches to the Alibaba Cloud.
@@ -193,11 +226,13 @@ class Network(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.cloudconnect.Network("default",
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_network = alicloud.cloudconnect.Network("default",
             name=name,
             description=name,
             cidr_block="192.168.0.0/24",
-            is_default=True)
+            is_default=True,
+            resource_group_id=default.ids[0])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -213,10 +248,11 @@ class Network(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to `null`.
         :param pulumi.Input[_builtins.str] description: The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] name: The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
         """
         ...
     @overload
@@ -245,11 +281,13 @@ class Network(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.cloudconnect.Network("default",
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_network = alicloud.cloudconnect.Network("default",
             name=name,
             description=name,
             cidr_block="192.168.0.0/24",
-            is_default=True)
+            is_default=True,
+            resource_group_id=default.ids[0])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -282,6 +320,7 @@ class Network(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  is_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -297,6 +336,7 @@ class Network(pulumi.CustomResource):
                 raise TypeError("Missing required property 'is_default'")
             __props__.__dict__["is_default"] = is_default
             __props__.__dict__["name"] = name
+            __props__.__dict__["resource_group_id"] = resource_group_id
         super(Network, __self__).__init__(
             'alicloud:cloudconnect/network:Network',
             resource_name,
@@ -310,7 +350,8 @@ class Network(pulumi.CustomResource):
             cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             is_default: pulumi.Input[Optional[_builtins.bool]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Network':
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'Network':
         """
         Get an existing Network resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -318,10 +359,11 @@ class Network(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_block: The CidrBlock of the CCN instance. Defaults to `null`.
         :param pulumi.Input[_builtins.str] description: The description of the CCN instance. The description can contain 2 to 256 characters. The description must start with English letters, but cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        :param pulumi.Input[_builtins.bool] is_default: Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         :param pulumi.Input[_builtins.str] name: The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -331,6 +373,7 @@ class Network(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["is_default"] = is_default
         __props__.__dict__["name"] = name
+        __props__.__dict__["resource_group_id"] = resource_group_id
         return Network(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -339,19 +382,21 @@ class Network(pulumi.CustomResource):
             cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             is_default: pulumi.Input[Optional[_builtins.bool]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["cidrBlock"] = cidr_block
         __props__["description"] = description
         __props__["isDefault"] = is_default
         __props__["name"] = name
+        __props__["resourceGroupId"] = resource_group_id
         return pulumi.runtime.exists_resource(None, 'alicloud:cloudconnect/network:Network', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The CidrBlock of the CCN instance. Defaults to null.
+        The CidrBlock of the CCN instance. Defaults to `null`.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -367,7 +412,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="isDefault")
     def is_default(self) -> pulumi.Output[_builtins.bool]:
         """
-        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+        Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
         """
         return pulumi.get(self, "is_default")
 
@@ -378,4 +423,12 @@ class Network(pulumi.CustomResource):
         The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+        """
+        return pulumi.get(self, "resource_group_id")
 

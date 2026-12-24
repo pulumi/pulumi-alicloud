@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetKubernetesClustersResult {
     /**
-     * @return A list of matched Kubernetes clusters. Each element contains the following attributes:
+     * @return A list of matched Kubernetes clusters.
      * 
      */
     private List<GetKubernetesClustersCluster> clusters;
@@ -27,7 +27,7 @@ public final class GetKubernetesClustersResult {
      */
     private String id;
     /**
-     * @return A list of matched Kubernetes clusters&#39; ids.
+     * @return (List) A list of matched Kubernetes clusters&#39; ids.
      * 
      */
     private List<String> ids;
@@ -39,7 +39,7 @@ public final class GetKubernetesClustersResult {
     private @Nullable String kubeConfigFilePrefix;
     private @Nullable String nameRegex;
     /**
-     * @return A list of matched Kubernetes clusters&#39; names.
+     * @return (List) A list of matched Kubernetes clusters&#39; names.
      * 
      */
     private List<String> names;
@@ -47,7 +47,7 @@ public final class GetKubernetesClustersResult {
 
     private GetKubernetesClustersResult() {}
     /**
-     * @return A list of matched Kubernetes clusters. Each element contains the following attributes:
+     * @return A list of matched Kubernetes clusters.
      * 
      */
     public List<GetKubernetesClustersCluster> clusters() {
@@ -64,7 +64,7 @@ public final class GetKubernetesClustersResult {
         return this.id;
     }
     /**
-     * @return A list of matched Kubernetes clusters&#39; ids.
+     * @return (List) A list of matched Kubernetes clusters&#39; ids.
      * 
      */
     public List<String> ids() {
@@ -82,7 +82,7 @@ public final class GetKubernetesClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of matched Kubernetes clusters&#39; names.
+     * @return (List) A list of matched Kubernetes clusters&#39; names.
      * 
      */
     public List<String> names() {

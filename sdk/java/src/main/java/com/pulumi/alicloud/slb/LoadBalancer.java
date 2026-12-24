@@ -17,11 +17,13 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **NOTE:** Deprecated since v1.123.1.
- * 
  * &gt; **DEPRECATED:** This resource has been renamed to alicloud.slb.ApplicationLoadBalancer from version 1.123.1.
  * 
  * Provides an Application Load Balancer resource.
+ * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.0.0-beta5. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
+ * &gt; **NOTE:** Currently, the alibaba cloud international account does not support creating a `Subscription` SLB instance.
  * 
  * &gt; **NOTE:** At present, to avoid some unnecessary regulation confusion, SLB can not support alicloud international account to create &#34;paybybandwidth&#34; instance.
  * 
@@ -116,35 +118,35 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:slb/loadBalancer:LoadBalancer")
 public class LoadBalancer extends com.pulumi.resources.CustomResource {
     /**
-     * Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the correspond ing switch.
+     * Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
      * 
      */
     @Export(name="address", refs={String.class}, tree="[0]")
     private Output<String> address;
 
     /**
-     * @return Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the correspond ing switch.
+     * @return Specify the IP address of the private network for the SLB instance, which must be in the destination CIDR block of the corresponding switch.
      * 
      */
     public Output<String> address() {
         return this.address;
     }
     /**
-     * The IP version of the SLB instance to be created, which can be set to ipv4 or ipv6 . Default to &#34;ipv4&#34;. Now, only internet instance support ipv6 address.
+     * The IP version of the SLB instance to be created, which can be set to ipv4 or ipv6 . Default to `ipv4`. Now, only internet instance support ipv6 address. Valid values: `ipv4`, `ipv6`.
      * 
      */
     @Export(name="addressIpVersion", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> addressIpVersion;
 
     /**
-     * @return The IP version of the SLB instance to be created, which can be set to ipv4 or ipv6 . Default to &#34;ipv4&#34;. Now, only internet instance support ipv6 address.
+     * @return The IP version of the SLB instance to be created, which can be set to ipv4 or ipv6 . Default to `ipv4`. Now, only internet instance support ipv6 address. Valid values: `ipv4`, `ipv6`.
      * 
      */
     public Output<Optional<String>> addressIpVersion() {
         return Codegen.optional(this.addressIpVersion);
     }
     /**
-     * The network type of the SLB instance. Valid values: [&#34;internet&#34;, &#34;intranet&#34;]. If load balancer launched in VPC, this value must be &#34;intranet&#34;.
+     * The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be &#34;intranet&#34;.
      * - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
      * - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
      * 
@@ -153,7 +155,7 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
     private Output<String> addressType;
 
     /**
-     * @return The network type of the SLB instance. Valid values: [&#34;internet&#34;, &#34;intranet&#34;]. If load balancer launched in VPC, this value must be &#34;intranet&#34;.
+     * @return The network type of the SLB instance. Valid values: `internet`, `intranet`. If load balancer launched in VPC, this value must be &#34;intranet&#34;.
      * - internet: After an Internet SLB instance is created, the system allocates a public IP address so that the instance can forward requests from the Internet.
      * - intranet: After an intranet SLB instance is created, the system allocates an intranet IP address so that the instance can only forward intranet requests.
      * 
@@ -163,7 +165,7 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
     }
     /**
      * Valid
-     * value is between 1 and 1000, If argument &#34;internetChargeType&#34; is &#34;paybytraffic&#34;, then this value will be ignore.
+     * value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
@@ -171,35 +173,35 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Valid
-     * value is between 1 and 1000, If argument &#34;internetChargeType&#34; is &#34;paybytraffic&#34;, then this value will be ignore.
+     * value is between 1 and 5120, If argument `internetChargeType` is `PayByTraffic`, then this value will be ignored. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> bandwidth() {
         return Codegen.optional(this.bandwidth);
     }
     /**
-     * Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+     * Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
      * 
      */
     @Export(name="deleteProtection", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> deleteProtection;
 
     /**
-     * @return Whether enable the deletion protection or not. on: Enable deletion protection. off: Disable deletion protection. Default to off. Only postpaid instance support this function.
+     * @return Whether enable the deletion protection or not. `on`: Enable deletion protection. `off`: Disable deletion protection. Default to `off`. Only `PayAsYouGo` (pay-as-you-go) instances support this function. Valid values: `off`, `on`.
      * 
      */
     public Output<Optional<String>> deleteProtection() {
         return Codegen.optional(this.deleteProtection);
     }
     /**
-     * The billing method of the load balancer. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to &#34;PostPaid&#34;.
+     * The billing method of the load balancer. Valid values: `PayBySpec`, `PayByCLCU`. This parameter takes effect only when the value of `paymentType` is `PayAsYouGo` (pay-as-you-go). `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites). Only `PayByCLCU` is available on international sites. For more information, see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output<String> instanceChargeType;
 
     /**
-     * @return The billing method of the load balancer. Valid values are &#34;PrePaid&#34; and &#34;PostPaid&#34;. Default to &#34;PostPaid&#34;.
+     * @return The billing method of the load balancer. Valid values: `PayBySpec`, `PayByCLCU`. This parameter takes effect only when the value of `paymentType` is `PayAsYouGo` (pay-as-you-go). `PayBySpec` instances have been discontinued for purchase (since 2026-01-01 in the China site and since 2025-06-01 on international sites). Only `PayByCLCU` is available on international sites. For more information, see [the end-of-sale announcement for pay-by-specification CLB instances](https://help.aliyun.com/document_detail/2872003.html).
      * 
      */
     public Output<String> instanceChargeType() {
@@ -207,7 +209,7 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
     }
     /**
      * Valid
-     * values are `PayByBandwidth`, `PayByTraffic`. If this value is &#34;PayByBandwidth&#34;, then argument &#34;internet&#34; must be &#34;true&#34;. Default is &#34;PayByTraffic&#34;. If load balancer launched in VPC, this value must be &#34;PayByTraffic&#34;.
+     * values are `PayByBandwidth`, `PayByTraffic`. This value only takes effect on public SLB instances whose `addressType` is `internet`; if this value is `PayByBandwidth`, the `addressType` must be `internet`. The deprecated argument `internet` has been removed, use `addressType` to specify a public or intranet SLB instance instead. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`.
      * Before version 1.10.1, the valid values are &#34;paybybandwidth&#34; and &#34;paybytraffic&#34;.
      * 
      */
@@ -216,7 +218,7 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Valid
-     * values are `PayByBandwidth`, `PayByTraffic`. If this value is &#34;PayByBandwidth&#34;, then argument &#34;internet&#34; must be &#34;true&#34;. Default is &#34;PayByTraffic&#34;. If load balancer launched in VPC, this value must be &#34;PayByTraffic&#34;.
+     * values are `PayByBandwidth`, `PayByTraffic`. This value only takes effect on public SLB instances whose `addressType` is `internet`; if this value is `PayByBandwidth`, the `addressType` must be `internet`. The deprecated argument `internet` has been removed, use `addressType` to specify a public or intranet SLB instance instead. Default is `PayByTraffic`. If load balancer launched in VPC, this value must be `PayByTraffic`.
      * Before version 1.10.1, the valid values are &#34;paybybandwidth&#34; and &#34;paybytraffic&#34;.
      * 
      */
@@ -242,14 +244,18 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.loadBalancerName;
     }
     /**
-     * The specification of the Server Load Balancer instance. Default to empty string indicating it is &#34;Shared-Performance&#34; instance. Launching &#34;Performance-guaranteed&#34; instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`.
+     * The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance. Launching &#34;Performance-guaranteed&#34; instance, it must be specified. Valid values: `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`, `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`. This parameter conflicts with `specification`.
+     * 
+     * &gt; **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = &#34;PayByCLCU&#34;` instead.
      * 
      */
     @Export(name="loadBalancerSpec", refs={String.class}, tree="[0]")
     private Output<String> loadBalancerSpec;
 
     /**
-     * @return The specification of the Server Load Balancer instance. Default to empty string indicating it is &#34;Shared-Performance&#34; instance. Launching &#34;Performance-guaranteed&#34; instance, it must be specified. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`.
+     * @return The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance. Launching &#34;Performance-guaranteed&#34; instance, it must be specified. Valid values: `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`, `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`. This parameter conflicts with `specification`.
+     * 
+     * &gt; **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = &#34;PayByCLCU&#34;` instead.
      * 
      */
     public Output<String> loadBalancerSpec() {
@@ -329,16 +335,18 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36].
-     * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+     * The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `period` applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The duration that you will buy the resource, in month. It is valid when `instanceChargeType` is `PrePaid`. Valid values: [1-9, 12, 24, 36].
-     * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+     * @return The duration that you will buy the resource, in month. It is valid when `paymentType` is `Subscription`. Default to `1`. Valid values: `1-9`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `period` applies only to existing `Subscription` instances. New `Subscription` purchases and conversions from `PayAsYouGo` to `Subscription` are no longer available for CLB, because annual and monthly subscriptions stopped being sold on 2024-12-01; see [the announcement](https://help.aliyun.com/slb/product-overview/announcement-of-suspension-of-traditional-load-balancing-clb-package-year-and-month). Once in effect, `period` is not modified, which means running `pulumi up` will not affect the resource.
      * 
      */
     public Output<Optional<Integer>> period() {
@@ -373,9 +381,11 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.slaveZoneId;
     }
     /**
-     * The specification of the Server Load Balancer instance. Default to empty string indicating it is &#34;Shared-Performance&#34; instance.
+     * The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`.
      * Launching &#34;[Performance-guaranteed](https://www.alibabacloud.com/help/en/slb/product-overview/announcements-and-updates)&#34; instance, it is must be specified and it valid values are: &#34;slb.s1.small&#34;, &#34;slb.s2.small&#34;, &#34;slb.s2.medium&#34;,
-     * &#34;slb.s3.small&#34;, &#34;slb.s3.medium&#34;, &#34;slb.s3.large&#34; and &#34;slb.s4.large&#34;.
+     * &#34;slb.s3.small&#34;, &#34;slb.s3.medium&#34; and &#34;slb.s3.large&#34;. This parameter conflicts with `loadBalancerSpec`.
+     * 
+     * &gt; **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = &#34;PayByCLCU&#34;` instead.
      * 
      * @deprecated Field &#39;specification&#39; has been deprecated from provider version 1.123.1. New field &#39;load_balancer_spec&#39; instead
      * 
@@ -385,35 +395,33 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
     private Output<String> specification;
 
     /**
-     * @return The specification of the Server Load Balancer instance. Default to empty string indicating it is &#34;Shared-Performance&#34; instance.
+     * @return The specification of the Server Load Balancer instance. If it is left empty, the instance is a Shared-Performance instance. Valid values: `slb.s1.small`, `slb.s2.medium`, `slb.s2.small`, `slb.s3.large`, `slb.s3.medium`, `slb.s3.small`, `slb.lcu.elastic`.
      * Launching &#34;[Performance-guaranteed](https://www.alibabacloud.com/help/en/slb/product-overview/announcements-and-updates)&#34; instance, it is must be specified and it valid values are: &#34;slb.s1.small&#34;, &#34;slb.s2.small&#34;, &#34;slb.s2.medium&#34;,
-     * &#34;slb.s3.small&#34;, &#34;slb.s3.medium&#34;, &#34;slb.s3.large&#34; and &#34;slb.s4.large&#34;.
+     * &#34;slb.s3.small&#34;, &#34;slb.s3.medium&#34; and &#34;slb.s3.large&#34;. This parameter conflicts with `loadBalancerSpec`.
+     * 
+     * &gt; **NOTE:** `slb.s4.large` is not a valid value in the SLB API contract and is not available in any region. In addition, pay-by-specification CLB instances have been unavailable for purchase since June 1, 2025; use `slb.lcu.elastic` with `instanceChargeType = &#34;PayByCLCU&#34;` instead.
      * 
      */
     public Output<String> specification() {
         return this.specification;
     }
     /**
-     * The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+     * The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
      * 
      * &gt; **NOTE:** A &#34;Shared-Performance&#34; instance can be changed to &#34;Performance-guaranteed&#34;, but the change is irreversible.
      * 
      * &gt; **NOTE:** To change a &#34;Shared-Performance&#34; instance to a &#34;Performance-guaranteed&#34; instance, the SLB will have a short probability of business interruption (10 seconds-30 seconds). Advise to change it during the business downturn, or migrate business to other SLB Instances by using GSLB before changing.
-     * 
-     * &gt; **NOTE:** Currently, the alibaba cloud international account does not support creating a PrePaid SLB instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of slb load balancer. Valid values: `active` and `inactice`. The system default value is `active`.
+     * @return The status of slb load balancer. Valid values: `active`, `inactive`, and `locked`. The system default value is `active`.
      * 
      * &gt; **NOTE:** A &#34;Shared-Performance&#34; instance can be changed to &#34;Performance-guaranteed&#34;, but the change is irreversible.
      * 
      * &gt; **NOTE:** To change a &#34;Shared-Performance&#34; instance to a &#34;Performance-guaranteed&#34; instance, the SLB will have a short probability of business interruption (10 seconds-30 seconds). Advise to change it during the business downturn, or migrate business to other SLB Instances by using GSLB before changing.
-     * 
-     * &gt; **NOTE:** Currently, the alibaba cloud international account does not support creating a PrePaid SLB instance.
      * 
      */
     public Output<String> status() {
@@ -432,6 +440,20 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
      */
     public Output<Map<String,String>> tags() {
         return this.tags;
+    }
+    /**
+     * The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+     * 
+     */
+    @Export(name="vpcId", refs={String.class}, tree="[0]")
+    private Output<String> vpcId;
+
+    /**
+     * @return The ID of the VPC to which the SLB instance belongs. If specified, it must be the VPC that `vswitchId` belongs to. If not specified, Terraform uses the VPC of `vswitchId` for a VPC SLB instance. This value is read back from the API and is empty for classic network instances.
+     * 
+     */
+    public Output<String> vpcId() {
+        return this.vpcId;
     }
     /**
      * The vSwitch ID to launch in. If `addressType` is internet, it will be ignore.

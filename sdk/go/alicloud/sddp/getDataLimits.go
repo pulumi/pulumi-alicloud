@@ -68,12 +68,12 @@ type GetDataLimitsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Sddp Data Limits. Each element contains the following attributes:
+	// A list of Sddp Data Limits.
 	Limits     []GetDataLimitsLimit `pulumi:"limits"`
 	OutputFile *string              `pulumi:"outputFile"`
-	// The ID of the data asset.
+	// (String) The ID of the data asset.
 	ParentId *string `pulumi:"parentId"`
-	// The type of the service to which the data asset belongs.
+	// (String) The type of the service to which the data asset belongs.
 	ResourceType *string `pulumi:"resourceType"`
 }
 
@@ -122,7 +122,7 @@ func (o GetDataLimitsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDataLimitsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Sddp Data Limits. Each element contains the following attributes:
+// A list of Sddp Data Limits.
 func (o GetDataLimitsResultOutput) Limits() GetDataLimitsLimitArrayOutput {
 	return o.ApplyT(func(v GetDataLimitsResult) []GetDataLimitsLimit { return v.Limits }).(GetDataLimitsLimitArrayOutput)
 }
@@ -131,12 +131,12 @@ func (o GetDataLimitsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataLimitsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the data asset.
+// (String) The ID of the data asset.
 func (o GetDataLimitsResultOutput) ParentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataLimitsResult) *string { return v.ParentId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the service to which the data asset belongs.
+// (String) The type of the service to which the data asset belongs.
 func (o GetDataLimitsResultOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDataLimitsResult) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }

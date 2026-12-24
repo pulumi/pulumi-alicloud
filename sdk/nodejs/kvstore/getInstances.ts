@@ -141,13 +141,13 @@ export interface GetInstancesArgs {
  */
 export interface GetInstancesResult {
     /**
-     * The architecture type of the instance.
+     * (String) The architecture type of the instance.
      */
     readonly architectureType?: string;
     readonly editionType?: string;
     readonly enableDetails?: boolean;
     /**
-     * The engine version of the instance.
+     * (String) The engine version of the instance.
      */
     readonly engineVersion?: string;
     readonly expired?: string;
@@ -157,61 +157,61 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of KVStore Instance IDs.
+     * (List) A list of KVStore Instance IDs.
      */
     readonly ids: string[];
     /**
-     * Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+     * (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
      */
     readonly instanceClass?: string;
     /**
-     * Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+     * (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
      */
     readonly instanceType?: string;
     /**
-     * A list of KVStore Instances. Its every element contains the following attributes:
+     * A list of KVStore Instances.
      */
     readonly instances: outputs.kvstore.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of KVStore Instance names.
+     * (List) A list of KVStore Instance names.
      */
     readonly names: string[];
     /**
-     * The network type of the instance.
+     * (String) The network type of the instance.
      */
     readonly networkType?: string;
     readonly outputFile?: string;
     /**
-     * Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+     * (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
      */
     readonly paymentType?: string;
     /**
-     * The ID of the resource group to which the instance belongs.
+     * (String) The ID of the resource group to which the instance belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+     * (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
      */
     readonly searchKey?: string;
     /**
-     * Status of the instance.
+     * (String) Status of the instance.
      */
     readonly status?: string;
     /**
-     * A mapping of tags to assign to the resource.
+     * (Map) A mapping of tags to assign to the resource.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * VPC ID the instance belongs to.
+     * (String) VPC ID the instance belongs to.
      */
     readonly vpcId?: string;
     /**
-     * VSwitch ID the instance belongs to.
+     * (String) VSwitch ID the instance belongs to.
      */
     readonly vswitchId?: string;
     /**
-     * The ID of zone.
+     * (String) The ID of zone.
      */
     readonly zoneId?: string;
 }

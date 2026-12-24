@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        /// Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         /// </summary>
         public readonly string ServerId;
         /// <summary>
-        /// Backend server type  Example value: ens.
+        /// Backend server type  Example value: ens. Valid values: `Ens`.
         /// </summary>
         public readonly string? Type;
         /// <summary>

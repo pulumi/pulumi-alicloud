@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetImagesImageDiskDeviceMappingResult
     {
         /// <summary>
-        /// The device information of the created disk: such as /dev/xvdb.
+        /// (String) The device information of the created disk: such as /dev/xvdb.
         /// </summary>
         public readonly string Device;
         /// <summary>
-        /// The size of the created disk.
+        /// (String) The size of the created disk.
         /// </summary>
         public readonly string Size;
         /// <summary>

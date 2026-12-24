@@ -22,13 +22,13 @@ public final class GetMscSubWebhooksResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Webhook names.
+     * @return (List) A list of Webhook names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Msc Sub Webhooks. Each element contains the following attributes:
+     * @return A list of Msc Sub Webhooks.
      * 
      */
     private List<GetMscSubWebhooksWebhook> webhooks;
@@ -48,7 +48,7 @@ public final class GetMscSubWebhooksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Webhook names.
+     * @return (List) A list of Webhook names.
      * 
      */
     public List<String> names() {
@@ -58,7 +58,7 @@ public final class GetMscSubWebhooksResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Msc Sub Webhooks. Each element contains the following attributes:
+     * @return A list of Msc Sub Webhooks.
      * 
      */
     public List<GetMscSubWebhooksWebhook> webhooks() {

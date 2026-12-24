@@ -87,24 +87,24 @@ type Subnet struct {
 
 	// CIDR network segment.
 	Cidr pulumi.StringOutput `pulumi:"cidr"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Modification time.
+	// (String) Modification time.
 	GmtModified pulumi.StringOutput `pulumi:"gmtModified"`
-	// Error message.
+	// (String) Error message.
 	Message pulumi.StringOutput `pulumi:"message"`
-	// Resource Group ID.
+	// (String) Resource Group ID.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The id of the subnet.
+	// (String) The id of the subnet.
 	SubnetId pulumi.StringOutput `pulumi:"subnetId"`
 	// The Subnet name.
 	SubnetName pulumi.StringOutput `pulumi:"subnetName"`
 	// Eflo subnet usage type. optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type pulumi.StringPtrOutput `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId pulumi.StringOutput `pulumi:"vpdId"`
@@ -156,24 +156,24 @@ func GetSubnet(ctx *pulumi.Context,
 type subnetState struct {
 	// CIDR network segment.
 	Cidr *string `pulumi:"cidr"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
-	// Modification time.
+	// (String) Modification time.
 	GmtModified *string `pulumi:"gmtModified"`
-	// Error message.
+	// (String) Error message.
 	Message *string `pulumi:"message"`
-	// Resource Group ID.
+	// (String) Resource Group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
-	// The id of the subnet.
+	// (String) The id of the subnet.
 	SubnetId *string `pulumi:"subnetId"`
 	// The Subnet name.
 	SubnetName *string `pulumi:"subnetName"`
 	// Eflo subnet usage type. optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type *string `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId *string `pulumi:"vpdId"`
@@ -184,24 +184,24 @@ type subnetState struct {
 type SubnetState struct {
 	// CIDR network segment.
 	Cidr pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
-	// Modification time.
+	// (String) Modification time.
 	GmtModified pulumi.StringPtrInput
-	// Error message.
+	// (String) Error message.
 	Message pulumi.StringPtrInput
-	// Resource Group ID.
+	// (String) Resource Group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
-	// The id of the subnet.
+	// (String) The id of the subnet.
 	SubnetId pulumi.StringPtrInput
 	// The Subnet name.
 	SubnetName pulumi.StringPtrInput
 	// Eflo subnet usage type. optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type pulumi.StringPtrInput
 	// The Eflo VPD ID.
 	VpdId pulumi.StringPtrInput
@@ -226,8 +226,8 @@ type subnetArgs struct {
 	SubnetName string `pulumi:"subnetName"`
 	// Eflo subnet usage type. optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type *string `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId string `pulumi:"vpdId"`
@@ -243,8 +243,8 @@ type SubnetArgs struct {
 	SubnetName pulumi.StringInput
 	// Eflo subnet usage type. optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type pulumi.StringPtrInput
 	// The Eflo VPD ID.
 	VpdId pulumi.StringInput
@@ -344,32 +344,32 @@ func (o SubnetOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o SubnetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Modification time.
+// (String) Modification time.
 func (o SubnetOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// Error message.
+// (String) Error message.
 func (o SubnetOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.Message }).(pulumi.StringOutput)
 }
 
-// Resource Group ID.
+// (String) Resource Group ID.
 func (o SubnetOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o SubnetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The id of the subnet.
+// (String) The id of the subnet.
 func (o SubnetOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.SubnetId }).(pulumi.StringOutput)
 }
@@ -381,8 +381,8 @@ func (o SubnetOutput) SubnetName() pulumi.StringOutput {
 
 // Eflo subnet usage type. optional value:
 // - General type is not filled in
-// - OOB:OOB type
-// - LB: LB type
+// - `OOB`:OOB type
+// - `LB`: LB type
 func (o SubnetOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.StringPtrOutput { return v.Type }).(pulumi.StringPtrOutput)
 }

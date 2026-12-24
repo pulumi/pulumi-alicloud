@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetEnvironmentsEnvironment {
     /**
-     * @return The ID of the resource bound to the environment instance.
+     * @return (String) The ID of the resource bound to the environment instance.
      * 
      */
     private String bindResourceId;
     /**
-     * @return The resource type.
+     * @return (String) The resource type.
      * 
      */
     private String bindResourceType;
     /**
-     * @return The CIDR block that is bound to the VPC.
+     * @return (String) The CIDR block that is bound to the VPC.
      * 
      */
     private String bindVpcCidr;
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     private String environmentId;
     /**
-     * @return The name of the environment instance.
+     * @return (String) The name of the environment instance.
      * 
      */
     private String environmentName;
@@ -42,32 +42,32 @@ public final class GetEnvironmentsEnvironment {
      */
     private String environmentType;
     /**
-     * @return The unique ID of the Grafana data source.
+     * @return (String) The unique ID of the Grafana data source.
      * 
      */
     private String grafanaDatasourceUid;
     /**
-     * @return The unique ID of the Grafana directory.
+     * @return (String) The unique ID of the Grafana directory.
      * 
      */
     private String grafanaFolderUid;
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether agents or exporters are managed.
+     * @return (String) Indicates whether agents or exporters are managed.
      * 
      */
     private String managedType;
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     private String prometheusInstanceId;
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     private String regionId;
@@ -82,42 +82,42 @@ public final class GetEnvironmentsEnvironment {
      */
     private Map<String,String> tags;
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     private String userId;
 
     private GetEnvironmentsEnvironment() {}
     /**
-     * @return The ID of the resource bound to the environment instance.
+     * @return (String) The ID of the resource bound to the environment instance.
      * 
      */
     public String bindResourceId() {
         return this.bindResourceId;
     }
     /**
-     * @return The resource type.
+     * @return (String) The resource type.
      * 
      */
     public String bindResourceType() {
         return this.bindResourceType;
     }
     /**
-     * @return The CIDR block that is bound to the VPC.
+     * @return (String) The CIDR block that is bound to the VPC.
      * 
      */
     public String bindVpcCidr() {
         return this.bindVpcCidr;
     }
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     public String environmentId() {
         return this.environmentId;
     }
     /**
-     * @return The name of the environment instance.
+     * @return (String) The name of the environment instance.
      * 
      */
     public String environmentName() {
@@ -131,42 +131,42 @@ public final class GetEnvironmentsEnvironment {
         return this.environmentType;
     }
     /**
-     * @return The unique ID of the Grafana data source.
+     * @return (String) The unique ID of the Grafana data source.
      * 
      */
     public String grafanaDatasourceUid() {
         return this.grafanaDatasourceUid;
     }
     /**
-     * @return The unique ID of the Grafana directory.
+     * @return (String) The unique ID of the Grafana directory.
      * 
      */
     public String grafanaFolderUid() {
         return this.grafanaFolderUid;
     }
     /**
-     * @return The ID of the environment instance.
+     * @return (String) The ID of the environment instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether agents or exporters are managed.
+     * @return (String) Indicates whether agents or exporters are managed.
      * 
      */
     public String managedType() {
         return this.managedType;
     }
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     public String prometheusInstanceId() {
         return this.prometheusInstanceId;
     }
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public String regionId() {
@@ -187,7 +187,7 @@ public final class GetEnvironmentsEnvironment {
         return this.tags;
     }
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public String userId() {

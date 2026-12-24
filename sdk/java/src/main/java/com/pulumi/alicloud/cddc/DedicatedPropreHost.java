@@ -327,14 +327,14 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ecsHostName);
     }
     /**
-     * ECS instance ID.
+     * (String) ECS instance ID.
      * 
      */
     @Export(name="ecsInstanceId", refs={String.class}, tree="[0]")
     private Output<String> ecsInstanceId;
 
     /**
-     * @return ECS instance ID.
+     * @return (String) ECS instance ID.
      * 
      */
     public Output<String> ecsInstanceId() {
@@ -390,10 +390,6 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
     }
     /**
      * Database type, value:
-     * - **alisql**
-     * - **tair**
-     * - **mssql**
-     *   Must be consistent with the parent resource cluster engine attributes.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
@@ -401,10 +397,6 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Database type, value:
-     * - **alisql**
-     * - **tair**
-     * - **mssql**
-     *   Must be consistent with the parent resource cluster engine attributes.
      * 
      */
     public Output<String> engine() {
@@ -412,6 +404,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
     }
     /**
      * The ID of the custom image.
+     * 
      * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
      * 
      */
@@ -420,6 +413,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ID of the custom image.
+     * 
      * &gt; **NOTE:**  If you need to use the default image, you do not need to fill it in.
      * 
      */
@@ -427,28 +421,28 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.imageId);
     }
     /**
-     * Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+     * Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> internetChargeType;
 
     /**
-     * @return Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter.
+     * @return Network billing type. Value range: PayByBandwidth: Billing based on fixed bandwidth. PayByTraffic: charges by using the flow meter. Valid values: `PayByBandwidth`, `PayByTraffic`.
      * 
      */
     public Output<Optional<String>> internetChargeType() {
         return Codegen.optional(this.internetChargeType);
     }
     /**
-     * The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+     * The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
      * 
      */
     @Export(name="internetMaxBandwidthOut", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> internetMaxBandwidthOut;
 
     /**
-     * @return The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: 0. When set to greater than 0, a public IP is automatically created.
+     * @return The maximum outbound bandwidth of the public network, in Mbit/s. Value range: 0~100.  Default value: `0`. When set to greater than 0, a public IP is automatically created.
      * 
      */
     public Output<Optional<Integer>> internetMaxBandwidthOut() {
@@ -473,6 +467,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
      * - Length is 8~30 characters.
      * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
      * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+     * 
      * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
      * 
      */
@@ -484,6 +479,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
      * - Length is 8~30 characters.
      * - Must contain at least three items: uppercase letters, lowercase letters, numbers, and special characters.
      * - Special symbol &#39;()&#92;&#39; ~! {@literal @}#$%^&amp; *-_+ =|{}[]:;&#39;,.? /&#39;
+     * 
      * &gt; **NOTE:** - If you need to set the host login password later, fill in an empty string for this parameter. If you need to set a host login password, we recommend that you use the HTTPS protocol to send requests to avoid password leakage.
      * 
      */
@@ -494,6 +490,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
      * Whether to use the default password of the image.
      * - **false**: (default)Do not use
      * - **true**: Use
+     * 
      * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
      * 
      */
@@ -504,6 +501,7 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
      * @return Whether to use the default password of the image.
      * - **false**: (default)Do not use
      * - **true**: Use
+     * 
      * &gt; **NOTE:**  If the default password of the image is used, the **OSPassword** parameter is not required.
      * 
      */
@@ -511,42 +509,42 @@ public class DedicatedPropreHost extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.passwordInherit);
     }
     /**
-     * The Payment type. Currently, only **Subscription** is supported.
+     * The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return The Payment type. Currently, only **Subscription** is supported.
+     * @return The Payment type. Currently, only **Subscription** is supported. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
     /**
-     * Duration of purchase.
+     * Duration of purchase. Default value: `1`.
      * 
      */
     @Export(name="period", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> period;
 
     /**
-     * @return Duration of purchase.
+     * @return Duration of purchase. Default value: `1`.
      * 
      */
     public Output<Optional<String>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * The subscription type. Currently, only **Monthly** (subscription) is supported.
+     * The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
      * 
      */
     @Export(name="periodType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodType;
 
     /**
-     * @return The subscription type. Currently, only **Monthly** (subscription) is supported.
+     * @return The subscription type. Currently, only **Monthly** (subscription) is supported. Valid values: `Monthly`.
      * 
      */
     public Output<Optional<String>> periodType() {

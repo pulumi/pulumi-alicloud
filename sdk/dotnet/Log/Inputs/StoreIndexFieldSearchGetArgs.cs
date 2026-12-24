@@ -19,19 +19,19 @@ namespace Pulumi.AliCloud.Log.Inputs
         public Input<string>? Alias { get; set; }
 
         /// <summary>
-        /// Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+        /// Whether the case sensitive for the field. Default to `False`. It is valid when "type" is "text" or "json".
         /// </summary>
         [Input("caseSensitive")]
         public Input<bool>? CaseSensitive { get; set; }
 
         /// <summary>
-        /// Whether to enable field analytics. Default to true.
+        /// Whether to enable field analytics. Default to `True`.
         /// </summary>
         [Input("enableAnalytics")]
         public Input<bool>? EnableAnalytics { get; set; }
 
         /// <summary>
-        /// Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+        /// Whether includes the chinese for the field. Default to `False`. It is valid when "type" is "text" or "json".
         /// </summary>
         [Input("includeChinese")]
         public Input<bool>? IncludeChinese { get; set; }
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Log.Inputs
         }
 
         /// <summary>
-        /// When using the JsonKeys field, this field is required.
+        /// When using the `JsonKeys` field, this field is required.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.Log.Inputs
         public Input<string>? Token { get; set; }
 
         /// <summary>
-        /// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+        /// The type of one field. Valid values: `Long`, `Text`, `Double`. Default to `Long`
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

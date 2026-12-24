@@ -214,11 +214,17 @@ type AdditionalCertificate struct {
 
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
-	// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+	// The Certificate ID.
+	//
+	// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 	CertificateId pulumi.StringOutput `pulumi:"certificateId"`
-	// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+	// The domain name specified by the certificate.
+	//
+	// > **NOTE:** You can associate each domain name with only one additional certificate.
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+	// The ID of the listener.
+	//
+	// > **NOTE:** Only HTTPS listeners support this parameter.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
 }
 
@@ -266,22 +272,34 @@ func GetAdditionalCertificate(ctx *pulumi.Context,
 type additionalCertificateState struct {
 	// The ID of the GA instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+	// The Certificate ID.
+	//
+	// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 	CertificateId *string `pulumi:"certificateId"`
-	// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+	// The domain name specified by the certificate.
+	//
+	// > **NOTE:** You can associate each domain name with only one additional certificate.
 	Domain *string `pulumi:"domain"`
-	// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+	// The ID of the listener.
+	//
+	// > **NOTE:** Only HTTPS listeners support this parameter.
 	ListenerId *string `pulumi:"listenerId"`
 }
 
 type AdditionalCertificateState struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringPtrInput
-	// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+	// The Certificate ID.
+	//
+	// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 	CertificateId pulumi.StringPtrInput
-	// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+	// The domain name specified by the certificate.
+	//
+	// > **NOTE:** You can associate each domain name with only one additional certificate.
 	Domain pulumi.StringPtrInput
-	// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+	// The ID of the listener.
+	//
+	// > **NOTE:** Only HTTPS listeners support this parameter.
 	ListenerId pulumi.StringPtrInput
 }
 
@@ -298,11 +316,17 @@ func AdditionalCertificateExists(ctx *pulumi.Context,
 type additionalCertificateArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId string `pulumi:"acceleratorId"`
-	// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+	// The Certificate ID.
+	//
+	// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 	CertificateId string `pulumi:"certificateId"`
-	// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+	// The domain name specified by the certificate.
+	//
+	// > **NOTE:** You can associate each domain name with only one additional certificate.
 	Domain string `pulumi:"domain"`
-	// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+	// The ID of the listener.
+	//
+	// > **NOTE:** Only HTTPS listeners support this parameter.
 	ListenerId string `pulumi:"listenerId"`
 }
 
@@ -310,11 +334,17 @@ type additionalCertificateArgs struct {
 type AdditionalCertificateArgs struct {
 	// The ID of the GA instance.
 	AcceleratorId pulumi.StringInput
-	// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+	// The Certificate ID.
+	//
+	// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 	CertificateId pulumi.StringInput
-	// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+	// The domain name specified by the certificate.
+	//
+	// > **NOTE:** You can associate each domain name with only one additional certificate.
 	Domain pulumi.StringInput
-	// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+	// The ID of the listener.
+	//
+	// > **NOTE:** Only HTTPS listeners support this parameter.
 	ListenerId pulumi.StringInput
 }
 
@@ -410,17 +440,23 @@ func (o AdditionalCertificateOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdditionalCertificate) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
 
-// The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+// The Certificate ID.
+//
+// > **NOTE:** From version 1.209.1, `certificateId` can be modified.
 func (o AdditionalCertificateOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdditionalCertificate) pulumi.StringOutput { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+// The domain name specified by the certificate.
+//
+// > **NOTE:** You can associate each domain name with only one additional certificate.
 func (o AdditionalCertificateOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdditionalCertificate) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+// The ID of the listener.
+//
+// > **NOTE:** Only HTTPS listeners support this parameter.
 func (o AdditionalCertificateOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AdditionalCertificate) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }

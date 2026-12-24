@@ -48,14 +48,14 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+     * The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      * 
      */
     @Import(name="restoreType", required=true)
     private Output<String> restoreType;
 
     /**
-     * @return The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+     * @return The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
      * 
      */
     public Output<String> restoreType() {
@@ -63,14 +63,14 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      * 
      */
     @Import(name="sourceTypes")
     private @Nullable Output<List<String>> sourceTypes;
 
     /**
-     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+     * @return The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
      * 
      */
     public Optional<Output<List<String>>> sourceTypes() {
@@ -108,14 +108,14 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Valid while sourceType equals `NAS`. The list of destination File System IDs.
+     * Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      * 
      */
     @Import(name="targetFileSystemIds")
     private @Nullable Output<List<String>> targetFileSystemIds;
 
     /**
-     * @return Valid while sourceType equals `NAS`. The list of destination File System IDs.
+     * @return Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
      * 
      */
     public Optional<Output<List<String>>> targetFileSystemIds() {
@@ -237,7 +237,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param restoreType The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+         * @param restoreType The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param restoreType The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+         * @param restoreType The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+         * @param sourceTypes The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param targetFileSystemIds Valid while sourceType equals `NAS`. The list of destination File System IDs.
+         * @param targetFileSystemIds Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param targetFileSystemIds Valid while sourceType equals `NAS`. The list of destination File System IDs.
+         * @param targetFileSystemIds Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class GetRestoreJobsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param targetFileSystemIds Valid while sourceType equals `NAS`. The list of destination File System IDs.
+         * @param targetFileSystemIds Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
          * 
          * @return builder
          * 

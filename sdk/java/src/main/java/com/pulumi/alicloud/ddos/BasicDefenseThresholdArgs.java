@@ -34,14 +34,14 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      * 
      */
     @Import(name="ddosType", required=true)
     private Output<String> ddosType;
 
     /**
-     * @return The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * @return The type of the threshold to query. Valid values: `defense`.
      * 
      */
     public Output<String> ddosType() {
@@ -64,14 +64,14 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     @Import(name="instanceType", required=true)
     private Output<String> instanceType;
 
     /**
-     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     public Output<String> instanceType() {
@@ -175,7 +175,7 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ddosType The type of the threshold to query. Valid values: `defense`,`blackhole`.
+         * @param ddosType The type of the threshold to query. Valid values: `defense`.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ddosType The type of the threshold to query. Valid values: `defense`,`blackhole`.
+         * @param ddosType The type of the threshold to query. Valid values: `defense`.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class BasicDefenseThresholdArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
          * 
          * @return builder
          * 

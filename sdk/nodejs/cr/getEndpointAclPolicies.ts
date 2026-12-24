@@ -72,7 +72,7 @@ export interface GetEndpointAclPoliciesArgs {
  */
 export interface GetEndpointAclPoliciesResult {
     /**
-     * The type of endpoint.
+     * (String) The type of endpoint.
      */
     readonly endpointType: string;
     /**
@@ -81,13 +81,13 @@ export interface GetEndpointAclPoliciesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the CR Instance.
+     * (String) The ID of the CR Instance.
      */
     readonly instanceId: string;
     readonly moduleName?: string;
     readonly outputFile?: string;
     /**
-     * A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+     * A list of Cr Endpoint Acl Policies.
      */
     readonly policies: outputs.cr.GetEndpointAclPoliciesPolicy[];
 }

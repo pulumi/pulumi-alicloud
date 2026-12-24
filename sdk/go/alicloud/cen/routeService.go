@@ -109,7 +109,7 @@ type RouteService struct {
 	//
 	// > **NOTE:** The values of `hostRegionId` and `accessRegionId` must be consistent.
 	HostVpcId pulumi.StringOutput `pulumi:"hostVpcId"`
-	// The status of the cloud service.
+	// (String) The status of the cloud service.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -172,7 +172,7 @@ type routeServiceState struct {
 	//
 	// > **NOTE:** The values of `hostRegionId` and `accessRegionId` must be consistent.
 	HostVpcId *string `pulumi:"hostVpcId"`
-	// The status of the cloud service.
+	// (String) The status of the cloud service.
 	Status *string `pulumi:"status"`
 }
 
@@ -191,7 +191,7 @@ type RouteServiceState struct {
 	//
 	// > **NOTE:** The values of `hostRegionId` and `accessRegionId` must be consistent.
 	HostVpcId pulumi.StringPtrInput
-	// The status of the cloud service.
+	// (String) The status of the cloud service.
 	Status pulumi.StringPtrInput
 }
 
@@ -359,7 +359,7 @@ func (o RouteServiceOutput) HostVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteService) pulumi.StringOutput { return v.HostVpcId }).(pulumi.StringOutput)
 }
 
-// The status of the cloud service.
+// (String) The status of the cloud service.
 func (o RouteServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

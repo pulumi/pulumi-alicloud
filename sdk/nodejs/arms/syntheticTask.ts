@@ -262,7 +262,7 @@ export class SyntheticTask extends pulumi.CustomResource {
      */
     declare public readonly frequency: pulumi.Output<string>;
     /**
-     * Classification of selected monitors.
+     * The classification of selected monitors. Supported values:
      */
     declare public readonly monitorCategory: pulumi.Output<number>;
     /**
@@ -278,7 +278,17 @@ export class SyntheticTask extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * task status.
+     * The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     *
+     * > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -290,7 +300,7 @@ export class SyntheticTask extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The type of synthetic task.
+     * The type of synthetic task. Supported values:
      */
     declare public readonly taskType: pulumi.Output<number>;
 
@@ -378,7 +388,7 @@ export interface SyntheticTaskState {
      */
     frequency?: pulumi.Input<string | undefined>;
     /**
-     * Classification of selected monitors.
+     * The classification of selected monitors. Supported values:
      */
     monitorCategory?: pulumi.Input<number | undefined>;
     /**
@@ -394,7 +404,17 @@ export interface SyntheticTaskState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * task status.
+     * The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     *
+     * > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -406,7 +426,7 @@ export interface SyntheticTaskState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The type of synthetic task.
+     * The type of synthetic task. Supported values:
      */
     taskType?: pulumi.Input<number | undefined>;
 }
@@ -432,7 +452,7 @@ export interface SyntheticTaskArgs {
      */
     frequency: pulumi.Input<string>;
     /**
-     * Classification of selected monitors.
+     * The classification of selected monitors. Supported values:
      */
     monitorCategory: pulumi.Input<number>;
     /**
@@ -448,7 +468,17 @@ export interface SyntheticTaskArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * task status.
+     * The task status. Supported values:
+     * - `CREATING`: The task is being created.
+     * - `RUNNING`: The task is running.
+     * - `PARTIAL_RUNNING`: The task is partially running.
+     * - `STOP`: The task is stopped.
+     * - `LIMIT_STOP`: The task is stopped due to a quota limit.
+     * - `EXCEPTION`: The task is abnormal.
+     * - `DELETE`: The task is deleted.
+     * - `DELETE_EXCEPTION`: Deletion failed.
+     *
+     * > **NOTE:** When `status` is updated, `RUNNING` starts the task and `STOP` stops the task.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -460,7 +490,7 @@ export interface SyntheticTaskArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The type of synthetic task.
+     * The type of synthetic task. Supported values:
      */
     taskType: pulumi.Input<number>;
 }

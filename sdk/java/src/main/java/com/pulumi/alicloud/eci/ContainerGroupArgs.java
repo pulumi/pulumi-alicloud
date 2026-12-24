@@ -315,14 +315,18 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -455,7 +459,8 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      * 
      */
     @Import(name="vswitchId", required=true)
@@ -463,7 +468,8 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-     * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+     * 
+     * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
      * 
      */
     public Output<String> vswitchId() {
@@ -988,7 +994,9 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -999,7 +1007,9 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** From version 1.208.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -1192,7 +1202,8 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param vswitchId The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-         * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+         * 
+         * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
          * 
          * @return builder
          * 
@@ -1204,7 +1215,8 @@ public final class ContainerGroupArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param vswitchId The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-         * **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
+         * 
+         * &gt; **NOTE:** From version 1.208.0, You can specify up to 10 `vswitchId`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitchId` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitchId` exists in the set vSwitchIds.
          * 
          * @return builder
          * 

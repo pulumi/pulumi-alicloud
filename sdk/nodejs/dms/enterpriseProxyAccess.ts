@@ -80,13 +80,16 @@ export class EnterpriseProxyAccess extends pulumi.CustomResource {
     }
 
     /**
-     * The authorized account of the security agent.
+     * (String) The authorized account of the security agent.
      */
     declare public /*out*/ readonly accessId: pulumi.Output<string>;
     /**
-     * Secure access agent authorization password.
+     * (Sensitive, String) Secure access agent authorization password.
      */
     declare public /*out*/ readonly accessSecret: pulumi.Output<string>;
+    /**
+     * (String) The authorization time of the security access agent permission.
+     */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Database account.
@@ -97,17 +100,17 @@ export class EnterpriseProxyAccess extends pulumi.CustomResource {
      */
     declare public readonly indepPassword: pulumi.Output<string | undefined>;
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<string>;
     /**
-     * The source information of the security access agent permission is enabled, and the return value is as follows:
+     * (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      */
     declare public /*out*/ readonly originInfo: pulumi.Output<string>;
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      */
     declare public readonly proxyAccessId: pulumi.Output<string>;
     /**
@@ -119,11 +122,11 @@ export class EnterpriseProxyAccess extends pulumi.CustomResource {
      */
     declare public readonly userId: pulumi.Output<string>;
     /**
-     * User nickname.
+     * (String) User nickname.
      */
     declare public /*out*/ readonly userName: pulumi.Output<string>;
     /**
-     * User UID.
+     * (String) User UID.
      */
     declare public /*out*/ readonly userUid: pulumi.Output<string>;
 
@@ -185,13 +188,16 @@ export class EnterpriseProxyAccess extends pulumi.CustomResource {
  */
 export interface EnterpriseProxyAccessState {
     /**
-     * The authorized account of the security agent.
+     * (String) The authorized account of the security agent.
      */
     accessId?: pulumi.Input<string | undefined>;
     /**
-     * Secure access agent authorization password.
+     * (Sensitive, String) Secure access agent authorization password.
      */
     accessSecret?: pulumi.Input<string | undefined>;
+    /**
+     * (String) The authorization time of the security access agent permission.
+     */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Database account.
@@ -202,17 +208,17 @@ export interface EnterpriseProxyAccessState {
      */
     indepPassword?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The source information of the security access agent permission is enabled, and the return value is as follows:
+     * (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      */
     originInfo?: pulumi.Input<string | undefined>;
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      */
     proxyAccessId?: pulumi.Input<string | undefined>;
     /**
@@ -224,11 +230,11 @@ export interface EnterpriseProxyAccessState {
      */
     userId?: pulumi.Input<string | undefined>;
     /**
-     * User nickname.
+     * (String) User nickname.
      */
     userName?: pulumi.Input<string | undefined>;
     /**
-     * User UID.
+     * (String) User UID.
      */
     userUid?: pulumi.Input<string | undefined>;
 }
@@ -246,7 +252,7 @@ export interface EnterpriseProxyAccessArgs {
      */
     indepPassword?: pulumi.Input<string | undefined>;
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      */
     proxyAccessId?: pulumi.Input<string | undefined>;
     /**

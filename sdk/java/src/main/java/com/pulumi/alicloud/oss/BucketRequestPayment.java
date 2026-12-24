@@ -104,14 +104,14 @@ public class BucketRequestPayment extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
-     * The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      * 
      */
     @Export(name="payer", refs={String.class}, tree="[0]")
     private Output<String> payer;
 
     /**
-     * @return The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+     * @return The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
      * 
      */
     public Output<String> payer() {

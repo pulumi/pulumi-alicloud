@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class InstanceReplicaSet
     {
         /// <summary>
-        /// The connection address of the node.
+        /// (String) The connection address of the node.
         /// </summary>
         public readonly string? ConnectionDomain;
         /// <summary>
-        /// The connection port of the node.
+        /// (String) The connection port of the node.
         /// </summary>
         public readonly string? ConnectionPort;
         /// <summary>
-        /// The network type of the instance. Valid values: `VPC`.
+        /// The network type of the instance. Valid values: `Classic`, `VPC`.
+        /// 
         /// &gt; **NOTE:** From 2022.2.21, `NetworkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         /// </summary>
         public readonly string? NetworkType;
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         public readonly string? ReplicaSetRole;
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         public readonly string? RoleId;
         /// <summary>
-        /// VPC instance ID.
+        /// (String) VPC instance ID.
         /// </summary>
         public readonly string? VpcCloudInstanceId;
         /// <summary>
-        /// The ID of the VPC. &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
+        /// The ID of the VPC. -&gt;
+        /// 
+        /// &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>

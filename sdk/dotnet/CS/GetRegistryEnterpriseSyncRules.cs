@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0+
         /// 
         /// ## Example Usage
         /// 
@@ -30,8 +30,8 @@ namespace Pulumi.AliCloud.CS
         ///     var mySyncRules = AliCloud.CS.GetRegistryEnterpriseSyncRules.Invoke(new()
         ///     {
         ///         InstanceId = "cri-xxx",
-        ///         NamespaceName = "test-namespace",
-        ///         RepoName = "test-repo",
+        ///         NamespaceName = "example-namespace",
+        ///         RepoName = "example-repo",
         ///         TargetInstanceId = "cri-yyy",
         ///         NameRegex = "test-rule",
         ///     });
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0+
         /// 
         /// ## Example Usage
         /// 
@@ -65,8 +65,8 @@ namespace Pulumi.AliCloud.CS
         ///     var mySyncRules = AliCloud.CS.GetRegistryEnterpriseSyncRules.Invoke(new()
         ///     {
         ///         InstanceId = "cri-xxx",
-        ///         NamespaceName = "test-namespace",
-        ///         RepoName = "test-repo",
+        ///         NamespaceName = "example-namespace",
+        ///         RepoName = "example-repo",
         ///         TargetInstanceId = "cri-yyy",
         ///         NameRegex = "test-rule",
         ///     });
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides a list Container Registry Enterprise Edition sync rules on Alibaba Cloud.
         /// 
-        /// &gt; **NOTE:** Available in v1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0+
         /// 
         /// ## Example Usage
         /// 
@@ -100,8 +100,8 @@ namespace Pulumi.AliCloud.CS
         ///     var mySyncRules = AliCloud.CS.GetRegistryEnterpriseSyncRules.Invoke(new()
         ///     {
         ///         InstanceId = "cri-xxx",
-        ///         NamespaceName = "test-namespace",
-        ///         RepoName = "test-repo",
+        ///         NamespaceName = "example-namespace",
+        ///         RepoName = "example-repo",
         ///         TargetInstanceId = "cri-yyy",
         ///         NameRegex = "test-rule",
         ///     });
@@ -239,33 +239,33 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+        /// (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// ID of Container Registry Enterprise Edition local instance.
+        /// (String) ID of Container Registry Enterprise Edition local instance.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of sync rule names.
+        /// (List) A list of sync rule names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition local namespace.
+        /// (String) Name of Container Registry Enterprise Edition local namespace.
         /// </summary>
         public readonly string? NamespaceName;
         public readonly string? OutputFile;
         /// <summary>
-        /// Name of Container Registry Enterprise Edition local repo.
+        /// (String) Name of Container Registry Enterprise Edition local repo.
         /// </summary>
         public readonly string? RepoName;
         /// <summary>
-        /// A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+        /// A list of matched Container Registry Enterprise Edition sync rules.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRegistryEnterpriseSyncRulesRuleResult> Rules;
         /// <summary>
-        /// ID of Container Registry Enterprise Edition target instance.
+        /// (String) ID of Container Registry Enterprise Edition target instance.
         /// </summary>
         public readonly string? TargetInstanceId;
 

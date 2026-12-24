@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouteEntriesResult {
     /**
-     * @return The destination CIDR block of the conflicted route entry.
+     * @return (String) The destination CIDR block of the conflicted route entry.
      * 
      */
     private @Nullable String cidrBlock;
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     private List<GetRouteEntriesEntry> entries;
@@ -30,27 +30,27 @@ public final class GetRouteEntriesResult {
      */
     private String id;
     /**
-     * @return ID of the CEN child instance.
+     * @return (String) ID of the CEN child instance.
      * 
      */
     private String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return ID of the route table.
+     * @return (String) ID of the route table.
      * 
      */
     private String routeTableId;
 
     private GetRouteEntriesResult() {}
     /**
-     * @return The destination CIDR block of the conflicted route entry.
+     * @return (String) The destination CIDR block of the conflicted route entry.
      * 
      */
     public Optional<String> cidrBlock() {
         return Optional.ofNullable(this.cidrBlock);
     }
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     public List<GetRouteEntriesEntry> entries() {
@@ -64,7 +64,7 @@ public final class GetRouteEntriesResult {
         return this.id;
     }
     /**
-     * @return ID of the CEN child instance.
+     * @return (String) ID of the CEN child instance.
      * 
      */
     public String instanceId() {
@@ -74,7 +74,7 @@ public final class GetRouteEntriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ID of the route table.
+     * @return (String) ID of the route table.
      * 
      */
     public String routeTableId() {

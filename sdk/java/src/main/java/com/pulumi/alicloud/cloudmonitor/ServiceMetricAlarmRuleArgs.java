@@ -214,20 +214,20 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     @Import(name="noDataPolicy")
     private @Nullable Output<String> noDataPolicy;
 
     /**
-     * @return The policy to apply when no monitoring data is available. Valid values:
+     * @return The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     public Optional<Output<String>> noDataPolicy() {
@@ -345,7 +345,7 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -354,7 +354,7 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
     private @Nullable Output<String> silenceTime;
 
     /**
-     * @return Channel silence period. Unit: seconds. Default value: 86400.
+     * @return Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -720,10 +720,10 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values:
+         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
          * - KEEP_LAST_STATE (default): No action is taken.
-         * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-         * - OK: The alert status is set to &#34;OK.&#34;
+         * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+         * - `OK`: The alert status is set to &#34;OK.&#34;
          * 
          * @return builder
          * 
@@ -734,10 +734,10 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values:
+         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
          * - KEEP_LAST_STATE (default): No action is taken.
-         * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-         * - OK: The alert status is set to &#34;OK.&#34;
+         * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+         * - `OK`: The alert status is set to &#34;OK.&#34;
          * 
          * @return builder
          * 
@@ -893,7 +893,7 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param silenceTime Channel silence period. Unit: seconds. Default value: 86400.
+         * @param silenceTime Channel silence period. Unit: seconds. Default value: `86400`.
          * 
          * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
          * 
@@ -906,7 +906,7 @@ public final class ServiceMetricAlarmRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param silenceTime Channel silence period. Unit: seconds. Default value: 86400.
+         * @param silenceTime Channel silence period. Unit: seconds. Default value: `86400`.
          * 
          * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
          * 

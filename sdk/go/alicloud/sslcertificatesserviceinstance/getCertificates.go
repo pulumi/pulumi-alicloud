@@ -67,17 +67,17 @@ type GetCertificatesArgs struct {
 
 // A collection of values returned by getCertificates.
 type GetCertificatesResult struct {
-	// The source of the certificate.
+	// (String) The source of the certificate.
 	CertificateSource *string `pulumi:"certificateSource"`
-	// The status of the certificate.
+	// (String) The status of the certificate.
 	CertificateStatus *string `pulumi:"certificateStatus"`
-	// A list of Instance Certificate Entries. Each element contains the following attributes:
+	// A list of Instance Certificate Entries.
 	Certificates []GetCertificatesCertificate `pulumi:"certificates"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Instance Certificate IDs.
+	// (List) A list of Instance Certificate IDs.
 	Ids []string `pulumi:"ids"`
-	// The ID of the certificate instance that issued this certificate.
+	// (String) The ID of the certificate instance that issued this certificate.
 	InstanceId *string `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -120,17 +120,17 @@ func (o GetCertificatesResultOutput) ToGetCertificatesResultOutputWithContext(ct
 	return o
 }
 
-// The source of the certificate.
+// (String) The source of the certificate.
 func (o GetCertificatesResultOutput) CertificateSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCertificatesResult) *string { return v.CertificateSource }).(pulumi.StringPtrOutput)
 }
 
-// The status of the certificate.
+// (String) The status of the certificate.
 func (o GetCertificatesResultOutput) CertificateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCertificatesResult) *string { return v.CertificateStatus }).(pulumi.StringPtrOutput)
 }
 
-// A list of Instance Certificate Entries. Each element contains the following attributes:
+// A list of Instance Certificate Entries.
 func (o GetCertificatesResultOutput) Certificates() GetCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetCertificatesResult) []GetCertificatesCertificate { return v.Certificates }).(GetCertificatesCertificateArrayOutput)
 }
@@ -140,12 +140,12 @@ func (o GetCertificatesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Instance Certificate IDs.
+// (List) A list of Instance Certificate IDs.
 func (o GetCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the certificate instance that issued this certificate.
+// (String) The ID of the certificate instance that issued this certificate.
 func (o GetCertificatesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCertificatesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }

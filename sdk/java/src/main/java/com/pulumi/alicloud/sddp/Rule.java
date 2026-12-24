@@ -104,56 +104,68 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.category;
     }
     /**
-     * The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
      * 
      */
     @Export(name="content", refs={String.class}, tree="[0]")
     private Output<String> content;
 
     /**
-     * @return The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+     * @return The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{&#34;rule&#34;:[{&#34;operator&#34;:&#34;contains&#34;,&#34;target&#34;:&#34;content&#34;,&#34;value&#34;:&#34;example-content&#34;}],&#34;ruleRelation&#34;:&#34;AND&#34;}]`.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `content` can be modified.
      * 
      */
     public Output<String> content() {
         return this.content;
     }
     /**
-     * The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * The type of the content in the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      * 
      */
     @Export(name="contentCategory", refs={String.class}, tree="[0]")
     private Output<String> contentCategory;
 
     /**
-     * @return The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+     * @return The type of the content in the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
      * 
      */
     public Output<String> contentCategory() {
         return this.contentCategory;
     }
     /**
-     * The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * (Int) The type of the sensitive data detection rule.
      * 
      */
     @Export(name="customType", refs={Integer.class}, tree="[0]")
     private Output<Integer> customType;
 
     /**
-     * @return The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+     * @return (Int) The type of the sensitive data detection rule.
      * 
      */
     public Output<Integer> customType() {
         return this.customType;
     }
     /**
-     * The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * The description of the rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+     * @return The description of the rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `description` cannot be modified.
      * 
      */
     public Output<Optional<String>> description() {
@@ -216,14 +228,18 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.riskLevelId);
     }
     /**
-     * The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * The name of the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
      * 
      */
     @Export(name="ruleName", refs={String.class}, tree="[0]")
     private Output<String> ruleName;
 
     /**
-     * @return The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+     * @return The name of the sensitive data detection rule.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `ruleName` can be modified.
      * 
      */
     public Output<String> ruleName() {
@@ -244,14 +260,18 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ruleType);
     }
     /**
-     * The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * The statistical expression.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      * 
      */
     @Export(name="statExpress", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> statExpress;
 
     /**
-     * @return The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+     * @return The statistical expression.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
      * 
      */
     public Output<Optional<String>> statExpress() {
@@ -272,14 +292,18 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * The code of the service to which the sensitive data detection rule is applied.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
      * 
      */
     @Export(name="target", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> target;
 
     /**
-     * @return The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+     * @return The code of the service to which the sensitive data detection rule is applied.
+     * 
+     * &gt; **NOTE:** From version 1.222.0, `target` cannot be modified.
      * 
      */
     public Output<Optional<String>> target() {

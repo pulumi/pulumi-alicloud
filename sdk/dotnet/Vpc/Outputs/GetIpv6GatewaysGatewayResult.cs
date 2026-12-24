@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpv6GatewaysGatewayResult
     {
         /// <summary>
-        /// The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+        /// (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the IPv6 gateway.
+        /// (String) The description of the IPv6 gateway.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The time when the IPv6 gateway expires.
+        /// (String) The time when the IPv6 gateway expires.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Ipv6 Gateway.
+        /// (String) The ID of the Ipv6 Gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+        /// (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string Ipv6GatewayId;
         /// <summary>
@@ -46,11 +46,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Ipv6GatewayName;
         /// <summary>
-        /// The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+        /// (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
         /// </summary>
         public readonly string Spec;
         /// <summary>
-        /// The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+        /// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         /// </summary>
         public readonly string Status;
         /// <summary>

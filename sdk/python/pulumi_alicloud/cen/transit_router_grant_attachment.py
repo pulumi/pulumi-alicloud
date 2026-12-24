@@ -35,7 +35,7 @@ class TransitRouterGrantAttachmentArgs:
                - `VBR`: VBR instance.
                - `CCN`: CCN instance.
                - `VPN`:IPsec connection.
-        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         pulumi.set(__self__, "cen_id", cen_id)
         pulumi.set(__self__, "cen_owner_id", cen_owner_id)
@@ -100,7 +100,7 @@ class TransitRouterGrantAttachmentArgs:
     @pulumi.getter(name="orderType")
     def order_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         return pulumi.get(self, "order_type")
 
@@ -128,7 +128,7 @@ class _TransitRouterGrantAttachmentState:
                - `VBR`: VBR instance.
                - `CCN`: CCN instance.
                - `VPN`:IPsec connection.
-        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         if cen_id is not None:
             pulumi.set(__self__, "cen_id", cen_id)
@@ -197,7 +197,7 @@ class _TransitRouterGrantAttachmentState:
     @pulumi.getter(name="orderType")
     def order_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         return pulumi.get(self, "order_type")
 
@@ -269,7 +269,7 @@ class TransitRouterGrantAttachment(pulumi.CustomResource):
                - `VBR`: VBR instance.
                - `CCN`: CCN instance.
                - `VPN`:IPsec connection.
-        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         ...
     @overload
@@ -390,7 +390,7 @@ class TransitRouterGrantAttachment(pulumi.CustomResource):
                - `VBR`: VBR instance.
                - `CCN`: CCN instance.
                - `VPN`:IPsec connection.
-        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        :param pulumi.Input[_builtins.str] order_type: Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -459,7 +459,7 @@ class TransitRouterGrantAttachment(pulumi.CustomResource):
     @pulumi.getter(name="orderType")
     def order_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         """
         return pulumi.get(self, "order_type")
 

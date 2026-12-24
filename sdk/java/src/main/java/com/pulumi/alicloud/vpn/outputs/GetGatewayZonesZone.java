@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayZonesZone {
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
     /**
-     * @return The zone name.
+     * @return (String) The zone name.
      * 
      */
     private String zoneName;
 
     private GetGatewayZonesZone() {}
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {
         return this.zoneId;
     }
     /**
-     * @return The zone name.
+     * @return (String) The zone name.
      * 
      */
     public String zoneName() {

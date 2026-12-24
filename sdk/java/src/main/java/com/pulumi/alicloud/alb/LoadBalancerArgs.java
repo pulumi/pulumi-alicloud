@@ -40,14 +40,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+     * The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
      * 
      */
     @Import(name="addressAllocatedMode")
     private @Nullable Output<String> addressAllocatedMode;
 
     /**
-     * @return The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+     * @return The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
      * 
      */
     public Optional<Output<String>> addressAllocatedMode() {
@@ -74,14 +74,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of IP address that the SLB instance uses to provide services.
+     * The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
      * 
      */
     @Import(name="addressType", required=true)
     private Output<String> addressType;
 
     /**
-     * @return The type of IP address that the SLB instance uses to provide services.
+     * @return The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
      * 
      */
     public Output<String> addressType() {
@@ -89,14 +89,14 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+     * The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
      * 
      */
     @Import(name="bandwidthPackageId")
     private @Nullable Output<String> bandwidthPackageId;
 
     /**
-     * @return The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+     * @return The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
      * 
      */
     public Optional<Output<String>> bandwidthPackageId() {
@@ -179,14 +179,20 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The edition of the ALB instance.
+     * The edition of the ALB instance. Valid values:
+     * - `Basic`: the basic edition.
+     * - `Standard`: the standard edition.
+     * - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
      * 
      */
     @Import(name="loadBalancerEdition", required=true)
     private Output<String> loadBalancerEdition;
 
     /**
-     * @return The edition of the ALB instance.
+     * @return The edition of the ALB instance. Valid values:
+     * - `Basic`: the basic edition.
+     * - `Standard`: the standard edition.
+     * - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
      * 
      */
     public Output<String> loadBalancerEdition() {
@@ -239,6 +245,36 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+     * 
+     */
+    @Import(name="retainResourceTypes")
+    private @Nullable Output<List<String>> retainResourceTypes;
+
+    /**
+     * @return The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+     * 
+     */
+    public Optional<Output<List<String>>> retainResourceTypes() {
+        return Optional.ofNullable(this.retainResourceTypes);
+    }
+
+    /**
+     * The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+     * 
+     */
+    @Import(name="securityGroupIds")
+    private @Nullable Output<List<String>> securityGroupIds;
+
+    /**
+     * @return The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+     * 
+     */
+    public Optional<Output<List<String>>> securityGroupIds() {
+        return Optional.ofNullable(this.securityGroupIds);
+    }
+
+    /**
      * The tag of the resource
      * 
      */
@@ -269,18 +305,18 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+     * The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
      * 
      */
-    @Import(name="zoneMappings", required=true)
-    private Output<List<LoadBalancerZoneMappingArgs>> zoneMappings;
+    @Import(name="zoneMappings")
+    private @Nullable Output<List<LoadBalancerZoneMappingArgs>> zoneMappings;
 
     /**
-     * @return The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+     * @return The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
      * 
      */
-    public Output<List<LoadBalancerZoneMappingArgs>> zoneMappings() {
-        return this.zoneMappings;
+    public Optional<Output<List<LoadBalancerZoneMappingArgs>>> zoneMappings() {
+        return Optional.ofNullable(this.zoneMappings);
     }
 
     private LoadBalancerArgs() {}
@@ -300,6 +336,8 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         this.loadBalancerName = $.loadBalancerName;
         this.modificationProtectionConfig = $.modificationProtectionConfig;
         this.resourceGroupId = $.resourceGroupId;
+        this.retainResourceTypes = $.retainResourceTypes;
+        this.securityGroupIds = $.securityGroupIds;
         this.tags = $.tags;
         this.vpcId = $.vpcId;
         this.zoneMappings = $.zoneMappings;
@@ -345,7 +383,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressAllocatedMode The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+         * @param addressAllocatedMode The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
          * 
          * @return builder
          * 
@@ -356,7 +394,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressAllocatedMode The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
+         * @param addressAllocatedMode The method in which IP addresses are assigned. Valid values: `Fixed`, `Dynamic`. `Fixed`: A fixed IP address is allocated to each zone of the ALB instance. `Dynamic`: An IP address is dynamically assigned to each zone of the ALB instance. If you do not specify this parameter, the API default value `Fixed` is used and the provider records the returned value in state; set this parameter explicitly to `Fixed` or `Dynamic` because omitting or removing it can force a replacement of the ALB instance on subsequent plans. Changing this parameter also forces the creation of a new ALB instance.
          * 
          * @return builder
          * 
@@ -391,7 +429,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressType The type of IP address that the SLB instance uses to provide services.
+         * @param addressType The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
          * 
          * @return builder
          * 
@@ -402,7 +440,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addressType The type of IP address that the SLB instance uses to provide services.
+         * @param addressType The type of IP address that the SLB instance uses to provide services. Valid values: `Internet`, `Intranet`.
          * 
          * @return builder
          * 
@@ -412,7 +450,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidthPackageId The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+         * @param bandwidthPackageId The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
          * 
          * @return builder
          * 
@@ -423,7 +461,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bandwidthPackageId The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
+         * @param bandwidthPackageId The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address. If you do not specify this parameter, the value is read back from the instance, including a bandwidth package attached by `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment`. Changing this parameter forces a new ALB instance to be created. Removing this parameter from the configuration keeps the current binding and does not detach the bandwidth package; to detach it, destroy the `alicloud.alb.LoadBalancerCommonBandwidthPackageAttachment` resource (which calls `DetachCommonBandwidthPackageFromLoadBalancer`) or detach it in the ALB console.
          * 
          * @return builder
          * 
@@ -538,7 +576,10 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerEdition The edition of the ALB instance.
+         * @param loadBalancerEdition The edition of the ALB instance. Valid values:
+         * - `Basic`: the basic edition.
+         * - `Standard`: the standard edition.
+         * - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
          * 
          * @return builder
          * 
@@ -549,7 +590,10 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerEdition The edition of the ALB instance.
+         * @param loadBalancerEdition The edition of the ALB instance. Valid values:
+         * - `Basic`: the basic edition.
+         * - `Standard`: the standard edition.
+         * - `StandardWithWaf`: the WAF-enhanced edition, which enables the built-in WAF 3.0 protection for the ALB instance. You can upgrade an existing `Basic` or `Standard` instance to `StandardWithWaf` by changing this field.
          * 
          * @return builder
          * 
@@ -622,6 +666,68 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param retainResourceTypes The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retainResourceTypes(@Nullable Output<List<String>> retainResourceTypes) {
+            $.retainResourceTypes = retainResourceTypes;
+            return this;
+        }
+
+        /**
+         * @param retainResourceTypes The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retainResourceTypes(List<String> retainResourceTypes) {
+            return retainResourceTypes(Output.of(retainResourceTypes));
+        }
+
+        /**
+         * @param retainResourceTypes The types of ALB-created resources to retain when updating `zoneMappings` or `addressType`. Valid values: `eip`. When a zone is removed from an Internet-facing ALB or the address type is changed, the value is sent with the `UpdateLoadBalancerZones` or `UpdateLoadBalancerAddressTypeConfig` request so that an EIP created and bound by ALB is retained; Anycast EIPs cannot be retained and EIPs that you bound yourself are retained automatically. This argument is a request option and is not returned by the query API. Omitting this argument or setting it to an empty set does not request retention.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retainResourceTypes(String... retainResourceTypes) {
+            return retainResourceTypes(List.of(retainResourceTypes));
+        }
+
+        /**
+         * @param securityGroupIds The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder securityGroupIds(@Nullable Output<List<String>> securityGroupIds) {
+            $.securityGroupIds = securityGroupIds;
+            return this;
+        }
+
+        /**
+         * @param securityGroupIds The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder securityGroupIds(List<String> securityGroupIds) {
+            return securityGroupIds(Output.of(securityGroupIds));
+        }
+
+        /**
+         * @param securityGroupIds The IDs of the security groups associated with the ALB instance. If you do not specify this parameter, the value is read back from the instance, including security groups attached by `alicloud.alb.LoadBalancerSecurityGroupAttachment`. Changing this parameter forces a new ALB instance to be created and sends `SecurityGroupIds` on `CreateLoadBalancer`; as a safety guard, a non-empty configuration that is a strict subset of the current state (for example after security groups were bound through `alicloud.alb.LoadBalancerSecurityGroupAttachment`) is rejected at plan time instead of scheduling a replacement, so set this parameter to an empty list first and then to the desired list to replace the instance with fewer security groups. Removing this parameter from the configuration keeps the current bindings and does not detach the security groups; to bind or detach security groups without replacing the ALB instance, use `alicloud.alb.LoadBalancerSecurityGroupAttachment` instead. Do not combine this parameter with `alicloud.alb.LoadBalancerSecurityGroupAttachment` on the same ALB instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder securityGroupIds(String... securityGroupIds) {
+            return securityGroupIds(List.of(securityGroupIds));
+        }
+
+        /**
          * @param tags The tag of the resource
          * 
          * @return builder
@@ -664,18 +770,18 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneMappings The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+         * @param zoneMappings The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
          * 
          * @return builder
          * 
          */
-        public Builder zoneMappings(Output<List<LoadBalancerZoneMappingArgs>> zoneMappings) {
+        public Builder zoneMappings(@Nullable Output<List<LoadBalancerZoneMappingArgs>> zoneMappings) {
             $.zoneMappings = zoneMappings;
             return this;
         }
 
         /**
-         * @param zoneMappings The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+         * @param zoneMappings The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
          * 
          * @return builder
          * 
@@ -685,7 +791,7 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneMappings The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
+         * @param zoneMappings The zones and vSwitches. You must specify at least one zone when creating the load balancer; if the region supports two or more zones, specify at least two zones. For an existing load balancer, this argument can be omitted to keep the current zones. See `zoneMappings` below.
          * 
          * @return builder
          * 
@@ -706,9 +812,6 @@ public final class LoadBalancerArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.vpcId == null) {
                 throw new MissingRequiredPropertyException("LoadBalancerArgs", "vpcId");
-            }
-            if ($.zoneMappings == null) {
-                throw new MissingRequiredPropertyException("LoadBalancerArgs", "zoneMappings");
             }
             return $;
         }

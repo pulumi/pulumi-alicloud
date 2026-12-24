@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the apps of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.23.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the apps of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.23.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud.ApiGateway
 
         /// <summary>
         /// This data source provides the apps of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.23.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -190,7 +196,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetAppsResult
     {
         /// <summary>
-        /// A list of apps. Each element contains the following attributes:
+        /// A list of apps.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAppsAppResult> Apps;
         /// <summary>
@@ -198,12 +204,12 @@ namespace Pulumi.AliCloud.ApiGateway
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of app IDs.
+        /// (List) A list of app IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of app names.
+        /// (List) A list of app names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

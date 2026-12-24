@@ -140,42 +140,48 @@ public class IntegrationPolicy extends com.pulumi.resources.CustomResource {
         return this.integrationPolicyName;
     }
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     @Export(name="policyType", refs={String.class}, tree="[0]")
     private Output<String> policyType;
 
     /**
-     * @return The policy type.
+     * @return The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     public Output<String> policyType() {
         return this.policyType;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     @Export(name="workspace", refs={String.class}, tree="[0]")
     private Output<String> workspace;
 
     /**
-     * @return The workspace.
+     * @return The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     public Output<String> workspace() {

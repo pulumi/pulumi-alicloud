@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEndpointAclPoliciesResult {
     /**
-     * @return The type of endpoint.
+     * @return (String) The type of endpoint.
      * 
      */
     private String endpointType;
@@ -26,21 +26,21 @@ public final class GetEndpointAclPoliciesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The ID of the CR Instance.
+     * @return (String) The ID of the CR Instance.
      * 
      */
     private String instanceId;
     private @Nullable String moduleName;
     private @Nullable String outputFile;
     /**
-     * @return A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+     * @return A list of Cr Endpoint Acl Policies.
      * 
      */
     private List<GetEndpointAclPoliciesPolicy> policies;
 
     private GetEndpointAclPoliciesResult() {}
     /**
-     * @return The type of endpoint.
+     * @return (String) The type of endpoint.
      * 
      */
     public String endpointType() {
@@ -57,7 +57,7 @@ public final class GetEndpointAclPoliciesResult {
         return this.ids;
     }
     /**
-     * @return The ID of the CR Instance.
+     * @return (String) The ID of the CR Instance.
      * 
      */
     public String instanceId() {
@@ -70,7 +70,7 @@ public final class GetEndpointAclPoliciesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Cr Endpoint Acl Policies. Each element contains the following attributes:
+     * @return A list of Cr Endpoint Acl Policies.
      * 
      */
     public List<GetEndpointAclPoliciesPolicy> policies() {

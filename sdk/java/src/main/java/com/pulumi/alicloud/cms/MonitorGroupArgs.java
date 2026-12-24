@@ -18,14 +18,14 @@ public final class MonitorGroupArgs extends com.pulumi.resources.ResourceArgs {
     public static final MonitorGroupArgs Empty = new MonitorGroupArgs();
 
     /**
-     * The alert group to which alert notifications will be sent.
+     * A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      * 
      */
     @Import(name="contactGroups")
     private @Nullable Output<List<String>> contactGroups;
 
     /**
-     * @return The alert group to which alert notifications will be sent.
+     * @return A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
      * 
      */
     public Optional<Output<List<String>>> contactGroups() {
@@ -121,7 +121,7 @@ public final class MonitorGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactGroups The alert group to which alert notifications will be sent.
+         * @param contactGroups A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class MonitorGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactGroups The alert group to which alert notifications will be sent.
+         * @param contactGroups A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class MonitorGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactGroups The alert group to which alert notifications will be sent.
+         * @param contactGroups A list of alarm contact group names. Required when `resourceGroupId` is set. Use a list even for one group, for example `contactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
          * 
          * @return builder
          * 

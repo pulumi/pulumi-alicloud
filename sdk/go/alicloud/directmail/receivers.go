@@ -82,7 +82,7 @@ type Receivers struct {
 	ReceiversAlias pulumi.StringOutput `pulumi:"receiversAlias"`
 	// The name of the resource. The length that cannot be repeated is 1-30 characters.
 	ReceiversName pulumi.StringOutput `pulumi:"receiversName"`
-	// The status of the resource. `0` means uploading, `1` means upload completed.
+	// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
 	Status pulumi.IntOutput `pulumi:"status"`
 }
 
@@ -128,7 +128,7 @@ type receiversState struct {
 	ReceiversAlias *string `pulumi:"receiversAlias"`
 	// The name of the resource. The length that cannot be repeated is 1-30 characters.
 	ReceiversName *string `pulumi:"receiversName"`
-	// The status of the resource. `0` means uploading, `1` means upload completed.
+	// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
 	Status *int `pulumi:"status"`
 }
 
@@ -139,7 +139,7 @@ type ReceiversState struct {
 	ReceiversAlias pulumi.StringPtrInput
 	// The name of the resource. The length that cannot be repeated is 1-30 characters.
 	ReceiversName pulumi.StringPtrInput
-	// The status of the resource. `0` means uploading, `1` means upload completed.
+	// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
 	Status pulumi.IntPtrInput
 }
 
@@ -274,7 +274,7 @@ func (o ReceiversOutput) ReceiversName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Receivers) pulumi.StringOutput { return v.ReceiversName }).(pulumi.StringOutput)
 }
 
-// The status of the resource. `0` means uploading, `1` means upload completed.
+// (Int) The status of the resource. `0` means uploading, `1` means upload completed.
 func (o ReceiversOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Receivers) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }

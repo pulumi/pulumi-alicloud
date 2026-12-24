@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *
@@ -49,6 +49,9 @@ export function getBaseInstances(args?: GetBaseInstancesArgs, opts?: pulumi.Invo
  * A collection of arguments for invoking getBaseInstances.
  */
 export interface GetBaseInstancesArgs {
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: boolean;
     /**
      * A list of Instance IDs.
@@ -81,7 +84,7 @@ export interface GetBaseInstancesArgs {
      */
     searchKey?: string;
     /**
-     * The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+     * The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
      */
     status?: string;
 }
@@ -96,22 +99,40 @@ export interface GetBaseInstancesResult {
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * (String) OceanBase cluster ID.
+     */
     readonly instanceId?: string;
+    /**
+     * (String) OceanBase cluster name.
+     */
     readonly instanceName?: string;
+    /**
+     * A list of Ocean Base Instances.
+     */
     readonly instances: outputs.ocean.GetBaseInstancesInstance[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Instance names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
+    /**
+     * (String) The ID of the enterprise resource group to which the instance resides.
+     */
     readonly resourceGroupId?: string;
     readonly searchKey?: string;
+    /**
+     * (String) The status of the resource.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Ocean Base Instances of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.203.0+.
+ * > **NOTE:** Available since v1.203.0+.
  *
  * ## Example Usage
  *
@@ -151,6 +172,9 @@ export function getBaseInstancesOutput(args?: GetBaseInstancesOutputArgs, opts?:
  * A collection of arguments for invoking getBaseInstances.
  */
 export interface GetBaseInstancesOutputArgs {
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     */
     enableDetails?: pulumi.Input<boolean | undefined>;
     /**
      * A list of Instance IDs.
@@ -183,7 +207,7 @@ export interface GetBaseInstancesOutputArgs {
      */
     searchKey?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
+     * The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
      */
     status?: pulumi.Input<string | undefined>;
 }

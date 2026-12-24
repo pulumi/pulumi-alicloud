@@ -11,37 +11,38 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification {
     /**
-     * @return The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+     * @return (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
      * 
      */
     private String customerGatewayId;
     /**
-     * @return Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+     * @return (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
      * 
      */
     private Boolean enableDpd;
     /**
-     * @return Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+     * @return (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
      * 
      */
     private Boolean enableNatTraversal;
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     private String internetIp;
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     private String role;
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     private String state;
@@ -54,9 +55,9 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
      * 
      */
-    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
+    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     private String tunnelId;
@@ -64,9 +65,9 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the first phase negotiation.
      * 
      */
-    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
+    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
     /**
-     * @return The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+     * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
      * 
      */
     private Integer tunnelIndex;
@@ -74,51 +75,51 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the second-stage negotiation.
      * 
      */
-    private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
+    private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     private String zoneNo;
 
     private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification() {}
     /**
-     * @return The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+     * @return (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
      * 
      */
     public String customerGatewayId() {
         return this.customerGatewayId;
     }
     /**
-     * @return Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+     * @return (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
      * 
      */
     public Boolean enableDpd() {
         return this.enableDpd;
     }
     /**
-     * @return Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+     * @return (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
      * 
      */
     public Boolean enableNatTraversal() {
         return this.enableNatTraversal;
     }
     /**
-     * @return The local internet IP in Tunnel.
+     * @return (String) The local internet IP in Tunnel.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The role of Tunnel.
+     * @return (String) The role of Tunnel.
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return The state of Tunnel.
+     * @return (String) The state of Tunnel.
      * 
      */
     public String state() {
@@ -135,11 +136,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
      * 
      */
-    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig() {
-        return this.tunnelBgpConfig;
+    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs() {
+        return this.tunnelBgpConfigs;
     }
     /**
-     * @return The tunnel ID of IPsec-VPN connection.
+     * @return (String) The tunnel ID of IPsec-VPN connection.
      * 
      */
     public String tunnelId() {
@@ -149,11 +150,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the first phase negotiation.
      * 
      */
-    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig() {
-        return this.tunnelIkeConfig;
+    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs() {
+        return this.tunnelIkeConfigs;
     }
     /**
-     * @return The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+     * @return (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
      * 
      */
     public Integer tunnelIndex() {
@@ -163,11 +164,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
      * @return Configuration information for the second-stage negotiation.
      * 
      */
-    public GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig() {
-        return this.tunnelIpsecConfig;
+    public List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs() {
+        return this.tunnelIpsecConfigs;
     }
     /**
-     * @return The zoneNo of tunnel.
+     * @return (String) The zoneNo of tunnel.
      * 
      */
     public String zoneNo() {
@@ -190,11 +191,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
         private String role;
         private String state;
         private String status;
-        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig;
+        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs;
         private String tunnelId;
-        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig;
+        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs;
         private Integer tunnelIndex;
-        private GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig;
+        private List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs;
         private String zoneNo;
         public Builder() {}
         public Builder(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification defaults) {
@@ -206,11 +207,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
     	      this.role = defaults.role;
     	      this.state = defaults.state;
     	      this.status = defaults.status;
-    	      this.tunnelBgpConfig = defaults.tunnelBgpConfig;
+    	      this.tunnelBgpConfigs = defaults.tunnelBgpConfigs;
     	      this.tunnelId = defaults.tunnelId;
-    	      this.tunnelIkeConfig = defaults.tunnelIkeConfig;
+    	      this.tunnelIkeConfigs = defaults.tunnelIkeConfigs;
     	      this.tunnelIndex = defaults.tunnelIndex;
-    	      this.tunnelIpsecConfig = defaults.tunnelIpsecConfig;
+    	      this.tunnelIpsecConfigs = defaults.tunnelIpsecConfigs;
     	      this.zoneNo = defaults.zoneNo;
         }
 
@@ -271,12 +272,15 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelBgpConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig tunnelBgpConfig) {
-            if (tunnelBgpConfig == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelBgpConfig");
+        public Builder tunnelBgpConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig> tunnelBgpConfigs) {
+            if (tunnelBgpConfigs == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelBgpConfigs");
             }
-            this.tunnelBgpConfig = tunnelBgpConfig;
+            this.tunnelBgpConfigs = tunnelBgpConfigs;
             return this;
+        }
+        public Builder tunnelBgpConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfig... tunnelBgpConfigs) {
+            return tunnelBgpConfigs(List.of(tunnelBgpConfigs));
         }
         @CustomType.Setter
         public Builder tunnelId(String tunnelId) {
@@ -287,12 +291,15 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelIkeConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig tunnelIkeConfig) {
-            if (tunnelIkeConfig == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIkeConfig");
+        public Builder tunnelIkeConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig> tunnelIkeConfigs) {
+            if (tunnelIkeConfigs == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIkeConfigs");
             }
-            this.tunnelIkeConfig = tunnelIkeConfig;
+            this.tunnelIkeConfigs = tunnelIkeConfigs;
             return this;
+        }
+        public Builder tunnelIkeConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfig... tunnelIkeConfigs) {
+            return tunnelIkeConfigs(List.of(tunnelIkeConfigs));
         }
         @CustomType.Setter
         public Builder tunnelIndex(Integer tunnelIndex) {
@@ -303,12 +310,15 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             return this;
         }
         @CustomType.Setter
-        public Builder tunnelIpsecConfig(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig tunnelIpsecConfig) {
-            if (tunnelIpsecConfig == null) {
-              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIpsecConfig");
+        public Builder tunnelIpsecConfigs(List<GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig> tunnelIpsecConfigs) {
+            if (tunnelIpsecConfigs == null) {
+              throw new MissingRequiredPropertyException("GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification", "tunnelIpsecConfigs");
             }
-            this.tunnelIpsecConfig = tunnelIpsecConfig;
+            this.tunnelIpsecConfigs = tunnelIpsecConfigs;
             return this;
+        }
+        public Builder tunnelIpsecConfigs(GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfig... tunnelIpsecConfigs) {
+            return tunnelIpsecConfigs(List.of(tunnelIpsecConfigs));
         }
         @CustomType.Setter
         public Builder zoneNo(String zoneNo) {
@@ -327,11 +337,11 @@ public final class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecification 
             _resultValue.role = role;
             _resultValue.state = state;
             _resultValue.status = status;
-            _resultValue.tunnelBgpConfig = tunnelBgpConfig;
+            _resultValue.tunnelBgpConfigs = tunnelBgpConfigs;
             _resultValue.tunnelId = tunnelId;
-            _resultValue.tunnelIkeConfig = tunnelIkeConfig;
+            _resultValue.tunnelIkeConfigs = tunnelIkeConfigs;
             _resultValue.tunnelIndex = tunnelIndex;
-            _resultValue.tunnelIpsecConfig = tunnelIpsecConfig;
+            _resultValue.tunnelIpsecConfigs = tunnelIpsecConfigs;
             _resultValue.zoneNo = zoneNo;
             return _resultValue;
         }

@@ -32,7 +32,7 @@ class GroupArgs:
                It can be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and dashes (-).
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         if comments is not None:
             pulumi.set(__self__, "comments", comments)
@@ -90,7 +90,7 @@ class GroupArgs:
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.245.0. New field `group_name` instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -111,13 +111,13 @@ class _GroupState:
         Input properties used for looking up and filtering Group resources.
 
         :param pulumi.Input[_builtins.str] comments: The Group comment information. The maximum length is 128 characters.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.245.0) The create time of the group.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.245.0) The create time of the group.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Group. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] group_name: The group name. You must specify at least one of the `group_name` and `name`.
                It can be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and dashes (-).
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         if comments is not None:
             pulumi.set(__self__, "comments", comments)
@@ -149,7 +149,7 @@ class _GroupState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.245.0) The create time of the group.
+        (String, Available since v1.245.0) The create time of the group.
         """
         return pulumi.get(self, "create_time")
 
@@ -189,7 +189,7 @@ class _GroupState:
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.245.0. New field `group_name` instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -255,7 +255,7 @@ class Group(pulumi.CustomResource):
                It can be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and dashes (-).
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         ...
     @overload
@@ -357,13 +357,13 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comments: The Group comment information. The maximum length is 128 characters.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.245.0) The create time of the group.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.245.0) The create time of the group.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the Group. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] group_name: The group name. You must specify at least one of the `group_name` and `name`.
                It can be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and dashes (-).
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -404,7 +404,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.245.0) The create time of the group.
+        (String, Available since v1.245.0) The create time of the group.
         """
         return pulumi.get(self, "create_time")
 
@@ -432,7 +432,7 @@ class Group(pulumi.CustomResource):
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.245.0. New field `group_name` instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+        . Field `name` has been deprecated from provider version 1.120.0. New field `group_name` instead.
         """
         return pulumi.get(self, "name")
 

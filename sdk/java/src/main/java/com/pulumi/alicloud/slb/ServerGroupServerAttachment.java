@@ -208,14 +208,18 @@ public class ServerGroupServerAttachment extends com.pulumi.resources.CustomReso
         return this.serverId;
     }
     /**
-     * The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+     * The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+     * 
+     * &gt; **NOTE:** From version 1.246.0, `type` can be set to `eci`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of backend server. Valid values: `ecs`, `eni`, `eci`. **NOTE:** From version 1.246.0, `type` can be set to `eci`.
+     * @return The type of backend server. Valid values: `ecs`, `eni`, `eci`.
+     * 
+     * &gt; **NOTE:** From version 1.246.0, `type` can be set to `eci`.
      * 
      */
     public Output<String> type() {

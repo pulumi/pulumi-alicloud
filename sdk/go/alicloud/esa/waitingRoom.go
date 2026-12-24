@@ -132,12 +132,10 @@ type WaitingRoom struct {
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
 	// Waiting room enabled status. Value:
-	// - 'on': Enable waiting room
-	// - 'off': Disabled waiting room
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Total number of active users.
 	TotalActiveUsers pulumi.StringOutput `pulumi:"totalActiveUsers"`
-	// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+	// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
 	WaitingRoomId pulumi.StringOutput `pulumi:"waitingRoomId"`
 	// The name of the waiting room.
 	WaitingRoomName pulumi.StringOutput `pulumi:"waitingRoomName"`
@@ -235,12 +233,10 @@ type waitingRoomState struct {
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId *string `pulumi:"siteId"`
 	// Waiting room enabled status. Value:
-	// - 'on': Enable waiting room
-	// - 'off': Disabled waiting room
 	Status *string `pulumi:"status"`
 	// Total number of active users.
 	TotalActiveUsers *string `pulumi:"totalActiveUsers"`
-	// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+	// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
 	WaitingRoomId *string `pulumi:"waitingRoomId"`
 	// The name of the waiting room.
 	WaitingRoomName *string `pulumi:"waitingRoomName"`
@@ -276,12 +272,10 @@ type WaitingRoomState struct {
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringPtrInput
 	// Waiting room enabled status. Value:
-	// - 'on': Enable waiting room
-	// - 'off': Disabled waiting room
 	Status pulumi.StringPtrInput
 	// Total number of active users.
 	TotalActiveUsers pulumi.StringPtrInput
-	// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+	// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
 	WaitingRoomId pulumi.StringPtrInput
 	// The name of the waiting room.
 	WaitingRoomName pulumi.StringPtrInput
@@ -327,8 +321,6 @@ type waitingRoomArgs struct {
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId string `pulumi:"siteId"`
 	// Waiting room enabled status. Value:
-	// - 'on': Enable waiting room
-	// - 'off': Disabled waiting room
 	Status string `pulumi:"status"`
 	// Total number of active users.
 	TotalActiveUsers string `pulumi:"totalActiveUsers"`
@@ -367,8 +359,6 @@ type WaitingRoomArgs struct {
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringInput
 	// Waiting room enabled status. Value:
-	// - 'on': Enable waiting room
-	// - 'off': Disabled waiting room
 	Status pulumi.StringInput
 	// Total number of active users.
 	TotalActiveUsers pulumi.StringInput
@@ -531,8 +521,6 @@ func (o WaitingRoomOutput) SiteId() pulumi.StringOutput {
 }
 
 // Waiting room enabled status. Value:
-// - 'on': Enable waiting room
-// - 'off': Disabled waiting room
 func (o WaitingRoomOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *WaitingRoom) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -542,7 +530,7 @@ func (o WaitingRoomOutput) TotalActiveUsers() pulumi.StringOutput {
 	return o.ApplyT(func(v *WaitingRoom) pulumi.StringOutput { return v.TotalActiveUsers }).(pulumi.StringOutput)
 }
 
-// The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+// (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
 func (o WaitingRoomOutput) WaitingRoomId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WaitingRoom) pulumi.StringOutput { return v.WaitingRoomId }).(pulumi.StringOutput)
 }

@@ -216,37 +216,37 @@ type GetEcsSnapshotsArgs struct {
 
 // A collection of values returned by getEcsSnapshots.
 type GetEcsSnapshotsResult struct {
-	// The category of the snapshot.
+	// (String) The category of the snapshot.
 	Category *string `pulumi:"category"`
 	DryRun   *bool   `pulumi:"dryRun"`
-	// Indicates whether the snapshot was encrypted.
+	// (Bool) Indicates whether the snapshot was encrypted.
 	Encrypted *bool `pulumi:"encrypted"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	KmsKeyId  *string  `pulumi:"kmsKeyId"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Snapshot names.
+	// (List) A list of Snapshot names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group to which the snapshot belongs.
+	// (String) The ID of the resource group to which the snapshot belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SnapshotLinkId  *string `pulumi:"snapshotLinkId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName *string `pulumi:"snapshotName"`
-	// The type of the snapshot.
+	// (String) The type of the snapshot.
 	SnapshotType *string `pulumi:"snapshotType"`
-	// A list of Ecs Snapshots. Each element contains the following attributes:
+	// A list of Ecs Snapshots.
 	Snapshots []GetEcsSnapshotsSnapshot `pulumi:"snapshots"`
-	// The type of the source disk.
+	// (String) The type of the source disk.
 	SourceDiskType *string `pulumi:"sourceDiskType"`
-	// The status of the snapshot.
+	// (String) The status of the snapshot.
 	Status *string `pulumi:"status"`
-	// The tags of the snapshot.
+	// (Map) The tags of the snapshot.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the snapshot.
+	// (String) The type of the snapshot.
 	Type *string `pulumi:"type"`
-	// Indicates whether the snapshot was used to create images or cloud disks.
+	// (String) Indicates whether the snapshot was used to create images or cloud disks.
 	Usage *string `pulumi:"usage"`
 }
 
@@ -310,7 +310,7 @@ func (o GetEcsSnapshotsResultOutput) ToGetEcsSnapshotsResultOutputWithContext(ct
 	return o
 }
 
-// The category of the snapshot.
+// (String) The category of the snapshot.
 func (o GetEcsSnapshotsResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
@@ -319,7 +319,7 @@ func (o GetEcsSnapshotsResultOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *bool { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether the snapshot was encrypted.
+// (Bool) Indicates whether the snapshot was encrypted.
 func (o GetEcsSnapshotsResultOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
@@ -341,7 +341,7 @@ func (o GetEcsSnapshotsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Snapshot names.
+// (List) A list of Snapshot names.
 func (o GetEcsSnapshotsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -350,7 +350,7 @@ func (o GetEcsSnapshotsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the snapshot belongs.
+// (String) The ID of the resource group to which the snapshot belongs.
 func (o GetEcsSnapshotsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -359,42 +359,42 @@ func (o GetEcsSnapshotsResultOutput) SnapshotLinkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.SnapshotLinkId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the snapshot.
+// (String) The name of the snapshot.
 func (o GetEcsSnapshotsResultOutput) SnapshotName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.SnapshotName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the snapshot.
+// (String) The type of the snapshot.
 func (o GetEcsSnapshotsResultOutput) SnapshotType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.SnapshotType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ecs Snapshots. Each element contains the following attributes:
+// A list of Ecs Snapshots.
 func (o GetEcsSnapshotsResultOutput) Snapshots() GetEcsSnapshotsSnapshotArrayOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) []GetEcsSnapshotsSnapshot { return v.Snapshots }).(GetEcsSnapshotsSnapshotArrayOutput)
 }
 
-// The type of the source disk.
+// (String) The type of the source disk.
 func (o GetEcsSnapshotsResultOutput) SourceDiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.SourceDiskType }).(pulumi.StringPtrOutput)
 }
 
-// The status of the snapshot.
+// (String) The status of the snapshot.
 func (o GetEcsSnapshotsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the snapshot.
+// (Map) The tags of the snapshot.
 func (o GetEcsSnapshotsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the snapshot.
+// (String) The type of the snapshot.
 func (o GetEcsSnapshotsResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether the snapshot was used to create images or cloud disks.
+// (String) Indicates whether the snapshot was used to create images or cloud disks.
 func (o GetEcsSnapshotsResultOutput) Usage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsSnapshotsResult) *string { return v.Usage }).(pulumi.StringPtrOutput)
 }

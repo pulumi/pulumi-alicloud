@@ -19,7 +19,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * The traffic of the QoS rule matches the Destination IPv4 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      * 
      */
     @Import(name="dstCidr")
@@ -28,7 +28,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * @return The traffic of the QoS rule matches the Destination IPv4 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      * 
      */
     public Optional<Output<String>> dstCidr() {
@@ -38,7 +38,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * The QoS rule traffic matches the Destination IPv6 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      * 
      */
     @Import(name="dstIpv6Cidr")
@@ -47,7 +47,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * @return The QoS rule traffic matches the Destination IPv6 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      * 
      */
     public Optional<Output<String>> dstIpv6Cidr() {
@@ -134,8 +134,8 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * QoS rule protocol type, value:
      * - `ALL`
-     * - **ICMP(IPv4)**
-     * - **ICMPv6(IPv6)* *
+     * - `ICMP(IPv4)`
+     * - `ICMPv6(IPv6)`
      * - `TCP`
      * - `UDP`
      * - `GRE`
@@ -143,12 +143,12 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
      * - `Telnet`
      * - `HTTP`
      * - `HTTPS`
-     * - **MS SQL**
+     * - `MS SQL`
      * - `Oracle`
      * - `MySql`
      * - `RDP`
-     * - `PostgreSQL`
      * - `Redis`
+     * - `Postgre SQL`
      * 
      */
     @Import(name="protocol")
@@ -157,8 +157,8 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * @return QoS rule protocol type, value:
      * - `ALL`
-     * - **ICMP(IPv4)**
-     * - **ICMPv6(IPv6)* *
+     * - `ICMP(IPv4)`
+     * - `ICMPv6(IPv6)`
      * - `TCP`
      * - `UDP`
      * - `GRE`
@@ -166,12 +166,12 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
      * - `Telnet`
      * - `HTTP`
      * - `HTTPS`
-     * - **MS SQL**
+     * - `MS SQL`
      * - `Oracle`
      * - `MySql`
      * - `RDP`
-     * - `PostgreSQL`
      * - `Redis`
+     * - `Postgre SQL`
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -225,7 +225,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The description of the QoS rule.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="ruleDescription")
@@ -233,7 +233,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The description of the QoS rule.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> ruleDescription() {
@@ -241,14 +241,14 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The ID of the QoS rule.
+     * (String) The ID of the QoS rule.
      * 
      */
     @Import(name="ruleId")
     private @Nullable Output<String> ruleId;
 
     /**
-     * @return The ID of the QoS rule.
+     * @return (String) The ID of the QoS rule.
      * 
      */
     public Optional<Output<String>> ruleId() {
@@ -257,7 +257,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
     /**
      * The name of the QoS rule.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="ruleName")
@@ -265,7 +265,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The name of the QoS rule.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> ruleName() {
@@ -275,7 +275,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * The QoS rule traffic matches the source IPv4 CIDR block.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      * 
      */
     @Import(name="srcCidr")
@@ -284,7 +284,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * @return The QoS rule traffic matches the source IPv4 CIDR block.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
      * 
      */
     public Optional<Output<String>> srcCidr() {
@@ -294,7 +294,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * The QoS rule traffic matches the source IPv6 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      * 
      */
     @Import(name="srcIpv6Cidr")
@@ -303,7 +303,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     /**
      * @return The QoS rule traffic matches the source IPv6 network segment.
      * 
-     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+     * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
      * 
      */
     public Optional<Output<String>> srcIpv6Cidr() {
@@ -326,14 +326,14 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the QoS rule. Value:
+     * (String) The status of the QoS rule. Value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the QoS rule. Value:
+     * @return (String) The status of the QoS rule. Value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -382,7 +382,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param dstCidr The traffic of the QoS rule matches the Destination IPv4 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param dstCidr The traffic of the QoS rule matches the Destination IPv4 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param dstIpv6Cidr The QoS rule traffic matches the Destination IPv6 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param dstIpv6Cidr The QoS rule traffic matches the Destination IPv6 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
          * 
          * @return builder
          * 
@@ -527,8 +527,8 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param protocol QoS rule protocol type, value:
          * - `ALL`
-         * - **ICMP(IPv4)**
-         * - **ICMPv6(IPv6)* *
+         * - `ICMP(IPv4)`
+         * - `ICMPv6(IPv6)`
          * - `TCP`
          * - `UDP`
          * - `GRE`
@@ -536,12 +536,12 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
          * - `Telnet`
          * - `HTTP`
          * - `HTTPS`
-         * - **MS SQL**
+         * - `MS SQL`
          * - `Oracle`
          * - `MySql`
          * - `RDP`
-         * - `PostgreSQL`
          * - `Redis`
+         * - `Postgre SQL`
          * 
          * @return builder
          * 
@@ -554,8 +554,8 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param protocol QoS rule protocol type, value:
          * - `ALL`
-         * - **ICMP(IPv4)**
-         * - **ICMPv6(IPv6)* *
+         * - `ICMP(IPv4)`
+         * - `ICMPv6(IPv6)`
          * - `TCP`
          * - `UDP`
          * - `GRE`
@@ -563,12 +563,12 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
          * - `Telnet`
          * - `HTTP`
          * - `HTTPS`
-         * - **MS SQL**
+         * - `MS SQL`
          * - `Oracle`
          * - `MySql`
          * - `RDP`
-         * - `PostgreSQL`
          * - `Redis`
+         * - `Postgre SQL`
          * 
          * @return builder
          * 
@@ -642,7 +642,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ruleDescription The description of the QoS rule.
-         * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 256 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -654,7 +654,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ruleDescription The description of the QoS rule.
-         * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 256 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -664,7 +664,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ruleId The ID of the QoS rule.
+         * @param ruleId (String) The ID of the QoS rule.
          * 
          * @return builder
          * 
@@ -675,7 +675,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ruleId The ID of the QoS rule.
+         * @param ruleId (String) The ID of the QoS rule.
          * 
          * @return builder
          * 
@@ -686,7 +686,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ruleName The name of the QoS rule.
-         * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 128 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param ruleName The name of the QoS rule.
-         * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 128 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -710,7 +710,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param srcCidr The QoS rule traffic matches the source IPv4 CIDR block.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
          * 
          * @return builder
          * 
@@ -723,7 +723,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param srcCidr The QoS rule traffic matches the source IPv4 CIDR block.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
          * 
          * @return builder
          * 
@@ -735,7 +735,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param srcIpv6Cidr The QoS rule traffic matches the source IPv6 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
          * 
          * @return builder
          * 
@@ -748,7 +748,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         /**
          * @param srcIpv6Cidr The QoS rule traffic matches the source IPv6 network segment.
          * 
-         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+         * &gt; **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
          * 
          * @return builder
          * 
@@ -779,7 +779,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the QoS rule. Value:
+         * @param status (String) The status of the QoS rule. Value:
          * 
          * @return builder
          * 
@@ -790,7 +790,7 @@ public final class TrafficQosRuleState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the QoS rule. Value:
+         * @param status (String) The status of the QoS rule. Value:
          * 
          * @return builder
          * 

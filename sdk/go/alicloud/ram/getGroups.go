@@ -61,7 +61,7 @@ type GetGroupsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// Filter the results by a specific policy name. If you set this parameter without setting `policyType`, it will be automatically set to `System`.
 	PolicyName *string `pulumi:"policyName"`
-	// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well.
+	// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well. Valid values: `System`, `Custom`.
 	PolicyType *string `pulumi:"policyType"`
 	// Filter the results by a specific the user name.
 	UserName *string `pulumi:"userName"`
@@ -69,12 +69,12 @@ type GetGroupsArgs struct {
 
 // A collection of values returned by getGroups.
 type GetGroupsResult struct {
-	// A list of groups. Each element contains the following attributes:
+	// A list of groups.
 	Groups []GetGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of ram group names.
+	// (List) A list of ram group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PolicyName *string  `pulumi:"policyName"`
@@ -95,7 +95,7 @@ type GetGroupsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// Filter the results by a specific policy name. If you set this parameter without setting `policyType`, it will be automatically set to `System`.
 	PolicyName pulumi.StringPtrInput `pulumi:"policyName"`
-	// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well.
+	// Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well. Valid values: `System`, `Custom`.
 	PolicyType pulumi.StringPtrInput `pulumi:"policyType"`
 	// Filter the results by a specific the user name.
 	UserName pulumi.StringPtrInput `pulumi:"userName"`
@@ -120,7 +120,7 @@ func (o GetGroupsResultOutput) ToGetGroupsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of groups. Each element contains the following attributes:
+// A list of groups.
 func (o GetGroupsResultOutput) Groups() GetGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetGroupsResult) []GetGroupsGroup { return v.Groups }).(GetGroupsGroupArrayOutput)
 }
@@ -134,7 +134,7 @@ func (o GetGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ram group names.
+// (List) A list of ram group names.
 func (o GetGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

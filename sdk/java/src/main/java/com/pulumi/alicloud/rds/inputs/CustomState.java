@@ -331,7 +331,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -341,7 +341,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -465,14 +465,14 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -619,14 +619,14 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the system disk attached to the Custom instance.
+     * (String) The ID of the system disk attached to the Custom instance.
      * 
      */
     @Import(name="systemDiskId")
     private @Nullable Output<String> systemDiskId;
 
     /**
-     * @return The ID of the system disk attached to the Custom instance.
+     * @return (String) The ID of the system disk attached to the Custom instance.
      * 
      */
     public Optional<Output<String>> systemDiskId() {
@@ -1174,7 +1174,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param internetMaxBandwidthOut The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-         * Valid values: 0 to 1024. Default value: 0.
+         * Valid values: `0` to `1024`. Default value: `0`.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 
@@ -1188,7 +1188,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param internetMaxBandwidthOut The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-         * Valid values: 0 to 1024. Default value: 0.
+         * Valid values: `0` to `1024`. Default value: `0`.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 
@@ -1350,7 +1350,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -1361,7 +1361,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -1564,7 +1564,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskId The ID of the system disk attached to the Custom instance.
+         * @param systemDiskId (String) The ID of the system disk attached to the Custom instance.
          * 
          * @return builder
          * 
@@ -1575,7 +1575,7 @@ public final class CustomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskId The ID of the system disk attached to the Custom instance.
+         * @param systemDiskId (String) The ID of the system disk attached to the Custom instance.
          * 
          * @return builder
          * 

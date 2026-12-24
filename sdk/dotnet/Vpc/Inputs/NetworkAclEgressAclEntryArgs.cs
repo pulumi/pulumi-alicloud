@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Vpc.Inputs
         public Input<string>? EntryType { get; set; }
 
         /// <summary>
-        /// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        /// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         /// </summary>
         [Input("ipVersion")]
         public Input<string>? IpVersion { get; set; }

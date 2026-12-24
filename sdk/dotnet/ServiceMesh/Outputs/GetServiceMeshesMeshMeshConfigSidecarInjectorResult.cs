@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigSidecarInjectorResult
     {
         /// <summary>
-        /// Whether to enable by Pod Annotations automatic injection Sidecar.
+        /// (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
         /// </summary>
         public readonly bool AutoInjectionPolicyEnabled;
         /// <summary>
-        /// Whether it is the all namespaces you turn on the auto injection capabilities.
+        /// (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
         /// </summary>
         public readonly bool EnableNamespacesByDefault;
         /// <summary>
@@ -26,23 +26,23 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationResult> InitCniConfigurations;
         /// <summary>
-        /// Sidecar injector Pods on the throttle.
+        /// (String) Sidecar injector Pods on the throttle.
         /// </summary>
         public readonly string LimitCpu;
         /// <summary>
-        /// The memory limit  of the Sidecar injector Pods.
+        /// (String) The memory limit  of the Sidecar injector Pods.
         /// </summary>
         public readonly string LimitMemory;
         /// <summary>
-        /// The requested cpu the Sidecar injector Pods.
+        /// (String) The requested cpu the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestCpu;
         /// <summary>
-        /// The requested memory the Sidecar injector Pods.
+        /// (String) The requested memory the Sidecar injector Pods.
         /// </summary>
         public readonly string RequestMemory;
         /// <summary>
-        /// Other automatic injection Sidecar configuration (in YAML format).
+        /// (String) Other automatic injection Sidecar configuration (in YAML format).
         /// </summary>
         public readonly string SidecarInjectorWebhookAsYaml;
 

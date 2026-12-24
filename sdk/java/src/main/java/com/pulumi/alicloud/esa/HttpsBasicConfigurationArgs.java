@@ -34,9 +34,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      * 
      */
     @Import(name="ciphersuiteGroup")
@@ -44,9 +41,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      * 
      */
     public Optional<Output<String>> ciphersuiteGroup() {
@@ -55,8 +49,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Import(name="http2")
@@ -64,8 +56,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Optional<Output<String>> http2() {
@@ -74,8 +64,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Import(name="http3")
@@ -83,8 +71,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Optional<Output<String>> http3() {
@@ -93,8 +79,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Import(name="https")
@@ -102,8 +86,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Optional<Output<String>> https() {
@@ -112,8 +94,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     @Import(name="ocspStapling")
@@ -121,8 +101,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      * 
      */
     public Optional<Output<String>> ocspStapling() {
@@ -131,8 +109,8 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
      * 
      */
     @Import(name="rule")
@@ -140,8 +118,8 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
      * 
      */
     public Optional<Output<String>> rule() {
@@ -150,8 +128,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     @Import(name="ruleEnable")
@@ -159,8 +135,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      * 
      */
     public Optional<Output<String>> ruleEnable() {
@@ -198,14 +172,14 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Site ID, which can be obtained by calling the ListSites interface.
+     * Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      * 
      */
     @Import(name="siteId", required=true)
     private Output<String> siteId;
 
     /**
-     * @return Site ID, which can be obtained by calling the ListSites interface.
+     * @return Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      * 
      */
     public Output<String> siteId() {
@@ -214,8 +188,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Import(name="tls10")
@@ -223,8 +195,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Optional<Output<String>> tls10() {
@@ -233,8 +203,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Import(name="tls11")
@@ -242,8 +210,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Optional<Output<String>> tls11() {
@@ -252,8 +218,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Import(name="tls12")
@@ -261,8 +225,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Optional<Output<String>> tls12() {
@@ -271,8 +233,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     @Import(name="tls13")
@@ -280,8 +240,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
     /**
      * @return Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      * 
      */
     public Optional<Output<String>> tls13() {
@@ -349,9 +307,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ciphersuiteGroup Cipher suite group. Default is all cipher suites. Possible values:
-         * - all: All cipher suites.
-         * - strict: Strong cipher suites.
-         * - custom: Custom cipher suites.
          * 
          * @return builder
          * 
@@ -363,9 +318,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ciphersuiteGroup Cipher suite group. Default is all cipher suites. Possible values:
-         * - all: All cipher suites.
-         * - strict: Strong cipher suites.
-         * - custom: Custom cipher suites.
          * 
          * @return builder
          * 
@@ -376,8 +328,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param http2 Indicates whether HTTP2 is enabled. Default is on. Possible values:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -389,8 +339,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param http2 Indicates whether HTTP2 is enabled. Default is on. Possible values:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -401,8 +349,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param http3 Whether to enable HTTP3, which is enabled by default. The value can be:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -414,8 +360,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param http3 Whether to enable HTTP3, which is enabled by default. The value can be:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -426,8 +370,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param https Whether to enable HTTPS. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -439,8 +381,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param https Whether to enable HTTPS. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -451,8 +391,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ocspStapling Indicates whether OCSP is enabled. Default is off. Possible values:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -464,8 +402,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ocspStapling Indicates whether OCSP is enabled. Default is off. Possible values:
-         * - on: Enabled.
-         * - off: Disabled.
          * 
          * @return builder
          * 
@@ -476,8 +412,8 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param rule Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-         * -  Match all incoming requests: value set to true
-         * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+         * - Match all incoming requests: value set to true
+         * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
          * 
          * @return builder
          * 
@@ -489,8 +425,8 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param rule Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-         * -  Match all incoming requests: value set to true
-         * -  Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
+         * - Match all incoming requests: value set to true
+         * - Match specified request: Set the value to a custom expression, for example: (http.host eq &#92;&#34;video.example.com&#92;&#34;)
          * 
          * @return builder
          * 
@@ -501,8 +437,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -514,8 +448,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-         * - on: open.
-         * - off: close.
          * 
          * @return builder
          * 
@@ -567,7 +499,7 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param siteId Site ID, which can be obtained by calling the ListSites interface.
+         * @param siteId Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
          * 
          * @return builder
          * 
@@ -578,7 +510,7 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param siteId Site ID, which can be obtained by calling the ListSites interface.
+         * @param siteId Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
          * 
          * @return builder
          * 
@@ -589,8 +521,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls10 Whether to enable TLS1.0. Default is disabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -602,8 +532,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls10 Whether to enable TLS1.0. Default is disabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -614,8 +542,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls11 Whether to enable TLS1.1. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -627,8 +553,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls11 Whether to enable TLS1.1. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -639,8 +563,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls12 Whether to enable TLS1.2. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -652,8 +574,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls12 Whether to enable TLS1.2. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -664,8 +584,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls13 Whether to enable TLS1.3. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 
@@ -677,8 +595,6 @@ public final class HttpsBasicConfigurationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param tls13 Whether to enable TLS1.3. Default is enabled. Possible values:
-         * - on: Enable.
-         * - off: Disable.
          * 
          * @return builder
          * 

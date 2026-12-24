@@ -38,12 +38,15 @@ class EnterpriseSnapshotPolicyArgs:
         :param pulumi.Input[_builtins.str] enterprise_snapshot_policy_name: The name of the resource.
         :param pulumi.Input['EnterpriseSnapshotPolicyRetainRuleArgs'] retain_rule: Snapshot retention policy representing resources. See `retain_rule` below.
         :param pulumi.Input['EnterpriseSnapshotPolicyScheduleArgs'] schedule: The scheduling plan that represents the resource. See `schedule` below.
-        :param pulumi.Input[_builtins.str] target_type: Represents the target type of resource binding.
+        :param pulumi.Input[_builtins.str] target_type: The target type of resource binding. Supported values:
+               - `DISK`: Disk.
         :param pulumi.Input['EnterpriseSnapshotPolicyCrossRegionCopyInfoArgs'] cross_region_copy_info: Snapshot replication information. See `cross_region_copy_info` below.
         :param pulumi.Input[_builtins.str] desc: Description information representing the resource.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input['EnterpriseSnapshotPolicySpecialRetainRulesArgs'] special_retain_rules: Snapshot special retention rules. See `special_retain_rules` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Supported values:
+               - `DISABLED`: The policy is disabled.
+               - `ENABLED`: The policy is enabled.
         :param pulumi.Input['EnterpriseSnapshotPolicyStorageRuleArgs'] storage_rule: Snapshot storage policy. See `storage_rule` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -106,7 +109,8 @@ class EnterpriseSnapshotPolicyArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Represents the target type of resource binding.
+        The target type of resource binding. Supported values:
+        - `DISK`: Disk.
         """
         return pulumi.get(self, "target_type")
 
@@ -166,7 +170,9 @@ class EnterpriseSnapshotPolicyArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Supported values:
+        - `DISABLED`: The policy is disabled.
+        - `ENABLED`: The policy is enabled.
         """
         return pulumi.get(self, "status")
 
@@ -217,7 +223,7 @@ class _EnterpriseSnapshotPolicyState:
         """
         Input properties used for looking up and filtering EnterpriseSnapshotPolicy resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input['EnterpriseSnapshotPolicyCrossRegionCopyInfoArgs'] cross_region_copy_info: Snapshot replication information. See `cross_region_copy_info` below.
         :param pulumi.Input[_builtins.str] desc: Description information representing the resource.
         :param pulumi.Input[_builtins.str] enterprise_snapshot_policy_name: The name of the resource.
@@ -225,10 +231,13 @@ class _EnterpriseSnapshotPolicyState:
         :param pulumi.Input['EnterpriseSnapshotPolicyRetainRuleArgs'] retain_rule: Snapshot retention policy representing resources. See `retain_rule` below.
         :param pulumi.Input['EnterpriseSnapshotPolicyScheduleArgs'] schedule: The scheduling plan that represents the resource. See `schedule` below.
         :param pulumi.Input['EnterpriseSnapshotPolicySpecialRetainRulesArgs'] special_retain_rules: Snapshot special retention rules. See `special_retain_rules` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Supported values:
+               - `DISABLED`: The policy is disabled.
+               - `ENABLED`: The policy is enabled.
         :param pulumi.Input['EnterpriseSnapshotPolicyStorageRuleArgs'] storage_rule: Snapshot storage policy. See `storage_rule` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] target_type: Represents the target type of resource binding.
+        :param pulumi.Input[_builtins.str] target_type: The target type of resource binding. Supported values:
+               - `DISK`: Disk.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -259,7 +268,7 @@ class _EnterpriseSnapshotPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -355,7 +364,9 @@ class _EnterpriseSnapshotPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        The status of the resource. Supported values:
+        - `DISABLED`: The policy is disabled.
+        - `ENABLED`: The policy is enabled.
         """
         return pulumi.get(self, "status")
 
@@ -391,7 +402,8 @@ class _EnterpriseSnapshotPolicyState:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents the target type of resource binding.
+        The target type of resource binding. Supported values:
+        - `DISK`: Disk.
         """
         return pulumi.get(self, "target_type")
 
@@ -478,10 +490,13 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyRetainRuleArgs', 'EnterpriseSnapshotPolicyRetainRuleArgsDict', 'outputs.EnterpriseSnapshotPolicyRetainRule']] retain_rule: Snapshot retention policy representing resources. See `retain_rule` below.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyScheduleArgs', 'EnterpriseSnapshotPolicyScheduleArgsDict', 'outputs.EnterpriseSnapshotPolicySchedule']] schedule: The scheduling plan that represents the resource. See `schedule` below.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicySpecialRetainRulesArgs', 'EnterpriseSnapshotPolicySpecialRetainRulesArgsDict', 'outputs.EnterpriseSnapshotPolicySpecialRetainRules']] special_retain_rules: Snapshot special retention rules. See `special_retain_rules` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Supported values:
+               - `DISABLED`: The policy is disabled.
+               - `ENABLED`: The policy is enabled.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyStorageRuleArgs', 'EnterpriseSnapshotPolicyStorageRuleArgsDict', 'outputs.EnterpriseSnapshotPolicyStorageRule']] storage_rule: Snapshot storage policy. See `storage_rule` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] target_type: Represents the target type of resource binding.
+        :param pulumi.Input[_builtins.str] target_type: The target type of resource binding. Supported values:
+               - `DISK`: Disk.
         """
         ...
     @overload
@@ -624,7 +639,7 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyCrossRegionCopyInfoArgs', 'EnterpriseSnapshotPolicyCrossRegionCopyInfoArgsDict', 'outputs.EnterpriseSnapshotPolicyCrossRegionCopyInfo']] cross_region_copy_info: Snapshot replication information. See `cross_region_copy_info` below.
         :param pulumi.Input[_builtins.str] desc: Description information representing the resource.
         :param pulumi.Input[_builtins.str] enterprise_snapshot_policy_name: The name of the resource.
@@ -632,10 +647,13 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyRetainRuleArgs', 'EnterpriseSnapshotPolicyRetainRuleArgsDict', 'outputs.EnterpriseSnapshotPolicyRetainRule']] retain_rule: Snapshot retention policy representing resources. See `retain_rule` below.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyScheduleArgs', 'EnterpriseSnapshotPolicyScheduleArgsDict', 'outputs.EnterpriseSnapshotPolicySchedule']] schedule: The scheduling plan that represents the resource. See `schedule` below.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicySpecialRetainRulesArgs', 'EnterpriseSnapshotPolicySpecialRetainRulesArgsDict', 'outputs.EnterpriseSnapshotPolicySpecialRetainRules']] special_retain_rules: Snapshot special retention rules. See `special_retain_rules` below.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: The status of the resource. Supported values:
+               - `DISABLED`: The policy is disabled.
+               - `ENABLED`: The policy is enabled.
         :param pulumi.Input[Union['EnterpriseSnapshotPolicyStorageRuleArgs', 'EnterpriseSnapshotPolicyStorageRuleArgsDict', 'outputs.EnterpriseSnapshotPolicyStorageRule']] storage_rule: Snapshot storage policy. See `storage_rule` below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] target_type: Represents the target type of resource binding.
+        :param pulumi.Input[_builtins.str] target_type: The target type of resource binding. Supported values:
+               - `DISK`: Disk.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -689,7 +707,7 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -753,7 +771,9 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        The status of the resource. Supported values:
+        - `DISABLED`: The policy is disabled.
+        - `ENABLED`: The policy is enabled.
         """
         return pulumi.get(self, "status")
 
@@ -777,7 +797,8 @@ class EnterpriseSnapshotPolicy(pulumi.CustomResource):
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Represents the target type of resource binding.
+        The target type of resource binding. Supported values:
+        - `DISK`: Disk.
         """
         return pulumi.get(self, "target_type")
 

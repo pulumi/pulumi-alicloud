@@ -58,14 +58,14 @@ public final class GlobalSecurityIpGroupState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The region ID of the IP whitelist template.
+     * (String) The region ID of the IP whitelist template.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the IP whitelist template.
+     * @return (String) The region ID of the IP whitelist template.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -153,7 +153,7 @@ public final class GlobalSecurityIpGroupState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The region ID of the IP whitelist template.
+         * @param regionId (String) The region ID of the IP whitelist template.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class GlobalSecurityIpGroupState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param regionId The region ID of the IP whitelist template.
+         * @param regionId (String) The region ID of the IP whitelist template.
          * 
          * @return builder
          * 

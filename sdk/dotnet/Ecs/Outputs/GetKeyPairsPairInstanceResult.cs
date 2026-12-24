@@ -14,36 +14,51 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetKeyPairsPairInstanceResult
     {
         /// <summary>
-        /// The ID of the availability zone where the ECS instance is located.
+        /// (String) The availability zone ID.
         /// </summary>
         public readonly string AvailabilityZone;
+        /// <summary>
+        /// (String) Description of the ECS instance.
+        /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// (String) The image ID.
+        /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The ID of the ECS instance.
+        /// (String) The ID of the ECS instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The name of the ECS instance.
+        /// (String) The name of the ECS instance.
         /// </summary>
         public readonly string InstanceName;
+        /// <summary>
+        /// (String) The instance type.
+        /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Name of the key pair.
+        /// (String) The key name.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// The private IP address of the ECS instance.
+        /// (String) The private IP address.
         /// </summary>
         public readonly string PrivateIp;
         /// <summary>
-        /// The public IP address or EIP of the ECS instance.
+        /// (String) The public IP address.
         /// </summary>
         public readonly string PublicIp;
+        /// <summary>
+        /// (String) The region ID.
+        /// </summary>
         public readonly string RegionId;
+        /// <summary>
+        /// (String) The status of the ECS instance.
+        /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the vSwitch attached to the ECS instance.
+        /// (String) The vSwitch ID.
         /// </summary>
         public readonly string VswitchId;
 

@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationImageRegistryCredential {
     /**
-     * @return Password of the image registry.
+     * @return (Sensitive, String) Password of the image registry.
      * 
      */
     private String password;
     /**
-     * @return Server address of the image registry.
+     * @return (String) Server address of the image registry.
      * 
      */
     private String server;
     /**
-     * @return Username of the image registry.
+     * @return (String) Username of the image registry.
      * 
      */
     private String username;
 
     private GetEciScalingConfigurationsConfigurationImageRegistryCredential() {}
     /**
-     * @return Password of the image registry.
+     * @return (Sensitive, String) Password of the image registry.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return Server address of the image registry.
+     * @return (String) Server address of the image registry.
      * 
      */
     public String server() {
         return this.server;
     }
     /**
-     * @return Username of the image registry.
+     * @return (String) Username of the image registry.
      * 
      */
     public String username() {

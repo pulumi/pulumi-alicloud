@@ -22,49 +22,49 @@ public final class GetCapacityReservationsResult {
      */
     private String id;
     /**
-     * @return A list of Capacity Reservation IDs.
+     * @return (List) A list of Capacity Reservation IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Instance type. Currently, you can only set the capacity reservation service for one instance type.
+     * @return (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
      * 
      */
     private @Nullable String instanceType;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Capacity Reservations.
+     * @return (List) A list of name of Capacity Reservations.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The payment type of the resource
+     * @return (String) The payment type of the resource
      * 
      */
     private @Nullable String paymentType;
     /**
-     * @return platform of the capacity reservation.
+     * @return (String) platform of the capacity reservation.
      * 
      */
     private @Nullable String platform;
     /**
-     * @return A list of Capacity Reservation Entries. Each element contains the following attributes:
+     * @return A list of Capacity Reservation Entries.
      * 
      */
     private List<GetCapacityReservationsReservation> reservations;
     /**
-     * @return The resource group id
+     * @return (String) The resource group id
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The status of the capacity reservation.
+     * @return (String) The status of the capacity reservation.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A mapping of tags to assign to the Capacity Reservation.
+     * @return (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -81,14 +81,14 @@ public final class GetCapacityReservationsResult {
         return this.id;
     }
     /**
-     * @return A list of Capacity Reservation IDs.
+     * @return (List) A list of Capacity Reservation IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Instance type. Currently, you can only set the capacity reservation service for one instance type.
+     * @return (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
      * 
      */
     public Optional<String> instanceType() {
@@ -98,7 +98,7 @@ public final class GetCapacityReservationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Capacity Reservations.
+     * @return (List) A list of name of Capacity Reservations.
      * 
      */
     public List<String> names() {
@@ -108,42 +108,42 @@ public final class GetCapacityReservationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The payment type of the resource
+     * @return (String) The payment type of the resource
      * 
      */
     public Optional<String> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
     /**
-     * @return platform of the capacity reservation.
+     * @return (String) platform of the capacity reservation.
      * 
      */
     public Optional<String> platform() {
         return Optional.ofNullable(this.platform);
     }
     /**
-     * @return A list of Capacity Reservation Entries. Each element contains the following attributes:
+     * @return A list of Capacity Reservation Entries.
      * 
      */
     public List<GetCapacityReservationsReservation> reservations() {
         return this.reservations;
     }
     /**
-     * @return The resource group id
+     * @return (String) The resource group id
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The status of the capacity reservation.
+     * @return (String) The status of the capacity reservation.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A mapping of tags to assign to the Capacity Reservation.
+     * @return (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      * 
      */
     public Map<String,String> tags() {

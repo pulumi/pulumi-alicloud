@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetTlsCipherPoliciesPolicy {
     /**
-     * @return The encryption algorithms supported. It depends on the value of `tlsVersions`.
+     * @return (List) The encryption algorithms supported. It depends on the value of `tlsVersions`.
      * 
      */
     private List<String> ciphers;
     /**
-     * @return The creation time timestamp.
+     * @return (String) The creation time timestamp.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Tls Cipher Policy.
+     * @return (String) The ID of the Tls Cipher Policy.
      * 
      */
     private String id;
@@ -33,12 +33,12 @@ public final class GetTlsCipherPoliciesPolicy {
      */
     private List<GetTlsCipherPoliciesPolicyRelateListener> relateListeners;
     /**
-     * @return TLS policy instance state.
+     * @return TLS policy instance state. Valid values: `configuring`, `normal`.
      * 
      */
     private String status;
     /**
-     * @return The ID of TLS cipher policy.
+     * @return (String) The ID of TLS cipher policy.
      * 
      */
     private String tlsCipherPolicyId;
@@ -48,28 +48,28 @@ public final class GetTlsCipherPoliciesPolicy {
      */
     private String tlsCipherPolicyName;
     /**
-     * @return The version of TLS protocol.
+     * @return (List) The version of TLS protocol.
      * 
      */
     private List<String> tlsVersions;
 
     private GetTlsCipherPoliciesPolicy() {}
     /**
-     * @return The encryption algorithms supported. It depends on the value of `tlsVersions`.
+     * @return (List) The encryption algorithms supported. It depends on the value of `tlsVersions`.
      * 
      */
     public List<String> ciphers() {
         return this.ciphers;
     }
     /**
-     * @return The creation time timestamp.
+     * @return (String) The creation time timestamp.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Tls Cipher Policy.
+     * @return (String) The ID of the Tls Cipher Policy.
      * 
      */
     public String id() {
@@ -83,14 +83,14 @@ public final class GetTlsCipherPoliciesPolicy {
         return this.relateListeners;
     }
     /**
-     * @return TLS policy instance state.
+     * @return TLS policy instance state. Valid values: `configuring`, `normal`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of TLS cipher policy.
+     * @return (String) The ID of TLS cipher policy.
      * 
      */
     public String tlsCipherPolicyId() {
@@ -104,7 +104,7 @@ public final class GetTlsCipherPoliciesPolicy {
         return this.tlsCipherPolicyName;
     }
     /**
-     * @return The version of TLS protocol.
+     * @return (List) The version of TLS protocol.
      * 
      */
     public List<String> tlsVersions() {

@@ -64,14 +64,20 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The policy type.
+     * The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     @Import(name="policyType", required=true)
     private Output<String> policyType;
 
     /**
-     * @return The policy type.
+     * @return The type of the integration policy. Valid values:
+     * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+     * - `ECS`: The Elastic Compute Service hosts.
+     * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
      * 
      */
     public Output<String> policyType() {
@@ -79,14 +85,14 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The workspace.
+     * The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     @Import(name="workspace", required=true)
     private Output<String> workspace;
 
     /**
-     * @return The workspace.
+     * @return The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
      * 
      */
     public Output<String> workspace() {
@@ -185,7 +191,10 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param policyType The policy type.
+         * @param policyType The type of the integration policy. Valid values:
+         * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+         * - `ECS`: The Elastic Compute Service hosts.
+         * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
          * 
          * @return builder
          * 
@@ -196,7 +205,10 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param policyType The policy type.
+         * @param policyType The type of the integration policy. Valid values:
+         * - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+         * - `ECS`: The Elastic Compute Service hosts.
+         * - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
          * 
          * @return builder
          * 
@@ -206,7 +218,7 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param workspace The workspace.
+         * @param workspace The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
          * 
          * @return builder
          * 
@@ -217,7 +229,7 @@ public final class IntegrationPolicyArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param workspace The workspace.
+         * @param workspace The ID of the workspace to which the policy belongs, for example the `id` of an `alicloud.cms.Workspace` resource.
          * 
          * @return builder
          * 

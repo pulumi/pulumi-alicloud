@@ -39,6 +39,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
  * ```
+ *
+ * > **NOTE:** `payType`, `vpcId`, `vswitchId`, `dbType` and `dbClusterClass` are read back from the gateway attribute API after import. `dbType` and `dbClusterClass` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `zoneId`, `securityGroupId`, `autoRenew`, `period` or `usedTime`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `zoneId` is omitted in the configuration, it is inferred from `vswitchId` at creation time, which keeps the imported state consistent with the configuration.
  */
 export class Gateway extends pulumi.CustomResource {
     /**
@@ -84,43 +86,43 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) The current gateway version.
+     * (String, Available since v1.290.0) The current gateway version.
      */
     declare public /*out*/ readonly currentVersion: pulumi.Output<string>;
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
-    declare public readonly dbClusterClass: pulumi.Output<string | undefined>;
+    declare public readonly dbClusterClass: pulumi.Output<string>;
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
-    declare public readonly dbType: pulumi.Output<string | undefined>;
+    declare public readonly dbType: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) The description of the PolarDB gateway.
+     * (String, Available since v1.290.0) The description of the PolarDB gateway.
      */
     declare public /*out*/ readonly description: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The endpoints of the PolarDB gateway.
      */
     declare public /*out*/ readonly endpoints: pulumi.Output<outputs.polardb.GatewayEndpoint[]>;
     /**
-     * (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      */
     declare public /*out*/ readonly expireTime: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      */
     declare public /*out*/ readonly expired: pulumi.Output<boolean>;
     /**
-     * (Available since v1.290.0) The latest available gateway version.
+     * (String, Available since v1.290.0) The latest available gateway version.
      */
     declare public /*out*/ readonly latestVersion: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
     /**
@@ -132,11 +134,11 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * (Available since v1.290.0) The running gateway version.
+     * (String, Available since v1.290.0) The running gateway version.
      */
     declare public /*out*/ readonly runningVersion: pulumi.Output<string>;
     /**
@@ -144,11 +146,11 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      */
     declare public /*out*/ readonly securityIpArrays: pulumi.Output<outputs.polardb.GatewaySecurityIpArray[]>;
     /**
-     * (Available since v1.290.0) The status of the PolarDB gateway.
+     * (String, Available since v1.290.0) The status of the PolarDB gateway.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -164,7 +166,7 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly vswitchId: pulumi.Output<string>;
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      */
     declare public readonly zoneId: pulumi.Output<string | undefined>;
 
@@ -251,43 +253,43 @@ export interface GatewayState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The current gateway version.
+     * (String, Available since v1.290.0) The current gateway version.
      */
     currentVersion?: pulumi.Input<string | undefined>;
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
     dbClusterClass?: pulumi.Input<string | undefined>;
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The description of the PolarDB gateway.
+     * (String, Available since v1.290.0) The description of the PolarDB gateway.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The endpoints of the PolarDB gateway.
      */
     endpoints?: pulumi.Input<pulumi.Input<inputs.polardb.GatewayEndpoint>[] | undefined>;
     /**
-     * (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      */
     expireTime?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      */
     expired?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.290.0) The latest available gateway version.
+     * (String, Available since v1.290.0) The latest available gateway version.
      */
     latestVersion?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      */
     modifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -299,11 +301,11 @@ export interface GatewayState {
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The running gateway version.
+     * (String, Available since v1.290.0) The running gateway version.
      */
     runningVersion?: pulumi.Input<string | undefined>;
     /**
@@ -311,11 +313,11 @@ export interface GatewayState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      */
     securityIpArrays?: pulumi.Input<pulumi.Input<inputs.polardb.GatewaySecurityIpArray>[] | undefined>;
     /**
-     * (Available since v1.290.0) The status of the PolarDB gateway.
+     * (String, Available since v1.290.0) The status of the PolarDB gateway.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -331,7 +333,7 @@ export interface GatewayState {
      */
     vswitchId?: pulumi.Input<string | undefined>;
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -345,11 +347,11 @@ export interface GatewayArgs {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
     dbClusterClass?: pulumi.Input<string | undefined>;
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
@@ -377,7 +379,7 @@ export interface GatewayArgs {
      */
     vswitchId: pulumi.Input<string>;
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

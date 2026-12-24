@@ -77,7 +77,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipam Scope IDs.
+        (List) A list of Ipam Scope IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -85,7 +85,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter(name="ipamId")
     def ipam_id(self) -> Optional[_builtins.str]:
         """
-        The id of the Ipam instance.
+        (String) The id of the Ipam instance.
         """
         return pulumi.get(self, "ipam_id")
 
@@ -93,7 +93,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter(name="ipamScopeId")
     def ipam_scope_id(self) -> Optional[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ipam_scope_id")
 
@@ -101,7 +101,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter(name="ipamScopeName")
     def ipam_scope_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "ipam_scope_name")
 
@@ -109,7 +109,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter(name="ipamScopeType")
     def ipam_scope_type(self) -> Optional[_builtins.str]:
         """
-        IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
+        (String) IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
         """
         return pulumi.get(self, "ipam_scope_type")
 
@@ -122,7 +122,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Ipam Scopes.
+        (List) A list of name of Ipam Scopes.
         """
         return pulumi.get(self, "names")
 
@@ -135,7 +135,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -143,7 +143,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter
     def scopes(self) -> Sequence['outputs.GetIpamIpamScopesScopeResult']:
         """
-        A list of Ipam Scope Entries. Each element contains the following attributes:
+        A list of Ipam Scope Entries.
         """
         return pulumi.get(self, "scopes")
 
@@ -151,7 +151,7 @@ class GetIpamIpamScopesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 

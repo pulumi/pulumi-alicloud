@@ -176,16 +176,16 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of notification ids.
+        /// (List) A list of notification ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of notifications. Each element contains the following attributes:
+        /// A list of notifications.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNotificationsNotificationResult> Notifications;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string ScalingGroupId;
 

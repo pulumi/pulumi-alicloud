@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RouteEnvironmentInfoSubDomain {
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     private @Nullable String domainId;
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The domain access type, such as Intranet or Internet.
+     * @return (String) The domain access type, such as Intranet or Internet.
      * 
      */
     private @Nullable String networkType;
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     private @Nullable String protocol;
 
     private RouteEnvironmentInfoSubDomain() {}
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     public Optional<String> domainId() {
         return Optional.ofNullable(this.domainId);
     }
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The domain access type, such as Intranet or Internet.
+     * @return (String) The domain access type, such as Intranet or Internet.
      * 
      */
     public Optional<String> networkType() {
         return Optional.ofNullable(this.networkType);
     }
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public Optional<String> protocol() {

@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.KVStore
         public Output<ImmutableArray<string>> BackupPeriods { get; private set; } = null!;
 
         /// <summary>
-        /// Backup time, in the format of HH:mmZ- HH:mm Z.
+        /// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         /// </summary>
         [Output("backupTime")]
         public Output<string?> BackupTime { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// Backup time, in the format of HH:mmZ- HH:mm Z.
+        /// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         /// </summary>
         [Input("backupTime")]
         public Input<string>? BackupTime { get; set; }
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.KVStore
         }
 
         /// <summary>
-        /// Backup time, in the format of HH:mmZ- HH:mm Z.
+        /// Backup time, in the format of HH:mmZ- HH:mm Z. Default Value: `02:00Z-03:00Z`.
         /// </summary>
         [Input("backupTime")]
         public Input<string>? BackupTime { get; set; }

@@ -37,14 +37,14 @@ public final class AiInstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Application type. Currently, only `supabase` is supported.
+     * Application type. Supported values:
      * 
      */
     @Import(name="appType", required=true)
     private Output<String> appType;
 
     /**
-     * @return Application type. Currently, only `supabase` is supported.
+     * @return Application type. Supported values:
      * 
      */
     public Output<String> appType() {
@@ -324,7 +324,7 @@ public final class AiInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appType Application type. Currently, only `supabase` is supported.
+         * @param appType Application type. Supported values:
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class AiInstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appType Application type. Currently, only `supabase` is supported.
+         * @param appType Application type. Supported values:
          * 
          * @return builder
          * 

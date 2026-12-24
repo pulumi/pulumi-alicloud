@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccountAliasResult {
     /**
-     * @return Alias of the account.
+     * @return (String) Alias of the account.
      * 
      */
     private String accountAlias;
@@ -26,7 +26,7 @@ public final class GetAccountAliasResult {
 
     private GetAccountAliasResult() {}
     /**
-     * @return Alias of the account.
+     * @return (String) Alias of the account.
      * 
      */
     public String accountAlias() {

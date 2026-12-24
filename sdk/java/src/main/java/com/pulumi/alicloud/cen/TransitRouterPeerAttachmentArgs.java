@@ -111,8 +111,8 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     }
 
     /**
-     * The default line type.
-     * Valid values: Platinum and Gold.
+     * The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      * 
      */
@@ -120,8 +120,8 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     private @Nullable Output<String> defaultLinkType;
 
     /**
-     * @return The default line type.
-     * Valid values: Platinum and Gold.
+     * @return The default line type. Valid values: `Platinum`, `Gold`.
+     * Valid values: `Platinum` and `Gold`.
      * Platinum is supported only when BandwidthType is set to DataTransfer.
      * 
      */
@@ -142,6 +142,21 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
      */
     public Optional<Output<Boolean>> dryRun() {
         return Optional.ofNullable(this.dryRun);
+    }
+
+    /**
+     * Whether to forcibly delete the inter-region connection. The value is:
+     * 
+     */
+    @Import(name="force")
+    private @Nullable Output<Boolean> force;
+
+    /**
+     * @return Whether to forcibly delete the inter-region connection. The value is:
+     * 
+     */
+    public Optional<Output<Boolean>> force() {
+        return Optional.ofNullable(this.force);
     }
 
     /**
@@ -175,7 +190,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     }
 
     /**
-     * The resource type to attachment. Only support `VR` and default value is `VR`.
+     * The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -184,7 +199,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     private @Nullable Output<String> resourceType;
 
     /**
-     * @return The resource type to attachment. Only support `VR` and default value is `VR`.
+     * @return The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
      * 
      * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
@@ -268,7 +283,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     }
 
     /**
-     * . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
      * 
@@ -278,7 +293,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
     private @Nullable Output<String> transitRouterAttachmentName;
 
     /**
-     * @return . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+     * @return . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
      * 
@@ -330,6 +345,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         this.cenId = $.cenId;
         this.defaultLinkType = $.defaultLinkType;
         this.dryRun = $.dryRun;
+        this.force = $.force;
         this.peerTransitRouterId = $.peerTransitRouterId;
         this.peerTransitRouterRegionId = $.peerTransitRouterRegionId;
         this.resourceType = $.resourceType;
@@ -482,8 +498,8 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param defaultLinkType The default line type.
-         * Valid values: Platinum and Gold.
+         * @param defaultLinkType The default line type. Valid values: `Platinum`, `Gold`.
+         * Valid values: `Platinum` and `Gold`.
          * Platinum is supported only when BandwidthType is set to DataTransfer.
          * 
          * @return builder
@@ -495,8 +511,8 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param defaultLinkType The default line type.
-         * Valid values: Platinum and Gold.
+         * @param defaultLinkType The default line type. Valid values: `Platinum`, `Gold`.
+         * Valid values: `Platinum` and `Gold`.
          * Platinum is supported only when BandwidthType is set to DataTransfer.
          * 
          * @return builder
@@ -525,6 +541,27 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
          */
         public Builder dryRun(Boolean dryRun) {
             return dryRun(Output.of(dryRun));
+        }
+
+        /**
+         * @param force Whether to forcibly delete the inter-region connection. The value is:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder force(@Nullable Output<Boolean> force) {
+            $.force = force;
+            return this;
+        }
+
+        /**
+         * @param force Whether to forcibly delete the inter-region connection. The value is:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder force(Boolean force) {
+            return force(Output.of(force));
         }
 
         /**
@@ -570,7 +607,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param resourceType The resource type to attachment. Only support `VR` and default value is `VR`.
+         * @param resourceType The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
@@ -583,7 +620,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param resourceType The resource type to attachment. Only support `VR` and default value is `VR`.
+         * @param resourceType The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
          * 
          * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
@@ -693,7 +730,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterAttachmentName . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
          * 
          * @return builder
          * 
@@ -707,7 +744,7 @@ public final class TransitRouterPeerAttachmentArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param transitRouterAttachmentName . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.247.0. New field &#39;transit_router_peer_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName . Field `transitRouterAttachmentName` has been deprecated from provider version 1.247.0. New field `transitRouterPeerAttachmentName` instead.
          * 
          * @return builder
          * 

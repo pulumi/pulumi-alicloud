@@ -17,14 +17,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     public static final InstanceState Empty = new InstanceState();
 
     /**
-     * (Available since v1.196.0) The connection string of the DRDS instance.
+     * (String, Available since v1.196.0) The connection string of the DRDS instance.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return (Available since v1.196.0) The connection string of the DRDS instance.
+     * @return (String, Available since v1.196.0) The connection string of the DRDS instance.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -62,7 +62,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -72,7 +75,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> instanceSeries;
 
     /**
-     * @return The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * @return The parameter of the instance series.
+     * 
+     * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+     * 
      * - `drds.sn2.4c16g` Starter Edition.
      * - `drds.sn2.8c32g` Standard Edition.
      * - `drds.sn2.16c64g` Enterprise Edition.
@@ -98,14 +104,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.196.0) The connection port of the DRDS instance.
+     * (String, Available since v1.196.0) The connection port of the DRDS instance.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the DRDS instance.
+     * @return (String, Available since v1.196.0) The connection port of the DRDS instance.
      * 
      */
     public Optional<Output<String>> port() {
@@ -222,7 +228,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since v1.196.0) The connection string of the DRDS instance.
+         * @param connectionString (String, Available since v1.196.0) The connection string of the DRDS instance.
          * 
          * @return builder
          * 
@@ -233,7 +239,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available since v1.196.0) The connection string of the DRDS instance.
+         * @param connectionString (String, Available since v1.196.0) The connection string of the DRDS instance.
          * 
          * @return builder
          * 
@@ -285,7 +291,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceSeries The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * @param instanceSeries The parameter of the instance series.
+         * 
+         * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * 
          * - `drds.sn2.4c16g` Starter Edition.
          * - `drds.sn2.8c32g` Standard Edition.
          * - `drds.sn2.16c64g` Enterprise Edition.
@@ -299,7 +308,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceSeries The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * @param instanceSeries The parameter of the instance series.
+         * 
+         * &gt; **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+         * 
          * - `drds.sn2.4c16g` Starter Edition.
          * - `drds.sn2.8c32g` Standard Edition.
          * - `drds.sn2.16c64g` Enterprise Edition.
@@ -333,7 +345,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the DRDS instance.
+         * @param port (String, Available since v1.196.0) The connection port of the DRDS instance.
          * 
          * @return builder
          * 
@@ -344,7 +356,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the DRDS instance.
+         * @param port (String, Available since v1.196.0) The connection port of the DRDS instance.
          * 
          * @return builder
          * 

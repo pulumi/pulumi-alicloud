@@ -65,6 +65,7 @@ namespace Pulumi.AliCloud.Adb
     /// 
     /// });
     /// ```
+    /// 
     /// ### Removing alicloud.adb.Cluster from your configuration
     /// 
     /// The alicloud.adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -83,7 +84,7 @@ namespace Pulumi.AliCloud.Adb
     public partial class BackupPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Cluster backup retention days, Fixed for 7 days, not modified.
+        /// (String) Cluster backup retention days, Fixed for 7 days, not modified.
         /// </summary>
         [Output("backupRetentionPeriod")]
         public Output<string> BackupRetentionPeriod { get; private set; } = null!;
@@ -95,7 +96,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         [Output("preferredBackupPeriods")]
         public Output<ImmutableArray<string>> PreferredBackupPeriods { get; private set; } = null!;
@@ -162,7 +163,7 @@ namespace Pulumi.AliCloud.Adb
         private InputList<string>? _preferredBackupPeriods;
 
         /// <summary>
-        /// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> PreferredBackupPeriods
         {
@@ -185,7 +186,7 @@ namespace Pulumi.AliCloud.Adb
     public sealed class BackupPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Cluster backup retention days, Fixed for 7 days, not modified.
+        /// (String) Cluster backup retention days, Fixed for 7 days, not modified.
         /// </summary>
         [Input("backupRetentionPeriod")]
         public Input<string>? BackupRetentionPeriod { get; set; }
@@ -200,7 +201,7 @@ namespace Pulumi.AliCloud.Adb
         private InputList<string>? _preferredBackupPeriods;
 
         /// <summary>
-        /// ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        /// ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         /// </summary>
         public InputList<string> PreferredBackupPeriods
         {

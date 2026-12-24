@@ -16,14 +16,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     public static final ApplyDomainValidationListArgs Empty = new ApplyDomainValidationListArgs();
 
     /**
-     * The record value used when the domain is validated through a CNAME record.
+     * (String) The record value used when the domain is validated through a CNAME record.
      * 
      */
     @Import(name="cname")
     private @Nullable Output<String> cname;
 
     /**
-     * @return The record value used when the domain is validated through a CNAME record.
+     * @return (String) The record value used when the domain is validated through a CNAME record.
      * 
      */
     public Optional<Output<String>> cname() {
@@ -31,14 +31,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The host record used when the domain is validated through a CNAME record.
+     * (String) The host record used when the domain is validated through a CNAME record.
      * 
      */
     @Import(name="cnameKey")
     private @Nullable Output<String> cnameKey;
 
     /**
-     * @return The host record used when the domain is validated through a CNAME record.
+     * @return (String) The host record used when the domain is validated through a CNAME record.
      * 
      */
     public Optional<Output<String>> cnameKey() {
@@ -61,14 +61,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+     * (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
      * 
      */
     @Import(name="rootDomain")
     private @Nullable Output<String> rootDomain;
 
     /**
-     * @return The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+     * @return (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
      * 
      */
     public Optional<Output<String>> rootDomain() {
@@ -76,14 +76,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The host record of the validation record.
+     * (String) The host record of the validation record.
      * 
      */
     @Import(name="validationKey")
     private @Nullable Output<String> validationKey;
 
     /**
-     * @return The host record of the validation record.
+     * @return (String) The host record of the validation record.
      * 
      */
     public Optional<Output<String>> validationKey() {
@@ -91,14 +91,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+     * (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
      * 
      */
     @Import(name="validationType")
     private @Nullable Output<String> validationType;
 
     /**
-     * @return The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+     * @return (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
      * 
      */
     public Optional<Output<String>> validationType() {
@@ -106,14 +106,14 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The value of the validation record.
+     * (String) The value of the validation record.
      * 
      */
     @Import(name="validationValue")
     private @Nullable Output<String> validationValue;
 
     /**
-     * @return The value of the validation record.
+     * @return (String) The value of the validation record.
      * 
      */
     public Optional<Output<String>> validationValue() {
@@ -151,7 +151,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cname The record value used when the domain is validated through a CNAME record.
+         * @param cname (String) The record value used when the domain is validated through a CNAME record.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cname The record value used when the domain is validated through a CNAME record.
+         * @param cname (String) The record value used when the domain is validated through a CNAME record.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cnameKey The host record used when the domain is validated through a CNAME record.
+         * @param cnameKey (String) The host record used when the domain is validated through a CNAME record.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cnameKey The host record used when the domain is validated through a CNAME record.
+         * @param cnameKey (String) The host record used when the domain is validated through a CNAME record.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rootDomain The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+         * @param rootDomain (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rootDomain The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+         * @param rootDomain (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationKey The host record of the validation record.
+         * @param validationKey (String) The host record of the validation record.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationKey The host record of the validation record.
+         * @param validationKey (String) The host record of the validation record.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationType The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+         * @param validationType (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationType The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+         * @param validationType (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationValue The value of the validation record.
+         * @param validationValue (String) The value of the validation record.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class ApplyDomainValidationListArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param validationValue The value of the validation record.
+         * @param validationValue (String) The value of the validation record.
          * 
          * @return builder
          * 

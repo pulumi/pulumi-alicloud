@@ -101,7 +101,7 @@ export class TransitRouterCidr extends pulumi.CustomResource {
      */
     declare public readonly publishCidrRoute: pulumi.Output<boolean>;
     /**
-     * The ID of the CIDR block.
+     * (String) The ID of the CIDR block.
      */
     declare public /*out*/ readonly transitRouterCidrId: pulumi.Output<string>;
     /**
@@ -171,7 +171,7 @@ export interface TransitRouterCidrState {
      */
     publishCidrRoute?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the CIDR block.
+     * (String) The ID of the CIDR block.
      */
     transitRouterCidrId?: pulumi.Input<string | undefined>;
     /**

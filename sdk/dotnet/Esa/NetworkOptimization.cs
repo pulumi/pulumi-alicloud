@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class NetworkOptimization : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        /// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         /// </summary>
         [Output("configId")]
         public Output<int> ConfigId { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         /// </summary>
         [Output("siteVersion")]
         public Output<int?> SiteVersion { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> SmartRouting { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum upload file size, in MB, value range: 100～500.
+        /// Maximum upload file size, in MB, value range: `100～500`.
         /// </summary>
         [Output("uploadMaxFilesize")]
         public Output<string?> UploadMaxFilesize { get; private set; } = null!;
@@ -243,7 +243,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> SiteId { get; set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SmartRouting { get; set; }
 
         /// <summary>
-        /// Maximum upload file size, in MB, value range: 100～500.
+        /// Maximum upload file size, in MB, value range: `100～500`.
         /// </summary>
         [Input("uploadMaxFilesize")]
         public Input<string>? UploadMaxFilesize { get; set; }
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class NetworkOptimizationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
+        /// (Int) ConfigId of the configuration, which can be obtained by calling the ListNetworkOptimizations.
         /// </summary>
         [Input("configId")]
         public Input<int>? ConfigId { get; set; }
@@ -325,7 +325,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `0`.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
@@ -337,7 +337,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SmartRouting { get; set; }
 
         /// <summary>
-        /// Maximum upload file size, in MB, value range: 100～500.
+        /// Maximum upload file size, in MB, value range: `100～500`.
         /// </summary>
         [Input("uploadMaxFilesize")]
         public Input<string>? UploadMaxFilesize { get; set; }

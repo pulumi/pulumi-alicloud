@@ -29,24 +29,13 @@ class IpsConfigArgs:
         """
         The set of arguments for constructing a IpsConfig resource.
 
-        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Value:
-               - 1: Open.
-               - 0: Closed (Default).
+        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Valid values:
+        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Valid values:
         :param pulumi.Input[_builtins.str] lang: Language
-        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to 0.
-        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] rule_class: The IPS rule Group. Value:
-               - 1: loose rule Group.
-               - 2: Medium rule Group.
-               - 3: Strict rule groups.
-        :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
-               - 1: Intercept mode.
-               - 0: Observation mode (Default).
+        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Valid values:
+        :param pulumi.Input[_builtins.int] rule_class: The IPS rule group. Supported values:
+        :param pulumi.Input[_builtins.int] run_mode: The IPS defense mode. Supported values:
         """
         if basic_rules is not None:
             pulumi.set(__self__, "basic_rules", basic_rules)
@@ -67,9 +56,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="basicRules")
     def basic_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Basic rule switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Basic rule switch. Valid values:
         """
         return pulumi.get(self, "basic_rules")
 
@@ -81,9 +68,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="ctiRules")
     def cti_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Threat intelligence. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Threat intelligence. Valid values:
         """
         return pulumi.get(self, "cti_rules")
 
@@ -107,7 +92,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="maxSdl")
     def max_sdl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         """
         return pulumi.get(self, "max_sdl")
 
@@ -119,9 +104,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="patchRules")
     def patch_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Virtual patch switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Virtual patch switch. Valid values:
         """
         return pulumi.get(self, "patch_rules")
 
@@ -133,10 +116,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The IPS rule Group. Value:
-        - 1: loose rule Group.
-        - 2: Medium rule Group.
-        - 3: Strict rule groups.
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 
@@ -148,9 +128,7 @@ class IpsConfigArgs:
     @pulumi.getter(name="runMode")
     def run_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        IPS defense mode. Value:
-        - 1: Intercept mode.
-        - 0: Observation mode (Default).
+        The IPS defense mode. Supported values:
         """
         return pulumi.get(self, "run_mode")
 
@@ -172,24 +150,13 @@ class _IpsConfigState:
         """
         Input properties used for looking up and filtering IpsConfig resources.
 
-        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Value:
-               - 1: Open.
-               - 0: Closed (Default).
+        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Valid values:
+        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Valid values:
         :param pulumi.Input[_builtins.str] lang: Language
-        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to 0.
-        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] rule_class: The IPS rule Group. Value:
-               - 1: loose rule Group.
-               - 2: Medium rule Group.
-               - 3: Strict rule groups.
-        :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
-               - 1: Intercept mode.
-               - 0: Observation mode (Default).
+        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Valid values:
+        :param pulumi.Input[_builtins.int] rule_class: The IPS rule group. Supported values:
+        :param pulumi.Input[_builtins.int] run_mode: The IPS defense mode. Supported values:
         """
         if basic_rules is not None:
             pulumi.set(__self__, "basic_rules", basic_rules)
@@ -210,9 +177,7 @@ class _IpsConfigState:
     @pulumi.getter(name="basicRules")
     def basic_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Basic rule switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Basic rule switch. Valid values:
         """
         return pulumi.get(self, "basic_rules")
 
@@ -224,9 +189,7 @@ class _IpsConfigState:
     @pulumi.getter(name="ctiRules")
     def cti_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Threat intelligence. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Threat intelligence. Valid values:
         """
         return pulumi.get(self, "cti_rules")
 
@@ -250,7 +213,7 @@ class _IpsConfigState:
     @pulumi.getter(name="maxSdl")
     def max_sdl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         """
         return pulumi.get(self, "max_sdl")
 
@@ -262,9 +225,7 @@ class _IpsConfigState:
     @pulumi.getter(name="patchRules")
     def patch_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Virtual patch switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Virtual patch switch. Valid values:
         """
         return pulumi.get(self, "patch_rules")
 
@@ -276,10 +237,7 @@ class _IpsConfigState:
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The IPS rule Group. Value:
-        - 1: loose rule Group.
-        - 2: Medium rule Group.
-        - 3: Strict rule groups.
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 
@@ -291,9 +249,7 @@ class _IpsConfigState:
     @pulumi.getter(name="runMode")
     def run_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        IPS defense mode. Value:
-        - 1: Intercept mode.
-        - 0: Observation mode (Default).
+        The IPS defense mode. Supported values:
         """
         return pulumi.get(self, "run_mode")
 
@@ -329,6 +285,8 @@ class IpsConfig(pulumi.CustomResource):
 
         Basic Usage
 
+        Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -337,16 +295,14 @@ class IpsConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.cloudfirewall.Instance("default", payment_type="PayAsYouGo")
-        default_ips_config = alicloud.cloudfirewall.IpsConfig("default",
+        default = alicloud.cloudfirewall.IpsConfig("default",
             lang="zh",
             max_sdl=1000,
             basic_rules=1,
             run_mode=1,
             cti_rules=0,
             patch_rules=0,
-            rule_class=1,
-            opts = pulumi.ResourceOptions(depends_on=[default]))
+            rule_class=1)
         ```
 
         ### Deleting `cloudfirewall.IpsConfig` or removing it from your configuration
@@ -360,30 +316,19 @@ class IpsConfig(pulumi.CustomResource):
         Cloud Firewall IPS Config can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_cloud_firewall_ips_config.example 
+        $ terraform import alicloud_cloud_firewall_ips_config.example
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Value:
-               - 1: Open.
-               - 0: Closed (Default).
+        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Valid values:
+        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Valid values:
         :param pulumi.Input[_builtins.str] lang: Language
-        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to 0.
-        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] rule_class: The IPS rule Group. Value:
-               - 1: loose rule Group.
-               - 2: Medium rule Group.
-               - 3: Strict rule groups.
-        :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
-               - 1: Intercept mode.
-               - 0: Observation mode (Default).
+        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Valid values:
+        :param pulumi.Input[_builtins.int] rule_class: The IPS rule group. Supported values:
+        :param pulumi.Input[_builtins.int] run_mode: The IPS defense mode. Supported values:
         """
         ...
     @overload
@@ -404,6 +349,8 @@ class IpsConfig(pulumi.CustomResource):
 
         Basic Usage
 
+        Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -412,16 +359,14 @@ class IpsConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.cloudfirewall.Instance("default", payment_type="PayAsYouGo")
-        default_ips_config = alicloud.cloudfirewall.IpsConfig("default",
+        default = alicloud.cloudfirewall.IpsConfig("default",
             lang="zh",
             max_sdl=1000,
             basic_rules=1,
             run_mode=1,
             cti_rules=0,
             patch_rules=0,
-            rule_class=1,
-            opts = pulumi.ResourceOptions(depends_on=[default]))
+            rule_class=1)
         ```
 
         ### Deleting `cloudfirewall.IpsConfig` or removing it from your configuration
@@ -435,7 +380,7 @@ class IpsConfig(pulumi.CustomResource):
         Cloud Firewall IPS Config can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_cloud_firewall_ips_config.example 
+        $ terraform import alicloud_cloud_firewall_ips_config.example
         ```
 
 
@@ -501,24 +446,13 @@ class IpsConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Value:
-               - 1: Open.
-               - 0: Closed (Default).
+        :param pulumi.Input[_builtins.int] basic_rules: Basic rule switch. Valid values:
+        :param pulumi.Input[_builtins.int] cti_rules: Threat intelligence. Valid values:
         :param pulumi.Input[_builtins.str] lang: Language
-        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to 0.
-        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Value:
-               - 1: Open.
-               - 0: Closed (Default).
-        :param pulumi.Input[_builtins.int] rule_class: The IPS rule Group. Value:
-               - 1: loose rule Group.
-               - 2: Medium rule Group.
-               - 3: Strict rule groups.
-        :param pulumi.Input[_builtins.int] run_mode: IPS defense mode. Value:
-               - 1: Intercept mode.
-               - 0: Observation mode (Default).
+        :param pulumi.Input[_builtins.int] max_sdl: Sensitive data detection Daily detection traffic limit. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] patch_rules: Virtual patch switch. Valid values:
+        :param pulumi.Input[_builtins.int] rule_class: The IPS rule group. Supported values:
+        :param pulumi.Input[_builtins.int] run_mode: The IPS defense mode. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -557,9 +491,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="basicRules")
     def basic_rules(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Basic rule switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Basic rule switch. Valid values:
         """
         return pulumi.get(self, "basic_rules")
 
@@ -567,9 +499,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="ctiRules")
     def cti_rules(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Threat intelligence. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Threat intelligence. Valid values:
         """
         return pulumi.get(self, "cti_rules")
 
@@ -585,7 +515,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="maxSdl")
     def max_sdl(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Sensitive data detection Daily detection traffic limit. Defaults to 0.
+        Sensitive data detection Daily detection traffic limit. Defaults to `0`.
         """
         return pulumi.get(self, "max_sdl")
 
@@ -593,9 +523,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="patchRules")
     def patch_rules(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Virtual patch switch. Value:
-        - 1: Open.
-        - 0: Closed (Default).
+        Virtual patch switch. Valid values:
         """
         return pulumi.get(self, "patch_rules")
 
@@ -603,10 +531,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="ruleClass")
     def rule_class(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The IPS rule Group. Value:
-        - 1: loose rule Group.
-        - 2: Medium rule Group.
-        - 3: Strict rule groups.
+        The IPS rule group. Supported values:
         """
         return pulumi.get(self, "rule_class")
 
@@ -614,9 +539,7 @@ class IpsConfig(pulumi.CustomResource):
     @pulumi.getter(name="runMode")
     def run_mode(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        IPS defense mode. Value:
-        - 1: Intercept mode.
-        - 0: Observation mode (Default).
+        The IPS defense mode. Supported values:
         """
         return pulumi.get(self, "run_mode")
 

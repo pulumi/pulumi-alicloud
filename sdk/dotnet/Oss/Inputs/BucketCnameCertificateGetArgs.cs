@@ -35,13 +35,13 @@ namespace Pulumi.AliCloud.Oss.Inputs
         }
 
         /// <summary>
-        /// Certificate creation time
+        /// (String) Certificate creation time
         /// </summary>
         [Input("creationDate")]
         public Input<string>? CreationDate { get; set; }
 
         /// <summary>
-        /// Certificate Fingerprint
+        /// (String) Certificate Fingerprint
         /// </summary>
         [Input("fingerprint")]
         public Input<string>? Fingerprint { get; set; }
@@ -63,25 +63,25 @@ namespace Pulumi.AliCloud.Oss.Inputs
         }
 
         /// <summary>
-        /// Cname status
+        /// (String) Certificate Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Certificate Type
+        /// (String) Certificate Type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Certificate validity period end time
+        /// (String) Certificate validity period end time
         /// </summary>
         [Input("validEndDate")]
         public Input<string>? ValidEndDate { get; set; }
 
         /// <summary>
-        /// Certificate validity period start time
+        /// (String) Certificate validity period start time
         /// </summary>
         [Input("validStartDate")]
         public Input<string>? ValidStartDate { get; set; }

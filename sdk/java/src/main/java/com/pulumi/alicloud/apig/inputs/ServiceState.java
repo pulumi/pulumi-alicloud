@@ -8,6 +8,7 @@ import com.pulumi.alicloud.apig.inputs.ServiceOutlierDetectionConfigArgs;
 import com.pulumi.alicloud.apig.inputs.ServicePortArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
@@ -37,14 +38,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation timestamp.
+     * (Int) Creation timestamp.
      * 
      */
     @Import(name="createTimestamp")
     private @Nullable Output<Integer> createTimestamp;
 
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     public Optional<Output<Integer>> createTimestamp() {
@@ -112,14 +113,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Health status.
+     * (String) Health status.
      * 
      */
     @Import(name="healthStatus")
     private @Nullable Output<String> healthStatus;
 
     /**
-     * @return Health status.
+     * @return (String) Health status.
      * 
      */
     public Optional<Output<String>> healthStatus() {
@@ -172,14 +173,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outlier endpoints.
+     * (List) Outlier endpoints.
      * 
      */
     @Import(name="outlierEndpoints")
     private @Nullable Output<List<String>> outlierEndpoints;
 
     /**
-     * @return Outlier endpoints.
+     * @return (List) Outlier endpoints.
      * 
      */
     public Optional<Output<List<String>>> outlierEndpoints() {
@@ -187,14 +188,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Port information derived by the gateway. Each element contains:
+     * Port information derived by the gateway.
      * 
      */
     @Import(name="ports")
     private @Nullable Output<List<ServicePortArgs>> ports;
 
     /**
-     * @return Port information derived by the gateway. Each element contains:
+     * @return Port information derived by the gateway.
      * 
      */
     public Optional<Output<List<ServicePortArgs>>> ports() {
@@ -251,14 +252,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Runtime detail error code.
+     * (String) Runtime detail error code.
      * 
      */
     @Import(name="runtimeDetailErrorCode")
     private @Nullable Output<String> runtimeDetailErrorCode;
 
     /**
-     * @return Runtime detail error code.
+     * @return (String) Runtime detail error code.
      * 
      */
     public Optional<Output<String>> runtimeDetailErrorCode() {
@@ -266,14 +267,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Runtime detail status.
+     * (String) Runtime detail status.
      * 
      */
     @Import(name="runtimeDetailStatus")
     private @Nullable Output<String> runtimeDetailStatus;
 
     /**
-     * @return Runtime detail status.
+     * @return (String) Runtime detail status.
      * 
      */
     public Optional<Output<String>> runtimeDetailStatus() {
@@ -317,14 +318,14 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Unhealthy endpoints.
+     * (List) Unhealthy endpoints.
      * 
      */
     @Import(name="unhealthyEndpoints")
     private @Nullable Output<List<String>> unhealthyEndpoints;
 
     /**
-     * @return Unhealthy endpoints.
+     * @return (List) Unhealthy endpoints.
      * 
      */
     public Optional<Output<List<String>>> unhealthyEndpoints() {
@@ -332,18 +333,33 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Update timestamp.
+     * (Int) Update timestamp.
      * 
      */
     @Import(name="updateTimestamp")
     private @Nullable Output<Integer> updateTimestamp;
 
     /**
-     * @return Update timestamp.
+     * @return (Int) Update timestamp.
      * 
      */
     public Optional<Output<Integer>> updateTimestamp() {
         return Optional.ofNullable(this.updateTimestamp);
+    }
+
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    @Import(name="useSocks5Proxy")
+    private @Nullable Output<Boolean> useSocks5Proxy;
+
+    /**
+     * @return Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    public Optional<Output<Boolean>> useSocks5Proxy() {
+        return Optional.ofNullable(this.useSocks5Proxy);
     }
 
     private ServiceState() {}
@@ -370,6 +386,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         this.sourceType = $.sourceType;
         this.unhealthyEndpoints = $.unhealthyEndpoints;
         this.updateTimestamp = $.updateTimestamp;
+        this.useSocks5Proxy = $.useSocks5Proxy;
     }
 
     public static Builder builder() {
@@ -422,7 +439,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTimestamp Creation timestamp.
+         * @param createTimestamp (Int) Creation timestamp.
          * 
          * @return builder
          * 
@@ -433,7 +450,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTimestamp Creation timestamp.
+         * @param createTimestamp (Int) Creation timestamp.
          * 
          * @return builder
          * 
@@ -537,7 +554,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthStatus Health status.
+         * @param healthStatus (String) Health status.
          * 
          * @return builder
          * 
@@ -548,7 +565,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthStatus Health status.
+         * @param healthStatus (String) Health status.
          * 
          * @return builder
          * 
@@ -621,7 +638,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outlierEndpoints Outlier endpoints.
+         * @param outlierEndpoints (List) Outlier endpoints.
          * 
          * @return builder
          * 
@@ -632,7 +649,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outlierEndpoints Outlier endpoints.
+         * @param outlierEndpoints (List) Outlier endpoints.
          * 
          * @return builder
          * 
@@ -642,7 +659,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param outlierEndpoints Outlier endpoints.
+         * @param outlierEndpoints (List) Outlier endpoints.
          * 
          * @return builder
          * 
@@ -652,7 +669,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ports Port information derived by the gateway. Each element contains:
+         * @param ports Port information derived by the gateway.
          * 
          * @return builder
          * 
@@ -663,7 +680,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ports Port information derived by the gateway. Each element contains:
+         * @param ports Port information derived by the gateway.
          * 
          * @return builder
          * 
@@ -673,7 +690,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ports Port information derived by the gateway. Each element contains:
+         * @param ports Port information derived by the gateway.
          * 
          * @return builder
          * 
@@ -750,7 +767,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeDetailErrorCode Runtime detail error code.
+         * @param runtimeDetailErrorCode (String) Runtime detail error code.
          * 
          * @return builder
          * 
@@ -761,7 +778,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeDetailErrorCode Runtime detail error code.
+         * @param runtimeDetailErrorCode (String) Runtime detail error code.
          * 
          * @return builder
          * 
@@ -771,7 +788,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeDetailStatus Runtime detail status.
+         * @param runtimeDetailStatus (String) Runtime detail status.
          * 
          * @return builder
          * 
@@ -782,7 +799,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeDetailStatus Runtime detail status.
+         * @param runtimeDetailStatus (String) Runtime detail status.
          * 
          * @return builder
          * 
@@ -840,7 +857,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unhealthyEndpoints Unhealthy endpoints.
+         * @param unhealthyEndpoints (List) Unhealthy endpoints.
          * 
          * @return builder
          * 
@@ -851,7 +868,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unhealthyEndpoints Unhealthy endpoints.
+         * @param unhealthyEndpoints (List) Unhealthy endpoints.
          * 
          * @return builder
          * 
@@ -861,7 +878,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unhealthyEndpoints Unhealthy endpoints.
+         * @param unhealthyEndpoints (List) Unhealthy endpoints.
          * 
          * @return builder
          * 
@@ -871,7 +888,7 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTimestamp Update timestamp.
+         * @param updateTimestamp (Int) Update timestamp.
          * 
          * @return builder
          * 
@@ -882,13 +899,34 @@ public final class ServiceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTimestamp Update timestamp.
+         * @param updateTimestamp (Int) Update timestamp.
          * 
          * @return builder
          * 
          */
         public Builder updateTimestamp(Integer updateTimestamp) {
             return updateTimestamp(Output.of(updateTimestamp));
+        }
+
+        /**
+         * @param useSocks5Proxy Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useSocks5Proxy(@Nullable Output<Boolean> useSocks5Proxy) {
+            $.useSocks5Proxy = useSocks5Proxy;
+            return this;
+        }
+
+        /**
+         * @param useSocks5Proxy Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+            return useSocks5Proxy(Output.of(useSocks5Proxy));
         }
 
         public ServiceState build() {

@@ -118,7 +118,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> Protocol { get; private set; } = null!;
 
         /// <summary>
-        /// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        /// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        /// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -348,7 +348,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+        /// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }

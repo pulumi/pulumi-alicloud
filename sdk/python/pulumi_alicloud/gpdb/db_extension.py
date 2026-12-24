@@ -106,18 +106,18 @@ class _DbExtensionState:
         """
         Input properties used for looking up and filtering DbExtension resources.
 
-        :param pulumi.Input[_builtins.str] current_version: Plug-in current version.
+        :param pulumi.Input[_builtins.str] current_version: (String) Plug-in current version.
         :param pulumi.Input[_builtins.str] database_name: The name of the database.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
-        :param pulumi.Input[_builtins.str] description: Plug-in description.
-        :param pulumi.Input[_builtins.str] extension_id: Plug-in id.
+        :param pulumi.Input[_builtins.str] description: (String) Plug-in description.
+        :param pulumi.Input[_builtins.str] extension_id: (String) Plug-in id.
         :param pulumi.Input[_builtins.str] extension_name: The name of the extension to install. Each resource manages exactly one extension; multiple extension names are not supported.
-        :param pulumi.Input[_builtins.bool] is_install_need_restart: Whether the instance needs to be restarted for installation.
+        :param pulumi.Input[_builtins.bool] is_install_need_restart: (Bool) Whether the instance needs to be restarted for installation.
         :param pulumi.Input[_builtins.bool] is_latest_version: Whether the extension is at its latest version. Setting it to true calls UpgradeExtensions to upgrade the extension to the latest version. Leaving it unset or setting it to false triggers no upgrade and does not downgrade the extension. On read, this field is refreshed with the actual value returned by the server.
-        :param pulumi.Input[_builtins.str] latest_version: Plug-in latest version.
-        :param pulumi.Input[_builtins.str] status: The status of the extension.
+        :param pulumi.Input[_builtins.str] latest_version: (String) Plug-in latest version.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the extension.
         """
         if current_version is not None:
             pulumi.set(__self__, "current_version", current_version)
@@ -144,7 +144,7 @@ class _DbExtensionState:
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Plug-in current version.
+        (String) Plug-in current version.
         """
         return pulumi.get(self, "current_version")
 
@@ -182,7 +182,7 @@ class _DbExtensionState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Plug-in description.
+        (String) Plug-in description.
         """
         return pulumi.get(self, "description")
 
@@ -194,7 +194,7 @@ class _DbExtensionState:
     @pulumi.getter(name="extensionId")
     def extension_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Plug-in id.
+        (String) Plug-in id.
         """
         return pulumi.get(self, "extension_id")
 
@@ -218,7 +218,7 @@ class _DbExtensionState:
     @pulumi.getter(name="isInstallNeedRestart")
     def is_install_need_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the instance needs to be restarted for installation.
+        (Bool) Whether the instance needs to be restarted for installation.
         """
         return pulumi.get(self, "is_install_need_restart")
 
@@ -242,7 +242,7 @@ class _DbExtensionState:
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Plug-in latest version.
+        (String) Plug-in latest version.
         """
         return pulumi.get(self, "latest_version")
 
@@ -254,7 +254,7 @@ class _DbExtensionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the extension.
+        (String) The status of the extension.
         """
         return pulumi.get(self, "status")
 
@@ -330,7 +330,7 @@ class DbExtension(pulumi.CustomResource):
             extension_name="uuid-ossp",
             db_instance_id=defaultqsmp_iy.id,
             database_name=default_p_pm_r_va.database_name,
-            is_laexample_version=True)
+            is_latest_version=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -415,7 +415,7 @@ class DbExtension(pulumi.CustomResource):
             extension_name="uuid-ossp",
             db_instance_id=defaultqsmp_iy.id,
             database_name=default_p_pm_r_va.database_name,
-            is_laexample_version=True)
+            is_latest_version=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -500,18 +500,18 @@ class DbExtension(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] current_version: Plug-in current version.
+        :param pulumi.Input[_builtins.str] current_version: (String) Plug-in current version.
         :param pulumi.Input[_builtins.str] database_name: The name of the database.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
-        :param pulumi.Input[_builtins.str] description: Plug-in description.
-        :param pulumi.Input[_builtins.str] extension_id: Plug-in id.
+        :param pulumi.Input[_builtins.str] description: (String) Plug-in description.
+        :param pulumi.Input[_builtins.str] extension_id: (String) Plug-in id.
         :param pulumi.Input[_builtins.str] extension_name: The name of the extension to install. Each resource manages exactly one extension; multiple extension names are not supported.
-        :param pulumi.Input[_builtins.bool] is_install_need_restart: Whether the instance needs to be restarted for installation.
+        :param pulumi.Input[_builtins.bool] is_install_need_restart: (Bool) Whether the instance needs to be restarted for installation.
         :param pulumi.Input[_builtins.bool] is_latest_version: Whether the extension is at its latest version. Setting it to true calls UpgradeExtensions to upgrade the extension to the latest version. Leaving it unset or setting it to false triggers no upgrade and does not downgrade the extension. On read, this field is refreshed with the actual value returned by the server.
-        :param pulumi.Input[_builtins.str] latest_version: Plug-in latest version.
-        :param pulumi.Input[_builtins.str] status: The status of the extension.
+        :param pulumi.Input[_builtins.str] latest_version: (String) Plug-in latest version.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the extension.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -559,7 +559,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Plug-in current version.
+        (String) Plug-in current version.
         """
         return pulumi.get(self, "current_version")
 
@@ -585,7 +585,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        Plug-in description.
+        (String) Plug-in description.
         """
         return pulumi.get(self, "description")
 
@@ -593,7 +593,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter(name="extensionId")
     def extension_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Plug-in id.
+        (String) Plug-in id.
         """
         return pulumi.get(self, "extension_id")
 
@@ -609,7 +609,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter(name="isInstallNeedRestart")
     def is_install_need_restart(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the instance needs to be restarted for installation.
+        (Bool) Whether the instance needs to be restarted for installation.
         """
         return pulumi.get(self, "is_install_need_restart")
 
@@ -625,7 +625,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Plug-in latest version.
+        (String) Plug-in latest version.
         """
         return pulumi.get(self, "latest_version")
 
@@ -633,7 +633,7 @@ class DbExtension(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the extension.
+        (String) The status of the extension.
         """
         return pulumi.get(self, "status")
 

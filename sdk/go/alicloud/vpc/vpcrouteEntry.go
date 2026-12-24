@@ -92,7 +92,7 @@ type VPCRouteEntry struct {
 	NextHops VPCRouteEntryNextHopArrayOutput `pulumi:"nextHops"`
 	// The ID of the next hop instance of the custom route entry.
 	NexthopId pulumi.StringOutput `pulumi:"nexthopId"`
-	// The type of the next hop of the custom route entry. Valid values:
+	// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 	// - `Instance` (default): The ECS Instance.
 	// - `HaVip`: a highly available virtual IP address.
 	// - `RouterInterface`: indicates the router interface.
@@ -113,7 +113,7 @@ type VPCRouteEntry struct {
 	RoutePublishTargets VPCRouteEntryRoutePublishTargetArrayOutput `pulumi:"routePublishTargets"`
 	// Routing table ID
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
-	// The status of the route entry.
+	// (String) The status of the route entry.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -161,7 +161,7 @@ type vpcrouteEntryState struct {
 	NextHops []VPCRouteEntryNextHop `pulumi:"nextHops"`
 	// The ID of the next hop instance of the custom route entry.
 	NexthopId *string `pulumi:"nexthopId"`
-	// The type of the next hop of the custom route entry. Valid values:
+	// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 	// - `Instance` (default): The ECS Instance.
 	// - `HaVip`: a highly available virtual IP address.
 	// - `RouterInterface`: indicates the router interface.
@@ -182,7 +182,7 @@ type vpcrouteEntryState struct {
 	RoutePublishTargets []VPCRouteEntryRoutePublishTarget `pulumi:"routePublishTargets"`
 	// Routing table ID
 	RouteTableId *string `pulumi:"routeTableId"`
-	// The status of the route entry.
+	// (String) The status of the route entry.
 	Status *string `pulumi:"status"`
 }
 
@@ -195,7 +195,7 @@ type VPCRouteEntryState struct {
 	NextHops VPCRouteEntryNextHopArrayInput
 	// The ID of the next hop instance of the custom route entry.
 	NexthopId pulumi.StringPtrInput
-	// The type of the next hop of the custom route entry. Valid values:
+	// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 	// - `Instance` (default): The ECS Instance.
 	// - `HaVip`: a highly available virtual IP address.
 	// - `RouterInterface`: indicates the router interface.
@@ -216,7 +216,7 @@ type VPCRouteEntryState struct {
 	RoutePublishTargets VPCRouteEntryRoutePublishTargetArrayInput
 	// Routing table ID
 	RouteTableId pulumi.StringPtrInput
-	// The status of the route entry.
+	// (String) The status of the route entry.
 	Status pulumi.StringPtrInput
 }
 
@@ -239,7 +239,7 @@ type vpcrouteEntryArgs struct {
 	NextHops []VPCRouteEntryNextHop `pulumi:"nextHops"`
 	// The ID of the next hop instance of the custom route entry.
 	NexthopId *string `pulumi:"nexthopId"`
-	// The type of the next hop of the custom route entry. Valid values:
+	// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 	// - `Instance` (default): The ECS Instance.
 	// - `HaVip`: a highly available virtual IP address.
 	// - `RouterInterface`: indicates the router interface.
@@ -272,7 +272,7 @@ type VPCRouteEntryArgs struct {
 	NextHops VPCRouteEntryNextHopArrayInput
 	// The ID of the next hop instance of the custom route entry.
 	NexthopId pulumi.StringPtrInput
-	// The type of the next hop of the custom route entry. Valid values:
+	// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 	// - `Instance` (default): The ECS Instance.
 	// - `HaVip`: a highly available virtual IP address.
 	// - `RouterInterface`: indicates the router interface.
@@ -402,7 +402,7 @@ func (o VPCRouteEntryOutput) NexthopId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VPCRouteEntry) pulumi.StringOutput { return v.NexthopId }).(pulumi.StringOutput)
 }
 
-// The type of the next hop of the custom route entry. Valid values:
+// The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
 // - `Instance` (default): The ECS Instance.
 // - `HaVip`: a highly available virtual IP address.
 // - `RouterInterface`: indicates the router interface.
@@ -435,7 +435,7 @@ func (o VPCRouteEntryOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VPCRouteEntry) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The status of the route entry.
+// (String) The status of the route entry.
 func (o VPCRouteEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VPCRouteEntry) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

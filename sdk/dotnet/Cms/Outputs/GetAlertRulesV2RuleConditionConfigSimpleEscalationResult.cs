@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult> Escalations;
         /// <summary>
-        /// Metric Name.
+        /// (String) Metric Name.
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// Collection Period (Seconds).
+        /// (Int) Collection Period (Seconds).
         /// </summary>
         public readonly int Period;
 

@@ -14,26 +14,12 @@ public final class NodePoolInstanceMetadataOptions {
     /**
      * @return ECS instance metadata access mode configuration. Value range:
      * 
-     * - &#39;optional&#39;: Compatible with both normal mode and reinforced mode.
-     * - &#39;required&#39;: Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-     * 
-     * Default value: &#39;optional &#39;.
-     * 
-     * This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
-     * 
      */
     private @Nullable String httpTokens;
 
     private NodePoolInstanceMetadataOptions() {}
     /**
      * @return ECS instance metadata access mode configuration. Value range:
-     * 
-     * - &#39;optional&#39;: Compatible with both normal mode and reinforced mode.
-     * - &#39;required&#39;: Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-     * 
-     * Default value: &#39;optional &#39;.
-     * 
-     * This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
      * 
      */
     public Optional<String> httpTokens() {

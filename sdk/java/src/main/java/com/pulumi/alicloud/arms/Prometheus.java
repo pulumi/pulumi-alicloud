@@ -244,14 +244,26 @@ public class Prometheus extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupId);
     }
     /**
-     * The child instance json string of the globalView instance.
+     * The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      * 
      */
     @Export(name="subClustersJson", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> subClustersJson;
 
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return The child instance JSON string of the globalView instance. Each element in the JSON array describes a child Prometheus instance:
+     * - `clusterId`: The ID of the child Prometheus instance.
+     * - `regionId`: The region ID of the child instance.
+     * - `sourceName`: The name of the child instance.
+     * - `sourceType`: The source type, for example `AlibabaPrometheus`.
+     * - `userId`: The ID of the account that owns the child instance.
+     * - `dataSource`: The data source of the child instance.
      * 
      */
     public Output<Optional<String>> subClustersJson() {

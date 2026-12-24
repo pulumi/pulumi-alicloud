@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetOssBackupPlansPlan {
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     private String backupType;
@@ -22,60 +22,60 @@ public final class GetOssBackupPlansPlan {
      */
     private String bucket;
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     private String createdTime;
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The ID of Oss backup plan.
+     * @return (String) The ID of Oss backup plan.
      * 
      */
     private String id;
     /**
-     * @return The ID of Oss backup plan.
+     * @return (String) The ID of Oss backup plan.
      * 
      */
     private String ossBackupPlanId;
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     private String ossBackupPlanName;
     /**
-     * @return Backup prefix.
+     * @return (String) Backup prefix.
      * 
      */
     private String prefix;
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     private String retention;
     /**
-     * @return Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     private String schedule;
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of backup vault.
+     * @return The ID of backup vault the OssBackupPlan used.
      * 
      */
     private String vaultId;
 
     private GetOssBackupPlansPlan() {}
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     public String backupType() {
@@ -89,71 +89,71 @@ public final class GetOssBackupPlansPlan {
         return this.bucket;
     }
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The ID of Oss backup plan.
+     * @return (String) The ID of Oss backup plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of Oss backup plan.
+     * @return (String) The ID of Oss backup plan.
      * 
      */
     public String ossBackupPlanId() {
         return this.ossBackupPlanId;
     }
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     public String ossBackupPlanName() {
         return this.ossBackupPlanName;
     }
     /**
-     * @return Backup prefix.
+     * @return (String) Backup prefix.
      * 
      */
     public String prefix() {
         return this.prefix;
     }
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     public String schedule() {
         return this.schedule;
     }
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of backup vault.
+     * @return The ID of backup vault the OssBackupPlan used.
      * 
      */
     public String vaultId() {

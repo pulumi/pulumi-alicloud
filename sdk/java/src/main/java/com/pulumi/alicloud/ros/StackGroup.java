@@ -57,7 +57,7 @@ import javax.annotation.Nullable;
  *             .stackGroupName("example_value")
  *             .templateBody("""
  *     }{{@code
- *     }&#92;{@code t}&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
+ *      }&#92;{@code "ROSTemplateFormatVersion}&#92;{@code ": }&#92;{@code "2015-09-01}&#92;{@code "
  *     }}{@code
  *             """)
  *             .build());
@@ -139,14 +139,14 @@ public class StackGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+     * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permissionModel` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      * 
      */
     @Export(name="executionRoleName", refs={String.class}, tree="[0]")
     private Output<String> executionRoleName;
 
     /**
-     * @return The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
+     * @return The name of the RAM role that you specify for the execution account when you create the self-managed stack group. The name must be 1 to 64 characters in length and can contain letters, digits, and hyphens (-). This parameter is required when `permissionModel` is set to `SELF_MANAGED`. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      * 
      */
     public Output<String> executionRoleName() {
@@ -167,14 +167,14 @@ public class StackGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.parameters);
     }
     /**
-     * The permission model.
+     * The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
      * 
      */
     @Export(name="permissionModel", refs={String.class}, tree="[0]")
     private Output<String> permissionModel;
 
     /**
-     * @return The permission model.
+     * @return The permission model. Valid values: `SELF_MANAGED`, `SERVICE_MANAGED`.
      * 
      */
     public Output<String> permissionModel() {
@@ -195,14 +195,14 @@ public class StackGroup extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The ID of stack group.
+     * (String) The ID of stack group.
      * 
      */
     @Export(name="stackGroupId", refs={String.class}, tree="[0]")
     private Output<String> stackGroupId;
 
     /**
-     * @return The ID of stack group.
+     * @return (String) The ID of stack group.
      * 
      */
     public Output<String> stackGroupId() {
@@ -223,14 +223,14 @@ public class StackGroup extends com.pulumi.resources.CustomResource {
         return this.stackGroupName;
     }
     /**
-     * The status of the stack group.
+     * (String) The status of the stack group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the stack group.
+     * @return (String) The status of the stack group.
      * 
      */
     public Output<String> status() {
@@ -251,14 +251,14 @@ public class StackGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The template body.
+     * The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{&#34;ROSTemplateFormatVersion&#34;:&#34;2015-09-01&#34;}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `templateBody`, `templateUrl` and `templateId`.
      * 
      */
     @Export(name="templateBody", refs={String.class}, tree="[0]")
     private Output<String> templateBody;
 
     /**
-     * @return The template body.
+     * @return The body of the ROS template, in JSON format. The template has a top-level `ROSTemplateFormatVersion` key, for example `{&#34;ROSTemplateFormatVersion&#34;:&#34;2015-09-01&#34;}`. The body must be 1 to 524,288 bytes in length. You must and can specify only one of `templateBody`, `templateUrl` and `templateId`.
      * 
      */
     public Output<String> templateBody() {

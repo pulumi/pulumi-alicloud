@@ -35,6 +35,11 @@ export const getStacks: typeof import("./getStacks").getStacks = null as any;
 export const getStacksOutput: typeof import("./getStacks").getStacksOutput = null as any;
 utilities.lazyLoad(exports, ["getStacks","getStacksOutput"], () => require("./getStacks"));
 
+export { GetTemplateEstimateCostArgs, GetTemplateEstimateCostResult, GetTemplateEstimateCostOutputArgs } from "./getTemplateEstimateCost";
+export const getTemplateEstimateCost: typeof import("./getTemplateEstimateCost").getTemplateEstimateCost = null as any;
+export const getTemplateEstimateCostOutput: typeof import("./getTemplateEstimateCost").getTemplateEstimateCostOutput = null as any;
+utilities.lazyLoad(exports, ["getTemplateEstimateCost","getTemplateEstimateCostOutput"], () => require("./getTemplateEstimateCost"));
+
 export { GetTemplateScratchesArgs, GetTemplateScratchesResult, GetTemplateScratchesOutputArgs } from "./getTemplateScratches";
 export const getTemplateScratches: typeof import("./getTemplateScratches").getTemplateScratches = null as any;
 export const getTemplateScratchesOutput: typeof import("./getTemplateScratches").getTemplateScratchesOutput = null as any;

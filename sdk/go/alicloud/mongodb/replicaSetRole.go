@@ -126,7 +126,7 @@ import (
 type ReplicaSetRole struct {
 	pulumi.CustomResourceState
 
-	// The connection address of the role.
+	// (String) The connection address of the role.
 	ConnectionDomain pulumi.StringOutput `pulumi:"connectionDomain"`
 	// The port of the connection string, will be computed if not specified.`
 	ConnectionPort pulumi.IntOutput `pulumi:"connectionPort"`
@@ -138,7 +138,7 @@ type ReplicaSetRole struct {
 	// - `VPC`: private network address.
 	// - `Public`: public network address.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
-	// The role of the related connection string.
+	// (String) The role of the related connection string.
 	ReplicaSetRole pulumi.StringOutput `pulumi:"replicaSetRole"`
 	// The role ID in the replica set.
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
@@ -183,7 +183,7 @@ func GetReplicaSetRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReplicaSetRole resources.
 type replicaSetRoleState struct {
-	// The connection address of the role.
+	// (String) The connection address of the role.
 	ConnectionDomain *string `pulumi:"connectionDomain"`
 	// The port of the connection string, will be computed if not specified.`
 	ConnectionPort *int `pulumi:"connectionPort"`
@@ -195,14 +195,14 @@ type replicaSetRoleState struct {
 	// - `VPC`: private network address.
 	// - `Public`: public network address.
 	NetworkType *string `pulumi:"networkType"`
-	// The role of the related connection string.
+	// (String) The role of the related connection string.
 	ReplicaSetRole *string `pulumi:"replicaSetRole"`
 	// The role ID in the replica set.
 	RoleId *string `pulumi:"roleId"`
 }
 
 type ReplicaSetRoleState struct {
-	// The connection address of the role.
+	// (String) The connection address of the role.
 	ConnectionDomain pulumi.StringPtrInput
 	// The port of the connection string, will be computed if not specified.`
 	ConnectionPort pulumi.IntPtrInput
@@ -214,7 +214,7 @@ type ReplicaSetRoleState struct {
 	// - `VPC`: private network address.
 	// - `Public`: public network address.
 	NetworkType pulumi.StringPtrInput
-	// The role of the related connection string.
+	// (String) The role of the related connection string.
 	ReplicaSetRole pulumi.StringPtrInput
 	// The role ID in the replica set.
 	RoleId pulumi.StringPtrInput
@@ -348,7 +348,7 @@ func (o ReplicaSetRoleOutput) ToReplicaSetRoleOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The connection address of the role.
+// (String) The connection address of the role.
 func (o ReplicaSetRoleOutput) ConnectionDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaSetRole) pulumi.StringOutput { return v.ConnectionDomain }).(pulumi.StringOutput)
 }
@@ -375,7 +375,7 @@ func (o ReplicaSetRoleOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaSetRole) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The role of the related connection string.
+// (String) The role of the related connection string.
 func (o ReplicaSetRoleOutput) ReplicaSetRole() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReplicaSetRole) pulumi.StringOutput { return v.ReplicaSetRole }).(pulumi.StringOutput)
 }

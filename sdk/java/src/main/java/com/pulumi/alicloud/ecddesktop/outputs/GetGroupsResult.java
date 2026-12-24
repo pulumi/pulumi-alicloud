@@ -16,18 +16,18 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGroupsResult {
     /**
-     * @return The ID of the desktop group.
+     * @return (String) The ID of the desktop group.
      * 
      */
     private @Nullable String desktopGroupId;
     /**
-     * @return The name of the desktop group.
+     * @return (String) The name of the desktop group.
      * 
      */
     private @Nullable String desktopGroupName;
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Desktop Group Entries. Each element contains the following attributes:
+     * @return A list of Desktop Group Entries.
      * 
      */
     private List<GetGroupsGroup> groups;
@@ -37,18 +37,18 @@ public final class GetGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Desktop Group IDs.
+     * @return (List) A list of Desktop Group IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Desktop Groups.
+     * @return (List) A list of name of Desktop Groups.
      * 
      */
     private List<String> names;
     /**
-     * @return The ID of the office network.
+     * @return (String) The ID of the office network.
      * 
      */
     private @Nullable String officeSiteId;
@@ -57,14 +57,14 @@ public final class GetGroupsResult {
 
     private GetGroupsResult() {}
     /**
-     * @return The ID of the desktop group.
+     * @return (String) The ID of the desktop group.
      * 
      */
     public Optional<String> desktopGroupId() {
         return Optional.ofNullable(this.desktopGroupId);
     }
     /**
-     * @return The name of the desktop group.
+     * @return (String) The name of the desktop group.
      * 
      */
     public Optional<String> desktopGroupName() {
@@ -74,7 +74,7 @@ public final class GetGroupsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Desktop Group Entries. Each element contains the following attributes:
+     * @return A list of Desktop Group Entries.
      * 
      */
     public List<GetGroupsGroup> groups() {
@@ -88,7 +88,7 @@ public final class GetGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Desktop Group IDs.
+     * @return (List) A list of Desktop Group IDs.
      * 
      */
     public List<String> ids() {
@@ -98,14 +98,14 @@ public final class GetGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Desktop Groups.
+     * @return (List) A list of name of Desktop Groups.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The ID of the office network.
+     * @return (String) The ID of the office network.
      * 
      */
     public Optional<String> officeSiteId() {

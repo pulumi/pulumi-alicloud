@@ -48,14 +48,14 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     @Import(name="maxSessionDuration")
     private @Nullable Output<Integer> maxSessionDuration;
 
     /**
-     * @return Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * @return Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      * 
      */
     public Optional<Output<Integer>> maxSessionDuration() {
@@ -64,10 +64,6 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     @Import(name="roleName", required=true)
@@ -75,10 +71,6 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-     * _
-     * _## Attributes Reference
-     * 
-     * The following attributes are exported:
      * 
      */
     public Output<String> roleName() {
@@ -155,7 +147,7 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSessionDuration Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+         * @param maxSessionDuration Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
          * 
          * @return builder
          * 
@@ -166,7 +158,7 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxSessionDuration Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+         * @param maxSessionDuration Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
          * 
          * @return builder
          * 
@@ -177,10 +169,6 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param roleName Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-         * _
-         * _## Attributes Reference
-         * 
-         * The following attributes are exported:
          * 
          * @return builder
          * 
@@ -192,10 +180,6 @@ public final class RoleArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param roleName Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots &#34;.&#34; and dashes &#34;-&#34;.
-         * _
-         * _## Attributes Reference
-         * 
-         * The following attributes are exported:
          * 
          * @return builder
          * 

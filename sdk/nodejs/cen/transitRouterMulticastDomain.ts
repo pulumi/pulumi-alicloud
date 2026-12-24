@@ -93,11 +93,11 @@ export class TransitRouterMulticastDomain extends pulumi.CustomResource {
      */
     declare public readonly options: pulumi.Output<outputs.cen.TransitRouterMulticastDomainOptions>;
     /**
-     * (Available since v1.242.0) The region ID of the transit router.
+     * (String, Available since v1.242.0) The region ID of the transit router.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The status of the Transit Router Multicast Domain.
+     * (String) The status of the Transit Router Multicast Domain.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -164,11 +164,11 @@ export interface TransitRouterMulticastDomainState {
      */
     options?: pulumi.Input<inputs.cen.TransitRouterMulticastDomainOptions | undefined>;
     /**
-     * (Available since v1.242.0) The region ID of the transit router.
+     * (String, Available since v1.242.0) The region ID of the transit router.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Transit Router Multicast Domain.
+     * (String) The status of the Transit Router Multicast Domain.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -17,14 +17,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     public static final NetworkState Empty = new NetworkState();
 
     /**
-     * Time when the network resource was created
+     * (Int) Time when the network resource was created
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return Time when the network resource was created
+     * @return (Int) Time when the network resource was created
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -47,14 +47,14 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Network Resource Status
+     * (String) Network Resource Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Network Resource Status
+     * @return (String) Network Resource Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -120,7 +120,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Time when the network resource was created
+         * @param createTime (Int) Time when the network resource was created
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Time when the network resource was created
+         * @param createTime (Int) Time when the network resource was created
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Network Resource Status
+         * @param status (String) Network Resource Status
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class NetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Network Resource Status
+         * @param status (String) Network Resource Status
          * 
          * @return builder
          * 

@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClickHouseEnterpriseDbClusterEndpointPort {
     /**
-     * @return The access port.
+     * @return (Int) The access port.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return The protocol type.
+     * @return (String) The protocol type.
      * 
      */
     private @Nullable String protocol;
 
     private ClickHouseEnterpriseDbClusterEndpointPort() {}
     /**
-     * @return The access port.
+     * @return (Int) The access port.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The protocol type.
+     * @return (String) The protocol type.
      * 
      */
     public Optional<String> protocol() {

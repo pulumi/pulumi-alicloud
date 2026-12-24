@@ -25,22 +25,39 @@ namespace Pulumi.AliCloud.Cms
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new AliCloud.Cms.MonitorGroup("example", new()
+    ///     var example = new Random.Id("example", new()
     ///     {
-    ///         MonitorGroupName = "tf-example-accmonitorgroup",
+    ///         ByteLength = 4,
     ///     });
     /// 
-    ///     var default2 = new AliCloud.Cms.MonitorGroup("default2", new()
+    ///     var exampleMonitorGroup = new AliCloud.Cms.MonitorGroup("example", new()
+    ///     {
+    ///         MonitorGroupName = $"tf-example-monitor-{example.Hex}",
+    ///     });
+    /// 
+    ///     var exampleResourceGroup = new AliCloud.ResourceManager.ResourceGroup("example", new()
+    ///     {
+    ///         ResourceGroupName = $"tf-example-cms-{example.Hex}",
+    ///         DisplayName = $"CMS example {example.Hex}",
+    ///     });
+    /// 
+    ///     var exampleAlarmContactGroup = new AliCloud.Cms.AlarmContactGroup("example", new()
+    ///     {
+    ///         AlarmContactGroupName = $"tf-example-cms-{example.Hex}",
+    ///     });
+    /// 
+    ///     var resourceGroup = new AliCloud.Cms.MonitorGroup("resource_group", new()
     ///     {
     ///         ContactGroups = new[]
     ///         {
-    ///             "your_contact_groups",
+    ///             exampleAlarmContactGroup.Id,
     ///         },
-    ///         ResourceGroupId = "your_resource_group_id",
-    ///         ResourceGroupName = "resource_group_name",
+    ///         ResourceGroupId = exampleResourceGroup.Id,
+    ///         ResourceGroupName = exampleResourceGroup.ResourceGroupName,
     ///         Tags = 
     ///         {
     ///             { "Created", "TF" },
@@ -65,7 +82,7 @@ namespace Pulumi.AliCloud.Cms
     public partial class MonitorGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The alert group to which alert notifications will be sent.
+        /// A list of alarm contact group names. Required when `ResourceGroupId` is set. Use a list even for one group, for example `ContactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
         /// </summary>
         [Output("contactGroups")]
         public Output<ImmutableArray<string>> ContactGroups { get; private set; } = null!;
@@ -144,7 +161,7 @@ namespace Pulumi.AliCloud.Cms
         private InputList<string>? _contactGroups;
 
         /// <summary>
-        /// The alert group to which alert notifications will be sent.
+        /// A list of alarm contact group names. Required when `ResourceGroupId` is set. Use a list even for one group, for example `ContactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
         /// </summary>
         public InputList<string> ContactGroups
         {
@@ -194,7 +211,7 @@ namespace Pulumi.AliCloud.Cms
         private InputList<string>? _contactGroups;
 
         /// <summary>
-        /// The alert group to which alert notifications will be sent.
+        /// A list of alarm contact group names. Required when `ResourceGroupId` is set. Use a list even for one group, for example `ContactGroups = [alicloud_cms_alarm_contact_group.default.id]`. On `alicloud.cms.GroupMetricRule`, the argument with the same name takes a string.
         /// </summary>
         public InputList<string> ContactGroups
         {

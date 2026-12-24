@@ -64,24 +64,24 @@ class _CertificateState:
         """
         Input properties used for looking up and filtering Certificate resources.
 
-        :param pulumi.Input[_builtins.str] algorithm: The encryption algorithm of the certificate.
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        :param pulumi.Input[_builtins.str] algorithm: (String) The encryption algorithm of the certificate.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         :param pulumi.Input[_builtins.int] certificate_id: The ID of the certificate.
-        :param pulumi.Input[_builtins.str] certificate_name: The name of the certificate.
-        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
-        :param pulumi.Input[_builtins.str] common_name: The common name of the certificate.
-        :param pulumi.Input[_builtins.str] domain: All domain names covered by the certificate, separated by commas.
-        :param pulumi.Input[_builtins.bool] exist_private_key: Indicates whether the private key of the certificate is held on the server side.
-        :param pulumi.Input[_builtins.str] finger_print: The public key fingerprint of the certificate.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance that issued this certificate.
-        :param pulumi.Input[_builtins.str] issuer: The certificate authority that issued the certificate.
-        :param pulumi.Input[_builtins.int] key_size: The key length of the certificate algorithm.
-        :param pulumi.Input[_builtins.int] not_after: The end of the certificate validity period.
-        :param pulumi.Input[_builtins.int] not_before: The start of the certificate validity period.
-        :param pulumi.Input[_builtins.str] serial: The serial number of the certificate.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: The subject alternative names of the certificate.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] using_product_lists: The Alibaba Cloud services the certificate is currently deployed to.
+        :param pulumi.Input[_builtins.str] certificate_name: (String) The name of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_source: (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+        :param pulumi.Input[_builtins.str] common_name: (String) The common name of the certificate.
+        :param pulumi.Input[_builtins.str] domain: (String) All domain names covered by the certificate, separated by commas.
+        :param pulumi.Input[_builtins.bool] exist_private_key: (Bool) Indicates whether the private key of the certificate is held on the server side.
+        :param pulumi.Input[_builtins.str] finger_print: (String) The public key fingerprint of the certificate.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the certificate instance that issued this certificate.
+        :param pulumi.Input[_builtins.str] issuer: (String) The certificate authority that issued the certificate.
+        :param pulumi.Input[_builtins.int] key_size: (Int) The key length of the certificate algorithm.
+        :param pulumi.Input[_builtins.int] not_after: (Int) The end of the certificate validity period.
+        :param pulumi.Input[_builtins.int] not_before: (Int) The start of the certificate validity period.
+        :param pulumi.Input[_builtins.str] serial: (String) The serial number of the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: (List) The subject alternative names of the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] using_product_lists: (List) The Alibaba Cloud services the certificate is currently deployed to.
         """
         if algorithm is not None:
             pulumi.set(__self__, "algorithm", algorithm)
@@ -124,7 +124,7 @@ class _CertificateState:
     @pulumi.getter
     def algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption algorithm of the certificate.
+        (String) The encryption algorithm of the certificate.
         """
         return pulumi.get(self, "algorithm")
 
@@ -136,7 +136,7 @@ class _CertificateState:
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -160,7 +160,7 @@ class _CertificateState:
     @pulumi.getter(name="certificateName")
     def certificate_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the certificate.
+        (String) The name of the certificate.
         """
         return pulumi.get(self, "certificate_name")
 
@@ -172,7 +172,7 @@ class _CertificateState:
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
         """
         return pulumi.get(self, "certificate_source")
 
@@ -184,7 +184,7 @@ class _CertificateState:
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+        (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -196,7 +196,7 @@ class _CertificateState:
     @pulumi.getter(name="commonName")
     def common_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The common name of the certificate.
+        (String) The common name of the certificate.
         """
         return pulumi.get(self, "common_name")
 
@@ -208,7 +208,7 @@ class _CertificateState:
     @pulumi.getter
     def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        All domain names covered by the certificate, separated by commas.
+        (String) All domain names covered by the certificate, separated by commas.
         """
         return pulumi.get(self, "domain")
 
@@ -220,7 +220,7 @@ class _CertificateState:
     @pulumi.getter(name="existPrivateKey")
     def exist_private_key(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the private key of the certificate is held on the server side.
+        (Bool) Indicates whether the private key of the certificate is held on the server side.
         """
         return pulumi.get(self, "exist_private_key")
 
@@ -232,7 +232,7 @@ class _CertificateState:
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public key fingerprint of the certificate.
+        (String) The public key fingerprint of the certificate.
         """
         return pulumi.get(self, "finger_print")
 
@@ -244,7 +244,7 @@ class _CertificateState:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the certificate instance that issued this certificate.
+        (String) The ID of the certificate instance that issued this certificate.
         """
         return pulumi.get(self, "instance_id")
 
@@ -256,7 +256,7 @@ class _CertificateState:
     @pulumi.getter
     def issuer(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The certificate authority that issued the certificate.
+        (String) The certificate authority that issued the certificate.
         """
         return pulumi.get(self, "issuer")
 
@@ -268,7 +268,7 @@ class _CertificateState:
     @pulumi.getter(name="keySize")
     def key_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The key length of the certificate algorithm.
+        (Int) The key length of the certificate algorithm.
         """
         return pulumi.get(self, "key_size")
 
@@ -280,7 +280,7 @@ class _CertificateState:
     @pulumi.getter(name="notAfter")
     def not_after(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The end of the certificate validity period.
+        (Int) The end of the certificate validity period.
         """
         return pulumi.get(self, "not_after")
 
@@ -292,7 +292,7 @@ class _CertificateState:
     @pulumi.getter(name="notBefore")
     def not_before(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The start of the certificate validity period.
+        (Int) The start of the certificate validity period.
         """
         return pulumi.get(self, "not_before")
 
@@ -304,7 +304,7 @@ class _CertificateState:
     @pulumi.getter
     def serial(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The serial number of the certificate.
+        (String) The serial number of the certificate.
         """
         return pulumi.get(self, "serial")
 
@@ -316,7 +316,7 @@ class _CertificateState:
     @pulumi.getter(name="subjectAlternativeNames")
     def subject_alternative_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The subject alternative names of the certificate.
+        (List) The subject alternative names of the certificate.
         """
         return pulumi.get(self, "subject_alternative_names")
 
@@ -328,7 +328,7 @@ class _CertificateState:
     @pulumi.getter(name="usingProductLists")
     def using_product_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The Alibaba Cloud services the certificate is currently deployed to.
+        (List) The Alibaba Cloud services the certificate is currently deployed to.
         """
         return pulumi.get(self, "using_product_lists")
 
@@ -519,24 +519,24 @@ class Certificate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] algorithm: The encryption algorithm of the certificate.
-        :param pulumi.Input[_builtins.str] cert_identifier: The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        :param pulumi.Input[_builtins.str] algorithm: (String) The encryption algorithm of the certificate.
+        :param pulumi.Input[_builtins.str] cert_identifier: (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         :param pulumi.Input[_builtins.int] certificate_id: The ID of the certificate.
-        :param pulumi.Input[_builtins.str] certificate_name: The name of the certificate.
-        :param pulumi.Input[_builtins.str] certificate_source: The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
-        :param pulumi.Input[_builtins.str] certificate_status: The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
-        :param pulumi.Input[_builtins.str] common_name: The common name of the certificate.
-        :param pulumi.Input[_builtins.str] domain: All domain names covered by the certificate, separated by commas.
-        :param pulumi.Input[_builtins.bool] exist_private_key: Indicates whether the private key of the certificate is held on the server side.
-        :param pulumi.Input[_builtins.str] finger_print: The public key fingerprint of the certificate.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the certificate instance that issued this certificate.
-        :param pulumi.Input[_builtins.str] issuer: The certificate authority that issued the certificate.
-        :param pulumi.Input[_builtins.int] key_size: The key length of the certificate algorithm.
-        :param pulumi.Input[_builtins.int] not_after: The end of the certificate validity period.
-        :param pulumi.Input[_builtins.int] not_before: The start of the certificate validity period.
-        :param pulumi.Input[_builtins.str] serial: The serial number of the certificate.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: The subject alternative names of the certificate.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] using_product_lists: The Alibaba Cloud services the certificate is currently deployed to.
+        :param pulumi.Input[_builtins.str] certificate_name: (String) The name of the certificate.
+        :param pulumi.Input[_builtins.str] certificate_source: (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        :param pulumi.Input[_builtins.str] certificate_status: (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+        :param pulumi.Input[_builtins.str] common_name: (String) The common name of the certificate.
+        :param pulumi.Input[_builtins.str] domain: (String) All domain names covered by the certificate, separated by commas.
+        :param pulumi.Input[_builtins.bool] exist_private_key: (Bool) Indicates whether the private key of the certificate is held on the server side.
+        :param pulumi.Input[_builtins.str] finger_print: (String) The public key fingerprint of the certificate.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the certificate instance that issued this certificate.
+        :param pulumi.Input[_builtins.str] issuer: (String) The certificate authority that issued the certificate.
+        :param pulumi.Input[_builtins.int] key_size: (Int) The key length of the certificate algorithm.
+        :param pulumi.Input[_builtins.int] not_after: (Int) The end of the certificate validity period.
+        :param pulumi.Input[_builtins.int] not_before: (Int) The start of the certificate validity period.
+        :param pulumi.Input[_builtins.str] serial: (String) The serial number of the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subject_alternative_names: (List) The subject alternative names of the certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] using_product_lists: (List) The Alibaba Cloud services the certificate is currently deployed to.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -608,7 +608,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def algorithm(self) -> pulumi.Output[_builtins.str]:
         """
-        The encryption algorithm of the certificate.
+        (String) The encryption algorithm of the certificate.
         """
         return pulumi.get(self, "algorithm")
 
@@ -616,7 +616,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="certIdentifier")
     def cert_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         """
         return pulumi.get(self, "cert_identifier")
 
@@ -632,7 +632,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="certificateName")
     def certificate_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the certificate.
+        (String) The name of the certificate.
         """
         return pulumi.get(self, "certificate_name")
 
@@ -640,7 +640,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="certificateSource")
     def certificate_source(self) -> pulumi.Output[_builtins.str]:
         """
-        The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+        (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
         """
         return pulumi.get(self, "certificate_source")
 
@@ -648,7 +648,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="certificateStatus")
     def certificate_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+        (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
         """
         return pulumi.get(self, "certificate_status")
 
@@ -656,7 +656,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="commonName")
     def common_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The common name of the certificate.
+        (String) The common name of the certificate.
         """
         return pulumi.get(self, "common_name")
 
@@ -664,7 +664,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def domain(self) -> pulumi.Output[_builtins.str]:
         """
-        All domain names covered by the certificate, separated by commas.
+        (String) All domain names covered by the certificate, separated by commas.
         """
         return pulumi.get(self, "domain")
 
@@ -672,7 +672,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="existPrivateKey")
     def exist_private_key(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether the private key of the certificate is held on the server side.
+        (Bool) Indicates whether the private key of the certificate is held on the server side.
         """
         return pulumi.get(self, "exist_private_key")
 
@@ -680,7 +680,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="fingerPrint")
     def finger_print(self) -> pulumi.Output[_builtins.str]:
         """
-        The public key fingerprint of the certificate.
+        (String) The public key fingerprint of the certificate.
         """
         return pulumi.get(self, "finger_print")
 
@@ -688,7 +688,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the certificate instance that issued this certificate.
+        (String) The ID of the certificate instance that issued this certificate.
         """
         return pulumi.get(self, "instance_id")
 
@@ -696,7 +696,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def issuer(self) -> pulumi.Output[_builtins.str]:
         """
-        The certificate authority that issued the certificate.
+        (String) The certificate authority that issued the certificate.
         """
         return pulumi.get(self, "issuer")
 
@@ -704,7 +704,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="keySize")
     def key_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The key length of the certificate algorithm.
+        (Int) The key length of the certificate algorithm.
         """
         return pulumi.get(self, "key_size")
 
@@ -712,7 +712,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="notAfter")
     def not_after(self) -> pulumi.Output[_builtins.int]:
         """
-        The end of the certificate validity period.
+        (Int) The end of the certificate validity period.
         """
         return pulumi.get(self, "not_after")
 
@@ -720,7 +720,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="notBefore")
     def not_before(self) -> pulumi.Output[_builtins.int]:
         """
-        The start of the certificate validity period.
+        (Int) The start of the certificate validity period.
         """
         return pulumi.get(self, "not_before")
 
@@ -728,7 +728,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter
     def serial(self) -> pulumi.Output[_builtins.str]:
         """
-        The serial number of the certificate.
+        (String) The serial number of the certificate.
         """
         return pulumi.get(self, "serial")
 
@@ -736,7 +736,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="subjectAlternativeNames")
     def subject_alternative_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The subject alternative names of the certificate.
+        (List) The subject alternative names of the certificate.
         """
         return pulumi.get(self, "subject_alternative_names")
 
@@ -744,7 +744,7 @@ class Certificate(pulumi.CustomResource):
     @pulumi.getter(name="usingProductLists")
     def using_product_lists(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The Alibaba Cloud services the certificate is currently deployed to.
+        (List) The Alibaba Cloud services the certificate is currently deployed to.
         """
         return pulumi.get(self, "using_product_lists")
 

@@ -46,7 +46,7 @@ class VideoProcessingArgs:
         :param pulumi.Input[_builtins.str] rule_enable: Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] video_seek_enable: Drag and drop the play function switch. Value range:
         """
         pulumi.set(__self__, "site_id", site_id)
@@ -199,7 +199,7 @@ class VideoProcessingArgs:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -239,7 +239,7 @@ class _VideoProcessingState:
         """
         Input properties used for looking up and filtering VideoProcessing resources.
 
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] flv_seek_end: Custom FLV end parameters.
         :param pulumi.Input[_builtins.str] flv_seek_start: Custom FLV start parameters.
         :param pulumi.Input[_builtins.str] flv_video_seek_mode: FLV drag mode. Value range:
@@ -252,7 +252,7 @@ class _VideoProcessingState:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] video_seek_enable: Drag and drop the play function switch. Value range:
         """
         if config_id is not None:
@@ -286,7 +286,7 @@ class _VideoProcessingState:
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -420,7 +420,7 @@ class _VideoProcessingState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -525,7 +525,7 @@ class VideoProcessing(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] video_seek_enable: Drag and drop the play function switch. Value range:
         """
         ...
@@ -666,7 +666,7 @@ class VideoProcessing(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] config_id: Config Id
+        :param pulumi.Input[_builtins.int] config_id: (Int) Config Id
         :param pulumi.Input[_builtins.str] flv_seek_end: Custom FLV end parameters.
         :param pulumi.Input[_builtins.str] flv_seek_start: Custom FLV start parameters.
         :param pulumi.Input[_builtins.str] flv_video_seek_mode: FLV drag mode. Value range:
@@ -679,7 +679,7 @@ class VideoProcessing(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] video_seek_enable: Drag and drop the play function switch. Value range:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -737,7 +737,7 @@ class VideoProcessing(pulumi.CustomResource):
     @pulumi.getter(name="configId")
     def config_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Config Id
+        (Int) Config Id
         """
         return pulumi.get(self, "config_id")
 
@@ -827,7 +827,7 @@ class VideoProcessing(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 

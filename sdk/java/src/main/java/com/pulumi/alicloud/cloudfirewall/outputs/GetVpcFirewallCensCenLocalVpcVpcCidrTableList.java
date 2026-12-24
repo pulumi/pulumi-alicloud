@@ -18,7 +18,7 @@ public final class GetVpcFirewallCensCenLocalVpcVpcCidrTableList {
      */
     private List<GetVpcFirewallCensCenLocalVpcVpcCidrTableListRouteEntryList> routeEntryLists;
     /**
-     * @return The ID of the route table of the VPC.
+     * @return (String) The ID of the route table of the VPC.
      * 
      */
     private String routeTableId;
@@ -32,7 +32,7 @@ public final class GetVpcFirewallCensCenLocalVpcVpcCidrTableList {
         return this.routeEntryLists;
     }
     /**
-     * @return The ID of the route table of the VPC.
+     * @return (String) The ID of the route table of the VPC.
      * 
      */
     public String routeTableId() {

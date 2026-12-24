@@ -23,13 +23,13 @@ public final class GetVpdsResult {
      */
     private String id;
     /**
-     * @return A list of Vpd IDs.
+     * @return (List) A list of Vpd IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Vpds.
+     * @return (List) A list of name of Vpds.
      * 
      */
     private List<String> names;
@@ -37,27 +37,27 @@ public final class GetVpdsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Resource group id
+     * @return (String) Resource group id
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The Vpd status.
+     * @return (String) The Vpd status.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The id of the vpd.
+     * @return (String) The id of the vpd.
      * 
      */
     private @Nullable String vpdId;
     /**
-     * @return The Name of the VPD.
+     * @return (String) The Name of the VPD.
      * 
      */
     private @Nullable String vpdName;
     /**
-     * @return A list of Vpd Entries. Each element contains the following attributes:
+     * @return A list of Vpd Entries.
      * 
      */
     private List<GetVpdsVpd> vpds;
@@ -74,7 +74,7 @@ public final class GetVpdsResult {
         return this.id;
     }
     /**
-     * @return A list of Vpd IDs.
+     * @return (List) A list of Vpd IDs.
      * 
      */
     public List<String> ids() {
@@ -84,7 +84,7 @@ public final class GetVpdsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Vpds.
+     * @return (List) A list of name of Vpds.
      * 
      */
     public List<String> names() {
@@ -100,35 +100,35 @@ public final class GetVpdsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Resource group id
+     * @return (String) Resource group id
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The Vpd status.
+     * @return (String) The Vpd status.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The id of the vpd.
+     * @return (String) The id of the vpd.
      * 
      */
     public Optional<String> vpdId() {
         return Optional.ofNullable(this.vpdId);
     }
     /**
-     * @return The Name of the VPD.
+     * @return (String) The Name of the VPD.
      * 
      */
     public Optional<String> vpdName() {
         return Optional.ofNullable(this.vpdName);
     }
     /**
-     * @return A list of Vpd Entries. Each element contains the following attributes:
+     * @return A list of Vpd Entries.
      * 
      */
     public List<GetVpdsVpd> vpds() {

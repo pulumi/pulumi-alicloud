@@ -104,27 +104,27 @@ export class Backup extends pulumi.CustomResource {
     }
 
     /**
-     * Backup DB Names.
+     * (String) Backup DB Names.
      */
     declare public /*out*/ readonly backupDbNames: pulumi.Output<string>;
     /**
-     * Backup Download URL.
+     * (String) Backup Download URL.
      */
     declare public /*out*/ readonly backupDownloadUrl: pulumi.Output<string>;
     /**
-     * The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      */
     declare public /*out*/ readonly backupEndTime: pulumi.Output<string>;
     /**
-     * Backup Id.
+     * (String) Backup Id.
      */
     declare public /*out*/ readonly backupId: pulumi.Output<string>;
     /**
-     * Backup Intranet DownloadURL.
+     * (String) Backup Intranet DownloadURL.
      */
     declare public /*out*/ readonly backupIntranetDownloadUrl: pulumi.Output<string>;
     /**
-     * The backup task ID.
+     * (String) The backup task ID.
      */
     declare public /*out*/ readonly backupJobId: pulumi.Output<string>;
     /**
@@ -132,7 +132,7 @@ export class Backup extends pulumi.CustomResource {
      */
     declare public readonly backupMethod: pulumi.Output<string | undefined>;
     /**
-     * Backup Mode. Valid values: `Automated`, `Manual`.
+     * (String) Backup Mode. Valid values: `Automated`, `Manual`.
      */
     declare public /*out*/ readonly backupMode: pulumi.Output<string>;
     /**
@@ -140,15 +140,15 @@ export class Backup extends pulumi.CustomResource {
      */
     declare public readonly backupRetentionPeriod: pulumi.Output<number | undefined>;
     /**
-     * Backup Size in Bytes.
+     * (Int) Backup Size in Bytes.
      */
     declare public /*out*/ readonly backupSize: pulumi.Output<number>;
     /**
-     * The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      */
     declare public /*out*/ readonly backupStartTime: pulumi.Output<string>;
     /**
-     * Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      */
     declare public /*out*/ readonly backupType: pulumi.Output<string>;
     /**
@@ -156,7 +156,7 @@ export class Backup extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The status of the resource. Valid values: `Success`, `Failed`.
+     * (String) The status of the resource. Valid values: `Success`, `Failed`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -217,27 +217,27 @@ export class Backup extends pulumi.CustomResource {
  */
 export interface BackupState {
     /**
-     * Backup DB Names.
+     * (String) Backup DB Names.
      */
     backupDbNames?: pulumi.Input<string | undefined>;
     /**
-     * Backup Download URL.
+     * (String) Backup Download URL.
      */
     backupDownloadUrl?: pulumi.Input<string | undefined>;
     /**
-     * The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      */
     backupEndTime?: pulumi.Input<string | undefined>;
     /**
-     * Backup Id.
+     * (String) Backup Id.
      */
     backupId?: pulumi.Input<string | undefined>;
     /**
-     * Backup Intranet DownloadURL.
+     * (String) Backup Intranet DownloadURL.
      */
     backupIntranetDownloadUrl?: pulumi.Input<string | undefined>;
     /**
-     * The backup task ID.
+     * (String) The backup task ID.
      */
     backupJobId?: pulumi.Input<string | undefined>;
     /**
@@ -245,7 +245,7 @@ export interface BackupState {
      */
     backupMethod?: pulumi.Input<string | undefined>;
     /**
-     * Backup Mode. Valid values: `Automated`, `Manual`.
+     * (String) Backup Mode. Valid values: `Automated`, `Manual`.
      */
     backupMode?: pulumi.Input<string | undefined>;
     /**
@@ -253,15 +253,15 @@ export interface BackupState {
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
-     * Backup Size in Bytes.
+     * (Int) Backup Size in Bytes.
      */
     backupSize?: pulumi.Input<number | undefined>;
     /**
-     * The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      */
     backupStartTime?: pulumi.Input<string | undefined>;
     /**
-     * Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+     * (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
      */
     backupType?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +269,7 @@ export interface BackupState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: `Success`, `Failed`.
+     * (String) The status of the resource. Valid values: `Success`, `Failed`.
      */
     status?: pulumi.Input<string | undefined>;
 }

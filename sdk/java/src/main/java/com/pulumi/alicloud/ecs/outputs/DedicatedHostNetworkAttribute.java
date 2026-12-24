@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DedicatedHostNetworkAttribute {
     /**
-     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     private @Nullable Integer slbUdpTimeout;
     /**
-     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     private @Nullable Integer udpTimeout;
 
     private DedicatedHostNetworkAttribute() {}
     /**
-     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     public Optional<Integer> slbUdpTimeout() {
         return Optional.ofNullable(this.slbUdpTimeout);
     }
     /**
-     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+     * @return The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
      * 
      */
     public Optional<Integer> udpTimeout() {

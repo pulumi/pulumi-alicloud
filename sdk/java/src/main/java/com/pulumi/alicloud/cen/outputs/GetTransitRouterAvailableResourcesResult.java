@@ -22,12 +22,12 @@ public final class GetTransitRouterAvailableResourcesResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Available Resources.
      * 
      */
     private List<GetTransitRouterAvailableResourcesResource> resources;
     /**
-     * @return (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+     * @return (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
      * 
      */
     private @Nullable Boolean supportMulticast;
@@ -44,14 +44,14 @@ public final class GetTransitRouterAvailableResourcesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Available Resources.
      * 
      */
     public List<GetTransitRouterAvailableResourcesResource> resources() {
         return this.resources;
     }
     /**
-     * @return (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+     * @return (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
      * 
      */
     public Optional<Boolean> supportMulticast() {

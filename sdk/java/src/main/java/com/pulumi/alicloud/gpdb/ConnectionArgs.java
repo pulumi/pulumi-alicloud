@@ -17,14 +17,14 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     public static final ConnectionArgs Empty = new ConnectionArgs();
 
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
      * 
      */
     @Import(name="connectionPrefix")
     private @Nullable Output<String> connectionPrefix;
 
     /**
-     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
      * 
      */
     public Optional<Output<String>> connectionPrefix() {
@@ -47,14 +47,14 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Internet connection port. Valid value: [3200-3999]. Default to 3306.
+     * Internet connection port. Valid value: `3200-3999`. Default to `3306`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Internet connection port. Valid value: [3200-3999]. Default to 3306.
+     * @return Internet connection port. Valid value: `3200-3999`. Default to `3306`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -88,7 +88,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;-tf&#39;.
+         * @param connectionPrefix Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + &#39;-tf&#39;.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Internet connection port. Valid value: [3200-3999]. Default to 3306.
+         * @param port Internet connection port. Valid value: `3200-3999`. Default to `3306`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ConnectionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Internet connection port. Valid value: [3200-3999]. Default to 3306.
+         * @param port Internet connection port. Valid value: `3200-3999`. Default to `3306`.
          * 
          * @return builder
          * 

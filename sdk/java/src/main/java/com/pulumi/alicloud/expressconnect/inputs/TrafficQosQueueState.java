@@ -18,7 +18,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
     /**
      * QoS queue bandwidth percentage.
      * 
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
      * 
      */
@@ -28,7 +28,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
     /**
      * @return QoS queue bandwidth percentage.
      * 
-     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+     * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
      * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
      * 
      */
@@ -53,7 +53,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
     /**
      * The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="queueDescription")
@@ -61,7 +61,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The description of the QoS queue.
-     * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 256 characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> queueDescription() {
@@ -69,14 +69,14 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the QoS queue.
+     * (String) The ID of the QoS queue.
      * 
      */
     @Import(name="queueId")
     private @Nullable Output<String> queueId;
 
     /**
-     * @return The ID of the QoS queue.
+     * @return (String) The ID of the QoS queue.
      * 
      */
     public Optional<Output<String>> queueId() {
@@ -85,7 +85,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
     /**
      * The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="queueName")
@@ -93,7 +93,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The name of the QoS queue.
-     * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is 0 to 128 characters and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> queueName() {
@@ -126,14 +126,14 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -173,7 +173,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         /**
          * @param bandwidthPercent QoS queue bandwidth percentage.
          * 
-         * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+         * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
          * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
          * 
          * @return builder
@@ -187,7 +187,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         /**
          * @param bandwidthPercent QoS queue bandwidth percentage.
          * 
-         * - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+         * - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
          * - When the QoS queue type is `Default`, this field is &#34;-&#34;.
          * 
          * @return builder
@@ -220,7 +220,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param queueDescription The description of the QoS queue.
-         * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 256 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param queueDescription The description of the QoS queue.
-         * The length is 0 to 256 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 256 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param queueId The ID of the QoS queue.
+         * @param queueId (String) The ID of the QoS queue.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param queueId The ID of the QoS queue.
+         * @param queueId (String) The ID of the QoS queue.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param queueName The name of the QoS queue.
-         * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 128 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -276,7 +276,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
 
         /**
          * @param queueName The name of the QoS queue.
-         * The length is 0 to 128 characters and cannot start with &#39;http:// &#39;or &#39;https.
+         * The length is 0 to 128 characters and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class TrafficQosQueueState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

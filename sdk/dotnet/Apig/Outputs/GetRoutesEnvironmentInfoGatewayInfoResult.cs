@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesEnvironmentInfoGatewayInfoResult
     {
         /// <summary>
-        /// The edition of the gateway instance.
+        /// (String) The edition of the gateway instance.
         /// </summary>
         public readonly string GatewayEdition;
         /// <summary>
-        /// The ID of the Cloud-native API Gateway.
+        /// (String) The ID of the Cloud-native API Gateway.
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The parameter name.
+        /// (String) The parameter name.
         /// </summary>
         public readonly string Name;
 

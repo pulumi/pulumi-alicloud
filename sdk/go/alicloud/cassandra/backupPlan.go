@@ -16,7 +16,7 @@ import (
 //
 // For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
 //
-// > **NOTE:** Available in v1.128.0+.
+// > **NOTE:** Available since v1.128.0.
 //
 // > **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 //
@@ -40,7 +40,7 @@ type BackupPlan struct {
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// The ID of the data center for the backup in the cluster.
 	DataCenterId pulumi.StringOutput `pulumi:"dataCenterId"`
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+	// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 	RetentionPeriod pulumi.IntOutput `pulumi:"retentionPeriod"`
 }
 
@@ -93,7 +93,7 @@ type backupPlanState struct {
 	ClusterId *string `pulumi:"clusterId"`
 	// The ID of the data center for the backup in the cluster.
 	DataCenterId *string `pulumi:"dataCenterId"`
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+	// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 	RetentionPeriod *int `pulumi:"retentionPeriod"`
 }
 
@@ -108,7 +108,7 @@ type BackupPlanState struct {
 	ClusterId pulumi.StringPtrInput
 	// The ID of the data center for the backup in the cluster.
 	DataCenterId pulumi.StringPtrInput
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+	// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 	RetentionPeriod pulumi.IntPtrInput
 }
 
@@ -133,7 +133,7 @@ type backupPlanArgs struct {
 	ClusterId string `pulumi:"clusterId"`
 	// The ID of the data center for the backup in the cluster.
 	DataCenterId string `pulumi:"dataCenterId"`
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+	// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 	RetentionPeriod *int `pulumi:"retentionPeriod"`
 }
 
@@ -149,7 +149,7 @@ type BackupPlanArgs struct {
 	ClusterId pulumi.StringInput
 	// The ID of the data center for the backup in the cluster.
 	DataCenterId pulumi.StringInput
-	// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+	// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 	RetentionPeriod pulumi.IntPtrInput
 }
 
@@ -265,7 +265,7 @@ func (o BackupPlanOutput) DataCenterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPlan) pulumi.StringOutput { return v.DataCenterId }).(pulumi.StringOutput)
 }
 
-// The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+// The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
 func (o BackupPlanOutput) RetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *BackupPlan) pulumi.IntOutput { return v.RetentionPeriod }).(pulumi.IntOutput)
 }

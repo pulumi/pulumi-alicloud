@@ -148,12 +148,12 @@ type GetMembersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Members. Each element contains the following attributes:
+	// A list of Members.
 	Members []GetMembersMember `pulumi:"members"`
-	// The name of the namespace.
+	// (String) The name of the namespace.
 	Namespace  string  `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// The workspace ID.
+	// (String) The workspace ID.
 	ResourceId string `pulumi:"resourceId"`
 }
 
@@ -202,12 +202,12 @@ func (o GetMembersResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetMembersResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Members. Each element contains the following attributes:
+// A list of Members.
 func (o GetMembersResultOutput) Members() GetMembersMemberArrayOutput {
 	return o.ApplyT(func(v GetMembersResult) []GetMembersMember { return v.Members }).(GetMembersMemberArrayOutput)
 }
 
-// The name of the namespace.
+// (String) The name of the namespace.
 func (o GetMembersResultOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersResult) string { return v.Namespace }).(pulumi.StringOutput)
 }
@@ -216,7 +216,7 @@ func (o GetMembersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMembersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The workspace ID.
+// (String) The workspace ID.
 func (o GetMembersResultOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersResult) string { return v.ResourceId }).(pulumi.StringOutput)
 }
